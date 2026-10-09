@@ -106,6 +106,7 @@ export const fmtNum = (v: Valor | undefined) => (v == null ? "-" : num.format(v)
 export function fmtPerfil(rotulo: string, v: Valor) {
   if (v == null) return "-";
   if (/^(meses|n[uú]mero|qtd)/i.test(rotulo)) return fmtNum(v);
+  if (/(^PL|patrim)/i.test(rotulo)) return fmtBRL(v);
   return fmtPct(v);
 }
 

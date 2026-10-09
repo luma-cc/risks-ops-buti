@@ -166,8 +166,8 @@
   .lamina-faixa { @apply mt-4 flex items-center justify-between px-5 py-3 text-xs text-primary-foreground sm:px-8; background: var(--gradient-faixa); }
   .lamina-titulo-bloco { @apply mb-3 border-b-2 border-accent pb-1 font-display text-xs font-semibold uppercase tracking-[0.15em] text-primary; }
   .lamina-tabela { @apply w-full border-collapse text-[10px] tabular-nums; }
-  .lamina-tabela th { @apply bg-primary px-1.5 py-1 text-center font-semibold text-primary-foreground; }
-  .lamina-tabela td { @apply whitespace-nowrap border-b px-1.5 py-1 text-center; }
+  .lamina-tabela th { @apply bg-primary px-1 py-1 text-center font-semibold text-primary-foreground; }
+  .lamina-tabela td { @apply whitespace-nowrap border-b px-1 py-1 text-center; }
   .lamina-tabela td.rotulo { @apply text-left font-medium text-primary; }
   .lamina-tabela td.ano { @apply bg-secondary text-center font-display font-semibold text-primary; }
   .lamina-tabela td.destaque { @apply bg-secondary font-semibold; }
