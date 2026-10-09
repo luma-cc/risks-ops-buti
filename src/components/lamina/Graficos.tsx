@@ -1,5 +1,5 @@
 import {
-  Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, ComposedChart, Legend, Line, LineChart,
+  Area, Bar, BarChart, CartesianGrid, Cell, ComposedChart, Legend, Line, LineChart,
   Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from "recharts";
 import type { Grafico } from "@/lib/laminas";
@@ -172,6 +172,3 @@ export const TITULO_PADRAO: Record<string, string> = {
   concentracao_barras_empilhadas: "Informações relevantes",
   atribuicao_performance: "Atribuição de performance",
 };
-
-// keep Area/AreaChart imports used for tree-shaking clarity
-void AreaChart;

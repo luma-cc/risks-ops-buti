@@ -10,33 +10,53 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as FundoSlugIndexRouteImport } from './routes/fundo.$slug.index'
+import { Route as FundoSlugCompetenciaRouteImport } from './routes/fundo.$slug.$competencia'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FundoSlugIndexRoute = FundoSlugIndexRouteImport.update({
+  id: '/fundo/$slug/',
+  path: '/fundo/$slug/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FundoSlugCompetenciaRoute = FundoSlugCompetenciaRouteImport.update({
+  id: '/fundo/$slug/$competencia',
+  path: '/fundo/$slug/$competencia',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/fundo/$slug/$competencia': typeof FundoSlugCompetenciaRoute
+  '/fundo/$slug/': typeof FundoSlugIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/fundo/$slug/$competencia': typeof FundoSlugCompetenciaRoute
+  '/fundo/$slug': typeof FundoSlugIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/fundo/$slug/$competencia': typeof FundoSlugCompetenciaRoute
+  '/fundo/$slug/': typeof FundoSlugIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/fundo/$slug/$competencia' | '/fundo/$slug/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/fundo/$slug/$competencia' | '/fundo/$slug'
+  id: '__root__' | '/' | '/fundo/$slug/$competencia' | '/fundo/$slug/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  FundoSlugCompetenciaRoute: typeof FundoSlugCompetenciaRoute
+  FundoSlugIndexRoute: typeof FundoSlugIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +68,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/fundo/$slug/': {
+      id: '/fundo/$slug/'
+      path: '/fundo/$slug'
+      fullPath: '/fundo/$slug/'
+      preLoaderRoute: typeof FundoSlugIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fundo/$slug/$competencia': {
+      id: '/fundo/$slug/$competencia'
+      path: '/fundo/$slug/$competencia'
+      fullPath: '/fundo/$slug/$competencia'
+      preLoaderRoute: typeof FundoSlugCompetenciaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  FundoSlugCompetenciaRoute: FundoSlugCompetenciaRoute,
+  FundoSlugIndexRoute: FundoSlugIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

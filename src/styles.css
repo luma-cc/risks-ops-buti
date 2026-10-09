@@ -51,6 +51,10 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --font-display: "Sora", ui-sans-serif, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, sans-serif;
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -62,31 +66,37 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --radius: 0.5rem;
+  --background: oklch(0.985 0.004 240);
+  --foreground: oklch(0.25 0.04 255);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --card-foreground: oklch(0.25 0.04 255);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.25 0.04 255);
+  --primary: oklch(0.3 0.09 258);
+  --primary-foreground: oklch(0.98 0.005 240);
+  --secondary: oklch(0.955 0.012 245);
+  --secondary-foreground: oklch(0.3 0.09 258);
+  --muted: oklch(0.94 0.01 245);
+  --muted-foreground: oklch(0.5 0.03 255);
+  --accent: oklch(0.62 0.13 230);
+  --accent-foreground: oklch(0.99 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
+  --warning: oklch(0.8 0.14 80);
+  --warning-foreground: oklch(0.45 0.1 60);
+  --border: oklch(0.9 0.012 245);
+  --input: oklch(0.9 0.012 245);
+  --ring: oklch(0.62 0.13 230);
+  --chart-1: oklch(0.62 0.13 230);
+  --chart-2: oklch(0.72 0.03 255);
+  --chart-3: oklch(0.3 0.09 258);
+  --chart-4: oklch(0.75 0.12 190);
+  --chart-5: oklch(0.8 0.13 85);
+  --chart-6: oklch(0.55 0.08 300);
+  --chart-area: oklch(0.3 0.09 258 / 0.15);
+  --gradient-faixa: linear-gradient(90deg, oklch(0.3 0.09 258), oklch(0.62 0.13 230));
+  --shadow-folha: 0 10px 40px -12px oklch(0.3 0.09 258 / 0.25);
   --sidebar: oklch(0.984 0.003 247.858);
   --sidebar-foreground: oklch(0.129 0.042 264.695);
   --sidebar-primary: oklch(0.208 0.042 265.755);
@@ -141,4 +151,25 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
   }
+}
+
+@layer base {
+  body { font-family: var(--font-sans); }
+}
+
+@layer components {
+  .lamina-folha { @apply flex flex-col overflow-hidden rounded-lg bg-card; box-shadow: var(--shadow-folha); }
+  @media (min-width: 768px) { .lamina-folha { min-height: calc(900px * 1.414); } }
+  .lamina-cabecalho { @apply flex items-center justify-between bg-primary px-5 py-4 sm:px-8; }
+  .lamina-logo { @apply font-display text-2xl font-bold lowercase tracking-tight text-primary-foreground; }
+  .lamina-rodape { @apply mt-auto; }
+  .lamina-faixa { @apply mt-4 flex items-center justify-between px-5 py-3 text-xs text-primary-foreground sm:px-8; background: var(--gradient-faixa); }
+  .lamina-titulo-bloco { @apply mb-3 border-b-2 border-accent pb-1 font-display text-xs font-semibold uppercase tracking-[0.15em] text-primary; }
+  .lamina-tabela { @apply w-full border-collapse text-[10px] tabular-nums; }
+  .lamina-tabela th { @apply bg-primary px-1.5 py-1 text-center font-semibold text-primary-foreground; }
+  .lamina-tabela td { @apply whitespace-nowrap border-b px-1.5 py-1 text-center; }
+  .lamina-tabela td.rotulo { @apply text-left font-medium text-primary; }
+  .lamina-tabela td.ano { @apply bg-secondary text-center font-display font-semibold text-primary; }
+  .lamina-tabela td.destaque { @apply bg-secondary font-semibold; }
+  .lamina-tabela tr.fim-grupo td { @apply border-b-2 border-primary/30; }
 }
