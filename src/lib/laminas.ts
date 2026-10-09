@@ -103,7 +103,7 @@ export const fmtBRL = (v: Valor | undefined) => (v == null ? "-" : brl.format(v)
 export const fmtNum = (v: Valor | undefined) => (v == null ? "-" : num.format(v));
 
 /** Rows whose label is a count (e.g. "Meses acima do CDI") are integers, not fractions. */
-export function fmtPerfil(rotulo: string, v: Valor) {
+export function fmtPerfil(rotulo: string, v: Valor | undefined) {
   if (v == null) return "-";
   if (/^(meses|n[uú]mero|qtd)/i.test(rotulo)) return fmtNum(v);
   if (/(^PL|patrim)/i.test(rotulo)) return fmtBRL(v);

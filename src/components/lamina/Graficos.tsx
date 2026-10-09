@@ -19,7 +19,7 @@ function serieTemporal(g: Grafico, max = 400) {
   for (let i = 0; i < datas.length; i += step) push(i);
   if ((datas.length - 1) % step !== 0) push(datas.length - 1);
   function push(i: number) {
-    const r: Record<string, string | number | null> = { data: datas[i] };
+    const r: Record<string, string | number | null> = { data: datas[i] ?? null };
     g.series?.forEach((s) => (r[s.nome] = s.valores[i] ?? null));
     rows.push(r);
   }
