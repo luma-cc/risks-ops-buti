@@ -61,11 +61,11 @@ export interface Lamina {
 const indexFiles = import.meta.glob<{ default: IndexItem[] }>("../data/laminas/*/index.json");
 const laminaFiles = import.meta.glob<{ default: Lamina }>(["../data/laminas/*/*.json", "!../data/laminas/*/index.json"]);
 
-export function listarCompetencias(): string[] {
-  return Object.keys(indexFiles)
+export function listarCompetencias(): [string, ...string[]] {
+  return (Object.keys(indexFiles)
     .map((p) => p.split("/").at(-2)!)
     .sort()
-    .reverse();
+    .reverse()) as [string, ...string[]];
 }
 
 export async function carregarIndex(comp: string): Promise<IndexItem[]> {
