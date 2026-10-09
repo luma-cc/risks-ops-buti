@@ -1,0 +1,306 @@
+[
+ {
+  "slug": "plus-cp-rf",
+  "aba": "PLUS CP RF",
+  "cnpj": "40.897.658/0001-62",
+  "competencia": "2026-08-31",
+  "benchmark": "CDI",
+  "graficos": [
+   "performance",
+   "concentracao_faixa_risco",
+   "composicao"
+  ],
+  "campos_manuais_pendentes": [
+   "nome_oficial",
+   "nivel_risco_1_a_5",
+   "morningstar_estrelas"
+  ],
+  "erros": [],
+  "avisos": []
+ },
+ {
+  "slug": "top-cp-cic",
+  "aba": "TOP CP CIC",
+  "cnpj": "22.344.843/0001-48",
+  "competencia": "2026-08-31",
+  "benchmark": "CDI",
+  "graficos": [
+   "performance",
+   "concentracao_faixa_risco",
+   "composicao"
+  ],
+  "campos_manuais_pendentes": [
+   "nome_oficial",
+   "nivel_risco_1_a_5",
+   "morningstar_estrelas"
+  ],
+  "erros": [],
+  "avisos": []
+ },
+ {
+  "slug": "top-prev-fife",
+  "aba": "TOP PREV FIFE",
+  "cnpj": "33.520.988/0001-79",
+  "competencia": "2026-08-31",
+  "benchmark": "CDI",
+  "graficos": [
+   "performance",
+   "composicao",
+   "concentracao_faixa_risco"
+  ],
+  "campos_manuais_pendentes": [
+   "nome_oficial",
+   "nivel_risco_1_a_5",
+   "morningstar_estrelas"
+  ],
+  "erros": [],
+  "avisos": []
+ },
+ {
+  "slug": "top-prev-icatu",
+  "aba": "TOP PREV ICATU",
+  "cnpj": "30.507.510/0001-10",
+  "competencia": "2026-08-31",
+  "benchmark": "CDI",
+  "graficos": [
+   "performance",
+   "composicao",
+   "concentracao_faixa_risco"
+  ],
+  "campos_manuais_pendentes": [
+   "nome_oficial",
+   "nivel_risco_1_a_5",
+   "morningstar_estrelas"
+  ],
+  "erros": [],
+  "avisos": []
+ },
+ {
+  "slug": "debentures-infra-rf",
+  "aba": "Debentures INFRA RF",
+  "cnpj": "23.186.354/0001-78",
+  "competencia": "2026-08-31",
+  "benchmark": "IMA-B5",
+  "graficos": [
+   "performance",
+   "concentracao_faixa_risco",
+   "composicao"
+  ],
+  "campos_manuais_pendentes": [
+   "nome_oficial",
+   "nivel_risco_1_a_5",
+   "morningstar_estrelas"
+  ],
+  "erros": [],
+  "avisos": []
+ },
+ {
+  "slug": "excellence-cic",
+  "aba": "Excellence CIC",
+  "cnpj": "22.632.296/0001-04",
+  "competencia": "2026-08-31",
+  "benchmark": "CDI",
+  "graficos": [
+   "atribuicao_performance",
+   "atribuicao_performance"
+  ],
+  "campos_manuais_pendentes": [
+   "nome_oficial",
+   "nivel_risco_1_a_5",
+   "morningstar_estrelas"
+  ],
+  "erros": [],
+  "avisos": [
+   "gráfico 'atribuicao_performance' (ATRIBUIÇÃO DE PERFORMANCE MENSAL): dados perdidos na versão valor - reextrair da planilha original",
+   "gráfico 'atribuicao_performance' (ATRIBUIÇÃO DE PERFORMANCE EM 12 MESES): dados perdidos na versão valor - reextrair da planilha original",
+   "sem gráfico de performance nesta aba"
+  ]
+ },
+ {
+  "slug": "excellence-prev-fim",
+  "aba": "Excellence PREV FIM",
+  "cnpj": "29.056.024/0001-44",
+  "competencia": "2026-08-31",
+  "benchmark": "CDI",
+  "graficos": [
+   "atribuicao_performance",
+   "atribuicao_performance"
+  ],
+  "campos_manuais_pendentes": [
+   "nome_oficial",
+   "nivel_risco_1_a_5",
+   "morningstar_estrelas"
+  ],
+  "erros": [],
+  "avisos": [
+   "gráfico 'atribuicao_performance' (ATRIBUIÇÃO DE PERFORMANCE MENSAL): dados perdidos na versão valor - reextrair da planilha original",
+   "gráfico 'atribuicao_performance' (ATRIBUIÇÃO DE PERFORMANCE EM 12 MESES): dados perdidos na versão valor - reextrair da planilha original",
+   "sem gráfico de performance nesta aba"
+  ]
+ },
+ {
+  "slug": "excellence-prev-cic",
+  "aba": "Excellence PREV CIC",
+  "cnpj": "28.819.628/0001-32",
+  "competencia": "2026-08-31",
+  "benchmark": "CDI",
+  "graficos": [
+   "atribuicao_performance",
+   "atribuicao_performance"
+  ],
+  "campos_manuais_pendentes": [
+   "nome_oficial",
+   "nivel_risco_1_a_5",
+   "morningstar_estrelas"
+  ],
+  "erros": [
+   "anual 2024: '% CDI' (63.2265%) difere de fundo/benchmark (43.7436%)"
+  ],
+  "avisos": [
+   "gráfico 'atribuicao_performance' (ATRIBUIÇÃO DE PERFORMANCE MENSAL): dados perdidos na versão valor - reextrair da planilha original",
+   "gráfico 'atribuicao_performance' (ATRIBUIÇÃO DE PERFORMANCE EM 12 MESES): dados perdidos na versão valor - reextrair da planilha original",
+   "sem gráfico de performance nesta aba"
+  ]
+ },
+ {
+  "slug": "fundamental-cic",
+  "aba": "Fundamental CIC",
+  "cnpj": "22.344.837/0001-90",
+  "competencia": "2026-08-31",
+  "benchmark": "Ibovespa",
+  "graficos": [
+   "concentracao_barras_empilhadas"
+  ],
+  "campos_manuais_pendentes": [
+   "nome_oficial",
+   "nivel_risco_1_a_5",
+   "morningstar_estrelas"
+  ],
+  "erros": [],
+  "avisos": [
+   "sem gráfico de performance nesta aba"
+  ]
+ },
+ {
+  "slug": "long-biased-cic",
+  "aba": "Long Biased CIC",
+  "cnpj": "36.436.823/0001-01",
+  "competencia": "2026-08-31",
+  "benchmark": "Ibovespa",
+  "graficos": [
+   "atribuicao_performance",
+   "concentracao_barras_empilhadas"
+  ],
+  "campos_manuais_pendentes": [
+   "nome_oficial",
+   "nivel_risco_1_a_5",
+   "morningstar_estrelas"
+  ],
+  "erros": [],
+  "avisos": [
+   "gráfico 'atribuicao_performance' (None): dados perdidos na versão valor - reextrair da planilha original",
+   "sem gráfico de performance nesta aba"
+  ]
+ },
+ {
+  "slug": "alpha-8-fia",
+  "aba": "Alpha 8 FIA",
+  "cnpj": null,
+  "competencia": "2026-08-31",
+  "benchmark": "Ibovespa",
+  "graficos": [
+   "performance",
+   "composicao"
+  ],
+  "campos_manuais_pendentes": [
+   "nome_oficial",
+   "nivel_risco_1_a_5",
+   "morningstar_estrelas"
+  ],
+  "erros": [],
+  "avisos": [
+   "composição soma 101.1000% (pode ser normal se houver posições vendidas/derivativos; conferir)"
+  ]
+ },
+ {
+  "slug": "jabuticaba-fim",
+  "aba": "Jabuticaba FIM",
+  "cnpj": null,
+  "competencia": "2026-08-31",
+  "benchmark": "CDI",
+  "graficos": [
+   "volatilidade_historica",
+   "composicao"
+  ],
+  "campos_manuais_pendentes": [
+   "nome_oficial",
+   "nivel_risco_1_a_5",
+   "morningstar_estrelas"
+  ],
+  "erros": [],
+  "avisos": [
+   "sem gráfico de performance nesta aba",
+   "composição soma 122.1857% (pode ser normal se houver posições vendidas/derivativos; conferir)"
+  ]
+ },
+ {
+  "slug": "mamc-fia",
+  "aba": "MAMC FIA",
+  "cnpj": null,
+  "competencia": "2026-08-31",
+  "benchmark": "Ibovespa",
+  "graficos": [
+   "performance"
+  ],
+  "campos_manuais_pendentes": [
+   "nome_oficial",
+   "nivel_risco_1_a_5",
+   "morningstar_estrelas"
+  ],
+  "erros": [],
+  "avisos": []
+ },
+ {
+  "slug": "vila-fim-cp",
+  "aba": "Vila FIM CP",
+  "cnpj": null,
+  "competencia": "2026-08-31",
+  "benchmark": "CDI",
+  "graficos": [
+   "volatilidade_historica",
+   "composicao"
+  ],
+  "campos_manuais_pendentes": [
+   "nome_oficial",
+   "nivel_risco_1_a_5",
+   "morningstar_estrelas"
+  ],
+  "erros": [],
+  "avisos": [
+   "sem gráfico de performance nesta aba",
+   "composição soma 94.5504% (pode ser normal se houver posições vendidas/derivativos; conferir)"
+  ]
+ },
+ {
+  "slug": "campeche-fia",
+  "aba": "Campeche FIA",
+  "cnpj": null,
+  "competencia": "2026-08-31",
+  "benchmark": null,
+  "graficos": [
+   "performance"
+  ],
+  "campos_manuais_pendentes": [
+   "nome_oficial",
+   "nivel_risco_1_a_5",
+   "morningstar_estrelas"
+  ],
+  "erros": [],
+  "avisos": [
+   "tabela anual não encontrada (layout sem tabela anual?)",
+   "mensal 2018 'Fundo': composição dos meses (20.7763%) difere do 'ANO' (15.0070%)",
+   "mensal 2019 'Fundo': composição dos meses (24.4322%) difere do 'ANO' (13.1667%)",
+   "mensal 2020 'Fundo': composição dos meses (3.1819%) difere do 'ANO' (14.6542%)"
+  ]
+ }
+]
