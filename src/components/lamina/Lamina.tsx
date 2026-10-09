@@ -144,7 +144,7 @@ export function LaminaView({ l }: { l: Lamina }) {
         <div className="grid gap-6 md:grid-cols-[3fr_2fr]">
           <div className="space-y-6">
             {graficos.filter((g) => ["performance", "volatilidade_historica", "atribuicao_performance"].includes(g.papel)).map((g, i) => (
-              <Bloco key={i} titulo={g.titulo_na_aba || TITULO_PADRAO[g.papel]}><GraficoPorPapel g={g} /></Bloco>
+              <Bloco key={i} titulo={g.titulo_na_aba || TITULO_PADRAO[g.papel] || ""}><GraficoPorPapel g={g} /></Bloco>
             ))}
           </div>
           <Bloco titulo="Perfil risco x retorno"><Perfil l={l} /></Bloco>
@@ -152,7 +152,7 @@ export function LaminaView({ l }: { l: Lamina }) {
 
         <div className="grid gap-6 md:grid-cols-2">
           {graficos.filter((g) => ["concentracao_faixa_risco", "composicao", "concentracao_barras_empilhadas"].includes(g.papel)).map((g, i) => (
-            <Bloco key={i} titulo={g.titulo_na_aba || TITULO_PADRAO[g.papel]}><GraficoPorPapel g={g} /></Bloco>
+            <Bloco key={i} titulo={g.titulo_na_aba || TITULO_PADRAO[g.papel] || ""}><GraficoPorPapel g={g} /></Bloco>
           ))}
         </div>
 
