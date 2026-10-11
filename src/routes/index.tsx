@@ -26,7 +26,7 @@ export const Route = createFileRoute("/")({
       const i = idx.find((x) => x.slug === slug);
       return {
         slug,
-        nome: nomeFundo({ nome_oficial: m?.nome_oficial, aba: i?.aba ?? slug }),
+        nome: nomeFundo({ nome_oficial: m?.nome_oficial ?? null, aba: i?.aba ?? slug }),
         cnpj: i?.cnpj || null,
         benchmark: m ? m.benchmark : i?.benchmark || null,
         classe: m?.classe ?? "Outros",
