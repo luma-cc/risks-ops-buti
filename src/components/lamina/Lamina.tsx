@@ -124,7 +124,7 @@ function EscalaRisco({ nivel }: { nivel: number | null }) {
   );
 }
 
-export function LaminaView({ l }: { l: Lamina }) {
+export function LaminaView({ l }: { l: Lamina & { erros?: number; mfo?: boolean } }) {
   const graficos = l.graficos;
   const esquerda = l.secoes_texto.filter((s) => s.lado !== "direita");
   const direita = l.secoes_texto.filter((s) => s.lado === "direita");
@@ -132,7 +132,11 @@ export function LaminaView({ l }: { l: Lamina }) {
     <div className="space-y-10">
       <Folha numero="01" lamina={l}>
         <div>
-          <p className="text-xs uppercase tracking-[0.2em] text-accent">CNPJ {l.fundo.cnpj} · Benchmark {l.fundo.benchmark}</p>
+          {(l.erros ?? 0) > 0 && (
+            <p className="mb-3 rounded-md border border-destructive bg-destructive/10 px-3 py-2 text-xs text-destructive">Esta lâmina tem {l.erros} erro(s) apontado(s) na extração. Conferir os dados antes de publicar.</p>
+          )}
+          {l.mfo && <span className="mb-2 inline-block rounded bg-secondary px-1.5 py-0.5 text-[10px] font-semibold text-primary">Exclusivo MFO</span>}
+          <p className="text-xs uppercase tracking-[0.2em] text-accent">{[l.fundo.cnpj && `CNPJ ${l.fundo.cnpj}`, l.fundo.benchmark && `Benchmark ${l.fundo.benchmark}`].filter(Boolean).join(" · ")}</p>
           <h1 className="font-display text-2xl font-semibold text-primary sm:text-3xl">{nomeFundo(l.fundo)}</h1>
         </div>
 

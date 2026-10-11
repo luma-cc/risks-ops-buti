@@ -1,12 +1,18 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { LaminaView } from "@/components/lamina/Lamina";
-import { carregarLamina, nomeFundo } from "@/lib/laminas";
+import { carregarLamina, fundoDoManifest, nomeFundo } from "@/lib/laminas";
 
 export const Route = createFileRoute("/fundo/$slug/$competencia")({
   loader: async ({ params }) => {
     const l = await carregarLamina(params.slug, params.competencia);
     if (!l) throw notFound();
-    return l;
+    const m = fundoDoManifest(params.slug, params.competencia);
+    return {
+      ...l,
+      fundo: { ...l.fundo, nome_oficial: l.fundo.nome_oficial || m?.nome_oficial || null, benchmark: m ? (m.benchmark ?? "") : l.fundo.benchmark },
+      erros: m?.erros ?? 0,
+      mfo: m?.mfo_exclusivo ?? false,
+    };
   },
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [{ title: "Lâmina não encontrada" }, { name: "robots", content: "noindex" }] };
