@@ -58,15 +58,46 @@ export interface Lamina {
   campos_manuais_pendentes: string[];
 }
 
+import manifestJson from "../data/laminas/manifest.json";
+
 const indexFiles = import.meta.glob<{ default: IndexItem[] }>("../data/laminas/*/index.json");
 const laminaFiles = import.meta.glob<{ default: Lamina }>(["../data/laminas/*/*.json", "!../data/laminas/*/index.json"]);
 
-export function listarCompetencias(): [string, ...string[]] {
-  return (Object.keys(indexFiles)
-    .map((p) => p.split("/").at(-2)!)
-    .sort()
-    .reverse()) as [string, ...string[]];
+export interface ManifestFundo {
+  slug: string;
+  nome_oficial: string | null;
+  classe: string | null;
+  mfo_exclusivo: boolean;
+  benchmark: string | null;
+  erros: number;
 }
+interface Manifest {
+  competencia_mais_recente: string;
+  competencias: { id: string; competencia: string; fundos: ManifestFundo[] }[];
+}
+export const manifest = manifestJson as Manifest;
+
+const pastas = () => Object.keys(indexFiles).map((p) => p.split("/").at(-2)!);
+
+/** Months offered: those in the manifest that have a data folder (latest first). Falls back to folder scan. */
+export function listarCompetencias(): [string, ...string[]] {
+  const existentes = new Set(pastas());
+  let lista = manifest.competencias.map((c) => c.id).filter((id) => existentes.has(id));
+  if (!lista.length) lista = [...existentes];
+  lista.sort().reverse();
+  const recente = manifest.competencia_mais_recente;
+  if (lista.includes(recente)) lista = [recente, ...lista.filter((c) => c !== recente)];
+  return lista as [string, ...string[]];
+}
+
+export function fundosDoManifest(comp: string): ManifestFundo[] {
+  return manifest.competencias.find((c) => c.id === comp)?.fundos ?? [];
+}
+export function fundoDoManifest(slug: string, comp: string) {
+  return fundosDoManifest(comp).find((f) => f.slug === slug);
+}
+
+export const ORDEM_CLASSES = ["Renda Fixa / Crédito", "Previdência", "Multimercado", "Ações"];
 
 export async function carregarIndex(comp: string): Promise<IndexItem[]> {
   const f = indexFiles[`../data/laminas/${comp}/index.json`];
@@ -84,14 +115,6 @@ export function nomeFundo(l: { nome_oficial?: string | null; aba: string }) {
   return l.nome_oficial || `Butiá ${l.aba}`;
 }
 
-export const familias: Record<string, string> = {
-  "plus-cp-rf": "Renda Fixa", "top-cp-cic": "Renda Fixa", "top-prev-fife": "Renda Fixa",
-  "top-prev-icatu": "Renda Fixa", "debentures-infra-rf": "Renda Fixa",
-  "excellence-cic": "Multimercado", "excellence-prev-fim": "Multimercado", "excellence-prev-cic": "Multimercado",
-  "fundamental-cic": "Ações", "long-biased-cic": "Ações",
-  "alpha-8-fia": "Ações", "mamc-fia": "Ações", "campeche-fia": "Ações",
-  "jabuticaba-fim": "Multimercado", "vila-fim-cp": "Multimercado",
-};
 
 // ---------- pt-BR formatting ----------
 const pct = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });

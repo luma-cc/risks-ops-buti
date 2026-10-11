@@ -1,0 +1,133 @@
+{
+ "versao_schema": "1.0",
+ "gerado_em": "2026-10-10T09:34:15",
+ "competencia_mais_recente": "2026-08",
+ "competencias": [
+  {
+   "id": "2026-08",
+   "competencia": "2026-08-31",
+   "fundos": [
+    {
+     "slug": "plus-cp-rf",
+     "nome_oficial": null,
+     "classe": "Renda Fixa / Crédito",
+     "mfo_exclusivo": false,
+     "benchmark": "CDI",
+     "erros": 0
+    },
+    {
+     "slug": "top-cp-cic",
+     "nome_oficial": "Butiá Top CP FIF CIC Renda Fixa",
+     "classe": "Renda Fixa / Crédito",
+     "mfo_exclusivo": false,
+     "benchmark": "CDI",
+     "erros": 0
+    },
+    {
+     "slug": "top-prev-fife",
+     "nome_oficial": null,
+     "classe": "Previdência",
+     "mfo_exclusivo": false,
+     "benchmark": "CDI",
+     "erros": 0
+    },
+    {
+     "slug": "top-prev-icatu",
+     "nome_oficial": null,
+     "classe": "Previdência",
+     "mfo_exclusivo": false,
+     "benchmark": "CDI",
+     "erros": 0
+    },
+    {
+     "slug": "debentures-infra-rf",
+     "nome_oficial": null,
+     "classe": "Renda Fixa / Crédito",
+     "mfo_exclusivo": false,
+     "benchmark": "IMA-B5",
+     "erros": 0
+    },
+    {
+     "slug": "excellence-cic",
+     "nome_oficial": null,
+     "classe": "Multimercado",
+     "mfo_exclusivo": false,
+     "benchmark": "CDI",
+     "erros": 0
+    },
+    {
+     "slug": "excellence-prev-fim",
+     "nome_oficial": null,
+     "classe": "Previdência",
+     "mfo_exclusivo": false,
+     "benchmark": "CDI",
+     "erros": 0
+    },
+    {
+     "slug": "excellence-prev-cic",
+     "nome_oficial": null,
+     "classe": "Previdência",
+     "mfo_exclusivo": false,
+     "benchmark": "CDI",
+     "erros": 1
+    },
+    {
+     "slug": "fundamental-cic",
+     "nome_oficial": null,
+     "classe": "Ações",
+     "mfo_exclusivo": false,
+     "benchmark": "Ibovespa",
+     "erros": 0
+    },
+    {
+     "slug": "long-biased-cic",
+     "nome_oficial": null,
+     "classe": "Ações",
+     "mfo_exclusivo": false,
+     "benchmark": "Ibovespa",
+     "erros": 0
+    },
+    {
+     "slug": "alpha-8-fia",
+     "nome_oficial": null,
+     "classe": "Ações",
+     "mfo_exclusivo": false,
+     "benchmark": "Ibovespa",
+     "erros": 0
+    },
+    {
+     "slug": "jabuticaba-fim",
+     "nome_oficial": null,
+     "classe": "Multimercado",
+     "mfo_exclusivo": false,
+     "benchmark": "CDI",
+     "erros": 0
+    },
+    {
+     "slug": "mamc-fia",
+     "nome_oficial": null,
+     "classe": "Ações",
+     "mfo_exclusivo": false,
+     "benchmark": "Ibovespa",
+     "erros": 0
+    },
+    {
+     "slug": "vila-fim-cp",
+     "nome_oficial": null,
+     "classe": "Multimercado",
+     "mfo_exclusivo": false,
+     "benchmark": "CDI",
+     "erros": 0
+    },
+    {
+     "slug": "campeche-fia",
+     "nome_oficial": null,
+     "classe": "Ações",
+     "mfo_exclusivo": false,
+     "benchmark": null,
+     "erros": 0
+    }
+   ]
+  }
+ ]
+}
