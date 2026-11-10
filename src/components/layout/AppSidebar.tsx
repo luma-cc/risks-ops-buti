@@ -41,7 +41,7 @@ function ItemModulo({ m }: { m: Modulo }) {
       {subs.length > 0 && aberto && state !== "collapsed" && (
         <SidebarMenuSub>
           {subs.map((s) => {
-            const href = s.to.replace("$grupo", s.params?.grupo ?? "");
+            const href = s.to.replace("$grupo", s.params?.["grupo"] ?? "");
             return (
               <SidebarMenuSubItem key={s.id}>
                 <SidebarMenuSubButton asChild isActive={loc.pathname === href}>
