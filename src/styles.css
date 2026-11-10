@@ -171,5 +171,12 @@
   .lamina-tabela td.rotulo { @apply text-left font-medium text-primary; }
   .lamina-tabela td.ano { @apply bg-secondary text-center font-display font-semibold text-primary; }
   .lamina-tabela td.destaque { @apply bg-secondary font-semibold; }
+  /* PDF capture stage: fixed 794px A4 width, desktop layout regardless of window size. */
+  .lamina-captura .lamina-folha { min-height: 1123px; border-radius: 0; box-shadow: none; }
+  .lamina-captura .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lamina-captura .md\:grid-cols-\[3fr_2fr\] { grid-template-columns: 3fr 2fr; }
+  .lamina-captura .sm\:px-8 { padding-left: 2rem; padding-right: 2rem; }
+  .lamina-captura .sm\:inline { display: inline; }
+  .lamina-captura .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
   .lamina-tabela tr.fim-grupo td { @apply border-b-2 border-primary/30; }
 }

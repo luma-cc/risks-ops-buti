@@ -124,13 +124,13 @@ function EscalaRisco({ nivel }: { nivel: number | null }) {
   );
 }
 
-export function LaminaView({ l }: { l: Lamina & { erros?: number; mfo?: boolean } }) {
+export function LaminaView({ l, pagina }: { l: Lamina & { erros?: number; mfo?: boolean }; pagina?: 1 | 2 }) {
   const graficos = l.graficos;
   const esquerda = l.secoes_texto.filter((s) => s.lado !== "direita");
   const direita = l.secoes_texto.filter((s) => s.lado === "direita");
   return (
     <div className="space-y-10">
-      <Folha numero="01" lamina={l}>
+      {pagina !== 2 && <Folha numero="01" lamina={l}>
         <div>
           {(l.erros ?? 0) > 0 && (
             <p className="mb-3 rounded-md border border-destructive bg-destructive/10 px-3 py-2 text-xs text-destructive">Esta lâmina tem {l.erros} erro(s) apontado(s) na extração. Conferir os dados antes de publicar.</p>
@@ -161,9 +161,9 @@ export function LaminaView({ l }: { l: Lamina & { erros?: number; mfo?: boolean 
         </div>
 
         {l.notas.slice(1).map((n, i) => <p key={i} className="whitespace-pre-line text-[10px] text-muted-foreground">{n}</p>)}
-      </Folha>
+      </Folha>}
 
-      <Folha numero="02" lamina={l}>
+      {pagina !== 1 && <Folha numero="02" lamina={l}>
         <div className="grid gap-6 md:grid-cols-2">
           {[esquerda, direita].map((col, c) => (
             <div key={c} className="space-y-5">
@@ -174,7 +174,7 @@ export function LaminaView({ l }: { l: Lamina & { erros?: number; mfo?: boolean 
             </div>
           ))}
         </div>
-      </Folha>
+      </Folha>}
     </div>
   );
 }
