@@ -9,6 +9,7 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 
-- src/data/laminas/manifest.json is the source of truth for fund list, class, official name, MFO flag, error count and latest month; per-fund JSON supplies the sheet content.
-- Fund sheet data lives as static JSON in src/data/laminas/<AAAA-MM>/ (loaded via import.meta.glob) — works in SSR and client without a backend; never overwrite past months.
-- Charts render by `papel` via GraficoPorPapel — one generic component set serves all 15 funds.
+- public/data/manifest.json is the source of truth for fund list, class, official name, MFO flag, error count, order and months; menu groups and filters derive from it (never hardcode class or fund names).
+- Fund sheet data lives in public/data/<AAAA-MM>/<slug>.json, fetched client-side via React Query with import.meta.env.BASE_URL so the app can run under a subpath; never overwrite past months.
+- Modules are declared only in src/config/modulos.ts; the sidebar and home cards render from it.
+- Charts render by `papel` via GraficoPorPapel — one generic component set serves all funds; LaminaView visuals must not change for navigation work.

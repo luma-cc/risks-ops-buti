@@ -1,8 +1,8 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
-import { listarCompetencias } from "@/lib/laminas";
 
+// Legacy URL: forwards to the new Lâminas page (latest month).
 export const Route = createFileRoute("/fundo/$slug/")({
   beforeLoad: ({ params }) => {
-    throw redirect({ to: "/fundo/$slug/$competencia", params: { slug: params.slug, competencia: listarCompetencias()[0] } });
+    throw redirect({ to: "/laminas/$grupo", params: { grupo: "todas" }, search: { fundo: params.slug } });
   },
 });

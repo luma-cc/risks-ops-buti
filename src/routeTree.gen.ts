@@ -10,12 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as LaminasGrupoRouteImport } from './routes/laminas.$grupo'
 import { Route as FundoSlugIndexRouteImport } from './routes/fundo.$slug.index'
 import { Route as FundoSlugCompetenciaRouteImport } from './routes/fundo.$slug.$competencia'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LaminasGrupoRoute = LaminasGrupoRouteImport.update({
+  id: '/laminas/$grupo',
+  path: '/laminas/$grupo',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FundoSlugIndexRoute = FundoSlugIndexRouteImport.update({
@@ -31,30 +37,40 @@ const FundoSlugCompetenciaRoute = FundoSlugCompetenciaRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/laminas/$grupo': typeof LaminasGrupoRoute
   '/fundo/$slug/$competencia': typeof FundoSlugCompetenciaRoute
   '/fundo/$slug/': typeof FundoSlugIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/laminas/$grupo': typeof LaminasGrupoRoute
   '/fundo/$slug/$competencia': typeof FundoSlugCompetenciaRoute
   '/fundo/$slug': typeof FundoSlugIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/laminas/$grupo': typeof LaminasGrupoRoute
   '/fundo/$slug/$competencia': typeof FundoSlugCompetenciaRoute
   '/fundo/$slug/': typeof FundoSlugIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/fundo/$slug/$competencia' | '/fundo/$slug/'
+  fullPaths:
+    '/' | '/laminas/$grupo' | '/fundo/$slug/$competencia' | '/fundo/$slug/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/fundo/$slug/$competencia' | '/fundo/$slug'
-  id: '__root__' | '/' | '/fundo/$slug/$competencia' | '/fundo/$slug/'
+  to: '/' | '/laminas/$grupo' | '/fundo/$slug/$competencia' | '/fundo/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/laminas/$grupo'
+    | '/fundo/$slug/$competencia'
+    | '/fundo/$slug/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  LaminasGrupoRoute: typeof LaminasGrupoRoute
   FundoSlugCompetenciaRoute: typeof FundoSlugCompetenciaRoute
   FundoSlugIndexRoute: typeof FundoSlugIndexRoute
 }
@@ -66,6 +82,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/laminas/$grupo': {
+      id: '/laminas/$grupo'
+      path: '/laminas/$grupo'
+      fullPath: '/laminas/$grupo'
+      preLoaderRoute: typeof LaminasGrupoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/fundo/$slug/': {
@@ -87,6 +110,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  LaminasGrupoRoute: LaminasGrupoRoute,
   FundoSlugCompetenciaRoute: FundoSlugCompetenciaRoute,
   FundoSlugIndexRoute: FundoSlugIndexRoute,
 }
