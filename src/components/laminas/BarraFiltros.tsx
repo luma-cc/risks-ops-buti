@@ -1,5 +1,6 @@
 import type { Grupo } from "@/lib/grupos";
 import { rotuloMes } from "@/lib/grupos";
+import { BotaoZip } from "./BotoesPdf";
 
 interface Props {
   grupo: Grupo;
@@ -37,6 +38,7 @@ export function BarraFiltros({ grupo, todas, nomes, fundo, comp, comps, onFundo,
           {comps.map((c) => <option key={c} value={c}>{rotuloMes(c)}</option>)}
         </select>
       </label>
+      {!fundo && <div className="ml-auto"><BotaoZip fundos={grupo.fundos} grupo={grupo.slug} comp={comp} nomes={nomes} /></div>}
     </div>
   );
 }
