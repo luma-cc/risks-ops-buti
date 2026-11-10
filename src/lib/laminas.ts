@@ -1,4 +1,4 @@
-// Data layer: reads static JSON per competência from src/data/laminas/<AAAA-MM>/.
+// Data layer: fetches static JSON from public/data/ (manifest.json and <AAAA-MM>/<slug>.json) using BASE_URL.
 // The app never computes returns — it only formats what's in the JSON.
 
 export type Valor = number | null;
