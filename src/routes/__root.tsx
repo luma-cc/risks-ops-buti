@@ -10,6 +10,8 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { AppSidebar } from "@/components/layout/AppSidebar";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -78,8 +80,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lâminas de Desempenho — Butiá Investimentos" },
-      { name: "description", content: "Relatórios mensais de desempenho dos fundos Butiá." },
+      { title: "Butiá Ops" },
+      { name: "description", content: "Ferramentas internas da Butiá Investimentos." },
     ],
     links: [
       {
@@ -117,7 +119,20 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <SidebarProvider>
+        <div className="flex min-h-screen w-full">
+          <AppSidebar />
+          <div className="flex min-w-0 flex-1 flex-col">
+            <header className="sticky top-0 z-20 flex h-12 items-center gap-2 border-b bg-background px-2">
+              <SidebarTrigger />
+              <span className="font-display text-sm font-semibold text-primary">Butiá Ops</span>
+            </header>
+            <div className="flex-1">
+              <Outlet />
+            </div>
+          </div>
+        </div>
+      </SidebarProvider>
     </QueryClientProvider>
   );
 }
