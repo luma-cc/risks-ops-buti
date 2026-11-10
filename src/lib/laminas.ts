@@ -58,10 +58,7 @@ export interface Lamina {
   campos_manuais_pendentes: string[];
 }
 
-import manifestJson from "../data/laminas/manifest.json";
-
-const indexFiles = import.meta.glob<{ default: IndexItem[] }>("../data/laminas/*/index.json");
-const laminaFiles = import.meta.glob<{ default: Lamina }>(["../data/laminas/*/*.json", "!../data/laminas/*/index.json"]);
+import { queryOptions } from "@tanstack/react-query";
 
 export interface ManifestFundo {
   slug: string;
@@ -70,45 +67,55 @@ export interface ManifestFundo {
   mfo_exclusivo: boolean;
   benchmark: string | null;
   erros: number;
+  ordem?: number | null;
+  aba?: string | null;
 }
-interface Manifest {
+export interface Manifest {
   competencia_mais_recente: string;
   competencias: { id: string; competencia: string; fundos: ManifestFundo[] }[];
 }
-export const manifest = manifestJson as Manifest;
 
-const pastas = () => Object.keys(indexFiles).map((p) => p.split("/").at(-2)!);
+const base = () => {
+  const b = import.meta.env.BASE_URL || "/";
+  return b.endsWith("/") ? b : `${b}/`;
+};
+export const urlDados = (caminho: string) => `${base()}data/${caminho}`;
 
-/** Months offered: those in the manifest that have a data folder (latest first). Falls back to folder scan. */
-export function listarCompetencias(): [string, ...string[]] {
-  const existentes = new Set(pastas());
-  let lista = manifest.competencias.map((c) => c.id).filter((id) => existentes.has(id));
-  if (!lista.length) lista = [...existentes];
-  lista.sort().reverse();
-  const recente = manifest.competencia_mais_recente;
-  if (lista.includes(recente)) lista = [recente, ...lista.filter((c) => c !== recente)];
-  return lista as [string, ...string[]];
+async function getJson<T>(caminho: string): Promise<T | null> {
+  const r = await fetch(urlDados(caminho));
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(`Falha ao carregar ${caminho}`);
+  const ct = r.headers.get("content-type") ?? "";
+  if (!ct.includes("json")) return null; // SPA fallback html => missing file
+  return (await r.json()) as T;
 }
 
-export function fundosDoManifest(comp: string): ManifestFundo[] {
-  return manifest.competencias.find((c) => c.id === comp)?.fundos ?? [];
-}
-export function fundoDoManifest(slug: string, comp: string) {
-  return fundosDoManifest(comp).find((f) => f.slug === slug);
+export const manifestQuery = () =>
+  queryOptions({
+    queryKey: ["manifest"],
+    queryFn: async () => {
+      const m = await getJson<Manifest>("manifest.json");
+      if (!m) throw new Error("Manifest não encontrado");
+      return m;
+    },
+    staleTime: 5 * 60_000,
+  });
+
+export const indexQuery = (comp: string) =>
+  queryOptions({ queryKey: ["index", comp], queryFn: async () => (await getJson<IndexItem[]>(`${comp}/index.json`)) ?? [], staleTime: 5 * 60_000 });
+
+export const laminaQuery = (slug: string, comp: string) =>
+  queryOptions({ queryKey: ["lamina", comp, slug], queryFn: () => getJson<Lamina>(`${comp}/${slug}.json`), staleTime: 5 * 60_000 });
+
+/** Months from the manifest, latest first (competencia_mais_recente on top). */
+export function listarCompetencias(m: Manifest): string[] {
+  const lista = m.competencias.map((c) => c.id).sort().reverse();
+  const r = m.competencia_mais_recente;
+  return lista.includes(r) ? [r, ...lista.filter((c) => c !== r)] : lista;
 }
 
-export const ORDEM_CLASSES = ["Renda Fixa / Crédito", "Previdência", "Multimercado", "Ações"];
-
-export async function carregarIndex(comp: string): Promise<IndexItem[]> {
-  const f = indexFiles[`../data/laminas/${comp}/index.json`];
-  if (!f) throw new Error("Competência não encontrada");
-  return (await f()).default;
-}
-
-export async function carregarLamina(slug: string, comp: string): Promise<Lamina | null> {
-  const f = laminaFiles[`../data/laminas/${comp}/${slug}.json`];
-  if (!f) return null;
-  return (await f()).default;
+export function fundosDoManifest(m: Manifest, comp: string): ManifestFundo[] {
+  return m.competencias.find((c) => c.id === comp)?.fundos ?? [];
 }
 
 export function nomeFundo(l: { nome_oficial?: string | null; aba: string }) {
