@@ -5,7 +5,7 @@ interface Props {
   grupo: Grupo;
   todas: boolean;
   nomes: Record<string, string>;
-  fundo?: string;
+  fundo?: string | undefined;
   comp: string;
   comps: string[];
   onFundo: (slug: string | undefined) => void;
