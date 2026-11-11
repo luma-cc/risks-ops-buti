@@ -9,6 +9,8 @@ import { gerarEmSerie, nomePdf, nomeZip, type ResultadoZip } from "./nomes";
 
 export const LARGURA = 794;
 export const ALTURA = 1123;
+/** Sheets are laid out at the on-screen width (900px, A4 ratio) then scaled into the fixed 794x1123 box. */
+const LAYOUT = 900;
 
 export function enriquecer(l: Lamina, f: ManifestFundo) {
   return { ...l, fundo: { ...l.fundo, nome_oficial: l.fundo.nome_oficial || f.nome_oficial || null, benchmark: f.benchmark ?? "" }, erros: f.erros, mfo: f.mfo_exclusivo };
@@ -55,7 +57,7 @@ async function capturarPagina(l: ReturnType<typeof enriquecer>, pagina: 1 | 2): 
   caixa.className = "lamina-captura";
   Object.assign(caixa.style, { width: `${LARGURA}px`, height: `${ALTURA}px`, overflow: "hidden", background: "var(--card)" });
   const interno = document.createElement("div");
-  Object.assign(interno.style, { width: `${LARGURA}px`, transformOrigin: "top center" });
+  Object.assign(interno.style, { width: `${LAYOUT}px`, transformOrigin: "top left" });
   caixa.appendChild(interno); palco.appendChild(caixa); document.body.appendChild(palco);
   let erroRender: unknown = null;
   const root = createRoot(interno, { onUncaughtError: (e) => { erroRender = e; }, onCaughtError: (e) => { erroRender = e; } });
@@ -70,10 +72,10 @@ async function capturarPagina(l: ReturnType<typeof enriquecer>, pagina: 1 | 2): 
     await quadro();
     // Never cut regulatory text: shrink the whole page to fit if it overflows A4.
     const h = interno.scrollHeight;
-    if (h > ALTURA) {
-      interno.style.transform = `scale(${ALTURA / h})`;
-      console.info(`Lâmina ${l.fundo.slug} p.${pagina} reduzida para caber no A4 (${h}px)`);
-    }
+    const escala = Math.min(LARGURA / LAYOUT, ALTURA / h);
+    const dx = (LARGURA - LAYOUT * escala) / 2;
+    interno.style.transform = `translateX(${dx}px) scale(${escala})`;
+    if (h * (LARGURA / LAYOUT) > ALTURA + 1) console.info(`Lâmina ${l.fundo.slug} p.${pagina} reduzida para caber no A4 (${h}px)`);
     const bg = getComputedStyle(document.documentElement).getPropertyValue("--card").trim();
     return await toJpeg(caixa, { width: LARGURA, height: ALTURA, pixelRatio: 3, quality: 0.92, backgroundColor: bg ? `${bg}` : "#ffffff", cacheBust: false, fontEmbedCSS });
   } finally {
