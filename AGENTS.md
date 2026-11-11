@@ -13,3 +13,4 @@
 - Fund sheet data lives in public/data/<AAAA-MM>/<slug>.json, fetched client-side via React Query with import.meta.env.BASE_URL so the app can run under a subpath; never overwrite past months.
 - Modules are declared only in src/config/modulos.ts; the sidebar and home cards render from it.
 - Charts render by `papel` via GraficoPorPapel — one generic component set serves all funds; LaminaView visuals must not change for navigation work.
+- PDF/ZIP export runs fully in the browser (src/lib/pdf): each sheet page is rendered off-screen at the on-screen 900px layout and scaled into a fixed 794x1123 box, so the visible LaminaView never changes and nothing is clipped.
