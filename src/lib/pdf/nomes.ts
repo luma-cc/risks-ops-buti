@@ -12,14 +12,14 @@ export async function gerarEmSerie<T>(
   progresso?: (feitos: number, total: number) => void,
 ): Promise<ResultadoZip> {
   const r: ResultadoZip = { ok: [], falhas: [] };
-  for (let i = 0; i < itens.length; i++) {
+  for (const [i, item] of itens.entries()) {
     try {
-      const { arquivo, blob } = await gerar(itens[i]);
+      const { arquivo, blob } = await gerar(item);
       adicionar(arquivo, blob);
-      r.ok.push(nome(itens[i]));
+      r.ok.push(nome(item));
     } catch (e) {
-      console.error("Falha ao gerar PDF", nome(itens[i]), e);
-      r.falhas.push({ nome: nome(itens[i]), erro: e instanceof Error ? e.message : String(e) });
+      console.error("Falha ao gerar PDF", nome(item), e);
+      r.falhas.push({ nome: nome(item), erro: e instanceof Error ? e.message : String(e) });
     }
     progresso?.(i + 1, itens.length);
   }
