@@ -40,7 +40,8 @@ function Folha({ numero, lamina, children }: { numero: string; lamina: Lamina; c
 }
 
 function TabelaAnual({ l }: { l: Lamina }) {
-  const { anos, linhas } = l.rentabilidade_anual;
+  const anos = l.rentabilidade_anual?.anos ?? [];
+  const linhas = l.rentabilidade_anual?.linhas ?? [];
   if (!anos.length) return null;
   return (
     <div className="overflow-x-auto">
@@ -57,7 +58,7 @@ function TabelaAnual({ l }: { l: Lamina }) {
 }
 
 function TabelaMensal({ l }: { l: Lamina }) {
-  const anos = l.rentabilidade_mensal.filter((a) => a.exibir_na_lamina).sort((a, b) => b.ano - a.ano);
+  const anos = (l.rentabilidade_mensal ?? []).filter((a) => a.exibir_na_lamina).sort((a, b) => b.ano - a.ano);
   if (!anos.length) return null;
   return (
     <div className="overflow-x-auto">
