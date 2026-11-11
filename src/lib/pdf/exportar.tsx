@@ -39,7 +39,7 @@ function cssDasFontes(): Promise<string> {
     let css = "";
     for (const l of links) {
       let t = await (await fetch(l.href)).text();
-      const urls = [...new Set([...t.matchAll(/url\((https:[^)]+)\)/g)].map((m) => m[1]))];
+      const urls = [...new Set([...t.matchAll(/url\((https:[^)]+)\)/g)].map((m) => m[1] ?? "").filter(Boolean))];
       for (const u of urls) t = t.split(u).join(await blobParaDataUrl(await (await fetch(u)).blob()));
       css += t;
     }
