@@ -71,6 +71,11 @@ async function capturarPagina(l: ReturnType<typeof enriquecer>, pagina: 1 | 2): 
     await graficosProntos(interno);
     await quadro();
     // Never cut regulatory text: shrink the whole page to fit if it overflows A4.
+    for (const el of interno.querySelectorAll<HTMLElement>(".overflow-x-auto")) {
+      if (el.scrollWidth > el.clientWidth + 1) console.info(`tabela larga ${el.scrollWidth}/${el.clientWidth}`);
+      el.style.overflow = "visible";
+    }
+    await quadro();
     const h = interno.scrollHeight;
     const escala = Math.min(LARGURA / LAYOUT, ALTURA / h);
     const dx = (LARGURA - LAYOUT * escala) / 2;
