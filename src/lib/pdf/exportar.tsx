@@ -9,6 +9,8 @@ import { gerarEmSerie, nomePdf, nomeZip, type ResultadoZip } from "./nomes";
 
 export const LARGURA = 794;
 export const ALTURA = 1123;
+/** Sheets are laid out at the on-screen width (900px, A4 ratio) then scaled into the fixed 794x1123 box. */
+const LAYOUT = 900;
 
 export function enriquecer(l: Lamina, f: ManifestFundo) {
   return { ...l, fundo: { ...l.fundo, nome_oficial: l.fundo.nome_oficial || f.nome_oficial || null, benchmark: f.benchmark ?? "" }, erros: f.erros, mfo: f.mfo_exclusivo };
@@ -26,6 +28,26 @@ async function graficosProntos(el: HTMLElement) {
   }
 }
 
+// Cross-origin font stylesheets can't be read by html-to-image; fetch them and inline the font files once.
+let fontCss: Promise<string> | null = null;
+async function blobParaDataUrl(b: Blob) {
+  return new Promise<string>((r, j) => { const fr = new FileReader(); fr.onload = () => r(fr.result as string); fr.onerror = j; fr.readAsDataURL(b); });
+}
+function cssDasFontes(): Promise<string> {
+  fontCss ??= (async () => {
+    const links = [...document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"][href*="fonts.googleapis"]')];
+    let css = "";
+    for (const l of links) {
+      let t = await (await fetch(l.href)).text();
+      const urls = [...new Set([...t.matchAll(/url\((https:[^)]+)\)/g)].map((m) => m[1] ?? "").filter(Boolean))];
+      for (const u of urls) t = t.split(u).join(await blobParaDataUrl(await (await fetch(u)).blob()));
+      css += t;
+    }
+    return css;
+  })().catch((e) => { fontCss = null; throw e; });
+  return fontCss;
+}
+
 async function capturarPagina(l: ReturnType<typeof enriquecer>, pagina: 1 | 2): Promise<string> {
   const { toJpeg } = await import("html-to-image");
   const palco = document.createElement("div");
@@ -35,24 +57,32 @@ async function capturarPagina(l: ReturnType<typeof enriquecer>, pagina: 1 | 2): 
   caixa.className = "lamina-captura";
   Object.assign(caixa.style, { width: `${LARGURA}px`, height: `${ALTURA}px`, overflow: "hidden", background: "var(--card)" });
   const interno = document.createElement("div");
-  Object.assign(interno.style, { width: `${LARGURA}px`, transformOrigin: "top center" });
+  Object.assign(interno.style, { width: `${LAYOUT}px`, transformOrigin: "top left" });
   caixa.appendChild(interno); palco.appendChild(caixa); document.body.appendChild(palco);
-  const root = createRoot(interno);
+  let erroRender: unknown = null;
+  const root = createRoot(interno, { onUncaughtError: (e) => { erroRender = e; }, onCaughtError: (e) => { erroRender = e; } });
   try {
     flushSync(() => root.render(<LaminaView l={l} pagina={pagina} />));
+    if (erroRender || !interno.querySelector(".lamina-folha")) throw new Error(`Erro ao montar a lâmina: ${String(erroRender ?? "vazia")}`);
+    const fontEmbedCSS = await cssDasFontes();
     await document.fonts.ready;
     await Promise.all([...interno.querySelectorAll("img")].map((i) => i.decode().catch(() => {})));
     await quadro(); await quadro();
     await graficosProntos(interno);
     await quadro();
     // Never cut regulatory text: shrink the whole page to fit if it overflows A4.
-    const h = interno.scrollHeight;
-    if (h > ALTURA) {
-      interno.style.transform = `scale(${ALTURA / h})`;
-      console.info(`Lâmina ${l.fundo.slug} p.${pagina} reduzida para caber no A4 (${h}px)`);
+    for (const el of interno.querySelectorAll<HTMLElement>(".overflow-x-auto")) {
+      if (el.scrollWidth > el.clientWidth + 1) console.info(`tabela larga ${el.scrollWidth}/${el.clientWidth}`);
+      el.style.overflow = "visible";
     }
+    await quadro();
+    const h = interno.scrollHeight;
+    const escala = Math.min(LARGURA / LAYOUT, ALTURA / h);
+    const dx = (LARGURA - LAYOUT * escala) / 2;
+    interno.style.transform = `translateX(${dx}px) scale(${escala})`;
+    if (h * (LARGURA / LAYOUT) > ALTURA + 1) console.info(`Lâmina ${l.fundo.slug} p.${pagina} reduzida para caber no A4 (${h}px)`);
     const bg = getComputedStyle(document.documentElement).getPropertyValue("--card").trim();
-    return await toJpeg(caixa, { width: LARGURA, height: ALTURA, pixelRatio: 3, quality: 0.92, backgroundColor: bg ? `${bg}` : "#ffffff", cacheBust: false });
+    return await toJpeg(caixa, { width: LARGURA, height: ALTURA, pixelRatio: 3, quality: 0.92, backgroundColor: bg ? `${bg}` : "#ffffff", cacheBust: false, fontEmbedCSS });
   } finally {
     root.unmount();
     palco.remove();
