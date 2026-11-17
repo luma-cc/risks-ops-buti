@@ -587,7 +587,16 @@ def _sn(v):
 
 
 def _cnpj_digitos(v):
-    d = re.sub(r"\D", "", str(v or ""))
+    """CNPJ só com dígitos (14). Aceita texto ou número: se a célula é numérica (o Excel perde o zero
+    à esquerda, mesmo com formato 00000000000000), completa com zeros à esquerda."""
+    if isinstance(v, bool) or v is None:
+        return None
+    if isinstance(v, (int, float)):
+        d = str(int(v))
+        return d.zfill(14) if 8 <= len(d) <= 14 else None
+    d = re.sub(r"\D", "", str(v))
+    if len(d) == 13 and re.fullmatch(r"\d+", str(v).strip()):
+        d = d.zfill(14)                  # texto numérico sem o zero inicial
     return d if len(d) == 14 else None
 
 
@@ -638,12 +647,14 @@ def ler_cadastro(ws):
     """Devolve {cnpj: registro} apenas dos fundos que geram lâmina, na ordem da planilha,
     mais a lista de problemas do cadastro (duplicidade, formato)."""
     g = lambda r, k: ws.cell(r, _col(CAD[k])).value
-    regs, problemas, vistos = {}, [], {}
+    regs, problemas, vistos, todos = {}, [], {}, {}
     for r in range(CAD["linha_ini"], ws.max_row + 1):
         cnpj = _cnpj_digitos(g(r, "cnpj"))
         if not cnpj:
             continue
         x, y, af = _sn(g(r, "fic_ou_unico")), _sn(g(r, "exclusivo")), _sn(g(r, "fife_master"))
+        todos.setdefault(cnpj, {"linha": r, "nome": txt(g(r, "nome")),
+                                "flags": {k: g(r, k) for k in ("fic_ou_unico", "exclusivo", "fife_master")}})
         if x and y is False:
             estrutura = "fic_ou_unico"
         elif y:
@@ -676,6 +687,7 @@ def ler_cadastro(ws):
                       "nome_oficial": nome, "classe": classe, "mfo_exclusivo": bool(y),
                       "nivel_risco_1_a_5": risco, "morningstar_estrelas": estr, "premios": premios,
                       "_erros": erros, "_avisos": avs}
+    regs["__todos__"] = todos
     return regs, problemas
 
 
@@ -725,11 +737,12 @@ def main():
 
     wb_cad = openpyxl.load_workbook(a.cadastro_arquivo, data_only=True) if a.cadastro_arquivo else wb
     ws_cad = achar_aba_cadastro(wb_cad, a.aba_cadastro)
-    cadastro, prob_cad = ({}, [])
+    cadastro, prob_cad, todos_cad = ({}, [], {})
     if ws_cad is None:
         print("ATENÇÃO: aba de cadastro não encontrada; usando só --meta")
     else:
         cadastro, prob_cad = ler_cadastro(ws_cad)
+        todos_cad = cadastro.pop("__todos__")
         print(f"cadastro: aba '{ws_cad.title}' -> {len(cadastro)} fundos com lâmina")
         print("  colunas lidas (cabeçalho na linha acima dos dados - confira se são as esperadas):")
         for k, col in CAD.items():
@@ -759,8 +772,14 @@ def main():
             extra_erros += reg["_erros"]
             extra_avisos += reg["_avisos"]
         elif cadastro and cnpj_d:
-            extra_erros.append(f"CNPJ {f['cnpj']} da aba '{ws.title}' não consta no cadastro "
-                               f"(ou o fundo não é marcado como tendo lâmina)")
+            t = todos_cad.get(cnpj_d)
+            if t:
+                fl = ", ".join(f"{CAD[k]}={'(vazio)' if v in (None, '') else v}" for k, v in t["flags"].items())
+                extra_erros.append(f"CNPJ {f['cnpj']} da aba '{ws.title}' está no cadastro (linha {t['linha']}, "
+                                   f"'{t['nome']}') mas as colunas de regra não dão lâmina: {fl}")
+            else:
+                extra_erros.append(f"CNPJ {f['cnpj']} da aba '{ws.title}' não consta na coluna "
+                                   f"{CAD['cnpj']} do cadastro")
         f.update(meta.get(f["slug"], {}))               # meta só complementa/sobrepõe se pedido
         f.setdefault("classe", None)
         f.setdefault("mfo_exclusivo", False)
