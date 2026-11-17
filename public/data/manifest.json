@@ -1,55 +1,61 @@
 {
  "versao_schema": "1.0",
- "gerado_em": "2026-10-10T09:34:15",
- "competencia_mais_recente": "2026-08",
+ "gerado_em": "2026-11-17T10:21:48",
+ "competencia_mais_recente": "2026-10",
  "competencias": [
   {
-   "id": "2026-08",
-   "competencia": "2026-08-31",
+   "id": "2026-10",
+   "competencia": "2026-10-30",
    "fundos": [
     {
      "slug": "plus-cp-rf",
-     "nome_oficial": null,
-     "classe": "Renda Fixa / Crédito",
+     "ordem": 1,
+     "nome_oficial": "BUTIÁ PLUS FUNDO DE INVESTIMENTO FINANCEIRO RENDA FIXA",
+     "classe": "Renda fixa",
      "mfo_exclusivo": false,
      "benchmark": "CDI",
      "erros": 0
     },
     {
      "slug": "top-cp-cic",
-     "nome_oficial": "Butiá Top CP FIF CIC Renda Fixa",
-     "classe": "Renda Fixa / Crédito",
+     "ordem": 2,
+     "nome_oficial": "BUTIÁ TOP FUNDO DE INVESTIMENTO FINANCEIRO EM COTAS DE FUNDOS DE INVESTIMENTO RENDA FIXA",
+     "classe": "Renda fixa",
      "mfo_exclusivo": false,
      "benchmark": "CDI",
      "erros": 0
     },
     {
      "slug": "top-prev-fife",
-     "nome_oficial": null,
-     "classe": "Previdência",
+     "ordem": 3,
+     "nome_oficial": "BUTIÁ TOP PREVIDENCIÁRIO FIFE FUNDO DE INVESTIMENTO FINANCEIRO RENDA FIXA",
+     "classe": "Renda fixa",
      "mfo_exclusivo": false,
      "benchmark": "CDI",
      "erros": 0
     },
     {
      "slug": "top-prev-icatu",
-     "nome_oficial": null,
-     "classe": "Previdência",
+     "ordem": 4,
+     "nome_oficial": "BUTIA TOP ICATU SEG PREVIDÊNCIA FUNDO DE INVESTIMENTO FINANCEIRO",
+     "classe": "Renda fixa",
      "mfo_exclusivo": false,
      "benchmark": "CDI",
      "erros": 0
     },
     {
      "slug": "debentures-infra-rf",
-     "nome_oficial": null,
-     "classe": "Renda Fixa / Crédito",
+     "ordem": 5,
+     "nome_oficial": "BUTIA DEBENTURES FUNDO INCENTIVADO EM INFRAESTRUTURA RENDA FIXA",
+     "classe": "Renda fixa",
      "mfo_exclusivo": false,
      "benchmark": "IMA-B5",
      "erros": 0
     },
     {
      "slug": "excellence-cic",
-     "nome_oficial": null,
+     "ordem": 6,
+     "nome_oficial": "BUTIÁ EXCELLENCE FUNDO DE INVESTIMENTO FINANCEIRO EM COTAS DE FUNDOS DE INVESTIMENTO MULTIMERCADO",
      "classe": "Multimercado",
      "mfo_exclusivo": false,
      "benchmark": "CDI",
@@ -57,31 +63,35 @@
     },
     {
      "slug": "excellence-prev-fim",
-     "nome_oficial": null,
-     "classe": "Previdência",
+     "ordem": 7,
+     "nome_oficial": "BUTIÁ EXCELLENCE PREVIDÊNCIA FUNDO DE INVESTIMENTO FINANCEIRO MULTIMERCADO",
+     "classe": "Multimercado",
      "mfo_exclusivo": false,
      "benchmark": "CDI",
      "erros": 0
     },
     {
      "slug": "excellence-prev-cic",
-     "nome_oficial": null,
-     "classe": "Previdência",
+     "ordem": 8,
+     "nome_oficial": "BUTIA EXCELLENCE PREVIDÊNCIA FUNDO DE INVESTIMENTO FINANCEIRO EM COTAS DE FUNDOS DE INVESTIMENTO MULTIMERCADO",
+     "classe": "Multimercado",
      "mfo_exclusivo": false,
      "benchmark": "CDI",
-     "erros": 1
+     "erros": 0
     },
     {
      "slug": "fundamental-cic",
-     "nome_oficial": null,
+     "ordem": 9,
+     "nome_oficial": "BUTIÁ FUNDAMENTAL FUNDO DE INVESTIMENTO FINANCEIRO EM COTAS DE FUNDOS DE INVESTIMENTO DE AÇÕES",
      "classe": "Ações",
      "mfo_exclusivo": false,
      "benchmark": "Ibovespa",
      "erros": 0
     },
     {
-     "slug": "long-biased-cic",
-     "nome_oficial": null,
+     "slug": "long-biased-fia",
+     "ordem": 10,
+     "nome_oficial": "BUTIÁ FUNDAMENTAL LONG BIASED FUNDO DE INVESTIMENTO FINANCEIRO EM COTAS DE FUNDOS DE INVESTIMENTO EM AÇÕES",
      "classe": "Ações",
      "mfo_exclusivo": false,
      "benchmark": "Ibovespa",
@@ -89,42 +99,329 @@
     },
     {
      "slug": "alpha-8-fia",
-     "nome_oficial": null,
+     "ordem": 11,
+     "nome_oficial": "ALPHA 8 FUNDO DE INVESTIMENTO FINANCEIRO EM AÇÕES",
      "classe": "Ações",
+     "mfo_exclusivo": true,
+     "benchmark": "Ibovespa",
+     "erros": 0
+    },
+    {
+     "slug": "campeche-fia",
+     "ordem": 12,
+     "nome_oficial": "CAMPECHE FUNDO DE INVESTIMENTO FINANCEIRO DE AÇÕES",
+     "classe": "Ações",
+     "mfo_exclusivo": true,
+     "benchmark": null,
+     "erros": 0
+    },
+    {
+     "slug": "jabuticaba-fim",
+     "ordem": 13,
+     "nome_oficial": "JABUTICABA FUNDO DE INVESTIMENTO FINANCEIRO MULTIMERCADO",
+     "classe": "Multimercado",
+     "mfo_exclusivo": true,
+     "benchmark": "CDI",
+     "erros": 0
+    },
+    {
+     "slug": "mamc-fia",
+     "ordem": 14,
+     "nome_oficial": "MAMC FUNDO DE INVESTIMENTO EM AÇÕES",
+     "classe": "Ações",
+     "mfo_exclusivo": true,
+     "benchmark": "Ibovespa",
+     "erros": 0
+    },
+    {
+     "slug": "vila-fim-cp",
+     "ordem": 15,
+     "nome_oficial": "VILA FUNDO DE INVESTIMENTO FINANCEIRO MULTIMERCADO",
+     "classe": "Multimercado",
+     "mfo_exclusivo": true,
+     "benchmark": "CDI",
+     "erros": 0
+    }
+   ]
+  },
+  {
+   "id": "2026-09",
+   "competencia": "2026-09-30",
+   "fundos": [
+    {
+     "slug": "plus-cp-rf",
+     "ordem": 1,
+     "nome_oficial": "BUTIÁ PLUS FUNDO DE INVESTIMENTO FINANCEIRO RENDA FIXA",
+     "classe": "Renda fixa",
+     "mfo_exclusivo": false,
+     "benchmark": "CDI",
+     "erros": 0
+    },
+    {
+     "slug": "top-cp-cic",
+     "ordem": 2,
+     "nome_oficial": "BUTIÁ TOP FUNDO DE INVESTIMENTO FINANCEIRO EM COTAS DE FUNDOS DE INVESTIMENTO RENDA FIXA",
+     "classe": "Renda fixa",
+     "mfo_exclusivo": false,
+     "benchmark": "CDI",
+     "erros": 0
+    },
+    {
+     "slug": "top-prev-fife",
+     "ordem": 3,
+     "nome_oficial": "BUTIÁ TOP PREVIDENCIÁRIO FIFE FUNDO DE INVESTIMENTO FINANCEIRO RENDA FIXA",
+     "classe": "Renda fixa",
+     "mfo_exclusivo": false,
+     "benchmark": "CDI",
+     "erros": 0
+    },
+    {
+     "slug": "top-prev-icatu",
+     "ordem": 4,
+     "nome_oficial": "BUTIA TOP ICATU SEG PREVIDÊNCIA FUNDO DE INVESTIMENTO FINANCEIRO",
+     "classe": "Renda fixa",
+     "mfo_exclusivo": false,
+     "benchmark": "CDI",
+     "erros": 0
+    },
+    {
+     "slug": "debentures-infra-rf",
+     "ordem": 5,
+     "nome_oficial": "BUTIA DEBENTURES FUNDO INCENTIVADO EM INFRAESTRUTURA RENDA FIXA",
+     "classe": "Renda fixa",
+     "mfo_exclusivo": false,
+     "benchmark": "IMA-B5",
+     "erros": 0
+    },
+    {
+     "slug": "excellence-cic",
+     "ordem": 6,
+     "nome_oficial": "BUTIÁ EXCELLENCE FUNDO DE INVESTIMENTO FINANCEIRO EM COTAS DE FUNDOS DE INVESTIMENTO MULTIMERCADO",
+     "classe": "Multimercado",
+     "mfo_exclusivo": false,
+     "benchmark": "CDI",
+     "erros": 0
+    },
+    {
+     "slug": "excellence-prev-fim",
+     "ordem": 7,
+     "nome_oficial": "BUTIÁ EXCELLENCE PREVIDÊNCIA FUNDO DE INVESTIMENTO FINANCEIRO MULTIMERCADO",
+     "classe": "Multimercado",
+     "mfo_exclusivo": false,
+     "benchmark": "CDI",
+     "erros": 0
+    },
+    {
+     "slug": "excellence-prev-cic",
+     "ordem": 8,
+     "nome_oficial": "BUTIA EXCELLENCE PREVIDÊNCIA FUNDO DE INVESTIMENTO FINANCEIRO EM COTAS DE FUNDOS DE INVESTIMENTO MULTIMERCADO",
+     "classe": "Multimercado",
+     "mfo_exclusivo": false,
+     "benchmark": "CDI",
+     "erros": 0
+    },
+    {
+     "slug": "fundamental-cic",
+     "ordem": 9,
+     "nome_oficial": "BUTIÁ FUNDAMENTAL FUNDO DE INVESTIMENTO FINANCEIRO EM COTAS DE FUNDOS DE INVESTIMENTO DE AÇÕES",
+     "classe": "Ações",
+     "mfo_exclusivo": false,
+     "benchmark": "Ibovespa",
+     "erros": 0
+    },
+    {
+     "slug": "long-biased-fia",
+     "ordem": 10,
+     "nome_oficial": "BUTIÁ FUNDAMENTAL LONG BIASED FUNDO DE INVESTIMENTO FINANCEIRO EM COTAS DE FUNDOS DE INVESTIMENTO EM AÇÕES",
+     "classe": "Ações",
+     "mfo_exclusivo": false,
+     "benchmark": "Ibovespa",
+     "erros": 0
+    },
+    {
+     "slug": "alpha-8-fia",
+     "ordem": 11,
+     "nome_oficial": "ALPHA 8 FUNDO DE INVESTIMENTO FINANCEIRO EM AÇÕES",
+     "classe": "Ações",
+     "mfo_exclusivo": true,
+     "benchmark": "Ibovespa",
+     "erros": 0
+    },
+    {
+     "slug": "campeche-fia",
+     "ordem": 12,
+     "nome_oficial": "CAMPECHE FUNDO DE INVESTIMENTO FINANCEIRO DE AÇÕES",
+     "classe": "Ações",
+     "mfo_exclusivo": true,
+     "benchmark": null,
+     "erros": 0
+    },
+    {
+     "slug": "jabuticaba-fim",
+     "ordem": 13,
+     "nome_oficial": "JABUTICABA FUNDO DE INVESTIMENTO FINANCEIRO MULTIMERCADO",
+     "classe": "Multimercado",
+     "mfo_exclusivo": true,
+     "benchmark": "CDI",
+     "erros": 0
+    },
+    {
+     "slug": "mamc-fia",
+     "ordem": 14,
+     "nome_oficial": "MAMC FUNDO DE INVESTIMENTO EM AÇÕES",
+     "classe": "Ações",
+     "mfo_exclusivo": true,
+     "benchmark": "Ibovespa",
+     "erros": 0
+    },
+    {
+     "slug": "vila-fim-cp",
+     "ordem": 15,
+     "nome_oficial": "VILA FUNDO DE INVESTIMENTO FINANCEIRO MULTIMERCADO",
+     "classe": "Multimercado",
+     "mfo_exclusivo": true,
+     "benchmark": "CDI",
+     "erros": 0
+    }
+   ]
+  },
+  {
+   "id": "2026-08",
+   "competencia": "2026-08-31",
+   "fundos": [
+    {
+     "slug": "alpha-8-fia",
+     "ordem": null,
+     "nome_oficial": null,
+     "classe": null,
+     "mfo_exclusivo": false,
+     "benchmark": "Ibovespa",
+     "erros": 0
+    },
+    {
+     "slug": "campeche-fia",
+     "ordem": null,
+     "nome_oficial": null,
+     "classe": null,
+     "mfo_exclusivo": false,
+     "benchmark": null,
+     "erros": 0
+    },
+    {
+     "slug": "debentures-infra-rf",
+     "ordem": null,
+     "nome_oficial": null,
+     "classe": null,
+     "mfo_exclusivo": false,
+     "benchmark": "IMA-B5",
+     "erros": 0
+    },
+    {
+     "slug": "excellence-cic",
+     "ordem": null,
+     "nome_oficial": null,
+     "classe": null,
+     "mfo_exclusivo": false,
+     "benchmark": "CDI",
+     "erros": 0
+    },
+    {
+     "slug": "excellence-prev-cic",
+     "ordem": null,
+     "nome_oficial": null,
+     "classe": null,
+     "mfo_exclusivo": false,
+     "benchmark": "CDI",
+     "erros": 1
+    },
+    {
+     "slug": "excellence-prev-fim",
+     "ordem": null,
+     "nome_oficial": null,
+     "classe": null,
+     "mfo_exclusivo": false,
+     "benchmark": "CDI",
+     "erros": 0
+    },
+    {
+     "slug": "fundamental-cic",
+     "ordem": null,
+     "nome_oficial": null,
+     "classe": null,
      "mfo_exclusivo": false,
      "benchmark": "Ibovespa",
      "erros": 0
     },
     {
      "slug": "jabuticaba-fim",
+     "ordem": null,
      "nome_oficial": null,
-     "classe": "Multimercado",
+     "classe": null,
      "mfo_exclusivo": false,
      "benchmark": "CDI",
      "erros": 0
     },
     {
-     "slug": "mamc-fia",
+     "slug": "long-biased-cic",
+     "ordem": null,
      "nome_oficial": null,
-     "classe": "Ações",
+     "classe": null,
      "mfo_exclusivo": false,
      "benchmark": "Ibovespa",
      "erros": 0
     },
     {
-     "slug": "vila-fim-cp",
+     "slug": "mamc-fia",
+     "ordem": null,
      "nome_oficial": null,
-     "classe": "Multimercado",
+     "classe": null,
+     "mfo_exclusivo": false,
+     "benchmark": "Ibovespa",
+     "erros": 0
+    },
+    {
+     "slug": "plus-cp-rf",
+     "ordem": null,
+     "nome_oficial": null,
+     "classe": null,
      "mfo_exclusivo": false,
      "benchmark": "CDI",
      "erros": 0
     },
     {
-     "slug": "campeche-fia",
+     "slug": "top-cp-cic",
+     "ordem": null,
      "nome_oficial": null,
-     "classe": "Ações",
+     "classe": null,
      "mfo_exclusivo": false,
-     "benchmark": null,
+     "benchmark": "CDI",
+     "erros": 0
+    },
+    {
+     "slug": "top-prev-fife",
+     "ordem": null,
+     "nome_oficial": null,
+     "classe": null,
+     "mfo_exclusivo": false,
+     "benchmark": "CDI",
+     "erros": 0
+    },
+    {
+     "slug": "top-prev-icatu",
+     "ordem": null,
+     "nome_oficial": null,
+     "classe": null,
+     "mfo_exclusivo": false,
+     "benchmark": "CDI",
+     "erros": 0
+    },
+    {
+     "slug": "vila-fim-cp",
+     "ordem": null,
+     "nome_oficial": null,
+     "classe": null,
+     "mfo_exclusivo": false,
+     "benchmark": "CDI",
      "erros": 0
     }
    ]
