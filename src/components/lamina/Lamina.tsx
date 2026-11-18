@@ -49,7 +49,7 @@ function TabelaAnual({ l }: { l: Lamina }) {
         <thead><tr><th />{anos.map((a) => <th key={a}>{a}</th>)}</tr></thead>
         <tbody>
           {linhas.map((r) => (
-            <tr key={r.rotulo}><td className="rotulo">{r.rotulo}</td>{anos.map((a) => <td key={a}>{fmtPct(r.valores[String(a)])}</td>)}</tr>
+            <tr key={r.rotulo}><td className="rotulo">{r.rotulo}</td>{anos.map((a) => <td key={a}>{fmtPct(r.valores?.[String(a)])}</td>)}</tr>
           ))}
         </tbody>
       </table>
@@ -93,7 +93,7 @@ function Perfil({ l }: { l: Lamina }) {
           <thead><tr><th />{p.colunas.map((c) => <th key={c}>{c}</th>)}</tr></thead>
           <tbody>
             {p.linhas.map((r) => (
-              <tr key={r.rotulo}><td className="rotulo">{r.rotulo}</td>{p.colunas.map((c) => <td key={c}>{fmtPerfil(r.rotulo, r.valores[c])}</td>)}</tr>
+              <tr key={r.rotulo}><td className="rotulo">{r.rotulo}</td>{p.colunas.map((c) => <td key={c}>{fmtPerfil(r.rotulo, r.valores?.[c])}</td>)}</tr>
             ))}
           </tbody>
         </table>
