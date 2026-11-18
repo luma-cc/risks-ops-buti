@@ -123,7 +123,8 @@
   "avisos": [
    "gráfico 'atribuicao_performance' (ATRIBUIÇÃO DE PERFORMANCE MENSAL): dados perdidos na versão valor - reextrair da planilha original",
    "gráfico 'atribuicao_performance' (ATRIBUIÇÃO DE PERFORMANCE EM 12 MESES): dados perdidos na versão valor - reextrair da planilha original",
-   "sem gráfico de performance nesta aba"
+   "sem gráfico de performance nesta aba",
+   "motor: cascata 12m: atribuição não fecha com o total: 'Outros' = +15.91 p.p."
   ]
  },
  {
@@ -145,7 +146,8 @@
   "avisos": [
    "gráfico 'atribuicao_performance' (ATRIBUIÇÃO DE PERFORMANCE MENSAL): dados perdidos na versão valor - reextrair da planilha original",
    "gráfico 'atribuicao_performance' (ATRIBUIÇÃO DE PERFORMANCE EM 12 MESES): dados perdidos na versão valor - reextrair da planilha original",
-   "sem gráfico de performance nesta aba"
+   "sem gráfico de performance nesta aba",
+   "motor: cascata 12m: atribuição não fecha com o total: 'Outros' = -12.30 p.p."
   ]
  },
  {
@@ -167,7 +169,9 @@
   "avisos": [
    "gráfico 'atribuicao_performance' (ATRIBUIÇÃO DE PERFORMANCE MENSAL): dados perdidos na versão valor - reextrair da planilha original",
    "gráfico 'atribuicao_performance' (ATRIBUIÇÃO DE PERFORMANCE EM 12 MESES): dados perdidos na versão valor - reextrair da planilha original",
-   "sem gráfico de performance nesta aba"
+   "sem gráfico de performance nesta aba",
+   "motor: cascata mensal: atribuição não fecha com o total: 'Outros' = -3.19 p.p.",
+   "motor: cascata 12m: atribuição não fecha com o total: 'Outros' = +17.03 p.p."
   ]
  },
  {
@@ -207,7 +211,8 @@
   "erros": [],
   "avisos": [
    "gráfico 'atribuicao_performance' (None): dados perdidos na versão valor - reextrair da planilha original",
-   "sem gráfico de performance nesta aba"
+   "sem gráfico de performance nesta aba",
+   "motor: cascata mensal: atribuição não fecha com o total: 'Outros' = +6.16 p.p."
   ]
  },
  {
