@@ -28,7 +28,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install openpyxl
+      - run: pip install openpyxl pandas numpy
       - name: Gerar JSONs (um Excel por mês, em ordem)
         env:
           REGERAR: ${{ inputs.regerar }}
@@ -43,6 +43,18 @@ jobs:
             [ "$PERMITIR" != "true" ] && args+=(--exigir-sem-erros)
             if [ -n "$REGERAR" ]; then args+=(--regerar "$REGERAR"); else args+=(--pular-existentes); fi
             python scripts/extrair_laminas.py "$f" "${args[@]}"
+
+            # motor de cálculo: entrada/AAAA-MM/hist.xlsx (+ informacoes_relevantes_*.csv) para o mês AAAA-MM.xlsx
+            mes=$(basename "$f" .xlsx)
+            if [ -f "entrada/$mes/hist.xlsx" ]; then
+              echo "--- motor ($mes)"
+              margs=(--hist "entrada/$mes/hist.xlsx" --pasta "public/data/$mes" --csv-dir "entrada/$mes")
+              [ "$PERMITIR" != "true" ] && margs+=(--exigir-sem-erros)
+              [ -n "$REGERAR" ] && margs+=(--regerar)
+              python scripts/aplicar_motor.py "${margs[@]}"
+            else
+              echo "AVISO: entrada/$mes/hist.xlsx não existe; o motor não foi aplicado a $mes"
+            fi
           done
       - name: Gravar no repositório
         run: |
