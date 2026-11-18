@@ -169,6 +169,35 @@ def carregar_aux(xlsx, corte=None):
     return out
 
 
+def carregar_ajustes(xlsx):
+    """Aba opcional `ajustes` (cabeçalho na linha 1): fundo | data_ini | data_fim | cota_origem | cota_destino | motivo | nota_lamina.
+    Encadeamento pelos retornos: nas datas [data_ini, data_fim] a cota é multiplicada por cota_destino/cota_origem
+    (ex.: série do master emendada à do FIC, ambas em 30/09)."""
+    wb = openpyxl.load_workbook(xlsx, data_only=True, read_only=True)
+    if "ajustes" not in wb.sheetnames:
+        return {}
+    out = {}
+    for r in wb["ajustes"].iter_rows(min_row=2, values_only=True):
+        if not r or not r[0] or not hasattr(r[1], "year"):
+            continue
+        out.setdefault(str(r[0]).strip(), []).append({
+            "data_ini": r[1], "data_fim": r[2], "cota_origem": float(r[3]), "cota_destino": float(r[4]),
+            "motivo": str(r[5] or "").strip(), "nota_lamina": (str(r[6]).strip() if len(r) > 6 and r[6] else None)})
+    return out
+
+
+def aplicar_ajustes(cota, ajustes):
+    """Devolve (nova_serie, registros). `ajustes` = lista de dicts de carregar_ajustes()[tag]."""
+    nova, regs = cota.copy(), []
+    for a in ajustes or []:
+        m = (nova.index >= pd.Timestamp(a["data_ini"])) & (nova.index <= pd.Timestamp(a["data_fim"]))
+        nova[m] = nova[m] * a["cota_destino"] / a["cota_origem"]
+        regs.append({"data_ini": str(pd.Timestamp(a["data_ini"]).date()), "data_fim": str(pd.Timestamp(a["data_fim"]).date()),
+                     "fator": a["cota_destino"] / a["cota_origem"], "dias": int(m.sum()), "motivo": a["motivo"],
+                     "nota_lamina": a["nota_lamina"]})
+    return nova, regs
+
+
 def bloco_padrao(cnpj, calc, aux_fundo):
     """Bloco único 'Perfil risco x retorno' (ordem fixa) + métricas adicionais."""
     bs = calc["benchmarks"]

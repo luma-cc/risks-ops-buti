@@ -13,7 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pandas as pd
-from motor_lamina import carregar, carregar_aux, calcular, bloco_padrao
+from motor_lamina import carregar, carregar_aux, carregar_ajustes, aplicar_ajustes, calcular, bloco_padrao
 from cascata import carregar_cascata, BLOCOS
 from indicadores_estruturais import ler_csv, slug as slug_csv
 
@@ -54,6 +54,7 @@ def main():
     por_cnpj = {c["cnpj"]: c for c in cad if c["tem_lamina"]}
     aux = carregar_aux(a.hist, corte)
     cascatas = carregar_cascata(a.hist)
+    ajustes = carregar_ajustes(a.hist)
     csvs = {}
     if a.csv_dir:
         for f in Path(a.csv_dir).glob("informacoes_relevantes_*.csv"):
@@ -68,10 +69,16 @@ def main():
             erros.append("fundo sem cadastro/série na hist (motor não calculou)")
             resultados[slug] = (d, erros, avisos, None); continue
         tag = c["tag"]
-        calc = calcular(fundos[cnpj]["cota"], fundos[cnpj]["pl"], bench, corte, c["benchs"] or ["CDI"])
+        # ajustes futuros (data_ini depois da competência) não valem para este mês; os anteriores e vigentes ficam (e a nota segue aparecendo)
+        serie, regs = aplicar_ajustes(fundos[cnpj]["cota"], [x for x in ajustes.get(tag, []) if pd.Timestamp(x["data_ini"]) <= corte])
+        calc = calcular(serie, fundos[cnpj]["pl"], bench, corte, c["benchs"] or ["CDI"])
         if "erro" in calc:
             erros.append(calc["erro"]); resultados[slug] = (d, erros, avisos, None); continue
+        avisos += [f"série ajustada ({r['data_ini']} a {r['data_fim']}, fator {r['fator']:.6f}): {r['motivo']}" for r in regs]
         novo = {"perfil_risco_retorno": bloco_padrao(cnpj, calc, aux.get(tag)), "nota_metodologica": NOTA}
+        if regs:
+            novo["ajustes_serie"] = regs
+            novo["notas_evento"] = [r["nota_lamina"] for r in regs if r["nota_lamina"]]
         if tag in BLOCOS:
             if tag not in cascatas:
                 erros.append("cascata esperada e não encontrada no cockpit")
