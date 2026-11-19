@@ -44,16 +44,18 @@ jobs:
             if [ -n "$REGERAR" ]; then args+=(--regerar "$REGERAR"); else args+=(--pular-existentes); fi
             python scripts/extrair_laminas.py "$f" "${args[@]}"
 
-            # motor de cálculo: entrada/AAAA-MM/hist.xlsx (+ informacoes_relevantes_*.csv) para o mês AAAA-MM.xlsx
+            # motor de cálculo: entrada/AAAA-MM/base_laminas_hist.xlsx (antes: hist.xlsx) (+ informacoes_relevantes_*.csv) para o mês AAAA-MM.xlsx
             mes=$(basename "$f" .xlsx)
-            if [ -f "entrada/$mes/hist.xlsx" ]; then
+            base="entrada/$mes/base_laminas_hist.xlsx"
+            [ -f "$base" ] || base="entrada/$mes/hist.xlsx"   # nome antigo, aceito durante a transição
+            if [ -f "$base" ]; then
               echo "--- motor ($mes)"
-              margs=(--hist "entrada/$mes/hist.xlsx" --pasta "public/data/$mes" --csv-dir "entrada/$mes")
+              margs=(--hist "$base" --pasta "public/data/$mes" --csv-dir "entrada/$mes")
               [ "$PERMITIR" != "true" ] && margs+=(--exigir-sem-erros)
               [ -n "$REGERAR" ] && margs+=(--regerar)
               python scripts/aplicar_motor.py "${margs[@]}"
             else
-              echo "AVISO: entrada/$mes/hist.xlsx não existe; o motor não foi aplicado a $mes"
+              echo "AVISO: entrada/$mes/base_laminas_hist.xlsx não existe; o motor não foi aplicado a $mes"
             fi
           done
       - name: Gravar no repositório
