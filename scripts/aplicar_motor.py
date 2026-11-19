@@ -17,9 +17,9 @@ from motor_lamina import carregar, carregar_aux, carregar_ajustes, aplicar_ajust
 from cascata import carregar_cascata, BLOCOS
 from indicadores_estruturais import ler_csv, slug as slug_csv
 
-VERSAO_MOTOR = "1.0"
+VERSAO_MOTOR = "1.1"
 CSV_OBRIGATORIO = {"Fundamental_CIC", "Long_Biased_FIA"}      # fundos que exibem 'Indicadores estruturais da carteira'
-NOTA = ("Volatilidade e VaR calculados sobre a série histórica de cotas do fundo, com volatilidade estimada por EWMA "
+NOTA = ("Volatilidade e VaR calculados sobre a série histórica de cotas do fundo e dos benchmarks, com volatilidade estimada por EWMA "
         "(λ = 0,97). VaR paramétrico (distribuição normal), 95% de confiança, horizonte de 1 dia útil (21 dias úteis "
         "para os fundos de crédito e os multimercados indicados na lâmina). Metodologia distinta do VaR monitorado "
         "pela Equipe de Risco sobre as posições da carteira. Não representa a perda máxima possível.")
@@ -75,7 +75,7 @@ def main():
         if "erro" in calc:
             erros.append(calc["erro"]); resultados[slug] = (d, erros, avisos, None); continue
         avisos += [f"série ajustada ({r['data_ini']} a {r['data_fim']}, fator {r['fator']:.6f}): {r['motivo']}" for r in regs]
-        novo = {"perfil_risco_retorno": bloco_padrao(cnpj, calc, aux.get(tag)), "nota_metodologica": NOTA}
+        novo = {"perfil_risco_retorno": bloco_padrao(cnpj, calc, aux.get(tag), aux), "nota_metodologica": NOTA, "nota_metodologica_marca": "*"}
         if regs:
             novo["ajustes_serie"] = regs
             novo["notas_evento"] = [r["nota_lamina"] for r in regs if r["nota_lamina"]]

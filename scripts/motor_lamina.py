@@ -96,6 +96,19 @@ def _meses(cota, bench, corte):
     return f, b, pd.DataFrame({"fundo": fm.pct_change(), "bench": bm.pct_change()}).dropna(), fm, bm
 
 
+def _metricas_serie(serie, f, d12, cdi, eh_cdi):
+    """Mesmas métricas de risco do fundo, aplicadas à série do benchmark (alinhada às datas do fundo)."""
+    rd = serie.pct_change().dropna()
+    sg = ewma_sigma(rd)
+    out = {"vol_anual_ewma97": sg * np.sqrt(252), "var_1du_95_ewma97": Z95 * sg, "var_21du_95_ewma97": Z95 * sg * np.sqrt(21),
+           "sharpe_12m": None}
+    if d12 is not None and d12 >= f.index[0] and not eh_cdi:
+        v12 = rd[rd.index > d12].std() * np.sqrt(252)
+        exc = (serie.iloc[-1] / serie[d12] - 1) - (cdi.iloc[-1] / cdi[d12] - 1)
+        out["sharpe_12m"] = float(exc / v12) if v12 > 0 else None
+    return out
+
+
 def calcular(cota, pl, benchs, corte, nomes_bench):
     corte = pd.Timestamp(corte)
     f = cota.dropna(); f = f[f.index <= corte]
@@ -114,10 +127,11 @@ def calcular(cota, pl, benchs, corte, nomes_bench):
         item = {"nome": nome, "meses_acima": int((rm.fundo > rm.bench).sum()), "meses_abaixo": int((rm.fundo < rm.bench).sum()),
                 "maior_mensal": {"fundo": rm.fundo.max(), "bench": rm.bench.max()},
                 "menor_mensal": {"fundo": rm.fundo.min(), "bench": rm.bench.min()}, "retornos": {}}
-        for m in (12, 24, 36, 48, 60):
+        for m in (6, 12, 24, 36, 48):
             d = base(m)
             ok = d is not None and (f.index[0] <= d) and (m <= 12 or f.index[0] <= base(m))
             item["retornos"][str(m)] = ({"fundo": f.iloc[-1] / f[d] - 1, "bench": b.iloc[-1] / b[d] - 1} if ok and d >= f.index[0] and (f.index[0] <= d) else None)
+        item["metricas_bench"] = _metricas_serie(b.loc[f.index], f, base(12), benchs["CDI"].reindex(f.index).ffill(), nome == "CDI")
         item["retornos"]["inicio"] = {"fundo": f.iloc[-1] / f.iloc[0] - 1, "bench": b.iloc[-1] / b.loc[f.index[0]] - 1}
         out["benchmarks"].append(item)
     p = pl.dropna(); p = p[p.index <= corte]
@@ -166,7 +180,40 @@ def carregar_aux(xlsx, corte=None):
         out.setdefault(str(r[12]), {"serie": [], "mes": None})["serie"].append(reg)
         if corte is not None and (d.year, d.month) == (corte.year, corte.month):
             out[str(r[12])]["mes"] = reg
+    # bloco "Fundos/Bench" (foto do mês, sem histórico): colunas = fundos e benchmarks; linhas Duration / Yield / Spread
+    todas = list(wb["aux"].iter_rows(values_only=True))
+    for i, r in enumerate(todas):
+        if r and str(r[0] or "").strip() == "Fundos/Bench":
+            hdr = next((todas[k] for k in range(i + 1, min(i + 5, len(todas))) if todas[k] and "IMA-B 5" in [str(x).strip() for x in todas[k] if x]), None)
+            if hdr is None:
+                break
+            for k in range(i + 1, min(i + 30, len(todas))):
+                rot = str(todas[k][0] or "").strip()
+                campo = {"Duration": "duration_anos_du", "Yield": "carrego_aa", "Spread": "premio_spread_aa"}.get(rot)
+                if not campo:
+                    continue
+                for j, h in enumerate(hdr):
+                    nome = (str(h).strip() if h and str(h).strip() in ("IMA-B 5", "IDA-IPCA Infra", "IMA-B", "IMA-B 5+", "IMA Geral", "CDI") else None)
+                    v = todas[k][j] if j < len(todas[k]) else None
+                    if nome and nome in ("IMA-B 5", "IDA-IPCA Infra", "IMA-B", "IMA-B 5+", "IMA Geral", "CDI") and isinstance(v, (int, float)):
+                        out.setdefault(nome, {"serie": [], "mes": {}})
+                        out[nome]["mes"] = out[nome]["mes"] or {}
+                        out[nome]["mes"][campo] = v
+            break
     return out
+
+
+def _data(v):
+    """Aceita data do Excel ou texto dd/mm/aaaa (ou aaaa-mm-dd)."""
+    if hasattr(v, "year"):
+        return v
+    t = str(v or "").strip()
+    for f in ("%d/%m/%Y", "%Y-%m-%d"):
+        try:
+            return dt.datetime.strptime(t, f)
+        except ValueError:
+            pass
+    return None
 
 
 def carregar_ajustes(xlsx):
@@ -178,10 +225,13 @@ def carregar_ajustes(xlsx):
         return {}
     out = {}
     for r in wb["ajustes"].iter_rows(min_row=2, values_only=True):
-        if not r or not r[0] or not hasattr(r[1], "year"):
+        if not r or not r[0]:
+            continue
+        di, df = _data(r[1]), _data(r[2])
+        if di is None or df is None:
             continue
         out.setdefault(str(r[0]).strip(), []).append({
-            "data_ini": r[1], "data_fim": r[2], "cota_origem": float(r[3]), "cota_destino": float(r[4]),
+            "data_ini": di, "data_fim": df, "cota_origem": float(r[3]), "cota_destino": float(r[4]),
             "motivo": str(r[5] or "").strip(), "nota_lamina": (str(r[6]).strip() if len(r) > 6 and r[6] else None)})
     return out
 
@@ -198,7 +248,7 @@ def aplicar_ajustes(cota, ajustes):
     return nova, regs
 
 
-def bloco_padrao(cnpj, calc, aux_fundo):
+def bloco_padrao(cnpj, calc, aux_fundo, aux_todos=None):
     """Bloco único 'Perfil risco x retorno' (ordem fixa) + métricas adicionais."""
     bs = calc["benchmarks"]
     cols = ["Fundo"] + [b["nome"] for b in bs]
@@ -208,29 +258,35 @@ def bloco_padrao(cnpj, calc, aux_fundo):
         {"id": "maior_mensal", "rotulo": "Maior retorno mensal", "fundo": bs[0]["maior_mensal"]["fundo"], "por_benchmark": {b["nome"]: b["maior_mensal"]["bench"] for b in bs}},
         {"id": "menor_mensal", "rotulo": "Menor retorno mensal", "fundo": bs[0]["menor_mensal"]["fundo"], "por_benchmark": {b["nome"]: b["menor_mensal"]["bench"] for b in bs}},
     ]
-    for k, rot in (("12", "Retorno últimos 12 m"), ("24", "Retorno últimos 24 m"), ("36", "Retorno últimos 36 m"),
-                   ("48", "Retorno últimos 48 m"), ("60", "Retorno últimos 60 m"), ("inicio", "Retorno desde o início")):
+    for k, rot in (("6", "Retorno últimos 6 m"), ("12", "Retorno últimos 12 m"), ("24", "Retorno últimos 24 m"), ("36", "Retorno últimos 36 m"),
+                   ("48", "Retorno últimos 48 m"), ("inicio", "Retorno desde o início")):
         if bs[0]["retornos"].get(k):
             linhas.append({"id": f"retorno_{k}", "rotulo": rot, "fundo": bs[0]["retornos"][k]["fundo"],
                            "por_benchmark": {b["nome"]: b["retornos"][k]["bench"] for b in bs}})
     linhas += [{"id": "patrimonio", "rotulo": "Patrimônio", "fundo": calc["patrimonio"]},
                {"id": "pl_medio_12m", "rotulo": "Patrimônio médio 12 meses", "fundo": calc["pl_medio_12m"]},
-               {"id": "vol_anual", "rotulo": "Volatilidade anualizada", "fundo": calc["vol_anual_ewma97"]}]
+               {"id": "vol_anual", "rotulo": "Volatilidade anualizada", "fundo": calc["vol_anual_ewma97"], "nota_ref": "*",
+                "por_benchmark": {b["nome"]: b["metricas_bench"]["vol_anual_ewma97"] for b in bs}}]
     ex = EXTRAS.get(cnpj, [])
     extras = []
     if "var_1du" in ex:
-        extras.append({"id": "var_1du_95", "rotulo": "VaR (1du - 95%)", "fundo": calc["var_1du_95_ewma97"]})
+        extras.append({"id": "var_1du_95", "rotulo": "VaR (1du - 95%)", "fundo": calc["var_1du_95_ewma97"], "nota_ref": "*",
+                       "por_benchmark": {b["nome"]: b["metricas_bench"]["var_1du_95_ewma97"] for b in bs}})
     if "var_21du" in ex:
-        extras.append({"id": "var_21du_95", "rotulo": "VaR (21du - 95%)", "fundo": calc["var_21du_95_ewma97"]})
+        extras.append({"id": "var_21du_95", "rotulo": "VaR (21du - 95%)", "fundo": calc["var_21du_95_ewma97"], "nota_ref": "*",
+                       "por_benchmark": {b["nome"]: b["metricas_bench"]["var_21du_95_ewma97"] for b in bs}})
     if "sharpe" in ex and calc.get("sharpe_12m") is not None:
-        extras.append({"id": "sharpe_12m", "rotulo": "Índice de Sharpe (12 m)", "fundo": calc["sharpe_12m"]})
+        extras.append({"id": "sharpe_12m", "rotulo": "Índice de Sharpe (12 m)", "fundo": calc["sharpe_12m"],
+                       "por_benchmark": {b["nome"]: b["metricas_bench"]["sharpe_12m"] for b in bs}})
     for k, rot, un in (("duration", "Duration (anos, du)", "duration_anos_du"), ("carrego", "Yield da carteira (a.a.)", "carrego_aa"),
                        ("premio", "Prêmio sobre ETTJ IPCA (a.a.)", "premio_spread_aa")):
         if k in ex:
-            extras.append({"id": un, "rotulo": rot, "fundo": ((aux_fundo or {}).get("mes") or {}).get(un)})
+            extras.append({"id": un, "rotulo": rot, "fundo": ((aux_fundo or {}).get("mes") or {}).get(un),
+                           "por_benchmark": {b["nome"]: (((aux_todos or {}).get(b["nome"]) or {}).get("mes") or {}).get(un) for b in bs}})
     return {"colunas": cols, "linhas": linhas, "extras": extras,
             "metodologia": {"vol_var": "EWMA lambda=0,97 sobre retornos diários da cota; VaR paramétrico 95% (z=1,645); VaR 21du = VaR 1du x raiz(21)",
-                            "retornos": "fim do mês-calendário da competência menos N meses", "primeiro_mes": "parcial, conta na contagem de meses"}}
+                            "retornos": "fim do mês-calendário da competência menos N meses", "primeiro_mes": "parcial, conta na contagem de meses",
+                            "benchmark": "vol., VaR e Sharpe do benchmark calculados com a mesma metodologia do fundo, sobre as mesmas datas; Sharpe vs CDI (não se aplica ao próprio CDI)"}}
 
 
 def main():
