@@ -1,7 +1,7 @@
 """Aplica o motor de cálculo (a partir da aba `hist`) aos JSON mensais já gerados por extrair_laminas.py.
 
 Uso (na raiz do repositório):
-  python scripts/aplicar_motor.py --hist entrada/2026-10/hist.xlsx --pasta public/data/2026-10 \
+  python scripts/aplicar_motor.py --hist entrada/2026-10/base_laminas_hist.xlsx --pasta public/data/2026-10 \
          --csv-dir entrada/2026-10 --exigir-sem-erros
 
 Para cada fundo do mês substitui `perfil_risco_retorno` pelo bloco padronizado (o original do Excel é guardado em
@@ -13,7 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pandas as pd
-from motor_lamina import carregar, carregar_aux, carregar_ajustes, aplicar_ajustes, calcular, bloco_padrao
+from motor_lamina import EXTRAS, carregar, carregar_aux, carregar_ajustes, aplicar_ajustes, calcular, bloco_padrao
 from cascata import carregar_cascata, BLOCOS
 from indicadores_estruturais import ler_csv, slug as slug_csv
 
@@ -23,6 +23,9 @@ NOTA = ("Volatilidade e VaR calculados sobre a série histórica de cotas do fun
         "(λ = 0,97). VaR paramétrico (distribuição normal), 95% de confiança, horizonte de 1 dia útil (21 dias úteis "
         "para os fundos de crédito e os multimercados indicados na lâmina). Metodologia distinta do VaR monitorado "
         "pela Equipe de Risco sobre as posições da carteira. Não representa a perda máxima possível.")
+
+NOTA_SHARPE = (" Índice de Sharpe: retorno em excesso ao CDI nos últimos 12 meses dividido pela volatilidade anualizada "
+               "do mesmo período (desvio padrão amostral dos retornos diários), para fundo e benchmark.")
 
 
 def digitos(v):
@@ -75,7 +78,7 @@ def main():
         if "erro" in calc:
             erros.append(calc["erro"]); resultados[slug] = (d, erros, avisos, None); continue
         avisos += [f"série ajustada ({r['data_ini']} a {r['data_fim']}, fator {r['fator']:.6f}): {r['motivo']}" for r in regs]
-        novo = {"perfil_risco_retorno": bloco_padrao(cnpj, calc, aux.get(tag), aux), "nota_metodologica": NOTA, "nota_metodologica_marca": "*"}
+        novo = {"perfil_risco_retorno": bloco_padrao(cnpj, calc, aux.get(tag), aux), "nota_metodologica": NOTA + (NOTA_SHARPE if "sharpe" in EXTRAS.get(cnpj, []) else ""), "nota_metodologica_marca": "*"}
         if regs:
             novo["ajustes_serie"] = regs
             novo["notas_evento"] = [r["nota_lamina"] for r in regs if r["nota_lamina"]]

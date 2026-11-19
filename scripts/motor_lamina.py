@@ -248,6 +248,15 @@ def aplicar_ajustes(cota, ajustes):
     return nova, regs
 
 
+def _nota_bench(ex, bs):
+    t = "vol. e VaR do benchmark calculados com a mesma metodologia do fundo, sobre as mesmas datas"
+    if "sharpe" in ex:
+        t += "; Sharpe 12m = retorno em excesso ao CDI dividido pela volatilidade do período"
+        if any(b["nome"] == "CDI" for b in bs):
+            t += " (não se aplica ao próprio CDI)"
+    return t
+
+
 def bloco_padrao(cnpj, calc, aux_fundo, aux_todos=None):
     """Bloco único 'Perfil risco x retorno' (ordem fixa) + métricas adicionais."""
     bs = calc["benchmarks"]
@@ -286,7 +295,7 @@ def bloco_padrao(cnpj, calc, aux_fundo, aux_todos=None):
     return {"colunas": cols, "linhas": linhas, "extras": extras,
             "metodologia": {"vol_var": "EWMA lambda=0,97 sobre retornos diários da cota; VaR paramétrico 95% (z=1,645); VaR 21du = VaR 1du x raiz(21)",
                             "retornos": "fim do mês-calendário da competência menos N meses", "primeiro_mes": "parcial, conta na contagem de meses",
-                            "benchmark": "vol., VaR e Sharpe do benchmark calculados com a mesma metodologia do fundo, sobre as mesmas datas; Sharpe vs CDI (não se aplica ao próprio CDI)"}}
+                            "benchmark": _nota_bench(ex, bs)}}
 
 
 def main():
