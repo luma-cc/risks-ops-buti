@@ -13,11 +13,15 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pandas as pd
+from tabelas_hist import calcular_tabelas
+from composicao_aux import carregar_composicao_aux, montar_graficos, definir_mapas, carregar_exposicao_setor
+from depara import carregar_depara
+from exposicao_performance import carregar_performance, exposicao
 from motor_lamina import EXTRAS, carregar, carregar_aux, carregar_ajustes, aplicar_ajustes, calcular, bloco_padrao
 from cascata import carregar_cascata, BLOCOS
 from indicadores_estruturais import ler_csv, slug as slug_csv
 
-VERSAO_MOTOR = "1.1"
+VERSAO_MOTOR = "1.6"
 CSV_OBRIGATORIO = {"Fundamental_CIC", "Long_Biased_FIA"}      # fundos que exibem 'Indicadores estruturais da carteira'
 NOTA = ("Volatilidade e VaR calculados sobre a série histórica de cotas do fundo e dos benchmarks, com volatilidade estimada por EWMA "
         "(λ = 0,97). VaR paramétrico (distribuição normal), 95% de confiança, horizonte de 1 dia útil (21 dias úteis "
@@ -63,6 +67,15 @@ def main():
         for f in Path(a.csv_dir).glob("informacoes_relevantes_*.csv"):
             csvs[slug_csv(f.stem.replace("informacoes_relevantes_", ""))] = f
     sha = hashlib.sha256(Path(a.hist).read_bytes()).hexdigest()[:16]
+    depara, padrao = carregar_depara(a.hist)
+    definir_mapas(depara["FAIXA_RISCO"], depara["COMPOSICAO_CREDITO"])
+    fonte_aux = dict(depara["FONTE_AUX"])
+    comp_aux = carregar_composicao_aux(a.hist)
+    setores = carregar_exposicao_setor(a.hist, dict(depara["EXPOSICAO_SETOR_AUX"]), [c["tag"] for c in cad])
+    exp_tags = {r[0] for r in depara["EXPOSICAO_CLASSE"]}
+    perf = carregar_performance(a.hist, corte) if any(c["tag"] in exp_tags for c in cad) else None
+    if padrao:
+        print("AVISO: de-para(s) não encontrados na aba support (usando padrão do motor):", ", ".join(padrao))
     problemas, resultados = [], {}
     for slug in alvo:
         d = docs[slug]
@@ -79,6 +92,56 @@ def main():
             erros.append(calc["erro"]); resultados[slug] = (d, erros, avisos, None); continue
         avisos += [f"série ajustada ({r['data_ini']} a {r['data_fim']}, fator {r['fator']:.6f}): {r['motivo']}" for r in regs]
         novo = {"perfil_risco_retorno": bloco_padrao(cnpj, calc, aux.get(tag), aux), "nota_metodologica": NOTA + (NOTA_SHARPE if "sharpe" in EXTRAS.get(cnpj, []) else ""), "nota_metodologica_marca": "*"}
+        nomes = c["benchs"] or ["CDI"]
+        t_anual, t_mensal, t_meta = calcular_tabelas(serie, bench, corte, nomes)
+        novo.update({"rentabilidade_anual": t_anual, "rentabilidade_mensal": t_mensal, "rentabilidade_meta": t_meta})
+        orig = d.get("rentabilidade_mensal_excel") or d.get("rentabilidade_mensal") or []
+        a_exc = min([y["ano"] for y in orig], default=None)
+        if a_exc and a_exc < pd.Timestamp(t_meta["inicio_serie"]).year:
+            avisos.append(f"hist começa em {t_meta['inicio_serie']} e o Excel tinha dados desde {a_exc}: tabelas perdem histórico")
+        if tag in fonte_aux:
+            ct = comp_aux.get(fonte_aux[tag])
+            if not ct:
+                erros.append(f"composição/concentração: sem dados de {fonte_aux[tag]} no bloco RATING/CLASSE da aba aux")
+            else:
+                g = montar_graficos(ct)
+                novo["concentracao_faixa_risco"], novo["composicao"] = g["concentracao_faixa_risco"], g["composicao"]
+                for nome, s in (("composição", sum(i["participacao"] for i in g["composicao"]["itens"])), ("faixas", g["concentracao_faixa_risco"]["participacao_acumulada"][-1])):
+                    if abs(s - 1) > 0.005:
+                        avisos.append(f"{nome} soma {s*100:.1f}% (esperado 100%)")
+        if tag in setores:
+            st = setores[tag]
+            if not st["itens"]:
+                erros.append("exposição por setor: bloco da aux sem setores")
+            else:
+                novo["composicao"] = {"itens": st["itens"], "total_exposicao": st["total"]}
+                s = sum(i["participacao"] for i in st["itens"])
+                if abs(s - (st["total"] or s)) > 0.015:
+                    avisos.append(f"exposição por setor: setores somam {s*100:.1f}% e o total informado é {st['total']*100:.1f}%")
+        if perf is not None and tag in exp_tags:
+            r = exposicao(perf, tag, depara["EXPOSICAO_CLASSE"], float(fundos[cnpj]["pl"].loc[corte]))
+            if r is None:
+                avisos.append("exposição por classe: sem posições do fundo na aba performance na data da competência")
+            else:
+                itens, soma, fora = r
+                if soma > 1.05:
+                    avisos.append(f"exposição por classe soma {soma*100:.1f}% do PL (posições acima do PL); gráfico não gerado, revisar a aba performance")
+                else:
+                    # rosca só com valores positivos; negativos (posições vendidas) ficam fora do gráfico e o conjunto é reescalado a 100%
+                    neg = sum(i["participacao"] for i in itens if i["participacao"] < 0)
+                    pos = [dict(i) for i in itens if i["participacao"] > 1e-9]
+                    resid = 1 - soma
+                    if resid > 1e-9:
+                        pos.append({"nome": "Outros", "participacao": resid, "residuo": True})
+                    base = sum(i["participacao"] for i in pos)
+                    for i in pos:
+                        i["participacao_bruta"] = i["participacao"]
+                        i["participacao"] = i["participacao"] / base
+                    novo["composicao"] = {"itens": pos, "base_positivos": base, "negativos_omitidos": neg, "sem_legenda": True}
+                    if neg < -1e-9:
+                        avisos.append(f"exposição por classe: posições negativas ({neg*100:.1f}% do PL) fora do gráfico; fatias reescaladas sobre {base*100:.1f}%")
+                    if abs(resid) > 0.01:
+                        avisos.append(f"exposição por classe: 'Outros' = {resid*100:.1f}% do PL (categorias fora do de-para: {fora})")
         if regs:
             novo["ajustes_serie"] = regs
             novo["notas_evento"] = [r["nota_lamina"] for r in regs if r["nota_lamina"]]
@@ -109,6 +172,8 @@ def main():
     for slug, (d, e, av, n) in resultados.items():
         if n:
             d.setdefault("perfil_risco_retorno_excel", d.get("perfil_risco_retorno"))
+            for k in ("rentabilidade_anual", "rentabilidade_mensal"):
+                d.setdefault(k + "_excel", d.get(k))
             d.update(n)
             d["motor"] = {"versao": VERSAO_MOTOR, "corte": str(corte.date()), "hist_sha256": sha,
                           "gerado_em": dt.datetime.now().isoformat(timespec="seconds")}
