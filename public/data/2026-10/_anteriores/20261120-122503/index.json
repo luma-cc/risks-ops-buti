@@ -1,0 +1,324 @@
+[
+ {
+  "slug": "plus-cp-rf",
+  "aba": "PLUS CP RF",
+  "ordem": 1,
+  "nome_oficial": "BUTIÁ PLUS FUNDO DE INVESTIMENTO FINANCEIRO RENDA FIXA",
+  "classe": "Renda fixa",
+  "mfo_exclusivo": false,
+  "cnpj": "40.897.658/0001-62",
+  "competencia": "2026-10-30",
+  "benchmark": "CDI",
+  "graficos": [
+   "outro",
+   "concentracao_faixa_risco",
+   "composicao"
+  ],
+  "campos_manuais_pendentes": [],
+  "erros": [],
+  "avisos": [
+   "sem gráfico de performance nesta aba"
+  ]
+ },
+ {
+  "slug": "top-cp-cic",
+  "aba": "TOP CP CIC",
+  "ordem": 2,
+  "nome_oficial": "BUTIÁ TOP FUNDO DE INVESTIMENTO FINANCEIRO EM COTAS DE FUNDOS DE INVESTIMENTO RENDA FIXA",
+  "classe": "Renda fixa",
+  "mfo_exclusivo": false,
+  "cnpj": "22.344.843/0001-48",
+  "competencia": "2026-10-30",
+  "benchmark": "CDI",
+  "graficos": [
+   "outro",
+   "concentracao_faixa_risco",
+   "composicao"
+  ],
+  "campos_manuais_pendentes": [],
+  "erros": [],
+  "avisos": [
+   "sem gráfico de performance nesta aba"
+  ]
+ },
+ {
+  "slug": "top-prev-fife",
+  "aba": "TOP PREV FIFE",
+  "ordem": 3,
+  "nome_oficial": "BUTIÁ TOP PREVIDENCIÁRIO FIFE FUNDO DE INVESTIMENTO FINANCEIRO RENDA FIXA",
+  "classe": "Renda fixa",
+  "mfo_exclusivo": false,
+  "cnpj": "33.520.988/0001-79",
+  "competencia": "2026-10-30",
+  "benchmark": "CDI",
+  "graficos": [
+   "outro",
+   "composicao",
+   "concentracao_faixa_risco"
+  ],
+  "campos_manuais_pendentes": [],
+  "erros": [],
+  "avisos": [
+   "sem gráfico de performance nesta aba"
+  ]
+ },
+ {
+  "slug": "top-prev-icatu",
+  "aba": "TOP PREV ICATU",
+  "ordem": 4,
+  "nome_oficial": "BUTIA TOP ICATU SEG PREVIDÊNCIA FUNDO DE INVESTIMENTO FINANCEIRO",
+  "classe": "Renda fixa",
+  "mfo_exclusivo": false,
+  "cnpj": "30.507.510/0001-10",
+  "competencia": "2026-10-30",
+  "benchmark": "CDI",
+  "graficos": [
+   "outro",
+   "composicao",
+   "concentracao_faixa_risco"
+  ],
+  "campos_manuais_pendentes": [],
+  "erros": [],
+  "avisos": [
+   "sem gráfico de performance nesta aba"
+  ]
+ },
+ {
+  "slug": "debentures-infra-rf",
+  "aba": "Debentures INFRA RF",
+  "ordem": 5,
+  "nome_oficial": "BUTIA DEBENTURES FUNDO INCENTIVADO EM INFRAESTRUTURA RENDA FIXA",
+  "classe": "Renda fixa",
+  "mfo_exclusivo": false,
+  "cnpj": "23.186.354/0001-78",
+  "competencia": "2026-10-30",
+  "benchmark": "IMA-B5",
+  "graficos": [
+   "outro",
+   "concentracao_faixa_risco",
+   "composicao"
+  ],
+  "campos_manuais_pendentes": [],
+  "erros": [],
+  "avisos": [
+   "sem gráfico de performance nesta aba"
+  ]
+ },
+ {
+  "slug": "excellence-cic",
+  "aba": "Excellence CIC",
+  "ordem": 6,
+  "nome_oficial": "BUTIÁ EXCELLENCE FUNDO DE INVESTIMENTO FINANCEIRO EM COTAS DE FUNDOS DE INVESTIMENTO MULTIMERCADO",
+  "classe": "Multimercado",
+  "mfo_exclusivo": false,
+  "cnpj": "22.632.296/0001-04",
+  "competencia": "2026-10-30",
+  "benchmark": "CDI",
+  "graficos": [
+   "atribuicao_performance",
+   "atribuicao_performance"
+  ],
+  "campos_manuais_pendentes": [],
+  "erros": [],
+  "avisos": [
+   "gráfico 'atribuicao_performance' (ATRIBUIÇÃO DE PERFORMANCE MENSAL): dados perdidos na versão valor - reextrair da planilha original",
+   "gráfico 'atribuicao_performance' (ATRIBUIÇÃO DE PERFORMANCE EM 12 MESES): dados perdidos na versão valor - reextrair da planilha original",
+   "sem gráfico de performance nesta aba",
+   "motor: cascata 12m: atribuição não fecha com o total: 'Outros' = +15.91 p.p."
+  ]
+ },
+ {
+  "slug": "excellence-prev-fim",
+  "aba": "Excellence PREV FIM",
+  "ordem": 7,
+  "nome_oficial": "BUTIÁ EXCELLENCE PREVIDÊNCIA FUNDO DE INVESTIMENTO FINANCEIRO MULTIMERCADO",
+  "classe": "Multimercado",
+  "mfo_exclusivo": false,
+  "cnpj": "29.056.024/0001-44",
+  "competencia": "2026-10-30",
+  "benchmark": "CDI",
+  "graficos": [
+   "atribuicao_performance",
+   "atribuicao_performance"
+  ],
+  "campos_manuais_pendentes": [],
+  "erros": [],
+  "avisos": [
+   "gráfico 'atribuicao_performance' (ATRIBUIÇÃO DE PERFORMANCE MENSAL): dados perdidos na versão valor - reextrair da planilha original",
+   "gráfico 'atribuicao_performance' (ATRIBUIÇÃO DE PERFORMANCE EM 12 MESES): dados perdidos na versão valor - reextrair da planilha original",
+   "sem gráfico de performance nesta aba",
+   "motor: cascata 12m: atribuição não fecha com o total: 'Outros' = -12.30 p.p."
+  ]
+ },
+ {
+  "slug": "excellence-prev-cic",
+  "aba": "Excellence PREV CIC",
+  "ordem": 8,
+  "nome_oficial": "BUTIA EXCELLENCE PREVIDÊNCIA FUNDO DE INVESTIMENTO FINANCEIRO EM COTAS DE FUNDOS DE INVESTIMENTO MULTIMERCADO",
+  "classe": "Multimercado",
+  "mfo_exclusivo": false,
+  "cnpj": "28.819.628/0001-32",
+  "competencia": "2026-10-30",
+  "benchmark": "CDI",
+  "graficos": [
+   "atribuicao_performance",
+   "atribuicao_performance"
+  ],
+  "campos_manuais_pendentes": [],
+  "erros": [],
+  "avisos": [
+   "gráfico 'atribuicao_performance' (ATRIBUIÇÃO DE PERFORMANCE MENSAL): dados perdidos na versão valor - reextrair da planilha original",
+   "gráfico 'atribuicao_performance' (ATRIBUIÇÃO DE PERFORMANCE EM 12 MESES): dados perdidos na versão valor - reextrair da planilha original",
+   "sem gráfico de performance nesta aba",
+   "motor: cascata mensal: atribuição não fecha com o total: 'Outros' = -3.19 p.p.",
+   "motor: cascata 12m: atribuição não fecha com o total: 'Outros' = +17.03 p.p."
+  ]
+ },
+ {
+  "slug": "fundamental-cic",
+  "aba": "Fundamental CIC",
+  "ordem": 9,
+  "nome_oficial": "BUTIÁ FUNDAMENTAL FUNDO DE INVESTIMENTO FINANCEIRO EM COTAS DE FUNDOS DE INVESTIMENTO DE AÇÕES",
+  "classe": "Ações",
+  "mfo_exclusivo": false,
+  "cnpj": "22.344.837/0001-90",
+  "competencia": "2026-10-30",
+  "benchmark": "Ibovespa",
+  "graficos": [
+   "concentracao_barras_empilhadas"
+  ],
+  "campos_manuais_pendentes": [],
+  "erros": [],
+  "avisos": [
+   "sem gráfico de performance nesta aba"
+  ]
+ },
+ {
+  "slug": "long-biased-fia",
+  "aba": "Long Biased FIA",
+  "ordem": 10,
+  "nome_oficial": "BUTIÁ FUNDAMENTAL LONG BIASED FUNDO DE INVESTIMENTO FINANCEIRO EM COTAS DE FUNDOS DE INVESTIMENTO EM AÇÕES",
+  "classe": "Ações",
+  "mfo_exclusivo": false,
+  "cnpj": "36.436.823/0001-01",
+  "competencia": "2026-10-30",
+  "benchmark": "Ibovespa",
+  "graficos": [
+   "atribuicao_performance",
+   "concentracao_barras_empilhadas"
+  ],
+  "campos_manuais_pendentes": [],
+  "erros": [],
+  "avisos": [
+   "gráfico 'atribuicao_performance' (None): dados perdidos na versão valor - reextrair da planilha original",
+   "sem gráfico de performance nesta aba",
+   "motor: série ajustada (2026-10-01 a 2026-10-28, fator 1.000000): Incorporação em 29/10/2026. Cotas oficiais do fundo em todo o período; sem reescalonamento.",
+   "motor: cascata mensal: atribuição não fecha com o total: 'Outros' = +6.16 p.p."
+  ]
+ },
+ {
+  "slug": "alpha-8-fia",
+  "aba": "Alpha 8 FIA",
+  "ordem": 11,
+  "nome_oficial": "ALPHA 8 FUNDO DE INVESTIMENTO FINANCEIRO EM AÇÕES",
+  "classe": "Ações",
+  "mfo_exclusivo": true,
+  "cnpj": "38.048.663/0001-59",
+  "competencia": "2026-10-30",
+  "benchmark": "Ibovespa",
+  "graficos": [
+   "outro",
+   "composicao"
+  ],
+  "campos_manuais_pendentes": [],
+  "erros": [],
+  "avisos": [
+   "sem gráfico de performance nesta aba",
+   "composição soma 101.1000% (pode ser normal se houver posições vendidas/derivativos; conferir)"
+  ]
+ },
+ {
+  "slug": "campeche-fia",
+  "aba": "Campeche FIA",
+  "ordem": 12,
+  "nome_oficial": "CAMPECHE FUNDO DE INVESTIMENTO FINANCEIRO DE AÇÕES",
+  "classe": "Ações",
+  "mfo_exclusivo": true,
+  "cnpj": "29.055.980/0001-01",
+  "competencia": "2026-10-30",
+  "benchmark": null,
+  "graficos": [
+   "outro"
+  ],
+  "campos_manuais_pendentes": [],
+  "erros": [],
+  "avisos": [
+   "tabela anual não encontrada (layout sem tabela anual?)",
+   "mensal 2018 'Fundo': composição dos meses (20.7763%) difere do 'ANO' (15.0070%)",
+   "mensal 2019 'Fundo': composição dos meses (24.4322%) difere do 'ANO' (13.1667%)",
+   "mensal 2020 'Fundo': composição dos meses (3.1819%) difere do 'ANO' (14.6542%)",
+   "sem gráfico de performance nesta aba"
+  ]
+ },
+ {
+  "slug": "jabuticaba-fim",
+  "aba": "Jabuticaba FIM",
+  "ordem": 13,
+  "nome_oficial": "JABUTICABA FUNDO DE INVESTIMENTO FINANCEIRO MULTIMERCADO",
+  "classe": "Multimercado",
+  "mfo_exclusivo": true,
+  "cnpj": "23.234.145/0001-52",
+  "competencia": "2026-10-30",
+  "benchmark": "CDI",
+  "graficos": [
+   "outro",
+   "composicao"
+  ],
+  "campos_manuais_pendentes": [],
+  "erros": [],
+  "avisos": [
+   "sem gráfico de performance nesta aba",
+   "composição soma 184.7552% (pode ser normal se houver posições vendidas/derivativos; conferir)"
+  ]
+ },
+ {
+  "slug": "mamc-fia",
+  "aba": "MAMC FIA",
+  "ordem": 14,
+  "nome_oficial": "MAMC FUNDO DE INVESTIMENTO EM AÇÕES",
+  "classe": "Ações",
+  "mfo_exclusivo": true,
+  "cnpj": "43.584.326/0001-16",
+  "competencia": "2026-10-30",
+  "benchmark": "Ibovespa",
+  "graficos": [
+   "outro"
+  ],
+  "campos_manuais_pendentes": [],
+  "erros": [],
+  "avisos": [
+   "sem gráfico de performance nesta aba"
+  ]
+ },
+ {
+  "slug": "vila-fim-cp",
+  "aba": "Vila FIM CP",
+  "ordem": 15,
+  "nome_oficial": "VILA FUNDO DE INVESTIMENTO FINANCEIRO MULTIMERCADO",
+  "classe": "Multimercado",
+  "mfo_exclusivo": true,
+  "cnpj": "07.865.739/0001-05",
+  "competencia": "2026-10-30",
+  "benchmark": "CDI",
+  "graficos": [
+   "outro",
+   "composicao"
+  ],
+  "campos_manuais_pendentes": [],
+  "erros": [],
+  "avisos": [
+   "sem gráfico de performance nesta aba",
+   "composição soma 96.1757% (pode ser normal se houver posições vendidas/derivativos; conferir)"
+  ]
+ }
+]

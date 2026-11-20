@@ -318,7 +318,8 @@
   "erros": [],
   "avisos": [
    "sem gráfico de performance nesta aba",
-   "composição soma 96.1757% (pode ser normal se houver posições vendidas/derivativos; conferir)"
+   "composição soma 96.1757% (pode ser normal se houver posições vendidas/derivativos; conferir)",
+   "motor: exposição por classe: posições negativas (-3.3% do PL) fora do gráfico; fatias reescaladas sobre 103.3%"
   ]
  }
 ]
