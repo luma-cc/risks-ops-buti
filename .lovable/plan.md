@@ -63,3 +63,8 @@ RISK
 - Removidos depois dos redirecionamentos: `BarraFiltros.tsx`, `lib/grupos.ts`, `config/modulos.ts`.
 - Dados via React Query; cartão usa IntersectionObserver. Sem auth nova, sem localStorage.
 - Testes: agrupamento Butiá (MFO vence classe), ANBIMA por grupo_anbima, "Sem categoria", ordem, nome curto derivado, nomes de arquivo.
+
+## Ajustes pedidos
+1. **Prefixo "/ops" numa constante**: `src/config/rotas.ts` exporta `PREFIXO_OPS = "/ops"` e helpers (`rotaVisao`, `rotaLamina`); todo link, navegação, redirecionamento e item de menu usa só esses helpers. Limite técnico: o roteador define a URL pelo nome dos arquivos, então os arquivos de rota ficam numa pasta `src/routes/ops/`. Trocar ou remover o prefixo na migração = mudar a constante + renomear essa única pasta (nenhum outro arquivo muda). Um teste confere que constante e pasta batem.
+2. **jszip**: já está instalado; confirmo que consta em `dependencies` do package.json e uso para o ZIP.
+3. **Fundo sem benchmark** (ex.: campeche-fia): o cartão mostra só "Retorno 12 m" do fundo, sem linha de benchmark, sem "—" e sem erro. Coberto por teste.
