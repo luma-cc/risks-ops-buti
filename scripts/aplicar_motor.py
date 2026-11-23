@@ -16,12 +16,13 @@ import pandas as pd
 from tabelas_hist import calcular_tabelas
 from composicao_aux import carregar_composicao_aux, montar_graficos, definir_mapas, carregar_exposicao_setor
 from depara import carregar_depara
+from series_graficos import gerar as gerar_serie
 from exposicao_performance import carregar_performance, exposicao
 from motor_lamina import EXTRAS, carregar, carregar_aux, carregar_ajustes, aplicar_ajustes, calcular, bloco_padrao
 from cascata import carregar_cascata, BLOCOS
 from indicadores_estruturais import ler_csv, slug as slug_csv
 
-VERSAO_MOTOR = "1.6"
+VERSAO_MOTOR = "1.7"
 CSV_OBRIGATORIO = {"Fundamental_CIC", "Long_Biased_FIA"}      # fundos que exibem 'Indicadores estruturais da carteira'
 NOTA = ("Volatilidade e VaR calculados sobre a série histórica de cotas do fundo e dos benchmarks, com volatilidade estimada por EWMA "
         "(λ = 0,97). VaR paramétrico (distribuição normal), 95% de confiança, horizonte de 1 dia útil (21 dias úteis "
@@ -72,6 +73,7 @@ def main():
     fonte_aux = dict(depara["FONTE_AUX"])
     comp_aux = carregar_composicao_aux(a.hist)
     setores = carregar_exposicao_setor(a.hist, dict(depara["EXPOSICAO_SETOR_AUX"]), [c["tag"] for c in cad])
+    graf = {r[0]: r for r in depara["GRAFICO_LINHA"]}
     exp_tags = {r[0] for r in depara["EXPOSICAO_CLASSE"]}
     perf = carregar_performance(a.hist, corte) if any(c["tag"] in exp_tags for c in cad) else None
     if padrao:
@@ -109,6 +111,14 @@ def main():
                 for nome, s in (("composição", sum(i["participacao"] for i in g["composicao"]["itens"])), ("faixas", g["concentracao_faixa_risco"]["participacao_acumulada"][-1])):
                     if abs(s - 1) > 0.005:
                         avisos.append(f"{nome} soma {s*100:.1f}% (esperado 100%)")
+        if tag in graf:
+            _, gtipo, gbench, gpl = graf[tag]
+            nb = [b.strip() for b in str(gbench or "").split(";") if b.strip()]
+            falta = [b for b in nb if b not in bench]
+            if falta:
+                erros.append(f"gráfico de performance: benchmark(s) {falta} não existem na aba hist")
+            else:
+                novo["grafico_performance"] = gerar_serie(gtipo, {**fundos[cnpj], "cota": serie}, bench, nb, corte, com_pl=bool(gpl))
         if tag in setores:
             st = setores[tag]
             if not st["itens"]:

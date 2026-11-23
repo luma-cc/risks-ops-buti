@@ -10,6 +10,10 @@ PADRAO = {
                            ("Fundos investidos", "FIDC"), ("Termos", "Termo"), ("Fundos de Crédito", "Fundo de Liquidez")],
     "FONTE_AUX": [("TOP_CP_CIC", "TOP_CP_RF"), ("PLUS_CP_RF", "PLUS_CP_RF"), ("TOP_PREV_FIFE", "TOP_PREV_FIFE"),
                   ("TOP_PREV_ICATU", "TOP_PREV_FIFE"), ("Debentures_INFRA_RF", "Debentures_INFRA_RF")],
+    "GRAFICO_LINHA": [("TOP_CP_CIC", "acumulado", "CDI", ""), ("PLUS_CP_RF", "acumulado", "CDI", ""), ("TOP_PREV_FIFE", "acumulado", "CDI", ""),
+                      ("TOP_PREV_ICATU", "acumulado", "CDI", "pl"), ("Debentures_INFRA_RF", "acumulado", "CDI;IPCA", ""),
+                      ("Alpha_8_FIA", "nivel", "Ibovespa", ""), ("Campeche_FIA", "cota_ajustada", "", "pl"), ("MAMC_FIA", "cota_ajustada", "", "pl"),
+                      ("Vila_FIM_CP", "vol_ewma", "", ""), ("Jabuticaba_FIM", "vol_ewma", "", "")],
     "EXPOSICAO_SETOR_AUX": [("ALPHA 8 FIA | Exposição setor", "Alpha_8_FIA")],
     "EXPOSICAO_CLASSE": [
         ("Vila_FIM_CP", 1, "CDI +", "Dir. PRÉ"), ("Vila_FIM_CP", 1, "CDI +", "Juros*"),
