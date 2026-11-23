@@ -297,12 +297,12 @@ def bloco_padrao(cnpj, calc, aux_fundo, aux_todos=None):
         extras.append({"id": "var_21du_95", "rotulo": "VaR (21du - 95%)", "fundo": calc["var_21du_95_ewma97"], "nota_ref": "*",
                        "por_benchmark": {b["nome"]: b["metricas_bench"]["var_21du_95_ewma97"] for b in bs}})
     if "sharpe" in ex and calc.get("sharpe_12m") is not None:
-        extras.append({"id": "sharpe_12m", "rotulo": "Índice de Sharpe (12 m)", "fundo": calc["sharpe_12m"],
+        extras.append({"id": "sharpe_12m", "rotulo": "Índice de Sharpe (12 m)", "formato": "numero", "fundo": calc["sharpe_12m"],
                        "por_benchmark": {b["nome"]: b["metricas_bench"]["sharpe_12m"] for b in bs}})
     for k, rot, un in (("duration", "Duration (anos, du)", "duration_anos_du"), ("carrego", "Yield da carteira (a.a.)", "carrego_aa"),
                        ("premio", "Prêmio sobre ETTJ IPCA (a.a.)", "premio_spread_aa")):
         if k in ex:
-            extras.append({"id": un, "rotulo": rot, "fundo": ((aux_fundo or {}).get("mes") or {}).get(un),
+            extras.append({"id": un, "rotulo": rot, **({"formato": "numero"} if k == "duration" else {}), "fundo": ((aux_fundo or {}).get("mes") or {}).get(un),
                            "por_benchmark": {b["nome"]: (((aux_todos or {}).get(b["nome"]) or {}).get("mes") or {}).get(un) for b in bs}})
     return {"colunas": cols, "linhas": linhas, "extras": extras,
             "metodologia": {"vol_var": "EWMA lambda=0,97, em desvio da média móvel exponencial, sobre retornos diários da cota; VaR paramétrico 95% (z=1,645); VaR 21du = VaR 1du x raiz(21)",
