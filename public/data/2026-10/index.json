@@ -22,6 +22,7 @@
    "motor: cota com variação diária de -0.58% em 02/10/2026 (desfeita no dia seguinte: provável erro na hist) - confira a série; a lâmina foi gerada normalmente",
    "motor: cota com variação diária de +0.69% em 05/10/2026 - confira a série; a lâmina foi gerada normalmente"
   ],
+  "nome_interno": "PLUS_CP_RF",
   "classificacao_anbima": "Rf duração livre crédito livre",
   "grupo_anbima": "renda-fixa"
  },
@@ -46,6 +47,7 @@
    "sem gráfico de performance nesta aba",
    "motor: cota com variação diária de +0.33% em 05/05/2026 - confira a série; a lâmina foi gerada normalmente"
   ],
+  "nome_interno": "TOP_CP_CIC",
   "classificacao_anbima": "Rf duração livre grau de investimento",
   "grupo_anbima": "renda-fixa"
  },
@@ -70,6 +72,7 @@
    "sem gráfico de performance nesta aba",
    "motor: cota com variação diária de +0.32% em 05/05/2026 - confira a série; a lâmina foi gerada normalmente"
   ],
+  "nome_interno": "TOP_PREV_FIFE",
   "classificacao_anbima": "Previdência - rf duração livre - crédito livre",
   "grupo_anbima": "previdencia"
  },
@@ -96,6 +99,7 @@
    "motor: cota com variação diária de -0.46% em 18/06/2026 (desfeita no dia seguinte: provável erro na hist) - confira a série; a lâmina foi gerada normalmente",
    "motor: cota com variação diária de +0.57% em 19/06/2026 - confira a série; a lâmina foi gerada normalmente"
   ],
+  "nome_interno": "TOP_PREV_ICATU",
   "classificacao_anbima": "Previdência - rf duração livre - crédito livre",
   "grupo_anbima": "previdencia"
  },
@@ -119,6 +123,7 @@
   "avisos": [
    "sem gráfico de performance nesta aba"
   ],
+  "nome_interno": "Debentures_INFRA_RF",
   "classificacao_anbima": "Rf duração livre crédito livre",
   "grupo_anbima": "renda-fixa"
  },
@@ -144,6 +149,7 @@
    "sem gráfico de performance nesta aba",
    "motor: cascata 12m: atribuição não fecha com o total: 'Outros' = +15.91 p.p."
   ],
+  "nome_interno": "Excellence_CIC",
   "classificacao_anbima": "Multimercado livre",
   "grupo_anbima": "multimercado"
  },
@@ -170,6 +176,7 @@
    "motor: cota com variação diária de +2.16% em 05/10/2026 - confira a série; a lâmina foi gerada normalmente",
    "motor: cascata 12m: atribuição não fecha com o total: 'Outros' = -12.30 p.p."
   ],
+  "nome_interno": "Excellence_PREV_FIM",
   "classificacao_anbima": "Previdência - multimercados livre",
   "grupo_anbima": "previdencia"
  },
@@ -197,6 +204,7 @@
    "motor: cascata mensal: atribuição não fecha com o total: 'Outros' = -3.19 p.p.",
    "motor: cascata 12m: atribuição não fecha com o total: 'Outros' = +17.03 p.p."
   ],
+  "nome_interno": "Excellence_PREV_CIC",
   "classificacao_anbima": "Previdência - multimercados livre",
   "grupo_anbima": "previdencia"
  },
@@ -218,6 +226,7 @@
   "avisos": [
    "sem gráfico de performance nesta aba"
   ],
+  "nome_interno": "Fundamental_CIC",
   "classificacao_anbima": "Ações livre",
   "grupo_anbima": "acoes"
  },
@@ -243,6 +252,7 @@
    "motor: série ajustada (2026-10-01 a 2026-10-28, fator 1.000000): Incorporação em 29/10/2026. Cotas oficiais do fundo em todo o período; sem reescalonamento.",
    "motor: cascata mensal: atribuição não fecha com o total: 'Outros' = +6.16 p.p."
   ],
+  "nome_interno": "Long_Biased_FIA",
   "classificacao_anbima": "Ações livre",
   "grupo_anbima": "acoes"
  },
@@ -266,6 +276,7 @@
    "sem gráfico de performance nesta aba",
    "composição soma 101.1000% (pode ser normal se houver posições vendidas/derivativos; conferir)"
   ],
+  "nome_interno": "Alpha_8_FIA",
   "classificacao_anbima": "Ações livre",
   "grupo_anbima": "acoes"
  },
@@ -291,6 +302,7 @@
    "mensal 2020 'Fundo': composição dos meses (3.1819%) difere do 'ANO' (14.6542%)",
    "sem gráfico de performance nesta aba"
   ],
+  "nome_interno": "Campeche_FIA",
   "classificacao_anbima": "Ações investimento no exterior",
   "grupo_anbima": "acoes"
  },
@@ -314,6 +326,7 @@
    "sem gráfico de performance nesta aba",
    "composição soma 184.7552% (pode ser normal se houver posições vendidas/derivativos; conferir)"
   ],
+  "nome_interno": "Jabuticaba_FIM",
   "classificacao_anbima": "Multimercado livre",
   "grupo_anbima": "multimercado"
  },
@@ -335,6 +348,7 @@
   "avisos": [
    "sem gráfico de performance nesta aba"
   ],
+  "nome_interno": "MAMC_FIA",
   "classificacao_anbima": "Ações investimento no exterior",
   "grupo_anbima": "acoes"
  },
@@ -360,6 +374,7 @@
    "motor: cota com variação diária de -2.66% em 26/10/2026 - confira a série; a lâmina foi gerada normalmente",
    "motor: exposição por classe: posições negativas (-3.3% do PL) fora do gráfico; fatias reescaladas sobre 103.3%"
   ],
+  "nome_interno": "Vila_FIM_CP",
   "classificacao_anbima": "Multimercados investimento no exterior",
   "grupo_anbima": "multimercado"
  }

@@ -1,6 +1,6 @@
 {
  "versao_schema": "1.0",
- "gerado_em": "2026-11-23T18:59:49",
+ "gerado_em": "2026-11-23T19:27:30",
  "competencia_mais_recente": "2026-10",
  "competencias": [
   {
@@ -14,6 +14,7 @@
      "classe": "Renda fixa",
      "mfo_exclusivo": false,
      "benchmark": "CDI",
+     "nome_interno": "PLUS_CP_RF",
      "classificacao_anbima": "Rf duração livre crédito livre",
      "grupo_anbima": "renda-fixa",
      "erros": 0
@@ -25,6 +26,7 @@
      "classe": "Renda fixa",
      "mfo_exclusivo": false,
      "benchmark": "CDI",
+     "nome_interno": "TOP_CP_CIC",
      "classificacao_anbima": "Rf duração livre grau de investimento",
      "grupo_anbima": "renda-fixa",
      "erros": 0
@@ -36,6 +38,7 @@
      "classe": "Renda fixa",
      "mfo_exclusivo": false,
      "benchmark": "CDI",
+     "nome_interno": "TOP_PREV_FIFE",
      "classificacao_anbima": "Previdência - rf duração livre - crédito livre",
      "grupo_anbima": "previdencia",
      "erros": 0
@@ -47,6 +50,7 @@
      "classe": "Renda fixa",
      "mfo_exclusivo": false,
      "benchmark": "CDI",
+     "nome_interno": "TOP_PREV_ICATU",
      "classificacao_anbima": "Previdência - rf duração livre - crédito livre",
      "grupo_anbima": "previdencia",
      "erros": 0
@@ -58,6 +62,7 @@
      "classe": "Renda fixa",
      "mfo_exclusivo": false,
      "benchmark": "IMA-B5",
+     "nome_interno": "Debentures_INFRA_RF",
      "classificacao_anbima": "Rf duração livre crédito livre",
      "grupo_anbima": "renda-fixa",
      "erros": 0
@@ -69,6 +74,7 @@
      "classe": "Multimercado",
      "mfo_exclusivo": false,
      "benchmark": "CDI",
+     "nome_interno": "Excellence_CIC",
      "classificacao_anbima": "Multimercado livre",
      "grupo_anbima": "multimercado",
      "erros": 0
@@ -80,6 +86,7 @@
      "classe": "Multimercado",
      "mfo_exclusivo": false,
      "benchmark": "CDI",
+     "nome_interno": "Excellence_PREV_FIM",
      "classificacao_anbima": "Previdência - multimercados livre",
      "grupo_anbima": "previdencia",
      "erros": 0
@@ -91,6 +98,7 @@
      "classe": "Multimercado",
      "mfo_exclusivo": false,
      "benchmark": "CDI",
+     "nome_interno": "Excellence_PREV_CIC",
      "classificacao_anbima": "Previdência - multimercados livre",
      "grupo_anbima": "previdencia",
      "erros": 0
@@ -102,6 +110,7 @@
      "classe": "Ações",
      "mfo_exclusivo": false,
      "benchmark": "Ibovespa",
+     "nome_interno": "Fundamental_CIC",
      "classificacao_anbima": "Ações livre",
      "grupo_anbima": "acoes",
      "erros": 0
@@ -113,6 +122,7 @@
      "classe": "Ações",
      "mfo_exclusivo": false,
      "benchmark": "Ibovespa",
+     "nome_interno": "Long_Biased_FIA",
      "classificacao_anbima": "Ações livre",
      "grupo_anbima": "acoes",
      "erros": 0
@@ -124,6 +134,7 @@
      "classe": "Ações",
      "mfo_exclusivo": true,
      "benchmark": "Ibovespa",
+     "nome_interno": "Alpha_8_FIA",
      "classificacao_anbima": "Ações livre",
      "grupo_anbima": "acoes",
      "erros": 0
@@ -135,6 +146,7 @@
      "classe": "Ações",
      "mfo_exclusivo": true,
      "benchmark": null,
+     "nome_interno": "Campeche_FIA",
      "classificacao_anbima": "Ações investimento no exterior",
      "grupo_anbima": "acoes",
      "erros": 0
@@ -146,6 +158,7 @@
      "classe": "Multimercado",
      "mfo_exclusivo": true,
      "benchmark": "CDI",
+     "nome_interno": "Jabuticaba_FIM",
      "classificacao_anbima": "Multimercado livre",
      "grupo_anbima": "multimercado",
      "erros": 0
@@ -157,6 +170,7 @@
      "classe": "Ações",
      "mfo_exclusivo": true,
      "benchmark": "Ibovespa",
+     "nome_interno": "MAMC_FIA",
      "classificacao_anbima": "Ações investimento no exterior",
      "grupo_anbima": "acoes",
      "erros": 0
@@ -168,6 +182,7 @@
      "classe": "Multimercado",
      "mfo_exclusivo": true,
      "benchmark": "CDI",
+     "nome_interno": "Vila_FIM_CP",
      "classificacao_anbima": "Multimercados investimento no exterior",
      "grupo_anbima": "multimercado",
      "erros": 0
@@ -185,6 +200,7 @@
      "classe": "Renda fixa",
      "mfo_exclusivo": false,
      "benchmark": "CDI",
+     "nome_interno": null,
      "classificacao_anbima": null,
      "grupo_anbima": null,
      "erros": 0
@@ -196,6 +212,7 @@
      "classe": "Renda fixa",
      "mfo_exclusivo": false,
      "benchmark": "CDI",
+     "nome_interno": null,
      "classificacao_anbima": null,
      "grupo_anbima": null,
      "erros": 0
@@ -207,6 +224,7 @@
      "classe": "Renda fixa",
      "mfo_exclusivo": false,
      "benchmark": "CDI",
+     "nome_interno": null,
      "classificacao_anbima": null,
      "grupo_anbima": null,
      "erros": 0
@@ -218,6 +236,7 @@
      "classe": "Renda fixa",
      "mfo_exclusivo": false,
      "benchmark": "CDI",
+     "nome_interno": null,
      "classificacao_anbima": null,
      "grupo_anbima": null,
      "erros": 0
@@ -229,6 +248,7 @@
      "classe": "Renda fixa",
      "mfo_exclusivo": false,
      "benchmark": "IMA-B5",
+     "nome_interno": null,
      "classificacao_anbima": null,
      "grupo_anbima": null,
      "erros": 0
@@ -240,6 +260,7 @@
      "classe": "Multimercado",
      "mfo_exclusivo": false,
      "benchmark": "CDI",
+     "nome_interno": null,
      "classificacao_anbima": null,
      "grupo_anbima": null,
      "erros": 0
@@ -251,6 +272,7 @@
      "classe": "Multimercado",
      "mfo_exclusivo": false,
      "benchmark": "CDI",
+     "nome_interno": null,
      "classificacao_anbima": null,
      "grupo_anbima": null,
      "erros": 0
@@ -262,6 +284,7 @@
      "classe": "Multimercado",
      "mfo_exclusivo": false,
      "benchmark": "CDI",
+     "nome_interno": null,
      "classificacao_anbima": null,
      "grupo_anbima": null,
      "erros": 0
@@ -273,6 +296,7 @@
      "classe": "Ações",
      "mfo_exclusivo": false,
      "benchmark": "Ibovespa",
+     "nome_interno": null,
      "classificacao_anbima": null,
      "grupo_anbima": null,
      "erros": 0
@@ -284,6 +308,7 @@
      "classe": "Ações",
      "mfo_exclusivo": false,
      "benchmark": "Ibovespa",
+     "nome_interno": null,
      "classificacao_anbima": null,
      "grupo_anbima": null,
      "erros": 0
@@ -295,6 +320,7 @@
      "classe": "Ações",
      "mfo_exclusivo": true,
      "benchmark": "Ibovespa",
+     "nome_interno": null,
      "classificacao_anbima": null,
      "grupo_anbima": null,
      "erros": 0
@@ -306,6 +332,7 @@
      "classe": "Ações",
      "mfo_exclusivo": true,
      "benchmark": null,
+     "nome_interno": null,
      "classificacao_anbima": null,
      "grupo_anbima": null,
      "erros": 0
@@ -317,6 +344,7 @@
      "classe": "Multimercado",
      "mfo_exclusivo": true,
      "benchmark": "CDI",
+     "nome_interno": null,
      "classificacao_anbima": null,
      "grupo_anbima": null,
      "erros": 0
@@ -328,6 +356,7 @@
      "classe": "Ações",
      "mfo_exclusivo": true,
      "benchmark": "Ibovespa",
+     "nome_interno": null,
      "classificacao_anbima": null,
      "grupo_anbima": null,
      "erros": 0
@@ -339,6 +368,7 @@
      "classe": "Multimercado",
      "mfo_exclusivo": true,
      "benchmark": "CDI",
+     "nome_interno": null,
      "classificacao_anbima": null,
      "grupo_anbima": null,
      "erros": 0
@@ -356,6 +386,7 @@
      "classe": "Renda fixa",
      "mfo_exclusivo": false,
      "benchmark": "CDI",
+     "nome_interno": null,
      "classificacao_anbima": null,
      "grupo_anbima": null,
      "erros": 0
@@ -367,6 +398,7 @@
      "classe": "Renda fixa",
      "mfo_exclusivo": false,
      "benchmark": "CDI",
+     "nome_interno": null,
      "classificacao_anbima": null,
      "grupo_anbima": null,
      "erros": 0
@@ -378,6 +410,7 @@
      "classe": "Renda fixa",
      "mfo_exclusivo": false,
      "benchmark": "CDI",
+     "nome_interno": null,
      "classificacao_anbima": null,
      "grupo_anbima": null,
      "erros": 0
@@ -389,6 +422,7 @@
      "classe": "Renda fixa",
      "mfo_exclusivo": false,
      "benchmark": "CDI",
+     "nome_interno": null,
      "classificacao_anbima": null,
      "grupo_anbima": null,
      "erros": 0
@@ -400,6 +434,7 @@
      "classe": "Renda fixa",
      "mfo_exclusivo": false,
      "benchmark": "IMA-B5",
+     "nome_interno": null,
      "classificacao_anbima": null,
      "grupo_anbima": null,
      "erros": 0
@@ -411,6 +446,7 @@
      "classe": "Multimercado",
      "mfo_exclusivo": false,
      "benchmark": "CDI",
+     "nome_interno": null,
      "classificacao_anbima": null,
      "grupo_anbima": null,
      "erros": 0
@@ -422,6 +458,7 @@
      "classe": "Multimercado",
      "mfo_exclusivo": false,
      "benchmark": "CDI",
+     "nome_interno": null,
      "classificacao_anbima": null,
      "grupo_anbima": null,
      "erros": 0
@@ -433,6 +470,7 @@
      "classe": "Multimercado",
      "mfo_exclusivo": false,
      "benchmark": "CDI",
+     "nome_interno": null,
      "classificacao_anbima": null,
      "grupo_anbima": null,
      "erros": 0
@@ -444,6 +482,7 @@
      "classe": "Ações",
      "mfo_exclusivo": false,
      "benchmark": "Ibovespa",
+     "nome_interno": null,
      "classificacao_anbima": null,
      "grupo_anbima": null,
      "erros": 0
@@ -455,6 +494,7 @@
      "classe": "Ações",
      "mfo_exclusivo": false,
      "benchmark": "Ibovespa",
+     "nome_interno": null,
      "classificacao_anbima": null,
      "grupo_anbima": null,
      "erros": 0
@@ -466,6 +506,7 @@
      "classe": "Ações",
      "mfo_exclusivo": true,
      "benchmark": "Ibovespa",
+     "nome_interno": null,
      "classificacao_anbima": null,
      "grupo_anbima": null,
      "erros": 0
@@ -477,6 +518,7 @@
      "classe": "Ações",
      "mfo_exclusivo": true,
      "benchmark": null,
+     "nome_interno": null,
      "classificacao_anbima": null,
      "grupo_anbima": null,
      "erros": 0
@@ -488,6 +530,7 @@
      "classe": "Multimercado",
      "mfo_exclusivo": true,
      "benchmark": "CDI",
+     "nome_interno": null,
      "classificacao_anbima": null,
      "grupo_anbima": null,
      "erros": 0
@@ -499,6 +542,7 @@
      "classe": "Ações",
      "mfo_exclusivo": true,
      "benchmark": "Ibovespa",
+     "nome_interno": null,
      "classificacao_anbima": null,
      "grupo_anbima": null,
      "erros": 0
@@ -510,6 +554,7 @@
      "classe": "Multimercado",
      "mfo_exclusivo": true,
      "benchmark": "CDI",
+     "nome_interno": null,
      "classificacao_anbima": null,
      "grupo_anbima": null,
      "erros": 0
