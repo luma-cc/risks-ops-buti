@@ -1,0 +1,455 @@
+{
+ "versao": "aprovado-pela-Lu-2026-11-23",
+ "fonte": "Regulamentos dos fundos (projeto) + aba support da base_laminas_hist (taxas, classificação ANBIMA, código ANBIMA, mínimos)",
+ "fundos": {
+  "alpha-8-fia": {
+   "secoes_texto": [
+    {
+     "lado": "esquerda",
+     "titulo": "CARACTERÍSTICAS PRINCIPAIS",
+     "texto": "CÓDIGO ANBIMA: 550256\nCNPJ: 38.048.663/0001-59"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "OBJETIVO DO FUNDO",
+     "texto": "Proporcionar aos cotistas, a médio e longo prazo, ganhos de capital por meio do investimento primordialmente no mercado acionário, sem perseguir uma alta correlação com qualquer índice de ações específico disponível."
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "CLASSIFICAÇÃO ANBIMA",
+     "texto": "Ações Livre"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "ADMINISTRADOR",
+     "texto": "BTG Pactual Serviços Financeiros S/A DTVM"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "GESTOR",
+     "texto": "Butiá Gestão de Investimentos Ltda"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "CONTROLADORIA E ESCRITURAÇÃO",
+     "texto": "BTG Pactual Serviços Financeiros S/A DTVM"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "CUSTÓDIA E TESOURARIA",
+     "texto": "Banco BTG Pactual S/A"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "MOVIMENTAÇÕES",
+     "texto": "Inicial: não há\nMovimentação Mínima: não há\nSaldo Mínimo: não há"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "RISCO",
+     "texto": "A Butiá Investimentos classifica os fundos sob sua gestão numa escala de 1 a 5 de acordo com o risco envolvido na estratégia de investimento de cada um deles. Nessa escala, a classificação do fundo é:"
+    },
+    {
+     "lado": "direita",
+     "titulo": "PÚBLICO ALVO",
+     "texto": "O FUNDO destina-se a receber aplicações de investidores classificados como profissionais."
+    },
+    {
+     "lado": "direita",
+     "titulo": "TAXA DE ADMINISTRAÇÃO",
+     "texto": "0,5% a.a. sobre o patrimônio líquido do Fundo, apropriada diariamente no valor da cota.\nRemuneração mínima mensal: R$ 3.237,21.\nTaxa máxima global (incluindo taxas dos fundos investidos): 1% a.a."
+    },
+    {
+     "lado": "direita",
+     "titulo": "TAXA DE PERFORMANCE",
+     "texto": "Não há."
+    },
+    {
+     "lado": "direita",
+     "titulo": "I.R.",
+     "texto": "Os cotistas são tributados pelo Imposto de Renda na fonte exclusivamente no resgate das cotas, à alíquota de 15%."
+    },
+    {
+     "lado": "direita",
+     "titulo": "APLICAÇÕES",
+     "texto": "Cota de D+1 útil da efetiva disponibilidade dos recursos."
+    },
+    {
+     "lado": "direita",
+     "titulo": "RESGATES",
+     "texto": "Cotização em D+1 útil e pagamento em D+2 úteis após a cotização."
+    },
+    {
+     "lado": "direita",
+     "titulo": "TAXA DE SAÍDA",
+     "texto": "Não há."
+    }
+   ],
+   "destaque": null,
+   "pendencias": [
+    "Bloomberg: sem ticker na support; linha omitida."
+   ]
+  },
+  "campeche-fia": {
+   "secoes_texto": [
+    {
+     "lado": "esquerda",
+     "titulo": "CARACTERÍSTICAS PRINCIPAIS",
+     "texto": "CÓDIGO ANBIMA: 455164\nCNPJ: 29.055.980/0001-01"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "OBJETIVO DO FUNDO",
+     "texto": "Proporcionar aos cotistas, a médio e longo prazo, ganhos de capital por meio do investimento primordialmente no mercado acionário, sem perseguir uma alta correlação com qualquer índice de ações específico disponível."
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "CLASSIFICAÇÃO ANBIMA",
+     "texto": "Ações Investimento no Exterior"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "ADMINISTRADOR",
+     "texto": "BTG Pactual Serviços Financeiros S/A DTVM"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "GESTOR",
+     "texto": "Butiá Gestão de Investimentos Ltda"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "CONTROLADORIA E ESCRITURAÇÃO",
+     "texto": "BTG Pactual Serviços Financeiros S/A DTVM"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "CUSTÓDIA E TESOURARIA",
+     "texto": "Banco BTG Pactual S/A"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "MOVIMENTAÇÕES",
+     "texto": "Inicial: não há\nMovimentação Mínima: não há\nSaldo Mínimo: não há"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "RISCO",
+     "texto": "A Butiá Investimentos classifica os fundos sob sua gestão numa escala de 1 a 5 de acordo com o risco envolvido na estratégia de investimento de cada um deles. Nessa escala, a classificação do fundo é:"
+    },
+    {
+     "lado": "direita",
+     "titulo": "PÚBLICO ALVO",
+     "texto": "O FUNDO destina-se a receber aplicações de investidores classificados como profissionais."
+    },
+    {
+     "lado": "direita",
+     "titulo": "TAXA DE ADMINISTRAÇÃO",
+     "texto": "1,5% a.a. sobre o patrimônio líquido do Fundo, apropriada diariamente no valor da cota. A taxa não incide sobre a parcela do FUNDO investida em cotas de fundos geridos pelo GESTOR.\nRemuneração mínima mensal: R$ 5.985,74.\nTaxa máxima global (incluindo taxas dos fundos investidos): 2% a.a."
+    },
+    {
+     "lado": "direita",
+     "titulo": "TAXA DE PERFORMANCE",
+     "texto": "Não há."
+    },
+    {
+     "lado": "direita",
+     "titulo": "I.R.",
+     "texto": "Os cotistas são tributados pelo Imposto de Renda na fonte exclusivamente no resgate das cotas, à alíquota de 15%.\nNa amortização de cotas, o imposto incide na fonte sobre o valor que exceder o custo de aquisição, na proporção da parcela amortizada, à alíquota de 15%."
+    },
+    {
+     "lado": "direita",
+     "titulo": "APLICAÇÕES",
+     "texto": "Novas emissões de cotas conforme aprovação em assembleia especial de cotistas."
+    },
+    {
+     "lado": "direita",
+     "titulo": "RESGATES",
+     "texto": "Fundo fechado: não há resgate. Os pagamentos ocorrem por amortização de cotas (no máximo uma vez a cada 12 meses, mediante aprovação em assembleia) ou ao término do prazo de duração, de 20 anos."
+    },
+    {
+     "lado": "direita",
+     "titulo": "TAXA DE SAÍDA",
+     "texto": "Não há."
+    }
+   ],
+   "destaque": null,
+   "pendencias": [
+    "Condomínio fechado: confirmar se o bloco 'Aplicações' deve ser exibido ou substituído por 'Prazo de duração: 20 anos'."
+   ]
+  },
+  "mamc-fia": {
+   "secoes_texto": [
+    {
+     "lado": "esquerda",
+     "titulo": "CARACTERÍSTICAS PRINCIPAIS",
+     "texto": "CÓDIGO ANBIMA: 621447\nCNPJ: 43.584.326/0001-16"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "OBJETIVO DO FUNDO",
+     "texto": "Proporcionar ao cotista ganho de capital por meio de estratégias de investimento baseadas em cenários macroeconômicos de médio e longo prazo."
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "CLASSIFICAÇÃO ANBIMA",
+     "texto": "Ações Investimento no Exterior"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "ADMINISTRADOR",
+     "texto": "BTG Pactual Serviços Financeiros S/A DTVM"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "GESTOR",
+     "texto": "Butiá Gestão de Investimentos Ltda"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "CONTROLADORIA E ESCRITURAÇÃO",
+     "texto": "BTG Pactual Serviços Financeiros S/A DTVM"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "CUSTÓDIA E TESOURARIA",
+     "texto": "Banco BTG Pactual S/A"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "MOVIMENTAÇÕES",
+     "texto": "Inicial: não há\nMovimentação Mínima: não há\nSaldo Mínimo: não há"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "RISCO",
+     "texto": "A Butiá Investimentos classifica os fundos sob sua gestão numa escala de 1 a 5 de acordo com o risco envolvido na estratégia de investimento de cada um deles. Nessa escala, a classificação do fundo é:"
+    },
+    {
+     "lado": "direita",
+     "titulo": "PÚBLICO ALVO",
+     "texto": "O FUNDO destina-se especificamente a um grupo restrito de investidores, classificados como investidores profissionais."
+    },
+    {
+     "lado": "direita",
+     "titulo": "TAXA DE ADMINISTRAÇÃO",
+     "texto": "0,5% a.a. sobre o patrimônio líquido do Fundo (0,06% de administração e 0,44% de gestão), apropriada diariamente no valor da cota.\nRemuneração mínima mensal: R$ 3.138,00."
+    },
+    {
+     "lado": "direita",
+     "titulo": "TAXA DE PERFORMANCE",
+     "texto": "Não há."
+    },
+    {
+     "lado": "direita",
+     "titulo": "I.R.",
+     "texto": "Os cotistas são tributados pelo Imposto de Renda na fonte exclusivamente no resgate das cotas, à alíquota de 15%."
+    },
+    {
+     "lado": "direita",
+     "titulo": "APLICAÇÕES",
+     "texto": "Cota de D+0 da efetiva disponibilidade dos recursos."
+    },
+    {
+     "lado": "direita",
+     "titulo": "RESGATES",
+     "texto": "Cotização em D+1 útil e pagamento em D+2 úteis após a cotização."
+    },
+    {
+     "lado": "direita",
+     "titulo": "TAXA DE SAÍDA",
+     "texto": "Não há."
+    }
+   ],
+   "destaque": null,
+   "pendencias": []
+  },
+  "vila-fim-cp": {
+   "secoes_texto": [
+    {
+     "lado": "esquerda",
+     "titulo": "CARACTERÍSTICAS PRINCIPAIS",
+     "texto": "CÓDIGO ANBIMA: 370940\nCNPJ: 07.865.739/0001-05"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "OBJETIVO DO FUNDO",
+     "texto": "Obter ganhos de capital mediante operações nos mercados de juros, câmbio, ações, commodities e dívida, utilizando os instrumentos disponíveis tanto nos mercados à vista quanto nos de derivativos, bem como fundos de índice locais atrelados a moedas digitais. Pode utilizar mecanismos de hedge e operações de arbitragem. A exposição depende, entre outros fatores, da liquidez e da volatilidade dos mercados em que atua."
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "CLASSIFICAÇÃO ANBIMA",
+     "texto": "Multimercados Investimento no Exterior"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "ADMINISTRADOR",
+     "texto": "BTG Pactual Serviços Financeiros S/A DTVM"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "GESTOR",
+     "texto": "Butiá Gestão de Investimentos Ltda"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "CONTROLADORIA E ESCRITURAÇÃO",
+     "texto": "BTG Pactual Serviços Financeiros S/A DTVM"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "CUSTÓDIA E TESOURARIA",
+     "texto": "Banco BTG Pactual S/A"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "MOVIMENTAÇÕES",
+     "texto": "Inicial: não há\nMovimentação Mínima: não há\nSaldo Mínimo: não há"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "RISCO",
+     "texto": "A Butiá Investimentos classifica os fundos sob sua gestão numa escala de 1 a 5 de acordo com o risco envolvido na estratégia de investimento de cada um deles. Nessa escala, a classificação do fundo é:"
+    },
+    {
+     "lado": "direita",
+     "titulo": "PÚBLICO ALVO",
+     "texto": "O FUNDO destina-se exclusivamente a cotistas que possuam vínculo societário familiar, classificados como profissionais."
+    },
+    {
+     "lado": "direita",
+     "titulo": "TAXA DE ADMINISTRAÇÃO",
+     "texto": "1,5% a.a. sobre o patrimônio líquido do Fundo (0,06% de administração e 1,44% de gestão), apropriada diariamente no valor da cota.\nRemuneração mínima mensal: R$ 3.138,00.\nTaxa máxima de administração e gestão (incluindo taxas dos fundos investidos): 3% a.a."
+    },
+    {
+     "lado": "direita",
+     "titulo": "TAXA DE PERFORMANCE",
+     "texto": "Não há."
+    },
+    {
+     "lado": "direita",
+     "titulo": "I.R.",
+     "texto": "O Imposto de Renda incidirá semestralmente, no último dia útil de maio e novembro de cada ano, à alíquota de 15% sobre os rendimentos produzidos no período. Adicionalmente, no resgate das cotas, será aplicada a alíquota complementar, conforme tabela regressiva.\nI- 22,5% em aplicação com prazo de até 180 dias;\nII- 20% em aplicação com prazo de 181 até 360 dias;\nIII- 17,5% em aplicação com prazo de 361 até 720 dias;\nIV- 15% em aplicação com prazo acima de 720 dias.\nNão há garantia de que este fundo terá o tratamento tributário para fundos de longo prazo."
+    },
+    {
+     "lado": "direita",
+     "titulo": "IOF",
+     "texto": "Os resgates ocorridos em um prazo inferior a 30 dias da data de aplicação no fundo sofrerão incidência do IOF."
+    },
+    {
+     "lado": "direita",
+     "titulo": "APLICAÇÕES",
+     "texto": "Cota de D+0 da efetiva disponibilidade dos recursos."
+    },
+    {
+     "lado": "direita",
+     "titulo": "RESGATES",
+     "texto": "Cotização em D+30 corridos e pagamento em D+2 úteis após a cotização."
+    },
+    {
+     "lado": "direita",
+     "titulo": "TAXA DE SAÍDA",
+     "texto": "Não há."
+    }
+   ],
+   "destaque": "O fundo poderá adquirir ativos ou modalidades operacionais de responsabilidade de pessoas jurídicas de direito privado, ou de emissores públicos que não a União Federal, que em conjunto excedam 50% do patrimônio líquido do fundo. O fundo estará sujeito a significativas perdas em caso de não pagamento de tais ativos e/ou modalidades operacionais.",
+   "pendencias": [
+    "Texto de alerta de crédito privado (>50%) reaproveitado do Top CP; confirmar com o jurídico/compliance."
+   ]
+  },
+  "jabuticaba-fim": {
+   "secoes_texto": [
+    {
+     "lado": "esquerda",
+     "titulo": "CARACTERÍSTICAS PRINCIPAIS",
+     "texto": "CÓDIGO ANBIMA: 409839\nCNPJ: 23.234.145/0001-52"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "OBJETIVO DO FUNDO",
+     "texto": "Obter ganhos de capital mediante operações nos mercados de juros, câmbio, ações, commodities e dívida, utilizando os instrumentos disponíveis tanto nos mercados à vista quanto nos de derivativos. Pode utilizar mecanismos de hedge, operações de arbitragem e alavancagem. A exposição depende, entre outros fatores, da liquidez e da volatilidade dos mercados em que atua."
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "CLASSIFICAÇÃO ANBIMA",
+     "texto": "Multimercado Livre"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "ADMINISTRADOR",
+     "texto": "BTG Pactual Serviços Financeiros S/A DTVM"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "GESTOR",
+     "texto": "Butiá Gestão de Investimentos Ltda"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "CONTROLADORIA E ESCRITURAÇÃO",
+     "texto": "BTG Pactual Serviços Financeiros S/A DTVM"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "CUSTÓDIA E TESOURARIA",
+     "texto": "Banco BTG Pactual S/A"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "MOVIMENTAÇÕES",
+     "texto": "Inicial: R$10.000.000,00\nMovimentação Mínima: R$1.000,00\nSaldo Mínimo: R$10.000.000,00"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "RISCO",
+     "texto": "A Butiá Investimentos classifica os fundos sob sua gestão numa escala de 1 a 5 de acordo com o risco envolvido na estratégia de investimento de cada um deles. Nessa escala, a classificação do fundo é:"
+    },
+    {
+     "lado": "direita",
+     "titulo": "PÚBLICO ALVO",
+     "texto": "O FUNDO destina-se exclusivamente a um único investidor, classificado como profissional."
+    },
+    {
+     "lado": "direita",
+     "titulo": "TAXA DE ADMINISTRAÇÃO",
+     "texto": "1,5% a.a. sobre o patrimônio líquido do Fundo, apropriada diariamente no valor da cota.\nRemuneração mínima mensal: R$ 2.690,00.\nTaxa máxima global (incluindo taxas dos fundos investidos): 3% a.a."
+    },
+    {
+     "lado": "direita",
+     "titulo": "TAXA DE PERFORMANCE",
+     "texto": "Não há."
+    },
+    {
+     "lado": "direita",
+     "titulo": "I.R.",
+     "texto": "O Imposto de Renda incidirá semestralmente, no último dia útil de maio e novembro de cada ano, à alíquota de 15% sobre os rendimentos produzidos no período. Adicionalmente, no resgate das cotas, será aplicada a alíquota complementar, conforme tabela regressiva.\nI- 22,5% em aplicação com prazo de até 180 dias;\nII- 20% em aplicação com prazo de 181 até 360 dias;\nIII- 17,5% em aplicação com prazo de 361 até 720 dias;\nIV- 15% em aplicação com prazo acima de 720 dias.\nNão há garantia de que este fundo terá o tratamento tributário para fundos de longo prazo."
+    },
+    {
+     "lado": "direita",
+     "titulo": "IOF",
+     "texto": "Os resgates ocorridos em um prazo inferior a 30 dias da data de aplicação no fundo sofrerão incidência do IOF."
+    },
+    {
+     "lado": "direita",
+     "titulo": "APLICAÇÕES",
+     "texto": "Cota de D+0 da efetiva disponibilidade dos recursos."
+    },
+    {
+     "lado": "direita",
+     "titulo": "RESGATES",
+     "texto": "Cotização em D+1 corrido e pagamento em D+3 úteis após a cotização."
+    },
+    {
+     "lado": "direita",
+     "titulo": "TAXA DE SAÍDA",
+     "texto": "Não há."
+    }
+   ],
+   "destaque": "O fundo poderá adquirir ativos ou modalidades operacionais de responsabilidade de pessoas jurídicas de direito privado, ou de emissores públicos que não a União Federal, que em conjunto excedam 50% do patrimônio líquido do fundo. O fundo estará sujeito a significativas perdas em caso de não pagamento de tais ativos e/ou modalidades operacionais.",
+   "pendencias": [
+    "Prazo de resgate: o regulamento diz 'conversão em D+1 dia corrido a partir da data subsequente da solicitação; pagamento em D+3 úteis'. Confirmar a leitura 'D+1 corrido / D+3 úteis'.",
+    "Texto de alerta de crédito privado (>50%) reaproveitado do Top CP; confirmar."
+   ]
+  }
+ }
+}
