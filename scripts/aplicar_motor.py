@@ -22,7 +22,7 @@ from motor_lamina import EXTRAS, carregar, carregar_aux, carregar_ajustes, aplic
 from cascata import carregar_cascata, BLOCOS
 from indicadores_estruturais import ler_csv, slug as slug_csv
 
-VERSAO_MOTOR = "1.7"
+VERSAO_MOTOR = "1.8"
 CSV_OBRIGATORIO = {"Fundamental_CIC", "Long_Biased_FIA"}      # fundos que exibem 'Indicadores estruturais da carteira'
 NOTA = ("Volatilidade e VaR calculados sobre a série histórica de cotas do fundo e dos benchmarks, com volatilidade estimada por EWMA "
         "(λ = 0,97). VaR paramétrico (distribuição normal), 95% de confiança, horizonte de 1 dia útil (21 dias úteis "
@@ -49,6 +49,8 @@ def main():
     ap.add_argument("--hist", required=True); ap.add_argument("--pasta", required=True)
     ap.add_argument("--csv-dir"); ap.add_argument("--regerar", action="store_true")
     ap.add_argument("--exigir-sem-erros", action="store_true")
+    ap.add_argument("--textos", default=str(Path(__file__).resolve().parent.parent / "textos_fixos" / "textos_fixos.json"),
+                    help="arquivo com os textos fixos da página 2 (editável pela Lu)")
     a = ap.parse_args()
     pasta = Path(a.pasta)
     indice = json.loads((pasta / "index.json").read_text(encoding="utf-8"))
@@ -67,6 +69,11 @@ def main():
     if a.csv_dir:
         for f in Path(a.csv_dir).glob("informacoes_relevantes_*.csv"):
             csvs[slug_csv(f.stem.replace("informacoes_relevantes_", ""))] = f
+    textos = {}
+    if Path(a.textos).exists():
+        tj = json.loads(Path(a.textos).read_text(encoding="utf-8"))
+        textos = tj.get("fundos", {})
+        print(f"textos fixos: {len(textos)} fundo(s) em {a.textos} (versão {tj.get('versao')})")
     sha = hashlib.sha256(Path(a.hist).read_bytes()).hexdigest()[:16]
     depara, padrao = carregar_depara(a.hist)
     definir_mapas(depara["FAIXA_RISCO"], depara["COMPOSICAO_CREDITO"])
@@ -185,6 +192,10 @@ def main():
             for k in ("rentabilidade_anual", "rentabilidade_mensal"):
                 d.setdefault(k + "_excel", d.get(k))
             d.update(n)
+            if slug in textos:   # texto fixo da página 2 vem do arquivo textos_fixos.json (congela junto com o mês)
+                d["secoes_texto"] = textos[slug]["secoes_texto"]
+                if textos[slug].get("destaque"): d["destaque"] = textos[slug]["destaque"]
+                else: d.pop("destaque", None)
             d["motor"] = {"versao": VERSAO_MOTOR, "corte": str(corte.date()), "hist_sha256": sha,
                           "gerado_em": dt.datetime.now().isoformat(timespec="seconds")}
         v = d.setdefault("validacao", {"erros": [], "avisos": []})
