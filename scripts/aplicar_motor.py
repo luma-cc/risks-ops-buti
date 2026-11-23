@@ -22,7 +22,7 @@ from motor_lamina import EXTRAS, carregar, carregar_aux, carregar_ajustes, aplic
 from cascata import carregar_cascata, BLOCOS
 from indicadores_estruturais import ler_csv, slug as slug_csv
 
-VERSAO_MOTOR = "2.3"
+VERSAO_MOTOR = "2.4"
 CSV_OBRIGATORIO = {"Fundamental_CIC", "Long_Biased_FIA"}      # fundos que exibem 'Indicadores estruturais da carteira'
 NOTA = ("Volatilidade e VaR calculados sobre a série histórica de cotas do fundo e dos benchmarks, com volatilidade estimada por EWMA "
         "(λ = 0,97), calculada em desvio da média móvel exponencial dos retornos diários e anualizada por √252. VaR paramétrico (distribuição normal), 95% de confiança, horizonte de 1 dia útil (21 dias úteis "
@@ -134,7 +134,7 @@ def main():
     if padrao:
         print("AVISO: de-para(s) não encontrados na aba support (usando padrão do motor):", ", ".join(padrao))
     problemas, resultados = [], {}
-    c_anbima, c_tag = {}, {}
+    c_anbima, c_tag, c_bench = {}, {}, {}
     for slug in alvo:
         d = docs[slug]
         erros, avisos = [], []
@@ -143,7 +143,7 @@ def main():
             erros.append("fundo sem cadastro/série na hist (motor não calculou)")
             resultados[slug] = (d, erros, avisos, None); continue
         tag = c["tag"]
-        c_anbima[slug] = c.get("anbima"); c_tag[slug] = tag
+        c_anbima[slug] = c.get("anbima"); c_tag[slug] = tag; c_bench[slug] = (c.get("benchs") or [None])[0]
         if grupo_anbima(c.get("anbima"))[0] is None:
             avisos.append(f"classificação ANBIMA não reconhecida na support ('{c.get('anbima')}'): o fundo ficará sem grupo na visão ANBIMA")
         # ajustes futuros (data_ini depois da competência) não valem para este mês; os anteriores e vigentes ficam (e a nota segue aparecendo)
@@ -254,6 +254,8 @@ def main():
             gid, gnome = grupo_anbima(c_anbima.get(slug))
             d["fundo"]["classificacao_anbima"] = c_anbima.get(slug)
             d["fundo"]["nome_interno"] = c_tag.get(slug)
+            if not d["fundo"].get("benchmark") and c_bench.get(slug):   # a extração só lê o rótulo da aba da lâmina; a support é a fonte
+                d["fundo"]["benchmark"] = c_bench[slug]
             d["fundo"]["grupo_anbima"] = gid
             d["motor"] = {"versao": VERSAO_MOTOR, "corte": str(corte.date()), "hist_sha256": sha,
                           "gerado_em": dt.datetime.now().isoformat(timespec="seconds")}
@@ -264,6 +266,7 @@ def main():
         escrever(d, pasta / f"{slug}.json")
         por_slug[slug]["erros"], por_slug[slug]["avisos"] = v["erros"], v["avisos"]
         if slug in c_anbima:
+            if d["fundo"].get("benchmark"): por_slug[slug]["benchmark"] = d["fundo"]["benchmark"]
             por_slug[slug]["nome_interno"] = c_tag.get(slug); por_slug[slug]["classificacao_anbima"] = c_anbima[slug]; por_slug[slug]["grupo_anbima"] = grupo_anbima(c_anbima[slug])[0]
     (pasta / "index.json").write_text(json.dumps(list(por_slug.values()), ensure_ascii=False, indent=1), encoding="utf-8")
     # manifest.json (um nível acima da pasta do mês): acrescenta a classificação ANBIMA aos fundos desta competência
@@ -274,6 +277,7 @@ def main():
             if comp.get("id") == pasta.name:
                 for f in comp.get("fundos", []):
                     if f["slug"] in c_anbima:
+                        if not f.get("benchmark") and c_bench.get(f["slug"]): f["benchmark"] = c_bench[f["slug"]]
                         f["nome_interno"] = c_tag.get(f["slug"]); f["classificacao_anbima"] = c_anbima[f["slug"]]; f["grupo_anbima"] = grupo_anbima(c_anbima[f["slug"]])[0]
         mf.write_text(json.dumps(man, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(resultados)} fundos processados | erros={len(problemas)}")
