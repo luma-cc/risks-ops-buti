@@ -14,3 +14,5 @@
 - Modules are declared only in src/config/modulos.ts; the sidebar and home cards render from it.
 - Charts render by `papel` via GraficoPorPapel — one generic component set serves all funds; LaminaView visuals must not change for navigation work.
 - PDF/ZIP export runs fully in the browser (src/lib/pdf): each sheet page is rendered off-screen at the on-screen 900px layout and scaled into a fixed 794x1123 box, so the visible LaminaView never changes and nothing is clipped.
+- Marketing sheet model lives in src/components/lamina-mkt (fixed 794px A4 pages, brand colors scoped under `.mkt` in styles.css); funds opt in via FUNDOS_MODELO_MKT in src/config/textosFixos.ts, others keep LaminaView — lets each fund migrate after validation.
+- Fixed regulatory/contact copy lives only in src/config/textosFixos.ts; the sheet ignores `avisos[]` from JSON.

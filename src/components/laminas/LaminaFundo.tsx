@@ -4,6 +4,27 @@ import { LaminaView } from "@/components/lamina/Lamina";
 import { laminaQuery, type ManifestFundo } from "@/lib/laminas";
 import { rotuloMes } from "@/lib/grupos";
 import { BotaoPdf } from "./BotoesPdf";
+import { LaminaMarketing, LARGURA_MKT } from "@/components/lamina-mkt/LaminaMarketing";
+import { FUNDOS_MODELO_MKT } from "@/config/textosFixos";
+import { precisaRevisar, type LaminaMkt } from "@/lib/mkt";
+
+/** Shows the fixed-width A4 sheet zoomed to fit the available width. */
+function LaminaMktAjustada({ l }: { l: LaminaMkt }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [zoom, setZoom] = useState(1);
+  useEffect(() => {
+    if (!ref.current) return;
+    const ro = new ResizeObserver(([e]) => e && setZoom(Math.min(1, e.contentRect.width / LARGURA_MKT)));
+    ro.observe(ref.current);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <div ref={ref} className="w-full">
+      {precisaRevisar(l) && <p className="mkt-revisar mx-auto mb-2 max-w-[794px] rounded p-2 text-sm">Revisar dados antes de distribuir</p>}
+      <div className="mx-auto" style={{ width: LARGURA_MKT, zoom }}><LaminaMarketing l={l} /></div>
+    </div>
+  );
+}
 
 /** Loads one fund's sheet and renders the existing LaminaView unchanged. `lazy` defers fetch until near viewport. */
 export function LaminaFundo({ fundo, comp, lazy = false }: { fundo: ManifestFundo; comp: string; lazy?: boolean }) {
@@ -25,9 +46,9 @@ export function LaminaFundo({ fundo, comp, lazy = false }: { fundo: ManifestFund
   return (
     <div className="space-y-2">
       <BotaoPdf fundo={fundo} comp={comp} />
-      <LaminaView
+      {FUNDOS_MODELO_MKT.includes(fundo.slug) ? <LaminaMktAjustada l={l as unknown as LaminaMkt} /> : <LaminaView
       l={{ ...l, fundo: { ...l.fundo, nome_oficial: l.fundo.nome_oficial || fundo.nome_oficial || null, benchmark: fundo.benchmark ?? "" }, erros: fundo.erros, mfo: fundo.mfo_exclusivo }}
-    />
+    />}
     </div>
   );
 }
