@@ -22,7 +22,7 @@ from motor_lamina import EXTRAS, carregar, carregar_aux, carregar_ajustes, aplic
 from cascata import carregar_cascata, BLOCOS
 from indicadores_estruturais import ler_csv, slug as slug_csv
 
-VERSAO_MOTOR = "2.0"
+VERSAO_MOTOR = "2.1"
 CSV_OBRIGATORIO = {"Fundamental_CIC", "Long_Biased_FIA"}      # fundos que exibem 'Indicadores estruturais da carteira'
 NOTA = ("Volatilidade e VaR calculados sobre a série histórica de cotas do fundo e dos benchmarks, com volatilidade estimada por EWMA "
         "(λ = 0,97), calculada em desvio da média móvel exponencial dos retornos diários e anualizada por √252. VaR paramétrico (distribuição normal), 95% de confiança, horizonte de 1 dia útil (21 dias úteis "
@@ -31,6 +31,33 @@ NOTA = ("Volatilidade e VaR calculados sobre a série histórica de cotas do fun
 
 NOTA_SHARPE = (" Índice de Sharpe: retorno em excesso ao CDI nos últimos 12 meses dividido pela volatilidade anualizada "
                "do mesmo período (desvio padrão amostral dos retornos diários), para fundo e benchmark.")
+
+
+K_SALTO = 8.0                                  # múltiplos do desvio robusto (MAD) da própria série que disparam o aviso
+PISO_SALTO = {"padrao": 0.0025, "acoes": 0.05}  # piso do limite (0,25% fundos de renda fixa/crédito/multi; 5% fundos de ações)
+
+
+def avisos_saltos(serie, corte, acoes, bench_series=(), janela=252):
+    """Avisos (nunca erros) para saltos diários anormais de cota na janela recente: indicam possível erro de dado na hist.
+    Limite = max(piso, K x desvio robusto da série). Ignora o salto que o benchmark acompanha (movimento de mercado).
+    Marca 'revertido' quando o salto é desfeito no dia seguinte (assinatura típica de cota colada de outro fundo)."""
+    x = serie.dropna(); x = x[x.index <= corte]
+    r = x.pct_change().dropna()
+    rec = r.iloc[-janela:]
+    if len(rec) < 30:
+        return []
+    sig = 1.4826 * float((rec - rec.median()).abs().median())
+    lim = max(PISO_SALTO["acoes" if acoes else "padrao"], K_SALTO * sig)
+    rb = [b.dropna().pct_change() for b in bench_series]
+    out = []
+    for d, v in rec[rec.abs() > lim].items():
+        if any(d in q.index and q[d] * v > 0 and abs(q[d]) >= abs(v) * 0.5 for q in rb):
+            continue
+        i = r.index.get_loc(d)
+        rev = i + 1 < len(r) and abs(r.iloc[i + 1] + v) < abs(v) * 0.3 and abs(r.iloc[i + 1]) > lim * 0.5
+        out.append(f"cota com variação diária de {v:+.2%} em {d:%d/%m/%Y}" + (" (desfeita no dia seguinte: provável erro na hist)" if rev else "") +
+                   " - confira a série; a lâmina foi gerada normalmente")
+    return out[:5]
 
 
 def digitos(v):
@@ -103,6 +130,7 @@ def main():
         tag = c["tag"]
         # ajustes futuros (data_ini depois da competência) não valem para este mês; os anteriores e vigentes ficam (e a nota segue aparecendo)
         serie, regs = aplicar_ajustes(fundos[cnpj]["cota"], [x for x in ajustes.get(tag, []) if pd.Timestamp(x["data_ini"]) <= corte])
+        avisos += avisos_saltos(serie, corte, "Ibovespa" in (c["benchs"] or []), [bench[b] for b in (c["benchs"] or []) if b in bench])
         calc = calcular(serie, fundos[cnpj]["pl"], bench, corte, c["benchs"] or ["CDI"])
         if "erro" in calc:
             erros.append(calc["erro"]); resultados[slug] = (d, erros, avisos, None); continue
@@ -216,6 +244,9 @@ def main():
     (pasta / "index.json").write_text(json.dumps(list(por_slug.values()), ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(resultados)} fundos processados | erros={len(problemas)}")
     for p in problemas: print("  !", p)
+    for slug, (d, e, av, n) in resultados.items():
+        for x in av:
+            if x.startswith("cota com variação"): print(f"  AVISO [{slug}] {x}")
 
 
 if __name__ == "__main__":
