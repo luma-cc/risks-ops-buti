@@ -22,12 +22,18 @@ from motor_lamina import EXTRAS, carregar, carregar_aux, carregar_ajustes, aplic
 from cascata import carregar_cascata, BLOCOS
 from indicadores_estruturais import ler_csv, slug as slug_csv
 
-VERSAO_MOTOR = "2.4"
+VERSAO_MOTOR = "2.5"
 CSV_OBRIGATORIO = {"Fundamental_CIC", "Long_Biased_FIA"}      # fundos que exibem 'Indicadores estruturais da carteira'
-NOTA = ("Volatilidade e VaR calculados sobre a série histórica de cotas do fundo e dos benchmarks, com volatilidade estimada por EWMA "
-        "(λ = 0,97), calculada em desvio da média móvel exponencial dos retornos diários e anualizada por √252. VaR paramétrico (distribuição normal), 95% de confiança, horizonte de 1 dia útil (21 dias úteis "
-        "para os fundos de crédito e os multimercados indicados na lâmina). Metodologia distinta do VaR monitorado "
-        "pela Equipe de Risco sobre as posições da carteira. Não representa a perda máxima possível.")
+def nota_metodologica(extras):
+    """Nota de rodapé específica de cada fundo: só fala de VaR se a lâmina mostra VaR, e só no horizonte daquele fundo."""
+    var21, var1 = "var_21du" in extras, "var_1du" in extras
+    t = ("Volatilidade e VaR calculados" if (var21 or var1) else "Volatilidade calculada")
+    t += (" sobre a série histórica de cotas do fundo e dos benchmarks, com volatilidade estimada por EWMA (λ = 0,97), "
+          "calculada em desvio da média móvel exponencial dos retornos diários e anualizada por √252.")
+    if var21 or var1:
+        t += f" VaR paramétrico (distribuição normal), 95% de confiança, horizonte de {'21 dias úteis' if var21 else '1 dia útil'}."
+    return t
+
 
 NOTA_SHARPE = (" Índice de Sharpe: retorno em excesso ao CDI nos últimos 12 meses dividido pela volatilidade anualizada "
                "do mesmo período (desvio padrão amostral dos retornos diários), para fundo e benchmark.")
@@ -153,7 +159,7 @@ def main():
         if "erro" in calc:
             erros.append(calc["erro"]); resultados[slug] = (d, erros, avisos, None); continue
         avisos += [f"série ajustada ({r['data_ini']} a {r['data_fim']}, fator {r['fator']:.6f}): {r['motivo']}" for r in regs]
-        novo = {"perfil_risco_retorno": bloco_padrao(cnpj, calc, aux.get(tag), aux), "nota_metodologica": NOTA + (NOTA_SHARPE if "sharpe" in EXTRAS.get(cnpj, []) else ""), "nota_metodologica_marca": "*"}
+        novo = {"perfil_risco_retorno": bloco_padrao(cnpj, calc, aux.get(tag), aux), "nota_metodologica": nota_metodologica(EXTRAS.get(cnpj, [])) + (NOTA_SHARPE if "sharpe" in EXTRAS.get(cnpj, []) else ""), "nota_metodologica_marca": "*"}
         nomes = c["benchs"] or ["CDI"]
         t_anual, t_mensal, t_meta = calcular_tabelas(serie, bench, corte, nomes)
         novo.update({"rentabilidade_anual": t_anual, "rentabilidade_mensal": t_mensal, "rentabilidade_meta": t_meta})
