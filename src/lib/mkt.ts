@@ -9,6 +9,12 @@ export const PALETA = [COR.escuro, COR.principal, COR.medio, COR.claro, COR.gelo
 
 export interface Premio { premio: string; concedido_por?: string; data?: string }
 export interface LinhaPerfil { id?: string; rotulo: string; fundo?: V; por_benchmark?: Record<string, V>; nota_ref?: string }
+/** Counts describe the fund even when a legacy JSON puts them under its benchmark. */
+export function valoresPerfil(linha: LinhaPerfil) {
+  if (linha.id !== "meses_acima" && linha.id !== "meses_abaixo") return linha;
+  const legado = Object.values(linha.por_benchmark ?? {}).find((v) => v != null);
+  return { ...linha, fundo: linha.fundo ?? legado, por_benchmark: {} };
+}
 export interface Secao { lado: string; titulo: string; texto: string }
 export interface LaminaMkt {
   fundo: { slug: string; aba: string; cnpj?: string; benchmark?: string; nivel_risco_1_a_5?: number | null; morningstar_estrelas?: number | null; premios?: Premio[] | null };

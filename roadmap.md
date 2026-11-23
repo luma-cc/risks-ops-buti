@@ -1,0 +1,3 @@
+- [x] Corrigir meses acima/abaixo do CDI na coluna Fundo com teste.
+- [x] Redistribuir as duas páginas A4 genericamente, sem cortes.
+- [x] Verificar tela e PDF do Top CP.

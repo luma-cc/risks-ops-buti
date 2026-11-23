@@ -190,9 +190,18 @@
   font-family: "Inter", sans-serif; color: var(--mkt-texto); font-size: 7.5px; line-height: 1.35;
   display: flex; flex-direction: column; gap: 16px;
 }
-.mkt-folha { position: relative; width: 794px; min-height: 1123px; background: var(--mkt-branco); display: flex; flex-direction: column; overflow: hidden; box-shadow: var(--shadow-folha, 0 4px 20px rgb(0 0 0 / .08)); }
+.mkt-folha { --mkt-densidade: 1; --mkt-texto-tamanho: 12.6667px; --mkt-espaco-secao: 24px; position: relative; width: 794px; height: 1123px; background: var(--mkt-branco); display: flex; flex-direction: column; box-shadow: var(--shadow-folha); }
+.mkt-folha > header, .mkt-rodape { flex-shrink: 0; }
 .lamina-captura .mkt-folha { box-shadow: none; }
-.mkt-corpo { flex: 1; padding: 0 48px; }
+.mkt-corpo { flex: 1; min-height: 0; padding: 0 48px; display: flex; flex-direction: column; }
+.mkt-distribuicao { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; gap: calc(12px * var(--mkt-densidade)); }
+.mkt-distribuicao > * { flex-shrink: 0; }
+.mkt-pagina1 .mkt-corpo { padding-bottom: 10px; }
+.mkt-pagina2 .mkt-corpo { padding-bottom: 22px; }
+.mkt-grafico-performance { width: 100%; height: 240px; }
+.mkt-pagina1 .mkt-secao { margin-top: 6px; }
+.mkt-grafico-concentracao { width: 100%; height: 185px; }
+.mkt-grafico-composicao { width: 150px; height: 170px; flex-shrink: 0; }
 .mkt-cab1 { position: relative; height: 114px; background-color: var(--mkt-escuro); background-size: cover; display: flex; align-items: center; justify-content: space-between; padding: 0 54px; overflow: hidden; }
 .mkt-arcos { position: absolute; right: -60px; top: 20px; width: 420px; opacity: .55; pointer-events: none; }
 .mkt-logo { position: relative; height: 38px; }
@@ -203,7 +212,7 @@
 .mkt-logo-p { height: 20px; }
 .mkt-nome-1 { color: var(--mkt-branco); font-family: "Titillium Web", sans-serif; font-size: 15px; }
 .mkt-nome-1 span { font-weight: 300; } .mkt-nome-1 b { font-weight: 600; }
-.mkt-relatorio { margin: 22px 0 14px; color: var(--mkt-principal); font-family: "Titillium Web", sans-serif; font-weight: 600; font-size: 9.5px; letter-spacing: .32em; }
+.mkt-relatorio { flex-shrink: 0; margin: 22px 0 14px; color: var(--mkt-principal); font-family: "Titillium Web", sans-serif; font-weight: 600; font-size: 9.5px; letter-spacing: 0; }
 .mkt-relatorio span { margin: 0 8px; color: var(--mkt-cinza); font-weight: 300; }
 .mkt-secao { margin: 10px 0 6px; padding-bottom: 5px; border-bottom: 1px solid var(--mkt-escuro); color: var(--mkt-principal); font-family: "Titillium Web", sans-serif; font-weight: 600; font-size: 9px; letter-spacing: .28em; }
 .mkt-tab { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
@@ -221,7 +230,7 @@
 .mkt-dest { background: var(--mkt-card); font-weight: 600; }
 .mkt-tab td.mkt-dest { color: var(--mkt-texto); }
 .mkt-nota, .mkt-nota-tab { margin-top: 5px; color: var(--mkt-cinza); font-size: 6.5px; }
-.mkt-duas { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; margin-top: 8px; }
+.mkt-duas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 34px; }
 .mkt-legenda { display: flex; gap: 14px; font-size: 7px; margin-bottom: 4px; }
 .mkt-legenda span { display: inline-flex; align-items: center; gap: 4px; }
 .mkt-traco { display: inline-block; width: 16px; height: 1.5px; }
@@ -234,17 +243,18 @@
 .mkt-morningstar em { color: var(--mkt-linha); font-style: normal; }
 .mkt-perfil td:first-child { color: var(--mkt-escuro); }
 .mkt-perfil td:nth-child(2) { color: var(--mkt-texto); }
-.mkt-perfil .mkt-sep td { border-top: 1px solid var(--mkt-linha); padding-top: 4px; }
+.mkt-perfil td { padding-top: calc(7px * var(--mkt-densidade)); padding-bottom: calc(7px * var(--mkt-densidade)); }
+.mkt-perfil .mkt-sep td { border-top: 1px solid var(--mkt-linha); padding-top: calc(11px * var(--mkt-densidade)); }
 .mkt-card { background: var(--mkt-card); border-top: 1px solid var(--mkt-principal); }
-.mkt-patrimonio { margin-top: 8px; padding: 9px 12px; display: grid; grid-template-columns: 1fr auto; row-gap: 5px; align-items: center; }
+.mkt-patrimonio { margin-top: 12px; padding: calc(14px * var(--mkt-densidade)) 12px; display: grid; grid-template-columns: 1fr auto; row-gap: 8px; align-items: center; }
 .mkt-patrimonio span { color: var(--mkt-cinza); }
 .mkt-patrimonio b { color: var(--mkt-escuro); font-size: 9px; font-weight: 700; text-align: right; }
-.mkt-nota-metod { margin-top: 5px; font-style: italic; font-size: 6px; color: var(--mkt-cinza); }
+.mkt-nota-metod { margin-top: 12px; font-style: italic; font-size: 6px; line-height: 1.5; color: var(--mkt-cinza); }
 .mkt-composicao { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .mkt-composicao ul { flex: 1; list-style: none; padding: 0; margin: 0; }
 .mkt-composicao li { display: flex; align-items: center; gap: 6px; padding: 3px 0; border-bottom: 1px solid var(--mkt-linha); }
 .mkt-composicao li span { flex: 1; } .mkt-composicao li b { font-weight: 500; }
-.mkt-notas { margin-top: 10px; padding: 6px 0; border-top: 1px solid var(--mkt-linha); color: var(--mkt-cinza); font-size: 6.5px; }
+.mkt-notas { padding: 6px 0; border-top: 1px solid var(--mkt-linha); color: var(--mkt-cinza); font-size: 6.5px; }
 .mkt-rodape { margin-top: auto; }
 .mkt-legal { display: flex; gap: 18px; align-items: center; margin: 8px 48px 12px; padding-top: 10px; border-top: 1px solid var(--mkt-linha); }
 .mkt-legal img { width: 76px; flex: none; }
@@ -252,14 +262,15 @@
 .mkt-faixa { position: relative; height: 57px; }
 .mkt-faixa img { width: 794px; height: 57px; display: block; }
 .mkt-faixa span { position: absolute; right: 48px; top: 50%; transform: translateY(-50%); color: var(--mkt-branco); font-family: "Titillium Web", sans-serif; font-weight: 300; font-size: 20px; }
-.mkt-textos { gap: 28px; }
-.mkt-bloco-texto { margin-bottom: 10px; }
-.mkt-bloco-texto h4, .mkt-ir h4 { color: var(--mkt-principal); font-family: "Titillium Web", sans-serif; font-weight: 600; font-size: 8.5px; letter-spacing: .22em; margin-bottom: 3px; }
-.mkt-texto p, .mkt-ir p { font-size: 8px; text-align: justify; }
+.mkt-textos { gap: 28px; align-items: start; }
+.mkt-textos > div { display: flex; flex-direction: column; gap: calc(var(--mkt-espaco-secao) * var(--mkt-densidade)); }
+.mkt-bloco-texto h4, .mkt-ir h4 { color: var(--mkt-principal); font-family: "Titillium Web", sans-serif; font-weight: 600; font-size: 10px; letter-spacing: 0; margin-bottom: calc(7px * var(--mkt-densidade)); }
+.mkt-texto p, .mkt-ir p { font-size: var(--mkt-texto-tamanho); line-height: 1.5; text-align: justify; overflow-wrap: anywhere; }
+.mkt-texto p:empty { display: none; }
 .mkt-texto b { font-weight: 600; }
-.mkt-ir { margin-top: 8px; }
+.mkt-ir { margin-top: calc(var(--mkt-espaco-secao) * var(--mkt-densidade)); }
 .mkt-ir { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
-.mkt-ir table { width: 100%; border-collapse: collapse; margin: 4px 0; font-size: 7.5px; }
+.mkt-ir table { width: 100%; border-collapse: collapse; margin: 6px 0; font-size: var(--mkt-texto-tamanho); line-height: 1.5; }
 .mkt-ir td { padding: 2.5px 0; border-bottom: 1px solid var(--mkt-linha); }
 .mkt-ir td:last-child { text-align: right; font-weight: 700; color: var(--mkt-escuro); }
 .mkt-escala { margin-top: 8px; }
@@ -270,8 +281,8 @@
 .mkt-escala-sel i { outline: 1px solid var(--mkt-principal); outline-offset: 2px; }
 .mkt-escala-sel span { color: var(--mkt-principal); font-weight: 700; }
 .mkt-escala-pontas { display: flex; justify-content: space-between; margin-top: 2px; color: var(--mkt-cinza); font-size: 6.5px; }
-.mkt-alerta { margin: 6px 0 12px; padding: 7px 12px; border-left: 3px solid var(--mkt-principal); background: var(--mkt-card); font-size: 7.5px; text-align: justify; }
-.mkt-premios { display: flex; justify-content: center; gap: 10px; margin: 6px 0 14px; }
+.mkt-alerta { padding: 7px 12px; border-left: 3px solid var(--mkt-principal); background: var(--mkt-card); font-size: var(--mkt-texto-tamanho); line-height: 1.5; text-align: justify; }
+.mkt-premios { display: flex; justify-content: center; gap: 10px; }
 .mkt-premio { width: 130px; height: 121px; background-size: 100% 100%; padding: 10px; display: flex; flex-direction: column; gap: 3px; }
 .mkt-premio b { color: var(--mkt-escuro); font-weight: 700; font-size: 7.5px; line-height: 1.2; min-height: 18px; }
 .mkt-premio span { font-size: 7.5px; }

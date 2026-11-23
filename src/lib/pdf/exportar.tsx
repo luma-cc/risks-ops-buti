@@ -7,6 +7,7 @@ import { LaminaView } from "@/components/lamina/Lamina";
 import { LaminaMarketing } from "@/components/lamina-mkt/LaminaMarketing";
 import { FUNDOS_MODELO_MKT } from "@/config/textosFixos";
 import type { LaminaMkt } from "@/lib/mkt";
+import { ajustarPaginaMarketing } from "@/lib/mkt-layout";
 import { laminaQuery, type Lamina, type ManifestFundo } from "@/lib/laminas";
 import { gerarEmSerie, nomePdf, nomeZip, type ResultadoZip } from "./nomes";
 
@@ -72,6 +73,7 @@ async function capturarPagina(l: ReturnType<typeof enriquecer>, pagina: 1 | 2): 
     const fontEmbedCSS = await cssDasFontes();
     await document.fonts.ready;
     await Promise.all([...interno.querySelectorAll("img")].map((i) => i.decode().catch(() => {})));
+    for (const folha of interno.querySelectorAll<HTMLElement>(".mkt-folha")) ajustarPaginaMarketing(folha);
     await quadro(); await quadro();
     await graficosProntos(interno);
     await quadro();
@@ -81,6 +83,10 @@ async function capturarPagina(l: ReturnType<typeof enriquecer>, pagina: 1 | 2): 
       el.style.overflow = "visible";
     }
     await quadro();
+    if (mkt) {
+      const corpo = interno.querySelector<HTMLElement>(".mkt-distribuicao");
+      if (corpo && corpo.scrollHeight > corpo.clientHeight + 2) throw new Error("O conteúdo excede o A4 mesmo com texto de 7,5 pt. Revise a distribuição antes de exportar.");
+    }
     const h = interno.scrollHeight;
     const escala = Math.min(LARGURA / LAYOUT, ALTURA / h);
     const dx = (LARGURA - LAYOUT * escala) / 2;

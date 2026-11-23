@@ -1,8 +1,19 @@
 import { describe, expect, it } from "vitest";
 import { avisoLegal } from "@/config/textosFixos";
-import { pct, premiosExibidos, separarTextos } from "@/lib/mkt";
+import { pct, premiosExibidos, separarTextos, valoresPerfil } from "@/lib/mkt";
+import { TEXTO_MINIMO, TEXTO_PREFERIDO } from "@/lib/mkt-layout";
 
 describe("lâmina marketing", () => {
+  it("107 meses acima do CDI pertencem ao fundo", () => {
+    expect(valoresPerfil({ id: "meses_acima", rotulo: "Meses acima", fundo: null, por_benchmark: { CDI: 107 } })).toMatchObject({ fundo: 107, por_benchmark: {} });
+  });
+  it("24 meses abaixo do CDI pertencem ao fundo", () => {
+    expect(valoresPerfil({ id: "meses_abaixo", rotulo: "Meses abaixo", fundo: null, por_benchmark: { CDI: 24 } })).toMatchObject({ fundo: 24, por_benchmark: {} });
+  });
+  it("texto prefere 9,5 pt e não reduz abaixo de 7,5 pt", () => {
+    expect(TEXTO_PREFERIDO).toBeCloseTo(12.6666667);
+    expect(TEXTO_MINIMO).toBe(10);
+  });
   it("aviso de debêntures não traz a frase de impostos", () => {
     expect(avisoLegal("debentures-infra-rf")).not.toContain("não é líquida de impostos");
     expect(avisoLegal("top-cp-cic")).toContain("A rentabilidade divulgada não é líquida de impostos.");

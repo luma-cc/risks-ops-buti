@@ -1,11 +1,26 @@
-import { Bar, CartesianGrid, Cell, ComposedChart, LabelList, Line, LineChart, Pie, PieChart, XAxis, YAxis } from "recharts";
-import { Fragment, type ReactNode } from "react";
+import { Bar, CartesianGrid, Cell, ComposedChart, LabelList, Line, LineChart, Pie, PieChart, ResponsiveContainer, XAxis, YAxis } from "recharts";
+import { Fragment, useEffect, useRef, type ReactNode } from "react";
 import { avisoLegal, CONTATOS, NOMES_CURTOS } from "@/config/textosFixos";
-import { COR, PALETA, inteiro, pct, premiosExibidos, reais, separarTextos, type LaminaMkt, type LinhaPerfil } from "@/lib/mkt";
+import { COR, PALETA, inteiro, pct, premiosExibidos, reais, separarTextos, valoresPerfil, type LaminaMkt, type LinhaPerfil } from "@/lib/mkt";
+import { ajustarPaginaMarketing } from "@/lib/mkt-layout";
 
 const MESES = ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"];
 const asset = (n: string) => `${import.meta.env.BASE_URL}assets/${n}`;
 const W = 794;
+
+function Pagina({ numero, children }: { numero: 1 | 2; children: ReactNode }) {
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let ativo = true;
+    const ajustar = () => { if (ativo) ajustarPaginaMarketing(el); };
+    ajustar();
+    void Promise.all([document.fonts.ready, ...[...el.querySelectorAll("img")].map((img) => img.decode().catch(() => {}))]).then(ajustar);
+    return () => { ativo = false; };
+  }, [children]);
+  return <section ref={ref} className={`mkt-folha mkt-pagina${numero}`}>{children}</section>;
+}
 
 function Titulo({ children }: { children: ReactNode }) {
   return <h3 className="mkt-secao">{children}</h3>;
@@ -86,18 +101,18 @@ function Performance({ l }: { l: LaminaMkt }) {
     return p;
   });
   const anos = [...new Set(g.datas.map((d) => d.slice(0, 4)))];
-  const ticks = anos.map((a) => g.datas.find((d) => d.startsWith(a))!).filter((_, i, arr) => arr.length < 8 || i % 2 === 0);
+  const ticks = anos.flatMap((a) => { const d = g.datas.find((data) => data.startsWith(a)); return d ? [d] : []; }).filter((_, i, arr) => arr.length < 8 || i % 2 === 0);
   const cores = [COR.principal, COR.claro, COR.escuro, COR.medio];
   const fmtY = (v: number) => g.tipo === "nivel" ? v.toFixed(2).replace(".", ",") : g.tipo === "cota_ajustada" ? v.toFixed(4).replace(".", ",") : `${Math.round(v * 100)}%`;
   return (
     <div>
       <div className="mkt-legenda">{g.series.map((s, i) => <span key={s.nome}><i style={{ background: cores[i] }} className="mkt-traco" />{s.nome}</span>)}</div>
-      <LineChart width={398} height={190} data={dados} margin={{ top: 6, right: 6, left: -8, bottom: 0 }}>
+      <div className="mkt-grafico-performance"><ResponsiveContainer width="100%" height="100%"><LineChart data={dados} margin={{ top: 6, right: 6, left: -8, bottom: 0 }}>
         <CartesianGrid vertical={false} stroke={COR.grade} />
         <XAxis dataKey="d" ticks={ticks} tickFormatter={(d: string) => d.slice(0, 4)} tick={{ fontSize: 7, fill: COR.cinza }} axisLine={{ stroke: COR.grade }} tickLine={false} />
         <YAxis tickFormatter={fmtY} tick={{ fontSize: 7, fill: COR.cinza }} axisLine={false} tickLine={false} width={40} />
         {g.series.map((s, i) => <Line key={s.nome} dataKey={s.nome} stroke={cores[i]} strokeWidth={1.5} dot={false} isAnimationActive={false} connectNulls={false} />)}
-      </LineChart>
+      </LineChart></ResponsiveContainer></div>
       {g.nota && <p className="mkt-nota-grafico">{g.nota}</p>}
       {l.fundo.morningstar_estrelas ? (
         <div className="mkt-morningstar"><img src={asset("morningstar.svg")} alt="Morningstar" /><span>{"★".repeat(l.fundo.morningstar_estrelas)}<em>{"★".repeat(5 - l.fundo.morningstar_estrelas)}</em></span><sup>2</sup></div>
@@ -107,7 +122,7 @@ function Performance({ l }: { l: LaminaMkt }) {
 }
 
 const GRUPO: Record<string, number> = { meses_acima: 0, meses_abaixo: 0, maior_mensal: 1, menor_mensal: 1, vol_anual: 3 };
-const grupoDe = (ln: LinhaPerfil) => (ln.id && ln.id in GRUPO ? GRUPO[ln.id]! : ln.id?.startsWith("retorno") ? 2 : 3);
+const grupoDe = (ln: LinhaPerfil | undefined) => (ln?.id && ln.id in GRUPO ? GRUPO[ln.id] : ln?.id?.startsWith("retorno") ? 2 : 3);
 function valorPerfil(ln: LinhaPerfil, v: number | null | undefined) {
   return ln.id?.startsWith("meses") ? inteiro(v) : ln.id === "duration" ? (v == null ? "—" : v.toFixed(2).replace(".", ",")) : pct(v);
 }
@@ -115,7 +130,7 @@ function valorPerfil(ln: LinhaPerfil, v: number | null | undefined) {
 function Perfil({ l }: { l: LaminaMkt }) {
   const p = l.perfil_risco_retorno;
   if (!p) return null;
-  const linhas = [...p.linhas, ...(p.extras ?? [])].filter((x) => x.id !== "patrimonio" && x.id !== "pl_medio_12m");
+  const linhas = [...p.linhas, ...(p.extras ?? [])].filter((x) => x.id !== "patrimonio" && x.id !== "pl_medio_12m").map(valoresPerfil);
   const card = p.linhas.filter((x) => x.id === "patrimonio" || x.id === "pl_medio_12m");
   const temNota = linhas.some((x) => x.nota_ref);
   return (
@@ -124,7 +139,7 @@ function Perfil({ l }: { l: LaminaMkt }) {
         <thead><tr><th />{p.colunas.map((c) => <th key={c}>{c}</th>)}</tr></thead>
         <tbody>
           {linhas.map((ln, i) => (
-            <tr key={ln.rotulo} className={i > 0 && grupoDe(ln) !== grupoDe(linhas[i - 1]!) ? "mkt-sep" : ""}>
+            <tr key={ln.rotulo} className={i > 0 && grupoDe(ln) !== grupoDe(linhas[i - 1]) ? "mkt-sep" : ""}>
               <td>{ln.rotulo}{ln.nota_ref ?? ""}</td>
               {p.colunas.map((c, j) => <td key={c}>{valorPerfil(ln, j === 0 ? ln.fundo : ln.por_benchmark?.[c])}</td>)}
             </tr>
@@ -149,7 +164,7 @@ function Concentracao({ l }: { l: LaminaMkt }) {
   return (
     <div>
       <div className="mkt-legenda"><span><i className="mkt-quad" style={{ background: COR.escuro }} />Por faixa</span><span><i className="mkt-traco mkt-pont" />Acumulado</span></div>
-      <ComposedChart width={398} height={175} data={dados} margin={{ top: 16, right: 14, left: 14, bottom: 0 }}>
+      <div className="mkt-grafico-concentracao"><ResponsiveContainer width="100%" height="100%"><ComposedChart data={dados} margin={{ top: 16, right: 14, left: 14, bottom: 0 }}>
         <XAxis dataKey="f" tick={{ fontSize: 7, fill: COR.cinza }} axisLine={{ stroke: COR.grade }} tickLine={false} />
         <YAxis hide domain={[0, 1.08]} />
         <Bar dataKey="p" fill={COR.escuro} barSize={30} isAnimationActive={false}>
@@ -158,7 +173,7 @@ function Concentracao({ l }: { l: LaminaMkt }) {
         <Line dataKey="a" stroke={COR.medio} strokeDasharray="4 3" strokeWidth={1.3} dot={{ r: 2, fill: COR.medio }} isAnimationActive={false}>
           <LabelList dataKey="a" position="top" formatter={rot} style={{ fontSize: 7, fill: COR.medio }} />
         </Line>
-      </ComposedChart>
+      </ComposedChart></ResponsiveContainer></div>
     </div>
   );
 }
@@ -169,12 +184,12 @@ function Composicao({ l }: { l: LaminaMkt }) {
   const itens = c.itens.map((x) => ({ ...x, v: x.participacao ?? 0 }));
   return (
     <div className="mkt-composicao">
-      <PieChart width={130} height={130}>
+      <div className="mkt-grafico-composicao"><ResponsiveContainer width="100%" height="100%"><PieChart>
         <Pie data={itens} dataKey="v" nameKey="nome" innerRadius={34} outerRadius={60} startAngle={90} endAngle={-270} stroke="#fff" strokeWidth={1.5} isAnimationActive={false}
           label={c.sem_legenda ? ({ value }: { value: number }) => pct(value, 1) : false} labelLine={false}>
           {itens.map((_, i) => <Cell key={i} fill={PALETA[i % PALETA.length]} />)}
         </Pie>
-      </PieChart>
+      </PieChart></ResponsiveContainer></div>
       {!c.sem_legenda && (
         <ul>{itens.map((x, i) => <li key={x.nome}><i className="mkt-quad" style={{ background: PALETA[i % PALETA.length] }} /><span>{x.residuo ? "Outros" : x.nome}</span><b>{pct(x.participacao)}</b></li>)}</ul>
       )}
@@ -187,7 +202,7 @@ function Pagina1({ l }: { l: LaminaMkt }) {
   const notas = l.notas ?? [];
   const parciais = Object.entries(l.rentabilidade_meta?.anos_parciais ?? {});
   return (
-    <section className="mkt-folha">
+    <Pagina numero={1}>
       <header className="mkt-cab1" style={{ backgroundImage: `url(${asset("cabecalho_pagina1_fundo.svg")})` }}>
         <img src={asset("arcos_decorativos.svg")} alt="" className="mkt-arcos" />
         <img src={asset("butia_investimentos_negativo.svg")} alt="Butiá Investimentos" className="mkt-logo" />
@@ -195,11 +210,14 @@ function Pagina1({ l }: { l: LaminaMkt }) {
       </header>
       <div className="mkt-corpo">
         <LinhaRelatorio l={l} />
+        <div className="mkt-distribuicao">
+        <div className="mkt-rentabilidades">
         <Titulo>RENTABILIDADES</Titulo>
         <TabelaAnual l={l} />
         {parciais.length > 0 && <p className="mkt-nota-tab">* {parciais.map(([a, d]) => `${a}: desde ${d}`).join("; ")}</p>}
         <TabelaMensal l={l} />
         {notas[0] && <p className="mkt-nota">{notas[0]}</p>}
+        </div>
         <div className="mkt-duas">
           <div><Titulo>PERFORMANCE</Titulo><Performance l={l} /></div>
           <div><Titulo>PERFIL RISCO × RETORNO</Titulo><Perfil l={l} /></div>
@@ -211,9 +229,10 @@ function Pagina1({ l }: { l: LaminaMkt }) {
           </div>
         )}
         {notas.length > 1 && <div className="mkt-notas">{notas.slice(1).map((n) => <p key={n}>{n}</p>)}</div>}
+        </div>
       </div>
       <Rodape l={l} n="01" />
-    </section>
+    </Pagina>
   );
 }
 
@@ -278,13 +297,14 @@ function Pagina2({ l }: { l: LaminaMkt }) {
     );
   });
   return (
-    <section className="mkt-folha">
+    <Pagina numero={2}>
       <header className="mkt-cab2" style={{ backgroundImage: `url(${asset("cabecalho_pagina2_fundo.svg")})` }}>
         <img src={asset("butia_investimentos_negativo.svg")} alt="Butiá Investimentos" className="mkt-logo-p" />
         <NomeFundo l={l} uma />
       </header>
       <div className="mkt-corpo">
         <LinhaRelatorio l={l} />
+        <div className="mkt-distribuicao">
         <div className="mkt-duas mkt-textos"><div>{coluna("esquerda")}</div><div>{coluna("direita")}</div></div>
         {alerta && <div className="mkt-alerta">{alerta}</div>}
         {premios.length > 0 && (
@@ -300,9 +320,10 @@ function Pagina2({ l }: { l: LaminaMkt }) {
           </div>
         )}
         <div className="mkt-contatos">{CONTATOS.map((c) => <div key={c.rotulo}><span>{c.rotulo}</span><b>{c.valor}</b></div>)}</div>
+        </div>
       </div>
       <Rodape l={l} n="02" />
-    </section>
+    </Pagina>
   );
 }
 
