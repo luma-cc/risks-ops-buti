@@ -8,7 +8,7 @@ export const COR = {
 export const PALETA = [COR.escuro, COR.principal, COR.medio, COR.claro, COR.gelo, "#E3EBF5"];
 
 export interface Premio { premio: string; concedido_por?: string; data?: string }
-export interface LinhaPerfil { id?: string; rotulo: string; fundo?: V; por_benchmark?: Record<string, V>; nota_ref?: string }
+export interface LinhaPerfil { id?: string; rotulo: string; fundo?: V; por_benchmark?: Record<string, V>; nota_ref?: string; formato?: string }
 /** Counts describe the fund even when a legacy JSON puts them under its benchmark. */
 export function valoresPerfil(linha: LinhaPerfil) {
   if (linha.id !== "meses_acima" && linha.id !== "meses_abaixo") return linha;
@@ -45,6 +45,13 @@ export function blocosMarketing(l: LaminaMkt) {
   };
 }
 
+/** Count the JSON's data columns and all rows, including the separate wealth block. */
+export function variantePagina1(l: LaminaMkt): "atual" | "empilhada" {
+  const p = l.perfil_risco_retorno;
+  if (!p) return "atual";
+  return p.colunas.length > 2 || (p.linhas?.length ?? 0) + (p.extras?.length ?? 0) >= 14 ? "empilhada" : "atual";
+}
+
 const nf = (d: number) => new Intl.NumberFormat("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
 const MENOS = "\u2212";
 const sinal = (s: string, v: number) => (v < 0 ? MENOS + s.replace("-", "") : s);
@@ -52,6 +59,11 @@ const sinal = (s: string, v: number) => (v < 0 ? MENOS + s.replace("-", "") : s)
 export const pct = (v: V, casas = 2) => (v == null ? "—" : sinal(`${nf(casas).format(v * 100)}%`, v));
 export const inteiro = (v: V) => (v == null ? "—" : sinal(nf(0).format(v), v));
 export const reais = (v: V) => (v == null ? "—" : sinal(`R$ ${nf(2).format(v)}`, v));
+export const decimal = (v: V) => (v == null ? "—" : sinal(nf(2).format(v), v));
+export function valorPerfil(linha: LinhaPerfil, v: V) {
+  if (linha.formato === "numero") return decimal(v);
+  return linha.id?.startsWith("meses") ? inteiro(v) : pct(v);
+}
 
 const MESES_PT = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 /** "Outubro/2017" ou "Outubro 2017" → 201710 (0 se não reconhecer). */

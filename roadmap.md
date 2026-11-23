@@ -7,3 +7,7 @@
 - [x] Aprovação recebida: Debêntures usa exatamente Fundo, CDI e IPCA do JSON.
 - [x] Implementar o lote de quatro fundos aprovado.
 - [x] Verificar os cinco fundos habilitados na tela, nos PDFs e no ZIP misto.
+- [x] Corrigir rótulos de concentração em todos os fundos: zeros, barras baixas, duplicidade e colisões.
+- [x] Respeitar formato numero nos extras e testar Duration do Debêntures.
+- [x] Implementar seleção pura e página 1 empilhada com ajuste de altura compartilhado.
+- [x] Conferir Debêntures na tela/PDF e preservar Top CP e Plus, exceto rótulos aprovados.

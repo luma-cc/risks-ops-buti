@@ -71,4 +71,13 @@ Após as rentabilidades, uma grade ocupa toda a altura restante até as notas ge
 - Comparar imagens das duas páginas de Top CP e Plus antes/depois, inclusive páginas rasterizadas dos PDFs. Confirmar identidade visual, em vez de comparar os bytes dos PDFs, que podem variar por metadados.
 - Executar os testes relacionados e registrar em `AGENTS.md` a escolha estrutural compartilhada entre tela e PDF.
 
-**A implementação começa após a aprovação deste plano.**
+## Complemento aprovado: rótulos de concentração em todos os fundos
+- Valor de barra zero ou nulo não gera rótulo; manter o nome da faixa.
+- Barra positiva cuja altura não comporte o texto recebe o rótulo acima, em azul-marinho; barras altas mantêm branco por dentro, com o mesmo tamanho.
+- Quando participação e acumulada coincidirem, exibir somente o rótulo do acumulado.
+- Resolver colisões entre os rótulos deslocando o acumulado para cima, com espaço reservado dentro da área do gráfico.
+- Compartilhar regras puras e posicionamento entre os modelos marketing e original, preservando as demais medidas e estilos.
+- Testar as sete faixas e os valores reais fornecidos do Debêntures, além de conferir todos os fundos disponíveis.
+- Na comparação visual do Top CP e Plus, aceitar somente diferenças nos rótulos de concentração; o restante das duas páginas e PDFs deve permanecer idêntico.
+
+**Plano e complemento aprovados; implementar ambos.**

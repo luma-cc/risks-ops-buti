@@ -304,3 +304,29 @@
 .mkt-lote .mkt-grafico-performance { height: calc(105px + 135px * var(--mkt-densidade)); }
 .mkt-lote .mkt-grafico-concentracao { height: calc(95px + 90px * var(--mkt-densidade)); }
 .mkt-lote .mkt-grafico-composicao { height: calc(90px + 80px * var(--mkt-densidade)); }
+
+/* Dense-profile variant only: keep the approved two-column pages untouched. */
+.mkt-empilhada { --mkt-perfil-fonte: 11.3333px; --mkt-perfil-padding: 6px; --mkt-perfil-grupo: 5px; }
+.mkt-empilhada .mkt-grade-empilhada { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, .40fr) minmax(0, .60fr); gap: 20px; }
+.mkt-empilhada .mkt-grade-so-perfil { grid-template-columns: minmax(0, 1fr); }
+.mkt-coluna-graficos, .mkt-coluna-perfil { display: flex; flex-direction: column; min-height: 0; }
+.mkt-coluna-graficos { gap: 10px; }
+.mkt-grafico-bloco { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.mkt-empilhada .mkt-secao { flex-shrink: 0; letter-spacing: .28em; }
+.mkt-empilhada .mkt-performance-conteudo, .mkt-empilhada .mkt-concentracao-conteudo { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.mkt-empilhada .mkt-grafico-performance, .mkt-empilhada .mkt-grafico-concentracao { flex: 1; min-height: 0; height: auto; }
+.mkt-empilhada .mkt-composicao { flex: 1; min-height: 0; flex-wrap: nowrap; gap: 8px; }
+.mkt-empilhada .mkt-grafico-composicao { width: 124px; height: 100%; min-height: 0; }
+.mkt-empilhada .mkt-composicao ul { min-width: 0; }
+.mkt-empilhada .mkt-composicao li span { overflow-wrap: break-word; }
+.mkt-empilhada .mkt-perfil-conteudo { flex: 1; min-height: 0; display: flex; flex-direction: column; font-size: var(--mkt-perfil-fonte); }
+.mkt-empilhada .mkt-perfil-tabela { flex: 1; min-height: 0; }
+.mkt-empilhada .mkt-perfil { table-layout: fixed; font-size: var(--mkt-perfil-fonte); }
+.mkt-empilhada .mkt-perfil th:first-child { width: 39%; }
+.mkt-empilhada .mkt-perfil th, .mkt-empilhada .mkt-perfil td:first-child { white-space: normal; overflow-wrap: normal; word-break: normal; }
+.mkt-empilhada .mkt-perfil th { color: var(--mkt-escuro); vertical-align: bottom; line-height: 1.3; padding: 4px 2px 8px; }
+.mkt-empilhada .mkt-perfil td { padding: var(--mkt-perfil-padding) 2px; vertical-align: middle; }
+.mkt-empilhada .mkt-perfil .mkt-sep td { padding-top: calc(var(--mkt-perfil-padding) + var(--mkt-perfil-grupo)); }
+.mkt-empilhada .mkt-patrimonio { flex-shrink: 0; font-size: var(--mkt-perfil-fonte); margin-top: 12px; padding: 12px 10px; }
+.mkt-empilhada .mkt-patrimonio b { font-size: var(--mkt-perfil-fonte); }
+.mkt-empilhada .mkt-nota-metod { flex-shrink: 0; font-size: var(--mkt-perfil-fonte); margin-top: 12px; }

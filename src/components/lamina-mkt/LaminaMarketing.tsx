@@ -1,14 +1,15 @@
-import { Bar, CartesianGrid, Cell, ComposedChart, LabelList, Line, LineChart, Pie, PieChart, ResponsiveContainer, XAxis, YAxis } from "recharts";
+import { Bar, CartesianGrid, Cell, ComposedChart, Customized, Line, LineChart, Pie, PieChart, ResponsiveContainer, XAxis, YAxis } from "recharts";
 import { Fragment, useEffect, useRef, type ReactNode } from "react";
 import { avisoLegal, CONTATOS, NOMES_CURTOS } from "@/config/textosFixos";
-import { COR, PALETA, blocosMarketing, inteiro, pct, premiosExibidos, reais, separarTextos, valoresPerfil, type LaminaMkt, type LinhaPerfil } from "@/lib/mkt";
+import { COR, PALETA, blocosMarketing, pct, premiosExibidos, reais, separarTextos, valoresPerfil, valorPerfil, variantePagina1, type LaminaMkt, type LinhaPerfil } from "@/lib/mkt";
 import { ajustarPaginaMarketing } from "@/lib/mkt-layout";
+import { RotulosConcentracao } from "@/components/lamina/RotulosConcentracao";
 
 const MESES = ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"];
 const asset = (n: string) => `${import.meta.env.BASE_URL}assets/${n}`;
 const W = 794;
 
-function Pagina({ numero, children }: { numero: 1 | 2; children: ReactNode }) {
+function Pagina({ numero, children, empilhada = false }: { numero: 1 | 2; children: ReactNode; empilhada?: boolean }) {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     const el = ref.current;
@@ -19,7 +20,7 @@ function Pagina({ numero, children }: { numero: 1 | 2; children: ReactNode }) {
     void Promise.all([document.fonts.ready, ...[...el.querySelectorAll("img")].map((img) => img.decode().catch(() => {}))]).then(ajustar);
     return () => { ativo = false; };
   }, [children]);
-  return <section ref={ref} className={`mkt-folha mkt-pagina${numero}`}>{children}</section>;
+  return <section ref={ref} className={`mkt-folha mkt-pagina${numero}${empilhada ? " mkt-empilhada" : ""}`}>{children}</section>;
 }
 
 function Titulo({ children }: { children: ReactNode }) {
@@ -110,7 +111,7 @@ function Performance({ l }: { l: LaminaMkt }) {
   const cores = [COR.principal, COR.claro, COR.escuro, COR.medio];
   const fmtY = (v: number) => g.tipo === "nivel" ? v.toFixed(2).replace(".", ",") : g.tipo === "cota_ajustada" ? v.toFixed(4).replace(".", ",") : `${Math.round(v * 100)}%`;
   return (
-    <div>
+    <div className="mkt-performance-conteudo">
       <div className="mkt-legenda">{g.series.map((s, i) => <span key={s.nome}><i style={{ background: cores[i] }} className="mkt-traco" />{s.nome}</span>)}</div>
       <div className="mkt-grafico-performance"><ResponsiveContainer width="100%" height="100%"><LineChart data={dados} margin={{ top: 6, right: 6, left: -8, bottom: 0 }}>
         <CartesianGrid vertical={false} stroke={COR.grade} />
@@ -128,30 +129,28 @@ function Performance({ l }: { l: LaminaMkt }) {
 
 const GRUPO: Record<string, number> = { meses_acima: 0, meses_abaixo: 0, maior_mensal: 1, menor_mensal: 1, vol_anual: 3 };
 const grupoDe = (ln: LinhaPerfil | undefined) => (ln?.id && ln.id in GRUPO ? GRUPO[ln.id] : ln?.id?.startsWith("retorno") ? 2 : 3);
-function valorPerfil(ln: LinhaPerfil, v: number | null | undefined) {
-  return ln.id?.startsWith("meses") ? inteiro(v) : ln.id === "duration" ? (v == null ? "—" : v.toFixed(2).replace(".", ",")) : pct(v);
-}
-
-function Perfil({ l }: { l: LaminaMkt }) {
+function Perfil({ l, empilhada = false }: { l: LaminaMkt; empilhada?: boolean }) {
   const p = l.perfil_risco_retorno;
   if (!p) return null;
-  const todas = [...(p.linhas ?? []), ...(p.extras ?? [])];
-  const linhas = todas.filter((x) => x.id !== "patrimonio" && x.id !== "pl_medio_12m").map(valoresPerfil);
+  const todas = [...(p.linhas ?? []).map((x) => ({ ...x, extra: false })), ...(p.extras ?? []).map((x) => ({ ...x, extra: true }))];
+  const linhas = todas.filter((x) => x.id !== "patrimonio" && x.id !== "pl_medio_12m").map((x) => ({ ...valoresPerfil(x), extra: x.extra }));
   const card = todas.filter((x) => x.id === "patrimonio" || x.id === "pl_medio_12m");
   const temNota = linhas.some((x) => x.nota_ref);
-  return (
-    <div>
-      <table className={`mkt-tab mkt-perfil${p.colunas.length > 2 ? " mkt-perfil-multi" : ""}`}>
+  const grupo = (ln: (typeof linhas)[number] | undefined) => empilhada && ln?.extra ? 4 : grupoDe(ln);
+  const tabela = <table className={`mkt-tab mkt-perfil${p.colunas.length > 2 ? " mkt-perfil-multi" : ""}`}>
         <thead><tr><th />{p.colunas.map((c) => <th key={c}>{c}</th>)}</tr></thead>
         <tbody>
           {linhas.map((ln, i) => (
-            <tr key={ln.rotulo} className={i > 0 && grupoDe(ln) !== grupoDe(linhas[i - 1]) ? "mkt-sep" : ""}>
+            <tr key={ln.rotulo} className={i > 0 && grupo(ln) !== grupo(linhas[i - 1]) ? "mkt-sep" : ""}>
               <td>{ln.rotulo}{ln.nota_ref ?? ""}</td>
               {p.colunas.map((c, j) => <td key={c}>{valorPerfil(ln, j === 0 ? ln.fundo : ln.por_benchmark?.[c])}</td>)}
             </tr>
           ))}
         </tbody>
-      </table>
+      </table>;
+  return (
+    <div className={empilhada ? "mkt-perfil-conteudo" : undefined}>
+      {empilhada ? <div className="mkt-perfil-tabela">{tabela}</div> : tabela}
       {card.length > 0 && (
         <div className="mkt-card mkt-patrimonio">
           {card.map((c) => <Fragment key={c.rotulo}><span>{c.rotulo}</span><b>{reais(c.fundo)}</b></Fragment>)}
@@ -166,19 +165,17 @@ function Concentracao({ l }: { l: LaminaMkt }) {
   const c = l.concentracao_faixa_risco;
   if (!c?.faixas?.length) return null;
   const dados = c.faixas.map((f, i) => ({ f, p: c.participacao[i] ?? null, a: c.participacao_acumulada[i] ?? null }));
-  const rot = (v: unknown) => (typeof v === "number" ? pct(v, 1) : "");
   return (
-    <div>
+    <div className="mkt-concentracao-conteudo">
       <div className="mkt-legenda"><span><i className="mkt-quad" style={{ background: COR.escuro }} />Por faixa</span><span><i className="mkt-traco mkt-pont" />Acumulado</span></div>
       <div className="mkt-grafico-concentracao"><ResponsiveContainer width="100%" height="100%"><ComposedChart data={dados} margin={{ top: 16, right: 14, left: 14, bottom: 0 }}>
         <XAxis dataKey="f" interval={0} tick={{ fontSize: 7, fill: COR.cinza }} axisLine={{ stroke: COR.grade }} tickLine={false} />
         <YAxis hide domain={[0, 1.08]} />
         <Bar dataKey="p" fill={COR.escuro} barSize={30} isAnimationActive={false}>
-          <LabelList dataKey="p" position="insideTop" formatter={rot} style={{ fontSize: 7, fill: "#fff" }} />
         </Bar>
         <Line dataKey="a" stroke={COR.medio} strokeDasharray="4 3" strokeWidth={1.3} dot={{ r: 2, fill: COR.medio }} isAnimationActive={false}>
-          <LabelList dataKey="a" position="top" formatter={rot} style={{ fontSize: 7, fill: COR.medio }} />
         </Line>
+        <Customized component={RotulosConcentracao} />
       </ComposedChart></ResponsiveContainer></div>
     </div>
   );
@@ -209,8 +206,9 @@ function Pagina1({ l }: { l: LaminaMkt }) {
   const parciais = Object.entries(l.rentabilidade_meta?.anos_parciais ?? {});
   const blocos = blocosMarketing(l);
   const multiPerfil = (l.perfil_risco_retorno?.colunas.length ?? 0) > 2;
+  const empilhada = variantePagina1(l) === "empilhada";
   return (
-    <Pagina numero={1}>
+    <Pagina numero={1} empilhada={empilhada}>
       <header className="mkt-cab1" style={{ backgroundImage: `url(${asset("cabecalho_pagina1_fundo.svg")})` }}>
         <img src={asset("arcos_decorativos.svg")} alt="" className="mkt-arcos" />
         <img src={asset("butia_investimentos_negativo.svg")} alt="Butiá Investimentos" className="mkt-logo" />
@@ -227,6 +225,14 @@ function Pagina1({ l }: { l: LaminaMkt }) {
         {notas[0] && <p className="mkt-nota">{notas[0]}</p>}
         </div>}
         {!blocos.rentabilidades && notas[0] && <p className="mkt-nota">{notas[0]}</p>}
+        {empilhada ? <div className={`mkt-grade-empilhada${!blocos.performance && !blocos.concentracao && !blocos.composicao ? " mkt-grade-so-perfil" : ""}`}>
+          {(blocos.performance || blocos.concentracao || blocos.composicao) && <div className="mkt-coluna-graficos">
+            {blocos.performance && <div className="mkt-grafico-bloco"><Titulo>PERFORMANCE</Titulo><Performance l={l} /></div>}
+            {blocos.concentracao && <div className="mkt-grafico-bloco"><Titulo>CONCENTRAÇÃO POR FAIXA DE RISCO¹</Titulo><Concentracao l={l} /></div>}
+            {blocos.composicao && <div className="mkt-grafico-bloco"><Titulo>COMPOSIÇÃO DO FUNDO¹</Titulo><Composicao l={l} /></div>}
+          </div>}
+          {blocos.perfil && <div className="mkt-coluna-perfil"><Titulo>PERFIL RISCO × RETORNO</Titulo><Perfil l={l} empilhada /></div>}
+        </div> : <>
         {(blocos.performance || blocos.perfil) && <div className={`mkt-duas${!blocos.performance || !blocos.perfil ? " mkt-uma" : multiPerfil ? " mkt-performance-multi" : ""}`}>
           {blocos.performance && <div><Titulo>PERFORMANCE</Titulo><Performance l={l} /></div>}
           {blocos.perfil && <div><Titulo>PERFIL RISCO × RETORNO</Titulo><Perfil l={l} /></div>}
@@ -237,6 +243,7 @@ function Pagina1({ l }: { l: LaminaMkt }) {
             {blocos.composicao && <div><Titulo>COMPOSIÇÃO DO FUNDO¹</Titulo><Composicao l={l} /></div>}
           </div>
         )}
+        </>}
         {notas.length > 1 && <div className="mkt-notas">{notas.slice(1).map((n) => <p key={n}>{n}</p>)}</div>}
         </div>
       </div>

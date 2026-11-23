@@ -1,9 +1,10 @@
 import {
-  Area, Bar, BarChart, CartesianGrid, Cell, ComposedChart, Legend, Line, LineChart,
+  Area, Bar, BarChart, CartesianGrid, Cell, ComposedChart, Customized, Legend, Line, LineChart,
   Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from "recharts";
 import type { Grafico } from "@/lib/laminas";
 import { fmtBRL, fmtPct } from "@/lib/laminas";
+import { RotulosConcentracao } from "./RotulosConcentracao";
 
 const CORES = ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)", "var(--chart-4)", "var(--chart-5)", "var(--chart-6)"];
 const eixo = { fontSize: 10, fill: "var(--muted-foreground)" };
@@ -84,6 +85,7 @@ export function GraficoConcentracao({ g }: { g: Grafico }) {
         <Legend wrapperStyle={{ fontSize: 11 }} />
         <Bar dataKey="Participação" fill="var(--chart-3)" radius={[3, 3, 0, 0]} isAnimationActive={false} />
         <Line dataKey="Acumulado" stroke="var(--chart-1)" strokeWidth={2} dot={{ r: 3 }} isAnimationActive={false} />
+        <Customized component={(props: Parameters<typeof RotulosConcentracao>[0]) => <RotulosConcentracao {...props} fonte={10} corBarra="var(--chart-3)" corAcumulado="var(--chart-1)" corInterna="var(--card)" />} />
       </ComposedChart>
     </ResponsiveContainer>
   );

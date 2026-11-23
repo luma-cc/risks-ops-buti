@@ -26,11 +26,12 @@ describe("lote marketing aprovado", () => {
   it("FIFE sem nível e sem estrelas não recebe classificações", () => {
     expect(blocosMarketing(dados("top-prev-fife"))).toMatchObject({ risco: false, morningstar: false });
   });
-  it("Plus preserva o I.R. extraído da taxa de performance no bloco de origem", () => {
-    const r = separarTextos(dados("plus-cp-rf").secoes_texto);
-    expect(r.secoes.find((s) => s.titulo === "TAXA DE PERFORMANCE")?.irAqui).toBe(true);
+  it("Plus preserva o I.R. na seção própria presente no JSON atual", () => {
+    const l = dados("plus-cp-rf");
+    const r = separarTextos(l.secoes_texto, l.destaque);
+    expect(r.secoes.find((s) => s.titulo === "I.R.")?.irAqui).toBe(true);
     expect(r.ir?.antes.join("\n")).toContain("O Imposto de Renda incidirá semestralmente");
-    expect(r.alerta).toContain("O fundo investido poderá adquirir");
+    expect(r.alerta).toBe(l.destaque);
   });
   it("I.R. já separado conserva sua seção e a tabela regressiva", () => {
     const r = separarTextos([{ lado: "direita", titulo: "I.R.", texto: "I- 22,5% até 180 dias;\nIV- 15% acima de 720 dias." }], "Alerta separado");
