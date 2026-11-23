@@ -1,0 +1,58 @@
+{
+ "versao": "2.0",
+ "observacao": "Só define NOME e ORDEM dos grupos de cada visão. Quem entra em cada grupo vem do manifest (derivado da support): Visão Butiá = mfo_exclusivo (vence) ou classe; Visão ANBIMA = grupo_anbima (coluna 'Classificação ANBIMA' da support). Fundo novo entra sozinho no grupo certo.",
+ "visoes": [
+  {
+   "id": "butia",
+   "nome": "Visão Butiá",
+   "grupos": [
+    {
+     "id": "renda-fixa",
+     "nome": "Renda Fixa",
+     "classe": "Renda fixa"
+    },
+    {
+     "id": "equities",
+     "nome": "Equities",
+     "classe": "Ações"
+    },
+    {
+     "id": "multimercado",
+     "nome": "Multimercado",
+     "classe": "Multimercado"
+    },
+    {
+     "id": "mfo",
+     "nome": "MFO",
+     "mfo_exclusivo": true
+    }
+   ]
+  },
+  {
+   "id": "anbima",
+   "nome": "Visão ANBIMA",
+   "grupos": [
+    {
+     "id": "renda-fixa",
+     "nome": "Renda Fixa",
+     "grupo_anbima": "renda-fixa"
+    },
+    {
+     "id": "acoes",
+     "nome": "Ações",
+     "grupo_anbima": "acoes"
+    },
+    {
+     "id": "multimercado",
+     "nome": "Multimercado",
+     "grupo_anbima": "multimercado"
+    },
+    {
+     "id": "previdencia",
+     "nome": "Previdência",
+     "grupo_anbima": "previdencia"
+    }
+   ]
+  }
+ ]
+}
