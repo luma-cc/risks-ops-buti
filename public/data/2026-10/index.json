@@ -17,7 +17,10 @@
   "campos_manuais_pendentes": [],
   "erros": [],
   "avisos": [
-   "sem gráfico de performance nesta aba"
+   "sem gráfico de performance nesta aba",
+   "motor: cota com variação diária de +0.26% em 05/05/2026 - confira a série; a lâmina foi gerada normalmente",
+   "motor: cota com variação diária de -0.58% em 02/10/2026 (desfeita no dia seguinte: provável erro na hist) - confira a série; a lâmina foi gerada normalmente",
+   "motor: cota com variação diária de +0.69% em 05/10/2026 - confira a série; a lâmina foi gerada normalmente"
   ]
  },
  {
@@ -38,7 +41,8 @@
   "campos_manuais_pendentes": [],
   "erros": [],
   "avisos": [
-   "sem gráfico de performance nesta aba"
+   "sem gráfico de performance nesta aba",
+   "motor: cota com variação diária de +0.33% em 05/05/2026 - confira a série; a lâmina foi gerada normalmente"
   ]
  },
  {
@@ -59,7 +63,8 @@
   "campos_manuais_pendentes": [],
   "erros": [],
   "avisos": [
-   "sem gráfico de performance nesta aba"
+   "sem gráfico de performance nesta aba",
+   "motor: cota com variação diária de +0.32% em 05/05/2026 - confira a série; a lâmina foi gerada normalmente"
   ]
  },
  {
@@ -80,7 +85,10 @@
   "campos_manuais_pendentes": [],
   "erros": [],
   "avisos": [
-   "sem gráfico de performance nesta aba"
+   "sem gráfico de performance nesta aba",
+   "motor: cota com variação diária de +0.32% em 05/05/2026 - confira a série; a lâmina foi gerada normalmente",
+   "motor: cota com variação diária de -0.46% em 18/06/2026 (desfeita no dia seguinte: provável erro na hist) - confira a série; a lâmina foi gerada normalmente",
+   "motor: cota com variação diária de +0.57% em 19/06/2026 - confira a série; a lâmina foi gerada normalmente"
   ]
  },
  {
@@ -147,6 +155,7 @@
    "gráfico 'atribuicao_performance' (ATRIBUIÇÃO DE PERFORMANCE MENSAL): dados perdidos na versão valor - reextrair da planilha original",
    "gráfico 'atribuicao_performance' (ATRIBUIÇÃO DE PERFORMANCE EM 12 MESES): dados perdidos na versão valor - reextrair da planilha original",
    "sem gráfico de performance nesta aba",
+   "motor: cota com variação diária de +2.16% em 05/10/2026 - confira a série; a lâmina foi gerada normalmente",
    "motor: cascata 12m: atribuição não fecha com o total: 'Outros' = -12.30 p.p."
   ]
  },
@@ -170,6 +179,7 @@
    "gráfico 'atribuicao_performance' (ATRIBUIÇÃO DE PERFORMANCE MENSAL): dados perdidos na versão valor - reextrair da planilha original",
    "gráfico 'atribuicao_performance' (ATRIBUIÇÃO DE PERFORMANCE EM 12 MESES): dados perdidos na versão valor - reextrair da planilha original",
    "sem gráfico de performance nesta aba",
+   "motor: cota com variação diária de +2.16% em 05/10/2026 - confira a série; a lâmina foi gerada normalmente",
    "motor: cascata mensal: atribuição não fecha com o total: 'Outros' = -3.19 p.p.",
    "motor: cascata 12m: atribuição não fecha com o total: 'Outros' = +17.03 p.p."
   ]
@@ -319,6 +329,7 @@
   "avisos": [
    "sem gráfico de performance nesta aba",
    "composição soma 96.1757% (pode ser normal se houver posições vendidas/derivativos; conferir)",
+   "motor: cota com variação diária de -2.66% em 26/10/2026 - confira a série; a lâmina foi gerada normalmente",
    "motor: exposição por classe: posições negativas (-3.3% do PL) fora do gráfico; fatias reescaladas sobre 103.3%"
   ]
  }
