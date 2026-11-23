@@ -1,5 +1,5 @@
-export const nomePdf = (slug: string, comp: string) => `Butia_${slug}_${comp}.pdf`;
-export const nomeZip = (grupo: string, comp: string) => `Butia_laminas_${grupo}_${comp}.zip`;
+export const nomePdf = (slug: string, comp: string) => `Lamina_${slug}_${comp}.pdf`;
+export const nomeZip = (visao: string, comp: string) => `Laminas_${visao}_${comp}.zip`;
 
 export interface ResultadoZip { ok: string[]; falhas: { nome: string; erro: string }[] }
 
@@ -10,9 +10,11 @@ export async function gerarEmSerie<T>(
   gerar: (t: T) => Promise<{ arquivo: string; blob: Blob }>,
   adicionar: (arquivo: string, blob: Blob) => void,
   progresso?: (feitos: number, total: number) => void,
+  cancelado?: () => boolean,
 ): Promise<ResultadoZip> {
   const r: ResultadoZip = { ok: [], falhas: [] };
   for (const [i, item] of itens.entries()) {
+    if (cancelado?.()) break;
     try {
       const { arquivo, blob } = await gerar(item);
       adicionar(arquivo, blob);

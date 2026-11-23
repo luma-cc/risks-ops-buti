@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { MODULOS } from "@/config/modulos";
+import { MENU_OPS as MODULOS } from "@/config/menuOps";
 
 export const Route = createFileRoute("/")({
   head: () => ({

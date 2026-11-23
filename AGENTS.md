@@ -11,9 +11,12 @@
 
 - public/data/manifest.json is the source of truth for fund list, class, official name, MFO flag, error count, order and months; menu groups and filters derive from it (never hardcode class or fund names).
 - Fund sheet data lives in public/data/<AAAA-MM>/<slug>.json, fetched client-side via React Query with import.meta.env.BASE_URL so the app can run under a subpath; never overwrite past months.
-- Modules are declared only in src/config/modulos.ts; the sidebar and home cards render from it.
+- Sidebar is split OPS/RISK; items live only in src/config/menuOps.ts and menuRisk.ts so modules are added without touching components.
 - Charts render by `papel` via GraficoPorPapel — one generic component set serves all funds; LaminaView visuals must not change for navigation work.
 - PDF/ZIP export runs fully in the browser (src/lib/pdf): each sheet page is rendered off-screen at the on-screen 900px layout and scaled into a fixed 794x1123 box, so the visible LaminaView never changes and nothing is clipped.
 - Marketing sheet model lives in src/components/lamina-mkt (fixed 794px A4 pages, brand colors scoped under `.mkt` in styles.css); funds opt in via FUNDOS_MODELO_MKT in src/config/textosFixos.ts, others keep LaminaView — lets each fund migrate after validation.
 - Fixed regulatory/contact copy lives only in src/config/textosFixos.ts; the sheet ignores `avisos[]` from JSON.
 - Marketing A4 pages distribute normal-flow blocks in flex columns; shared browser measurement fits font/spacing after assets load and before PDF capture, preventing hidden or overlapping text.
+
+- Ops URL prefix comes only from PREFIXO_OPS in src/config/rotas.ts (links use its helpers); route files sit in src/routes/ops/, rename that folder with the constant — keeps migration to a single change.
+- Fund grouping per view comes from public/data/categorias.json (group names/order) + manifest fields (classe, mfo_exclusivo, grupo_anbima) via src/lib/visoes.ts; never hardcode group or fund names.

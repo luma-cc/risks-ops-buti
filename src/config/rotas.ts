@@ -1,0 +1,10 @@
+// Single source of the Ops URL prefix. Route files live in src/routes/ops/ — when changing
+// PREFIXO_OPS, rename that one folder to match (a test checks they agree).
+export const PREFIXO_OPS = "/ops" as const;
+export const ROTA_LAMINAS = `${PREFIXO_OPS}/laminas` as const;
+export const ROTA_VISAO = `${PREFIXO_OPS}/laminas/$visao` as const;
+export const ROTA_LAMINA = `${PREFIXO_OPS}/laminas/$visao/$slug` as const;
+export const VISAO_PADRAO = "butia";
+
+export const rotaVisao = (visao: string, mes?: string) => ({ to: ROTA_VISAO, params: { visao }, search: { mes } });
+export const rotaLamina = (visao: string, slug: string, mes?: string) => ({ to: ROTA_LAMINA, params: { visao, slug }, search: { mes } });

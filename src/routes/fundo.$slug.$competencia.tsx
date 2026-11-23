@@ -1,8 +1,6 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
+import { rotaLamina, VISAO_PADRAO } from "@/config/rotas";
 
-// Legacy URL: forwards to the new Lâminas page.
 export const Route = createFileRoute("/fundo/$slug/$competencia")({
-  beforeLoad: ({ params }) => {
-    throw redirect({ to: "/laminas/$grupo", params: { grupo: "todas" }, search: { fundo: params.slug, mes: params.competencia } });
-  },
+  beforeLoad: ({ params }) => { throw redirect(rotaLamina(VISAO_PADRAO, params.slug, params.competencia)); },
 });

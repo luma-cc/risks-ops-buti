@@ -14,6 +14,9 @@ import { Route as LaminasGrupoRouteImport } from './routes/laminas.$grupo'
 import { Route as FundoSlugIndexRouteImport } from './routes/fundo.$slug.index'
 import { Route as FundoSlugCompetenciaRouteImport } from './routes/fundo.$slug.$competencia'
 import { Route as LaminasCompetenciaSlugRouteImport } from './routes/laminas.$competencia.$slug'
+import { Route as OpsLaminasIndexRouteImport } from './routes/ops/laminas/index'
+import { Route as OpsLaminasVisaoIndexRouteImport } from './routes/ops/laminas/$visao/index'
+import { Route as OpsLaminasVisaoSlugRouteImport } from './routes/ops/laminas/$visao/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,6 +43,21 @@ const LaminasCompetenciaSlugRoute = LaminasCompetenciaSlugRouteImport.update({
   path: '/laminas/$competencia/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OpsLaminasIndexRoute = OpsLaminasIndexRouteImport.update({
+  id: '/ops/laminas/',
+  path: '/ops/laminas/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OpsLaminasVisaoIndexRoute = OpsLaminasVisaoIndexRouteImport.update({
+  id: '/ops/laminas/$visao/',
+  path: '/ops/laminas/$visao/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OpsLaminasVisaoSlugRoute = OpsLaminasVisaoSlugRouteImport.update({
+  id: '/ops/laminas/$visao/$slug',
+  path: '/ops/laminas/$visao/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -47,6 +65,9 @@ export interface FileRoutesByFullPath {
   '/fundo/$slug/$competencia': typeof FundoSlugCompetenciaRoute
   '/laminas/$competencia/$slug': typeof LaminasCompetenciaSlugRoute
   '/fundo/$slug/': typeof FundoSlugIndexRoute
+  '/ops/laminas/': typeof OpsLaminasIndexRoute
+  '/ops/laminas/$visao/$slug': typeof OpsLaminasVisaoSlugRoute
+  '/ops/laminas/$visao/': typeof OpsLaminasVisaoIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +75,9 @@ export interface FileRoutesByTo {
   '/fundo/$slug/$competencia': typeof FundoSlugCompetenciaRoute
   '/laminas/$competencia/$slug': typeof LaminasCompetenciaSlugRoute
   '/fundo/$slug': typeof FundoSlugIndexRoute
+  '/ops/laminas': typeof OpsLaminasIndexRoute
+  '/ops/laminas/$visao/$slug': typeof OpsLaminasVisaoSlugRoute
+  '/ops/laminas/$visao': typeof OpsLaminasVisaoIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,6 +86,9 @@ export interface FileRoutesById {
   '/fundo/$slug/$competencia': typeof FundoSlugCompetenciaRoute
   '/laminas/$competencia/$slug': typeof LaminasCompetenciaSlugRoute
   '/fundo/$slug/': typeof FundoSlugIndexRoute
+  '/ops/laminas/': typeof OpsLaminasIndexRoute
+  '/ops/laminas/$visao/$slug': typeof OpsLaminasVisaoSlugRoute
+  '/ops/laminas/$visao/': typeof OpsLaminasVisaoIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -71,6 +98,9 @@ export interface FileRouteTypes {
     | '/fundo/$slug/$competencia'
     | '/laminas/$competencia/$slug'
     | '/fundo/$slug/'
+    | '/ops/laminas/'
+    | '/ops/laminas/$visao/$slug'
+    | '/ops/laminas/$visao/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -78,6 +108,9 @@ export interface FileRouteTypes {
     | '/fundo/$slug/$competencia'
     | '/laminas/$competencia/$slug'
     | '/fundo/$slug'
+    | '/ops/laminas'
+    | '/ops/laminas/$visao/$slug'
+    | '/ops/laminas/$visao'
   id:
     | '__root__'
     | '/'
@@ -85,6 +118,9 @@ export interface FileRouteTypes {
     | '/fundo/$slug/$competencia'
     | '/laminas/$competencia/$slug'
     | '/fundo/$slug/'
+    | '/ops/laminas/'
+    | '/ops/laminas/$visao/$slug'
+    | '/ops/laminas/$visao/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -93,6 +129,9 @@ export interface RootRouteChildren {
   FundoSlugCompetenciaRoute: typeof FundoSlugCompetenciaRoute
   LaminasCompetenciaSlugRoute: typeof LaminasCompetenciaSlugRoute
   FundoSlugIndexRoute: typeof FundoSlugIndexRoute
+  OpsLaminasIndexRoute: typeof OpsLaminasIndexRoute
+  OpsLaminasVisaoSlugRoute: typeof OpsLaminasVisaoSlugRoute
+  OpsLaminasVisaoIndexRoute: typeof OpsLaminasVisaoIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -132,6 +171,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LaminasCompetenciaSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ops/laminas/': {
+      id: '/ops/laminas/'
+      path: '/ops/laminas'
+      fullPath: '/ops/laminas/'
+      preLoaderRoute: typeof OpsLaminasIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ops/laminas/$visao/': {
+      id: '/ops/laminas/$visao/'
+      path: '/ops/laminas/$visao'
+      fullPath: '/ops/laminas/$visao/'
+      preLoaderRoute: typeof OpsLaminasVisaoIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ops/laminas/$visao/$slug': {
+      id: '/ops/laminas/$visao/$slug'
+      path: '/ops/laminas/$visao/$slug'
+      fullPath: '/ops/laminas/$visao/$slug'
+      preLoaderRoute: typeof OpsLaminasVisaoSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -141,6 +201,9 @@ const rootRouteChildren: RootRouteChildren = {
   FundoSlugCompetenciaRoute: FundoSlugCompetenciaRoute,
   LaminasCompetenciaSlugRoute: LaminasCompetenciaSlugRoute,
   FundoSlugIndexRoute: FundoSlugIndexRoute,
+  OpsLaminasIndexRoute: OpsLaminasIndexRoute,
+  OpsLaminasVisaoSlugRoute: OpsLaminasVisaoSlugRoute,
+  OpsLaminasVisaoIndexRoute: OpsLaminasVisaoIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

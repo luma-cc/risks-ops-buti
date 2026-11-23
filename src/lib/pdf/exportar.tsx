@@ -120,10 +120,11 @@ export async function pdfDoFundo(qc: QueryClient, f: ManifestFundo, comp: string
 export async function gerarZipGrupo(
   qc: QueryClient, fundos: ManifestFundo[], grupo: string, comp: string,
   nome: (f: ManifestFundo) => string, progresso: (feitos: number, total: number) => void,
+  cancelado?: () => boolean,
 ): Promise<{ blob: Blob; arquivo: string; resultado: ResultadoZip }> {
   const { default: JSZip } = await import("jszip");
   const zip = new JSZip();
-  const resultado = await gerarEmSerie(fundos, nome, (f) => pdfDoFundo(qc, f, comp), (a, b) => zip.file(a, b), progresso);
+  const resultado = await gerarEmSerie(fundos, nome, (f) => pdfDoFundo(qc, f, comp), (a, b) => zip.file(a, b), progresso, cancelado);
   if (resultado.falhas.length) zip.file("erros.txt", resultado.falhas.map((x) => `${x.nome}: ${x.erro}`).join("\n"));
   const blob = await zip.generateAsync({ type: "blob", compression: "STORE" });
   return { blob, arquivo: nomeZip(grupo, comp), resultado };

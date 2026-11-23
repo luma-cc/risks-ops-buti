@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { LaminaView } from "@/components/lamina/Lamina";
 import { laminaQuery, type ManifestFundo } from "@/lib/laminas";
-import { rotuloMes } from "@/lib/grupos";
+import { rotuloMes } from "@/lib/visoes";
 import { BotaoPdf } from "./BotoesPdf";
 import { LaminaMarketing, LARGURA_MKT } from "@/components/lamina-mkt/LaminaMarketing";
 import { FUNDOS_MODELO_MKT } from "@/config/textosFixos";

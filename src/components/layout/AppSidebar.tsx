@@ -1,24 +1,21 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
 import { ChevronDown } from "lucide-react";
 import { useEffect, useState } from "react";
 import {
-  Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarHeader, SidebarMenu,
-  SidebarMenuButton, SidebarMenuItem, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem, useSidebar,
+  Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarMenu,
+  SidebarMenuButton, SidebarMenuItem, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem, SidebarSeparator, useSidebar,
 } from "@/components/ui/sidebar";
-import { MODULOS, type Modulo } from "@/config/modulos";
-import { manifestQuery } from "@/lib/laminas";
+import { MENU_OPS, type ItemMenu } from "@/config/menuOps";
+import { MENU_RISK } from "@/config/menuRisk";
 
-function ItemModulo({ m }: { m: Modulo }) {
+function Item({ m }: { m: ItemMenu }) {
   const { state, isMobile, setOpenMobile } = useSidebar();
   const loc = useRouterState({ select: (r) => r.location });
   const ativo = loc.pathname.startsWith(m.prefixo);
   const [aberto, setAberto] = useState(ativo);
   useEffect(() => { if (ativo) setAberto(true); }, [ativo]);
-  const { data: manifest } = useQuery({ ...manifestQuery(), enabled: !!m.subitens });
+  const subs = m.subitens ?? [];
   const mes = (loc.search as { mes?: string }).mes;
-  const comp = manifest && mes && manifest.competencias.some((c) => c.id === mes) ? mes : manifest?.competencia_mais_recente;
-  const subs = m.subitens && manifest && comp ? m.subitens({ manifest, comp }) : [];
   const fechar = () => isMobile && setOpenMobile(false);
   const Icone = m.icone;
 
@@ -41,13 +38,11 @@ function ItemModulo({ m }: { m: Modulo }) {
       {subs.length > 0 && aberto && state !== "collapsed" && (
         <SidebarMenuSub>
           {subs.map((s) => {
-            const href = s.to.replace("$grupo", s.params?.["grupo"] ?? "");
+            const href = s.to.replace("$visao", s.params.visao);
             return (
               <SidebarMenuSubItem key={s.id}>
-                <SidebarMenuSubButton asChild isActive={loc.pathname === href}>
-                  <Link to={s.to as never} params={s.params as never} search={(mes ? { mes } : {}) as never} onClick={fechar}>
-                    <span>{s.titulo}</span>
-                  </Link>
+                <SidebarMenuSubButton asChild isActive={loc.pathname === href || loc.pathname.startsWith(`${href}/`)}>
+                  <Link to={s.to} params={s.params} search={{ mes }} onClick={fechar}><span>{s.titulo}</span></Link>
                 </SidebarMenuSubButton>
               </SidebarMenuSubItem>
             );
@@ -55,6 +50,17 @@ function ItemModulo({ m }: { m: Modulo }) {
         </SidebarMenuSub>
       )}
     </SidebarMenuItem>
+  );
+}
+
+function Area({ rotulo, itens }: { rotulo: string; itens: ItemMenu[] }) {
+  return (
+    <SidebarGroup>
+      <SidebarGroupLabel className="uppercase tracking-[0.15em]">{rotulo}</SidebarGroupLabel>
+      <SidebarGroupContent>
+        <SidebarMenu>{itens.map((m) => <Item key={m.id} m={m} />)}</SidebarMenu>
+      </SidebarGroupContent>
+    </SidebarGroup>
   );
 }
 
@@ -68,13 +74,9 @@ export function AppSidebar() {
         </Link>
       </SidebarHeader>
       <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {MODULOS.map((m) => <ItemModulo key={m.id} m={m} />)}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+        <Area rotulo="Ops" itens={MENU_OPS} />
+        <SidebarSeparator />
+        <Area rotulo="Risk" itens={MENU_RISK} />
       </SidebarContent>
     </Sidebar>
   );
