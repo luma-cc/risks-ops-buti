@@ -20,3 +20,4 @@
 
 - Ops URL prefix comes only from PREFIXO_OPS in src/config/rotas.ts (links use its helpers); route files sit in src/routes/ops/, rename that folder with the constant — keeps migration to a single change.
 - Fund grouping per view comes from public/data/categorias.json (group names/order) + manifest fields (classe, mfo_exclusivo, grupo_anbima) via src/lib/visoes.ts; never hardcode group or fund names.
+- Cards, sheet navigation and PDF filenames share the display-name resolver in src/lib/visoes.ts, so manifest names stay consistent across individual and ZIP exports.

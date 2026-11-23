@@ -1,3 +1,5 @@
 - [x] Corrigir meses acima/abaixo do CDI na coluna Fundo com teste.
 - [x] Redistribuir as duas páginas A4 genericamente, sem cortes.
 - [x] Verificar tela e PDF do Top CP.
+- [x] Usar nome_interno nos cartões, barra da lâmina e arquivos, com fallback e testes.
+- [x] Manter benchmark e Fundo na mesma linha e verificar tela e download.

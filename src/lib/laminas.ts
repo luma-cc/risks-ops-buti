@@ -62,6 +62,7 @@ import { queryOptions } from "@tanstack/react-query";
 
 export interface ManifestFundo {
   slug: string;
+  nome_interno?: string | null;
   nome_oficial: string | null;
   classe: string | null;
   mfo_exclusivo: boolean;

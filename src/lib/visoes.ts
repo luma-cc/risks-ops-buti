@@ -62,12 +62,20 @@ export function agruparPorVisao(cat: Categorias, m: Manifest, visaoId: string, m
   return [...grupos, sem].filter((g) => g.fundos.length > 0);
 }
 
-/** Short display name: JSON nome_curto, else the official name without the "FUNDO DE INVESTIMENTO…" tail. */
-export function nomeCurto(f: { nome_oficial?: string | null; slug: string }, nomeCurtoJson?: string | null): string {
-  if (nomeCurtoJson) return nomeCurtoJson;
+/** Manifest internal name, preserving case; derive from official name only when empty. */
+export function nomeCurto(f: { nome_interno?: string | null; nome_oficial?: string | null; slug: string }): string {
+  const interno = f.nome_interno?.trim();
+  if (interno) return interno.replace(/_/g, " ");
   const n = (f.nome_oficial ?? "").split(/\s+FUNDO\s+DE\s+INVESTIMENTO/i)[0]?.trim();
   if (!n) return f.slug;
   return n.toLocaleLowerCase("pt-BR").replace(/(^|\s)(\p{L})/gu, (_, s: string, c: string) => s + c.toLocaleUpperCase("pt-BR"));
+}
+
+/** Compact benchmark labels for the single-line return comparison. */
+export function rotuloBenchmark(nome: string): string {
+  const limpo = nome.trim();
+  if (/^ibovespa$/i.test(limpo)) return "Ibov.";
+  return limpo.length > 8 ? `${limpo.slice(0, 7).trimEnd()}.` : limpo;
 }
 
 /** 12-month return of fund and benchmark from the profile table. Benchmark omitted when the fund has none. */

@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { fmtPct, laminaQuery } from "@/lib/laminas";
-import { nomeCurto, retorno12, rotuloMesCurto, type FundoVisao } from "@/lib/visoes";
+import { nomeCurto, retorno12, rotuloBenchmark, rotuloMesCurto, type FundoVisao } from "@/lib/visoes";
 import { rotaLamina } from "@/config/rotas";
 
 /** One fund card; its JSON loads only when the card nears the viewport. */
@@ -17,8 +17,7 @@ export function CartaoFundo({ f, visao, mes }: { f: FundoVisao; visao: string; m
     return () => io.disconnect();
   }, [perto]);
   const q = useQuery({ ...laminaQuery(f.slug, mes), enabled: perto && f.disponivel });
-  const json = q.data as (typeof q.data & { fundo: { nome_curto?: string | null } }) | null | undefined;
-  const nome = nomeCurto(f, json?.fundo?.nome_curto);
+  const nome = nomeCurto(f);
   const temBench = !!f.benchmark;
   const r = retorno12(q.data, temBench);
 
@@ -38,10 +37,12 @@ export function CartaoFundo({ f, visao, mes }: { f: FundoVisao; visao: string; m
         ) : !r ? (
           <span className="text-xs text-muted-foreground">{q.isPending ? "Carregando…" : ""}</span>
         ) : (
-          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          <div className="flex flex-col gap-1">
             <span className="text-xs uppercase tracking-wide text-muted-foreground">Retorno 12 m</span>
-            <span className="tabular-nums font-semibold text-primary">Fundo {fmtPct(r.fundo)}</span>
-            {temBench && <span className="tabular-nums text-muted-foreground">{f.benchmark} {fmtPct(r.benchmark ?? null)}</span>}
+            <div className="flex flex-nowrap items-baseline justify-between gap-2 whitespace-nowrap text-xs tabular-nums sm:text-sm">
+              <span className="font-semibold text-primary">Fundo {fmtPct(r.fundo)}</span>
+              {temBench && <span className="text-muted-foreground" title={f.benchmark ?? undefined}>{rotuloBenchmark(f.benchmark ?? "")} {fmtPct(r.benchmark ?? null)}</span>}
+            </div>
           </div>
         )}
       </div>

@@ -1,4 +1,8 @@
-export const nomePdf = (slug: string, comp: string) => `Lamina_${slug}_${comp}.pdf`;
+import type { ManifestFundo } from "@/lib/laminas";
+import { nomeCurto } from "@/lib/visoes";
+
+export const nomePdf = (fundo: Pick<ManifestFundo, "slug" | "nome_interno" | "nome_oficial">, comp: string) =>
+  `Lamina_${nomeCurto(fundo).replace(/[\\/:*?"<>|\u0000-\u001f]/g, "-")}_${comp}.pdf`;
 export const nomeZip = (visao: string, comp: string) => `Laminas_${visao}_${comp}.zip`;
 
 export interface ResultadoZip { ok: string[]; falhas: { nome: string; erro: string }[] }

@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { agruparPorVisao, nomeCurto, retorno12, type Categorias } from "@/lib/visoes";
+import { agruparPorVisao, nomeCurto, retorno12, rotuloBenchmark, type Categorias } from "@/lib/visoes";
 import type { Lamina, Manifest } from "@/lib/laminas";
 import { PREFIXO_OPS } from "@/config/rotas";
 
@@ -27,6 +27,16 @@ describe("visões", () => {
   });
   it("nome curto derivado do nome oficial", () => {
     expect(nomeCurto({ slug: "x", nome_oficial: "BUTIÁ PLUS FUNDO DE INVESTIMENTO FINANCEIRO RENDA FIXA" })).toBe("Butiá Plus");
+  });
+  it("nome interno prevalece sobre nome oficial e troca underscores por espaços", () => {
+    expect(nomeCurto({ slug: "top-prev-icatu", nome_interno: "TOP_PREV_ICATU", nome_oficial: "Outro nome" })).toBe("TOP PREV ICATU");
+  });
+  it("nome interno vazio permite derivar do nome oficial", () => {
+    expect(nomeCurto({ slug: "x", nome_interno: "  ", nome_oficial: "BUTIÁ PLUS FUNDO DE INVESTIMENTO" })).toBe("Butiá Plus");
+  });
+  it("abrevia Ibovespa para Ibov. e mantém CDI", () => {
+    expect(rotuloBenchmark("Ibovespa")).toBe("Ibov.");
+    expect(rotuloBenchmark("CDI")).toBe("CDI");
   });
   it("sem benchmark: só o retorno do fundo", () => {
     const l = { perfil_risco_retorno: { colunas: [], linhas: [{ id: "retorno_12", fundo: -0.0164, por_benchmark: { Ibovespa: 0.12 } }] } } as unknown as Lamina;

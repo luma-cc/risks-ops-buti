@@ -114,7 +114,7 @@ export async function gerarPdfLamina(l: ReturnType<typeof enriquecer>): Promise<
 export async function pdfDoFundo(qc: QueryClient, f: ManifestFundo, comp: string) {
   const l = await qc.fetchQuery(laminaQuery(f.slug, comp));
   if (!l) throw new Error("Lâmina não encontrada neste mês");
-  return { arquivo: nomePdf(f.slug, comp), blob: await gerarPdfLamina(enriquecer(l, f)) };
+  return { arquivo: nomePdf(f, comp), blob: await gerarPdfLamina(enriquecer(l, f)) };
 }
 
 export async function gerarZipGrupo(
