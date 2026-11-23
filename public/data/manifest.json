@@ -1,6 +1,6 @@
 {
  "versao_schema": "1.0",
- "gerado_em": "2026-11-23T19:27:30",
+ "gerado_em": "2026-11-23T19:44:01",
  "competencia_mais_recente": "2026-10",
  "competencias": [
   {
@@ -145,7 +145,7 @@
      "nome_oficial": "CAMPECHE FUNDO DE INVESTIMENTO FINANCEIRO DE AÇÕES",
      "classe": "Ações",
      "mfo_exclusivo": true,
-     "benchmark": null,
+     "benchmark": "Ibovespa",
      "nome_interno": "Campeche_FIA",
      "classificacao_anbima": "Ações investimento no exterior",
      "grupo_anbima": "acoes",

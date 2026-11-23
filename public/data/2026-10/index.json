@@ -289,7 +289,7 @@
   "mfo_exclusivo": true,
   "cnpj": "29.055.980/0001-01",
   "competencia": "2026-10-30",
-  "benchmark": null,
+  "benchmark": "Ibovespa",
   "graficos": [
    "outro"
   ],
