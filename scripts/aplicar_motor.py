@@ -8,7 +8,7 @@ Para cada fundo do mês substitui `perfil_risco_retorno` pelo bloco padronizado 
 `perfil_risco_retorno_excel`) e acrescenta `cascata` (cockpit), `indicadores_estruturais` (CSV) e `motor`.
 Mês já processado pelo motor é congelado: só refaz com --regerar (o JSON anterior vai para _anteriores/).
 """
-import argparse, datetime as dt, hashlib, json, re, shutil, sys
+import re, argparse, datetime as dt, hashlib, json, re, shutil, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -22,7 +22,7 @@ from motor_lamina import EXTRAS, carregar, carregar_aux, carregar_ajustes, aplic
 from cascata import carregar_cascata, BLOCOS
 from indicadores_estruturais import ler_csv, slug as slug_csv
 
-VERSAO_MOTOR = "1.8"
+VERSAO_MOTOR = "1.9"
 CSV_OBRIGATORIO = {"Fundamental_CIC", "Long_Biased_FIA"}      # fundos que exibem 'Indicadores estruturais da carteira'
 NOTA = ("Volatilidade e VaR calculados sobre a série histórica de cotas do fundo e dos benchmarks, com volatilidade estimada por EWMA "
         "(λ = 0,97). VaR paramétrico (distribuição normal), 95% de confiança, horizonte de 1 dia útil (21 dias úteis "
@@ -36,6 +36,13 @@ NOTA_SHARPE = (" Índice de Sharpe: retorno em excesso ao CDI nos últimos 12 me
 def digitos(v):
     d = re.sub(r"\D", "", str(v or ""))
     return d.zfill(14) if len(d) == 13 else d
+
+
+def _sobrescritos(txt):
+    """Marcadores de nota viram sobrescritos: '1 A composição…' -> '¹ A composição…'; '; e 2 Rating' -> '; e ² Rating'."""
+    t = re.sub(r"^(\s*)1(?=\s+[A-ZÀ-Ú])", r"\1¹", txt)
+    t = re.sub(r"^(\s*)2(?=\s+[A-ZÀ-Ú])", r"\1²", t)
+    return re.sub(r"(;\s*e\s+)2(?=\s+[A-ZÀ-Ú])", r"\1²", t)
 
 
 def escrever(d, caminho):
@@ -192,6 +199,8 @@ def main():
             for k in ("rentabilidade_anual", "rentabilidade_mensal"):
                 d.setdefault(k + "_excel", d.get(k))
             d.update(n)
+            if isinstance(d.get("notas"), list):
+                d["notas"] = [_sobrescritos(x) if isinstance(x, str) else x for x in d["notas"]]
             if slug in textos:   # texto fixo da página 2 vem do arquivo textos_fixos.json (congela junto com o mês)
                 d["secoes_texto"] = textos[slug]["secoes_texto"]
                 if textos[slug].get("destaque"): d["destaque"] = textos[slug]["destaque"]
