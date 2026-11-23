@@ -22,7 +22,7 @@ from motor_lamina import EXTRAS, carregar, carregar_aux, carregar_ajustes, aplic
 from cascata import carregar_cascata, BLOCOS
 from indicadores_estruturais import ler_csv, slug as slug_csv
 
-VERSAO_MOTOR = "2.1"
+VERSAO_MOTOR = "2.2"
 CSV_OBRIGATORIO = {"Fundamental_CIC", "Long_Biased_FIA"}      # fundos que exibem 'Indicadores estruturais da carteira'
 NOTA = ("Volatilidade e VaR calculados sobre a série histórica de cotas do fundo e dos benchmarks, com volatilidade estimada por EWMA "
         "(λ = 0,97), calculada em desvio da média móvel exponencial dos retornos diários e anualizada por √252. VaR paramétrico (distribuição normal), 95% de confiança, horizonte de 1 dia útil (21 dias úteis "
@@ -58,6 +58,20 @@ def avisos_saltos(serie, corte, acoes, bench_series=(), janela=252):
         out.append(f"cota com variação diária de {v:+.2%} em {d:%d/%m/%Y}" + (" (desfeita no dia seguinte: provável erro na hist)" if rev else "") +
                    " - confira a série; a lâmina foi gerada normalmente")
     return out[:5]
+
+
+GRUPOS_ANBIMA = [("previdencia", "Previdência", "PREVIDENCIA"), ("renda-fixa", "Renda Fixa", "RF"), ("multimercado", "Multimercado", "MULTIMERCADO"),
+                 ("acoes", "Ações", "ACOES")]
+
+
+def grupo_anbima(txt):
+    """Grupo da visão ANBIMA a partir do texto de 'Classificação ANBIMA' da support (ex.: 'Rf duração livre...', 'Previdência - ...',
+    'Multimercado livre', 'Ações livre'). Previdência vence as demais (o texto começa por 'Previdência - ...')."""
+    n = re.sub(r"[^A-Z0-9 ]", "", __import__("unicodedata").normalize("NFKD", str(txt or "")).encode("ascii", "ignore").decode().upper()).strip()
+    for gid, nome, pref in GRUPOS_ANBIMA:
+        if n.startswith(pref):
+            return gid, nome
+    return None, None
 
 
 def digitos(v):
@@ -120,6 +134,7 @@ def main():
     if padrao:
         print("AVISO: de-para(s) não encontrados na aba support (usando padrão do motor):", ", ".join(padrao))
     problemas, resultados = [], {}
+    c_anbima = {}
     for slug in alvo:
         d = docs[slug]
         erros, avisos = [], []
@@ -128,6 +143,9 @@ def main():
             erros.append("fundo sem cadastro/série na hist (motor não calculou)")
             resultados[slug] = (d, erros, avisos, None); continue
         tag = c["tag"]
+        c_anbima[slug] = c.get("anbima")
+        if grupo_anbima(c.get("anbima"))[0] is None:
+            avisos.append(f"classificação ANBIMA não reconhecida na support ('{c.get('anbima')}'): o fundo ficará sem grupo na visão ANBIMA")
         # ajustes futuros (data_ini depois da competência) não valem para este mês; os anteriores e vigentes ficam (e a nota segue aparecendo)
         serie, regs = aplicar_ajustes(fundos[cnpj]["cota"], [x for x in ajustes.get(tag, []) if pd.Timestamp(x["data_ini"]) <= corte])
         avisos += avisos_saltos(serie, corte, "Ibovespa" in (c["benchs"] or []), [bench[b] for b in (c["benchs"] or []) if b in bench])
@@ -233,6 +251,9 @@ def main():
                 d["secoes_texto"] = textos[slug]["secoes_texto"]
                 if textos[slug].get("destaque"): d["destaque"] = textos[slug]["destaque"]
                 else: d.pop("destaque", None)
+            gid, gnome = grupo_anbima(c_anbima.get(slug))
+            d["fundo"]["classificacao_anbima"] = c_anbima.get(slug)
+            d["fundo"]["grupo_anbima"] = gid
             d["motor"] = {"versao": VERSAO_MOTOR, "corte": str(corte.date()), "hist_sha256": sha,
                           "gerado_em": dt.datetime.now().isoformat(timespec="seconds")}
         v = d.setdefault("validacao", {"erros": [], "avisos": []})
@@ -241,7 +262,19 @@ def main():
         v["ok"] = not v["erros"]
         escrever(d, pasta / f"{slug}.json")
         por_slug[slug]["erros"], por_slug[slug]["avisos"] = v["erros"], v["avisos"]
+        if slug in c_anbima:
+            por_slug[slug]["classificacao_anbima"] = c_anbima[slug]; por_slug[slug]["grupo_anbima"] = grupo_anbima(c_anbima[slug])[0]
     (pasta / "index.json").write_text(json.dumps(list(por_slug.values()), ensure_ascii=False, indent=1), encoding="utf-8")
+    # manifest.json (um nível acima da pasta do mês): acrescenta a classificação ANBIMA aos fundos desta competência
+    mf = pasta.parent / "manifest.json"
+    if mf.exists():
+        man = json.loads(mf.read_text(encoding="utf-8"))
+        for comp in man.get("competencias", []):
+            if comp.get("id") == pasta.name:
+                for f in comp.get("fundos", []):
+                    if f["slug"] in c_anbima:
+                        f["classificacao_anbima"] = c_anbima[f["slug"]]; f["grupo_anbima"] = grupo_anbima(c_anbima[f["slug"]])[0]
+        mf.write_text(json.dumps(man, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(resultados)} fundos processados | erros={len(problemas)}")
     for p in problemas: print("  !", p)
     for slug, (d, e, av, n) in resultados.items():

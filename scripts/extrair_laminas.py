@@ -705,6 +705,7 @@ def gerar_manifest(raiz):
                                   "nome_oficial": i.get("nome_oficial"),
                                   "classe": i.get("classe"), "mfo_exclusivo": i.get("mfo_exclusivo", False),
                                   "benchmark": i.get("benchmark"),
+                                  "classificacao_anbima": i.get("classificacao_anbima"), "grupo_anbima": i.get("grupo_anbima"),
                                   "erros": len(i.get("erros", []))} for i in itens]})
     manifest = {"versao_schema": SCHEMA,
                 "gerado_em": dt.datetime.now().isoformat(timespec="seconds"),
