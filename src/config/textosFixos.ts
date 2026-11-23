@@ -26,4 +26,4 @@ export const NOMES_CURTOS: Record<string, [string, string]> = {
 };
 
 /** Fundos que já usam o novo modelo do marketing. */
-export const FUNDOS_MODELO_MKT = ["top-cp-cic"];
+export const FUNDOS_MODELO_MKT = ["top-cp-cic", "plus-cp-rf", "top-prev-fife", "top-prev-icatu", "debentures-infra-rf"];

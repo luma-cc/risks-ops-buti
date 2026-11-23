@@ -17,6 +17,7 @@
 - Marketing sheet model lives in src/components/lamina-mkt (fixed 794px A4 pages, brand colors scoped under `.mkt` in styles.css); funds opt in via FUNDOS_MODELO_MKT in src/config/textosFixos.ts, others keep LaminaView — lets each fund migrate after validation.
 - Fixed regulatory/contact copy lives only in src/config/textosFixos.ts; the sheet ignores `avisos[]` from JSON.
 - Marketing A4 pages distribute normal-flow blocks in flex columns; shared browser measurement fits font/spacing after assets load and before PDF capture, preventing hidden or overlapping text.
+- Marketing block availability comes from the fund JSON and includes headings/grid tracks; profile columns and performance series follow the JSON exactly, so optional content never creates empty sections or invented data.
 
 - Ops URL prefix comes only from PREFIXO_OPS in src/config/rotas.ts (links use its helpers); route files sit in src/routes/ops/, rename that folder with the constant — keeps migration to a single change.
 - Fund grouping per view comes from public/data/categorias.json (group names/order) + manifest fields (classe, mfo_exclusivo, grupo_anbima) via src/lib/visoes.ts; never hardcode group or fund names.

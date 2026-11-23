@@ -15,7 +15,7 @@ export function valoresPerfil(linha: LinhaPerfil) {
   const legado = Object.values(linha.por_benchmark ?? {}).find((v) => v != null);
   return { ...linha, fundo: linha.fundo ?? legado, por_benchmark: {} };
 }
-export interface Secao { lado: string; titulo: string; texto: string }
+export interface Secao { lado: string; titulo: string; texto: string; irAqui?: boolean }
 export interface LaminaMkt {
   fundo: { slug: string; aba: string; cnpj?: string; benchmark?: string; nivel_risco_1_a_5?: number | null; morningstar_estrelas?: number | null; premios?: Premio[] | null };
   competencia_texto?: string;
@@ -30,6 +30,19 @@ export interface LaminaMkt {
   secoes_texto?: Secao[]; destaque?: string | null;
   notas?: string[];
   validacao?: { ok?: boolean }; campos_manuais_pendentes?: unknown[];
+}
+
+/** Availability controls the complete block, including its heading and grid track. */
+export function blocosMarketing(l: LaminaMkt) {
+  return {
+    rentabilidades: Boolean(l.rentabilidade_anual?.anos?.length || l.rentabilidade_mensal?.some((a) => a.exibir_na_lamina)),
+    performance: Boolean(l.grafico_performance?.datas?.length && l.grafico_performance.series?.length),
+    perfil: Boolean(l.perfil_risco_retorno?.colunas?.length && ((l.perfil_risco_retorno.linhas?.length ?? 0) + (l.perfil_risco_retorno.extras?.length ?? 0))),
+    concentracao: Boolean(l.concentracao_faixa_risco?.faixas?.length),
+    composicao: Boolean(l.composicao?.itens?.length),
+    risco: l.fundo.nivel_risco_1_a_5 != null,
+    morningstar: l.fundo.morningstar_estrelas != null,
+  };
 }
 
 const nf = (d: number) => new Intl.NumberFormat("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -63,10 +76,12 @@ export function separarTextos(secoes: Secao[] = [], destaque?: string | null) {
   let alerta = destaque?.trim() || null;
   let ir: BlocoIR | null = null;
   const lista = secoes.map((s) => {
-    let linhas = s.texto.split("\n");
+    let linhas = (s.texto ?? "").split("\n");
+    let irAqui = false;
+    const separado = s.titulo.trim().toUpperCase() === "I.R.";
     const iIR = linhas.findIndex((x) => x.trim() === "I.R.");
-    if (iIR >= 0 && !ir) {
-      const resto = linhas.slice(iIR + 1);
+    if ((separado || iIR >= 0) && !ir) {
+      const resto = separado ? linhas : linhas.slice(iIR + 1);
       const b: BlocoIR = { antes: [], tabela: [], depois: [] };
       for (const x of resto) {
         const m = x.trim().match(RE_IR);
@@ -74,16 +89,17 @@ export function separarTextos(secoes: Secao[] = [], destaque?: string | null) {
         else (b.tabela.length ? b.depois : b.antes).push(x);
       }
       ir = b;
-      linhas = linhas.slice(0, iIR);
+      irAqui = true;
+      linhas = separado ? [] : linhas.slice(0, iIR);
     }
     const iA = linhas.findIndex((x) => RE_ALERTA.test(x));
     if (iA >= 0) {
       if (!alerta) alerta = linhas.slice(iA).join(" ").trim();
       linhas = linhas.slice(0, iA);
     }
-    return { ...s, texto: linhas.join("\n").trim() };
+    return { ...s, texto: linhas.join("\n").trim(), irAqui };
   });
-  return { secoes: lista.filter((s) => s.texto || s.titulo.toUpperCase() === "RISCO"), ir: ir as BlocoIR | null, alerta };
+  return { secoes: lista.filter((s) => s.texto || s.irAqui || s.titulo.toUpperCase() === "RISCO"), ir: ir as BlocoIR | null, alerta };
 }
 
 export const precisaRevisar = (l: LaminaMkt) => l.validacao?.ok === false || (l.campos_manuais_pendentes?.length ?? 0) > 0;

@@ -1,7 +1,7 @@
 import { Bar, CartesianGrid, Cell, ComposedChart, LabelList, Line, LineChart, Pie, PieChart, ResponsiveContainer, XAxis, YAxis } from "recharts";
 import { Fragment, useEffect, useRef, type ReactNode } from "react";
 import { avisoLegal, CONTATOS, NOMES_CURTOS } from "@/config/textosFixos";
-import { COR, PALETA, inteiro, pct, premiosExibidos, reais, separarTextos, valoresPerfil, type LaminaMkt, type LinhaPerfil } from "@/lib/mkt";
+import { COR, PALETA, blocosMarketing, inteiro, pct, premiosExibidos, reais, separarTextos, valoresPerfil, type LaminaMkt, type LinhaPerfil } from "@/lib/mkt";
 import { ajustarPaginaMarketing } from "@/lib/mkt-layout";
 
 const MESES = ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"];
@@ -29,6 +29,11 @@ function Titulo({ children }: { children: ReactNode }) {
 function NomeFundo({ l, uma }: { l: LaminaMkt; uma?: boolean }) {
   const [a, b] = NOMES_CURTOS[l.fundo.slug] ?? [l.fundo.aba, ""];
   return uma ? <p className="mkt-nome-1"><span>{a}</span> <b>{b}</b></p> : <p className="mkt-nome-2"><span>{a}</span><b>{b}</b></p>;
+}
+
+function Identificacao({ l }: { l: LaminaMkt }) {
+  if (NOMES_CURTOS[l.fundo.slug]) return null;
+  return <p className="mkt-identificacao">{[l.fundo.cnpj ? `CNPJ: ${l.fundo.cnpj}` : null, l.fundo.benchmark ? `Benchmark: ${l.fundo.benchmark}` : null].filter(Boolean).join(" | ")}</p>;
 }
 
 function LinhaRelatorio({ l }: { l: LaminaMkt }) {
@@ -114,7 +119,7 @@ function Performance({ l }: { l: LaminaMkt }) {
         {g.series.map((s, i) => <Line key={s.nome} dataKey={s.nome} stroke={cores[i]} strokeWidth={1.5} dot={false} isAnimationActive={false} connectNulls={false} />)}
       </LineChart></ResponsiveContainer></div>
       {g.nota && <p className="mkt-nota-grafico">{g.nota}</p>}
-      {l.fundo.morningstar_estrelas ? (
+      {l.fundo.morningstar_estrelas != null ? (
         <div className="mkt-morningstar"><img src={asset("morningstar.svg")} alt="Morningstar" /><span>{"★".repeat(l.fundo.morningstar_estrelas)}<em>{"★".repeat(5 - l.fundo.morningstar_estrelas)}</em></span><span className="mkt-morningstar-nota">²</span></div>
       ) : null}
     </div>
@@ -130,12 +135,13 @@ function valorPerfil(ln: LinhaPerfil, v: number | null | undefined) {
 function Perfil({ l }: { l: LaminaMkt }) {
   const p = l.perfil_risco_retorno;
   if (!p) return null;
-  const linhas = [...p.linhas, ...(p.extras ?? [])].filter((x) => x.id !== "patrimonio" && x.id !== "pl_medio_12m").map(valoresPerfil);
-  const card = p.linhas.filter((x) => x.id === "patrimonio" || x.id === "pl_medio_12m");
+  const todas = [...(p.linhas ?? []), ...(p.extras ?? [])];
+  const linhas = todas.filter((x) => x.id !== "patrimonio" && x.id !== "pl_medio_12m").map(valoresPerfil);
+  const card = todas.filter((x) => x.id === "patrimonio" || x.id === "pl_medio_12m");
   const temNota = linhas.some((x) => x.nota_ref);
   return (
     <div>
-      <table className="mkt-tab mkt-perfil">
+      <table className={`mkt-tab mkt-perfil${p.colunas.length > 2 ? " mkt-perfil-multi" : ""}`}>
         <thead><tr><th />{p.colunas.map((c) => <th key={c}>{c}</th>)}</tr></thead>
         <tbody>
           {linhas.map((ln, i) => (
@@ -165,7 +171,7 @@ function Concentracao({ l }: { l: LaminaMkt }) {
     <div>
       <div className="mkt-legenda"><span><i className="mkt-quad" style={{ background: COR.escuro }} />Por faixa</span><span><i className="mkt-traco mkt-pont" />Acumulado</span></div>
       <div className="mkt-grafico-concentracao"><ResponsiveContainer width="100%" height="100%"><ComposedChart data={dados} margin={{ top: 16, right: 14, left: 14, bottom: 0 }}>
-        <XAxis dataKey="f" tick={{ fontSize: 7, fill: COR.cinza }} axisLine={{ stroke: COR.grade }} tickLine={false} />
+        <XAxis dataKey="f" interval={0} tick={{ fontSize: 7, fill: COR.cinza }} axisLine={{ stroke: COR.grade }} tickLine={false} />
         <YAxis hide domain={[0, 1.08]} />
         <Bar dataKey="p" fill={COR.escuro} barSize={30} isAnimationActive={false}>
           <LabelList dataKey="p" position="insideTop" formatter={rot} style={{ fontSize: 7, fill: "#fff" }} />
@@ -181,7 +187,7 @@ function Concentracao({ l }: { l: LaminaMkt }) {
 function Composicao({ l }: { l: LaminaMkt }) {
   const c = l.composicao;
   if (!c?.itens?.length) return null;
-  const itens = c.itens.map((x) => ({ ...x, v: x.participacao ?? 0 }));
+  const itens = c.itens.filter((x) => x.participacao != null).map((x) => ({ ...x, v: x.participacao }));
   return (
     <div className="mkt-composicao">
       <div className="mkt-grafico-composicao"><ResponsiveContainer width="100%" height="100%"><PieChart>
@@ -191,7 +197,7 @@ function Composicao({ l }: { l: LaminaMkt }) {
         </Pie>
       </PieChart></ResponsiveContainer></div>
       {!c.sem_legenda && (
-        <ul>{itens.map((x, i) => <li key={x.nome}><i className="mkt-quad" style={{ background: PALETA[i % PALETA.length] }} /><span>{x.residuo ? "Outros" : x.nome}</span><b>{pct(x.participacao)}</b></li>)}</ul>
+        <ul>{c.itens.map((x, i) => <li key={x.nome}><i className="mkt-quad" style={{ background: PALETA[i % PALETA.length] }} /><span>{x.residuo ? "Outros" : x.nome}</span><b>{pct(x.participacao)}</b></li>)}</ul>
       )}
       {c.total_exposicao != null && <p className="mkt-nota-grafico">Exposição total: {pct(c.total_exposicao, 1)}</p>}
     </div>
@@ -201,31 +207,34 @@ function Composicao({ l }: { l: LaminaMkt }) {
 function Pagina1({ l }: { l: LaminaMkt }) {
   const notas = l.notas ?? [];
   const parciais = Object.entries(l.rentabilidade_meta?.anos_parciais ?? {});
+  const blocos = blocosMarketing(l);
+  const multiPerfil = (l.perfil_risco_retorno?.colunas.length ?? 0) > 2;
   return (
     <Pagina numero={1}>
       <header className="mkt-cab1" style={{ backgroundImage: `url(${asset("cabecalho_pagina1_fundo.svg")})` }}>
         <img src={asset("arcos_decorativos.svg")} alt="" className="mkt-arcos" />
         <img src={asset("butia_investimentos_negativo.svg")} alt="Butiá Investimentos" className="mkt-logo" />
-        <NomeFundo l={l} />
+        <div><NomeFundo l={l} /><Identificacao l={l} /></div>
       </header>
       <div className="mkt-corpo">
         <LinhaRelatorio l={l} />
         <div className="mkt-distribuicao">
-        <div className="mkt-rentabilidades">
+        {blocos.rentabilidades && <div className="mkt-rentabilidades">
         <Titulo>RENTABILIDADES</Titulo>
         <TabelaAnual l={l} />
         {parciais.length > 0 && <p className="mkt-nota-tab">* {parciais.map(([a, d]) => `${a}: desde ${d}`).join("; ")}</p>}
         <TabelaMensal l={l} />
         {notas[0] && <p className="mkt-nota">{notas[0]}</p>}
-        </div>
-        <div className="mkt-duas">
-          <div><Titulo>PERFORMANCE</Titulo><Performance l={l} /></div>
-          <div><Titulo>PERFIL RISCO × RETORNO</Titulo><Perfil l={l} /></div>
-        </div>
-        {(l.concentracao_faixa_risco || l.composicao) && (
-          <div className="mkt-duas">
-            <div>{l.concentracao_faixa_risco && <><Titulo>CONCENTRAÇÃO POR FAIXA DE RISCO¹</Titulo><Concentracao l={l} /></>}</div>
-            <div>{l.composicao && <><Titulo>COMPOSIÇÃO DO FUNDO¹</Titulo><Composicao l={l} /></>}</div>
+        </div>}
+        {!blocos.rentabilidades && notas[0] && <p className="mkt-nota">{notas[0]}</p>}
+        {(blocos.performance || blocos.perfil) && <div className={`mkt-duas${!blocos.performance || !blocos.perfil ? " mkt-uma" : multiPerfil ? " mkt-performance-multi" : ""}`}>
+          {blocos.performance && <div><Titulo>PERFORMANCE</Titulo><Performance l={l} /></div>}
+          {blocos.perfil && <div><Titulo>PERFIL RISCO × RETORNO</Titulo><Perfil l={l} /></div>}
+        </div>}
+        {(blocos.concentracao || blocos.composicao) && (
+          <div className={`mkt-duas${!blocos.concentracao || !blocos.composicao ? " mkt-uma" : ""}`}>
+            {blocos.concentracao && <div><Titulo>CONCENTRAÇÃO POR FAIXA DE RISCO¹</Titulo><Concentracao l={l} /></div>}
+            {blocos.composicao && <div><Titulo>COMPOSIÇÃO DO FUNDO¹</Titulo><Composicao l={l} /></div>}
           </div>
         )}
         {notas.length > 1 && <div className="mkt-notas">{notas.slice(1).map((n) => <p key={n}>{n}</p>)}</div>}
@@ -276,13 +285,13 @@ function Pagina2({ l }: { l: LaminaMkt }) {
   const { secoes, ir, alerta } = separarTextos(l.secoes_texto, l.destaque);
   const premios = premiosExibidos(l.fundo.premios);
   const [curto] = NOMES_CURTOS[l.fundo.slug] ?? [l.fundo.aba];
-  const coluna = (lado: string) => secoes.filter((s) => s.lado === lado).map((s) => {
+  const coluna = (lado: string) => secoes.filter((s) => s.lado === lado).map((s, indice) => {
     const risco = s.titulo.toUpperCase() === "RISCO";
-    const temIR = ir && /TAXA DE ADMINISTRA/i.test(s.titulo);
-    if (risco && !s.texto && !l.fundo.nivel_risco_1_a_5) return null;
+    const temIR = ir && s.irAqui;
+    if (risco && !s.texto && l.fundo.nivel_risco_1_a_5 == null) return null;
     return (
-      <div key={s.titulo} className="mkt-bloco-texto">
-        <h4>{s.titulo}</h4>
+      <div key={`${s.titulo}-${indice}`} className="mkt-bloco-texto">
+        {s.titulo.trim().toUpperCase() !== "I.R." && <h4>{s.titulo}</h4>}
         {s.texto && <Texto texto={s.texto} />}
         {temIR && ir && (
           <div className="mkt-ir">
@@ -292,7 +301,7 @@ function Pagina2({ l }: { l: LaminaMkt }) {
             {ir.depois.filter(Boolean).map((t, i) => <p key={i}>{t}</p>)}
           </div>
         )}
-        {risco && l.fundo.nivel_risco_1_a_5 ? <EscalaRisco n={l.fundo.nivel_risco_1_a_5} /> : null}
+        {risco && l.fundo.nivel_risco_1_a_5 != null ? <EscalaRisco n={l.fundo.nivel_risco_1_a_5} /> : null}
       </div>
     );
   });
@@ -300,7 +309,7 @@ function Pagina2({ l }: { l: LaminaMkt }) {
     <Pagina numero={2}>
       <header className="mkt-cab2" style={{ backgroundImage: `url(${asset("cabecalho_pagina2_fundo.svg")})` }}>
         <img src={asset("butia_investimentos_negativo.svg")} alt="Butiá Investimentos" className="mkt-logo-p" />
-        <NomeFundo l={l} uma />
+        <div><NomeFundo l={l} uma /><Identificacao l={l} /></div>
       </header>
       <div className="mkt-corpo">
         <LinhaRelatorio l={l} />
@@ -330,7 +339,7 @@ function Pagina2({ l }: { l: LaminaMkt }) {
 /** Lâmina no modelo do marketing: páginas A4 com largura fixa de 794px. */
 export function LaminaMarketing({ l, pagina }: { l: LaminaMkt; pagina?: 1 | 2 }) {
   return (
-    <div className="mkt" style={{ width: W }}>
+    <div className={`mkt${l.fundo.slug === "top-cp-cic" ? "" : " mkt-lote"}`} style={{ width: W }}>
       {pagina !== 2 && <Pagina1 l={l} />}
       {pagina !== 1 && <Pagina2 l={l} />}
     </div>

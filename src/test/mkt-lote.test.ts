@@ -1,0 +1,51 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { FUNDOS_MODELO_MKT, avisoLegal } from "@/config/textosFixos";
+import { blocosMarketing, pct, separarTextos, type LaminaMkt } from "@/lib/mkt";
+import { nomePdf } from "@/lib/pdf/nomes";
+
+const dados = (slug: string): LaminaMkt => JSON.parse(readFileSync(`public/data/2026-10/${slug}.json`, "utf8"));
+
+describe("lote marketing aprovado", () => {
+  it("habilita somente Top CP e os quatro slugs aprovados", () => {
+    expect(FUNDOS_MODELO_MKT).toEqual(["top-cp-cic", "plus-cp-rf", "top-prev-fife", "top-prev-icatu", "debentures-infra-rf"]);
+  });
+  it("Debêntures mantém as quatro colunas do perfil na ordem do JSON", () => {
+    expect(dados("debentures-infra-rf").perfil_risco_retorno?.colunas).toEqual(["Fundo", "IMA-B 5", "IDA-IPCA Infra", "CDI"]);
+  });
+  it("Debêntures tem exatamente Fundo, CDI e IPCA na performance", () => {
+    expect(dados("debentures-infra-rf").grafico_performance?.series.map((s) => s.nome)).toEqual(["Fundo", "CDI", "IPCA"]);
+  });
+  it("blocos ausentes não ficam habilitados", () => {
+    expect(blocosMarketing({ fundo: { slug: "top-prev-fife", aba: "TOP PREV FIFE" } })).toEqual({ rentabilidades: false, performance: false, perfil: false, concentracao: false, composicao: false, risco: false, morningstar: false });
+  });
+  it("arrays vazios não habilitam gráficos nem rentabilidades", () => {
+    const l: LaminaMkt = { fundo: { slug: "plus-cp-rf", aba: "PLUS CP RF" }, rentabilidade_anual: { anos: [], linhas: [] }, grafico_performance: { tipo: "acumulado", datas: [], series: [] }, composicao: { itens: [] }, concentracao_faixa_risco: { faixas: [], participacao: [], participacao_acumulada: [] } };
+    expect(blocosMarketing(l)).toMatchObject({ rentabilidades: false, performance: false, composicao: false, concentracao: false });
+  });
+  it("FIFE sem nível e sem estrelas não recebe classificações", () => {
+    expect(blocosMarketing(dados("top-prev-fife"))).toMatchObject({ risco: false, morningstar: false });
+  });
+  it("Plus preserva o I.R. extraído da taxa de performance no bloco de origem", () => {
+    const r = separarTextos(dados("plus-cp-rf").secoes_texto);
+    expect(r.secoes.find((s) => s.titulo === "TAXA DE PERFORMANCE")?.irAqui).toBe(true);
+    expect(r.ir?.antes.join("\n")).toContain("O Imposto de Renda incidirá semestralmente");
+    expect(r.alerta).toContain("O fundo investido poderá adquirir");
+  });
+  it("I.R. já separado conserva sua seção e a tabela regressiva", () => {
+    const r = separarTextos([{ lado: "direita", titulo: "I.R.", texto: "I- 22,5% até 180 dias;\nIV- 15% acima de 720 dias." }], "Alerta separado");
+    expect(r.secoes[0]?.irAqui).toBe(true);
+    expect(r.ir?.tabela.map((x) => x.pct)).toEqual(["22,5%", "15%"]);
+    expect(r.alerta).toBe("Alerta separado");
+  });
+  it("valores null permanecem travessão", () => {
+    expect(pct(null)).toBe("—");
+  });
+  it("aviso de Debêntures omite a frase de impostos", () => {
+    expect(avisoLegal("debentures-infra-rf")).not.toContain("A rentabilidade divulgada não é líquida de impostos.");
+    expect(avisoLegal("plus-cp-rf")).toContain("A rentabilidade divulgada não é líquida de impostos.");
+  });
+  it("nome de PDF conserva nome_interno com espaços", () => {
+    expect(nomePdf({ slug: "top-prev-icatu", nome_interno: "TOP_PREV_ICATU", nome_oficial: null }, "2026-10")).toBe("Lamina_TOP PREV ICATU_2026-10.pdf");
+  });
+});

@@ -293,3 +293,14 @@
 .mkt-contatos span { display: block; color: var(--mkt-cinza); font-size: 6.5px; letter-spacing: .12em; }
 .mkt-contatos b { font-weight: 500; font-size: 8px; }
 .mkt-revisar { border: 1px solid var(--warning); background: color-mix(in oklab, var(--warning) 18%, transparent); color: var(--warning-foreground); }
+.mkt-identificacao { position: relative; color: var(--mkt-branco); text-align: right; font-size: 7px; margin-top: 5px; }
+.mkt-uma { grid-template-columns: minmax(0, 1fr); }
+.mkt-performance-multi { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 20px; }
+.mkt-perfil-multi { table-layout: fixed; font-size: 6.5px; }
+.mkt-perfil-multi th:first-child { width: 37%; }
+.mkt-perfil-multi th, .mkt-perfil-multi td:first-child { white-space: normal; overflow-wrap: anywhere; }
+.mkt-lote .mkt-nome-2, .mkt-lote .mkt-nome-1 { max-width: 400px; overflow-wrap: anywhere; }
+.mkt-lote .mkt-legenda { flex-wrap: wrap; gap: 5px 12px; }
+.mkt-lote .mkt-grafico-performance { height: calc(105px + 135px * var(--mkt-densidade)); }
+.mkt-lote .mkt-grafico-concentracao { height: calc(95px + 90px * var(--mkt-densidade)); }
+.mkt-lote .mkt-grafico-composicao { height: calc(90px + 80px * var(--mkt-densidade)); }

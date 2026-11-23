@@ -21,7 +21,8 @@ export function ajustarPaginaMarketing(pagina: HTMLElement) {
     }
     pagina.style.setProperty("--mkt-texto-tamanho", `${TEXTO_MINIMO}px`);
   }
-  for (let d = 1; d >= 0.4; d -= 0.025) {
+  const minimoDensidade = pagina.closest(".mkt-lote") ? 0.15 : 0.4;
+  for (let d = 1; d >= minimoDensidade; d -= 0.025) {
     pagina.style.setProperty("--mkt-densidade", `${d}`);
     if (corpo.scrollHeight <= corpo.clientHeight + 1) return;
   }
