@@ -3,3 +3,6 @@
 - [x] Verificar tela e PDF do Top CP.
 - [x] Usar nome_interno nos cartões, barra da lâmina e arquivos, com fallback e testes.
 - [x] Manter benchmark e Fundo na mesma linha e verificar tela e download.
+- [x] Preparar o plano para ampliar o modelo marketing a quatro fundos, preservando o Top CP.
+- [ ] Implementar o lote de quatro fundos após aprovação do plano.
+- [ ] Verificar os cinco fundos habilitados na tela, nos PDFs e no ZIP misto.
