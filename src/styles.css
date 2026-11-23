@@ -212,7 +212,7 @@
 .mkt-logo-p { height: 20px; }
 .mkt-nome-1 { color: var(--mkt-branco); font-family: "Titillium Web", sans-serif; font-size: 15px; }
 .mkt-nome-1 span { font-weight: 300; } .mkt-nome-1 b { font-weight: 600; }
-.mkt-relatorio { flex-shrink: 0; margin: 22px 0 14px; color: var(--mkt-principal); font-family: "Titillium Web", sans-serif; font-weight: 600; font-size: 9.5px; letter-spacing: 0; }
+.mkt-relatorio { flex-shrink: 0; margin: 22px 0 14px; color: var(--mkt-principal); font-family: "Titillium Web", sans-serif; font-weight: 600; font-size: 9px; letter-spacing: .28em; text-transform: uppercase; }
 .mkt-relatorio span { margin: 0 8px; color: var(--mkt-cinza); font-weight: 300; }
 .mkt-secao { margin: 10px 0 6px; padding-bottom: 5px; border-bottom: 1px solid var(--mkt-escuro); color: var(--mkt-principal); font-family: "Titillium Web", sans-serif; font-weight: 600; font-size: 9px; letter-spacing: .28em; }
 .mkt-tab { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
@@ -241,6 +241,7 @@
 .mkt-morningstar img { height: 13px; }
 .mkt-morningstar span { color: var(--mkt-principal); font-size: 10px; letter-spacing: 1px; }
 .mkt-morningstar em { color: var(--mkt-linha); font-style: normal; }
+.mkt-morningstar-nota { color: var(--mkt-principal); font-size: 8px; align-self: flex-start; margin-top: 1px; }
 .mkt-perfil td:first-child { color: var(--mkt-escuro); }
 .mkt-perfil td:nth-child(2) { color: var(--mkt-texto); }
 .mkt-perfil td { padding-top: calc(7px * var(--mkt-densidade)); padding-bottom: calc(7px * var(--mkt-densidade)); }
@@ -264,7 +265,7 @@
 .mkt-faixa span { position: absolute; right: 48px; top: 50%; transform: translateY(-50%); color: var(--mkt-branco); font-family: "Titillium Web", sans-serif; font-weight: 300; font-size: 20px; }
 .mkt-textos { gap: 28px; align-items: start; }
 .mkt-textos > div { display: flex; flex-direction: column; gap: calc(var(--mkt-espaco-secao) * var(--mkt-densidade)); }
-.mkt-bloco-texto h4, .mkt-ir h4 { color: var(--mkt-principal); font-family: "Titillium Web", sans-serif; font-weight: 600; font-size: 10px; letter-spacing: 0; margin-bottom: calc(7px * var(--mkt-densidade)); }
+.mkt-bloco-texto h4, .mkt-ir h4 { color: var(--mkt-principal); font-family: "Titillium Web", sans-serif; font-weight: 600; font-size: 9px; letter-spacing: .28em; text-transform: uppercase; margin-bottom: calc(7px * var(--mkt-densidade)); }
 .mkt-texto p, .mkt-ir p { font-size: var(--mkt-texto-tamanho); line-height: 1.5; text-align: justify; overflow-wrap: anywhere; }
 .mkt-texto p:empty { display: none; }
 .mkt-texto b { font-weight: 600; }

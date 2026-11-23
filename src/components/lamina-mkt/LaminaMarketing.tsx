@@ -115,7 +115,7 @@ function Performance({ l }: { l: LaminaMkt }) {
       </LineChart></ResponsiveContainer></div>
       {g.nota && <p className="mkt-nota-grafico">{g.nota}</p>}
       {l.fundo.morningstar_estrelas ? (
-        <div className="mkt-morningstar"><img src={asset("morningstar.svg")} alt="Morningstar" /><span>{"★".repeat(l.fundo.morningstar_estrelas)}<em>{"★".repeat(5 - l.fundo.morningstar_estrelas)}</em></span><sup>2</sup></div>
+        <div className="mkt-morningstar"><img src={asset("morningstar.svg")} alt="Morningstar" /><span>{"★".repeat(l.fundo.morningstar_estrelas)}<em>{"★".repeat(5 - l.fundo.morningstar_estrelas)}</em></span><span className="mkt-morningstar-nota">²</span></div>
       ) : null}
     </div>
   );
