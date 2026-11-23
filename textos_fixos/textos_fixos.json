@@ -450,6 +450,94 @@
     "Prazo de resgate: o regulamento diz 'conversão em D+1 dia corrido a partir da data subsequente da solicitação; pagamento em D+3 úteis'. Confirmar a leitura 'D+1 corrido / D+3 úteis'.",
     "Texto de alerta de crédito privado (>50%) reaproveitado do Top CP; confirmar."
    ]
+  },
+  "plus-cp-rf": {
+   "pendencias": [
+    "Texto limpo a partir do JSON de 2026-10 (anotações internas do Excel removidas: 'check', 'Termos', '>> fundo de credito…', rótulos soltos). Conferir antes de distribuir."
+   ],
+   "secoes_texto": [
+    {
+     "lado": "esquerda",
+     "titulo": "CARACTERÍSTICAS PRINCIPAIS",
+     "texto": "INÍCIO DO FUNDO: 01/04/2021\nCÓDIGO ANBIMA: 582441\nCNPJ: 40.897.658/0001-62"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "OBJETIVO DO FUNDO",
+     "texto": "O Butiá Plus tem como objetivo superar a variação do CDI a médio/longo prazo, por meio de análises fundamentalistas e gestão ativa. O fundo busca balancear sua carteira através de títulos soberanos, risco de crédito high grade e high yield no mercado doméstico ou externo, buscando uma boa assimetria de risco retorno para o cotista."
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "CLASSIFICAÇÃO ANBIMA",
+     "texto": "RF Duração Livre Crédito Livre"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "ADMINISTRADOR",
+     "texto": "BTG Pactual Serviços Financeiros S/A DTVM"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "GESTOR",
+     "texto": "Butiá Gestão de Investimentos Ltda"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "CONTROLADORIA E ESCRITURAÇÃO",
+     "texto": "BTG Pactual Serviços Financeiros S/A DTVM"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "CUSTÓDIA E TESOURARIA",
+     "texto": "Banco BTG Pactual S/A"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "MOVIMENTAÇÕES",
+     "texto": "Inicial: R$500,00\nMovimentação Mínima: não há\nSaldo Mínimo: R$1,00"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "TAXA DE SAÍDA",
+     "texto": "Não há."
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "APLICAÇÕES",
+     "texto": "Cota de D+1 da efetiva disponibilidade dos recursos."
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "RESGATES",
+     "texto": "Cota de D+45, recursos em D+1."
+    },
+    {
+     "lado": "direita",
+     "titulo": "PÚBLICO ALVO",
+     "texto": "O FUNDO destina-se a receber aplicações de investidores Classificados como qualificados, (individualmente, apenas “Cotista”, e quando tomados coletivamente denominados “Cotistas”)."
+    },
+    {
+     "lado": "direita",
+     "titulo": "TAXA DE ADMINISTRAÇÃO",
+     "texto": "0,5% a.a. sobre o patrimônio líquido do Fundo, apropriada diariamente no valor da cota."
+    },
+    {
+     "lado": "direita",
+     "titulo": "TAXA DE PERFORMANCE",
+     "texto": "Equivalente a 20% (vinte por cento) da valorização da cota do FUNDO que exceder 100% (cem por cento) da variação do CDI."
+    },
+    {
+     "lado": "direita",
+     "titulo": "I.R.",
+     "texto": "O Imposto de Renda incidirá semestralmente, no último dia útil de maio e novembro de cada ano, à alíquota de 15% sobre os rendimentos produzidos no período. Adicionalmente, no resgate das cotas, será aplicada a alíquota complementar, conforme tabela regressiva.\nI- 22,5% em aplicação com prazo de até 180 dias;\nII- 20% em aplicação com prazo de 181 dias até 360 dias;\nIII- 17,5% em aplicação com prazo de 361 dias até 720 dias;\nIV- 15% em aplicação com prazo acima de 720 dias."
+    },
+    {
+     "lado": "direita",
+     "titulo": "RISCO",
+     "texto": "A Butiá Gestão de Investimentos Ltda classifica os fundos sob sua gestão numa escala de 1 a 5 de acordo com o risco envolvido na estratégia de investimento de cada um deles. Nessa escala, a classificação do fundo é:"
+    }
+   ],
+   "destaque": "O fundo poderá adquirir ativos ou modalidades operacionais de responsabilidade de pessoas jurídicas de direito privado, ou de emissores públicos que não a União Federal, que em conjunto excedam 50% do patrimônio líquido do fundo. O fundo estará sujeito a significativas perdas em caso de não pagamento de tais ativos e/ou modalidades operacionais."
   }
  }
 }
