@@ -2,6 +2,62 @@
 export const TEXTO_PREFERIDO = 9.5 * 96 / 72;
 export const TEXTO_MINIMO = 7.5 * 96 / 72;
 
+type BlocoGrafico = { peso: number; minimo: number };
+/** Preserve the requested shares where possible; drawing-area minima take precedence. */
+export function alturasGraficosEmpilhados(altura: number, blocos: BlocoGrafico[]): number[] {
+  const alturas = blocos.map(() => 0);
+  let disponivel = altura;
+  let livres = blocos.map((_, i) => i);
+  while (livres.length) {
+    const peso = livres.reduce((s, i) => s + (blocos[i]?.peso ?? 0), 0);
+    const fixos = livres.filter((i) => disponivel * (blocos[i]?.peso ?? 0) / peso < (blocos[i]?.minimo ?? 0));
+    if (!fixos.length) {
+      for (const i of livres) alturas[i] = disponivel * (blocos[i]?.peso ?? 0) / peso;
+      break;
+    }
+    for (const i of fixos) {
+      alturas[i] = blocos[i]?.minimo ?? 0;
+      disponivel -= alturas[i] ?? 0;
+    }
+    livres = livres.filter((i) => !fixos.includes(i));
+  }
+  return alturas;
+}
+
+function ajustarGraficosEmpilhados(pagina: HTMLElement) {
+  const coluna = pagina.querySelector<HTMLElement>(".mkt-coluna-graficos");
+  if (!coluna) return;
+  const blocos = [...coluna.querySelectorAll<HTMLElement>(".mkt-grafico-bloco")];
+  const escala = pagina.getBoundingClientRect().width / pagina.offsetWidth;
+  const pesos: Record<string, number> = { performance: .38, concentracao: .30, composicao: .32 };
+  const regras = blocos.map((bloco) => {
+    const grafico = bloco.querySelector<HTMLElement>(".mkt-grafico-performance, .mkt-grafico-concentracao");
+    const extra = (bloco.getBoundingClientRect().height - (grafico?.getBoundingClientRect().height ?? 0)) / escala;
+    return { peso: pesos[bloco.dataset['grafico'] ?? ''] ?? 1, minimo: grafico ? 150 + extra : 50 };
+  });
+  const altura = coluna.clientHeight - parseFloat(getComputedStyle(coluna).gap) * Math.max(0, blocos.length - 1);
+  const alturas = alturasGraficosEmpilhados(altura, regras);
+  blocos.forEach((bloco, i) => { bloco.style.flex = `0 0 ${alturas[i] ?? 0}px`; });
+  pagina.style.setProperty("--mkt-legenda-fonte", "10px");
+  const composicao = pagina.querySelector<HTMLElement>(".mkt-composicao");
+  const rosca = composicao?.querySelector<HTMLElement>(".mkt-grafico-composicao");
+  const legenda = composicao?.querySelector<HTMLElement>("ul");
+  if (!composicao || !rosca || !legenda) return;
+  // Measure complete name/value pairs, including swatches and gaps, at the minimum font.
+  const larguraLegenda = Math.max(...[...legenda.querySelectorAll("li")].map((li) => {
+    const textos = [...li.querySelectorAll("span, b")];
+    const larguraTexto = textos.reduce((s, el) => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      return s + range.getBoundingClientRect().width / escala;
+    }, 0);
+    return Math.ceil(larguraTexto) + 7 + 8;
+  }), 0);
+  const larguraRosca = Math.max(0, Math.min(90, composicao.clientWidth - larguraLegenda - 8));
+  rosca.style.width = `${larguraRosca}px`;
+  rosca.style.height = `${Math.min(larguraRosca, composicao.clientHeight * .85, 140)}px`;
+}
+
 /** Internal overflows count too: a flexible grid alone can conceal an oversized table. */
 export function paginaMarketingCabe(pagina: HTMLElement) {
   return [...pagina.querySelectorAll<HTMLElement>(".mkt-distribuicao, .mkt-coluna-graficos, .mkt-coluna-perfil, .mkt-perfil-tabela, .mkt-grafico-bloco")].every((el) => el.scrollHeight <= el.clientHeight + 2 && el.scrollWidth <= el.clientWidth + 2);
@@ -36,6 +92,7 @@ export function ajustarPaginaMarketing(pagina: HTMLElement) {
   pagina.style.setProperty("--mkt-espaco-secao", "24px");
   pagina.style.setProperty("--mkt-densidade", "1");
   if (pagina.classList.contains("mkt-empilhada")) {
+    ajustarGraficosEmpilhados(pagina);
     ajustarPerfilEmpilhado(pagina);
     return;
   }

@@ -316,9 +316,12 @@
 .mkt-empilhada .mkt-performance-conteudo, .mkt-empilhada .mkt-concentracao-conteudo { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .mkt-empilhada .mkt-grafico-performance, .mkt-empilhada .mkt-grafico-concentracao { flex: 1; min-height: 0; height: auto; }
 .mkt-empilhada .mkt-composicao { flex: 1; min-height: 0; flex-wrap: nowrap; gap: 8px; }
-.mkt-empilhada .mkt-grafico-composicao { width: 124px; height: 100%; min-height: 0; }
-.mkt-empilhada .mkt-composicao ul { min-width: 0; }
-.mkt-empilhada .mkt-composicao li span { overflow-wrap: break-word; }
+.mkt-empilhada .mkt-grafico-composicao { width: 30%; max-width: 90px; height: 85%; max-height: 140px; min-height: 0; align-self: center; }
+.mkt-empilhada .mkt-composicao ul { min-width: 0; font-size: var(--mkt-legenda-fonte, 10px); }
+.mkt-empilhada .mkt-composicao li { gap: 4px; }
+.mkt-empilhada .mkt-composicao li span { min-width: 0; white-space: nowrap; }
+.mkt-empilhada .mkt-composicao li b { flex: none; white-space: nowrap; text-align: right; }
+.mkt-empilhada .mkt-composicao .mkt-quad { flex: none; }
 .mkt-empilhada .mkt-perfil-conteudo { flex: 1; min-height: 0; display: flex; flex-direction: column; font-size: var(--mkt-perfil-fonte); }
 .mkt-empilhada .mkt-perfil-tabela { flex: 1; min-height: 0; }
 .mkt-empilhada .mkt-perfil { table-layout: fixed; font-size: var(--mkt-perfil-fonte); }
@@ -329,4 +332,4 @@
 .mkt-empilhada .mkt-perfil .mkt-sep td { padding-top: calc(var(--mkt-perfil-padding) + var(--mkt-perfil-grupo)); }
 .mkt-empilhada .mkt-patrimonio { flex-shrink: 0; font-size: var(--mkt-perfil-fonte); margin-top: 12px; padding: 12px 10px; }
 .mkt-empilhada .mkt-patrimonio b { font-size: var(--mkt-perfil-fonte); }
-.mkt-empilhada .mkt-nota-metod { flex-shrink: 0; font-size: var(--mkt-perfil-fonte); margin-top: 12px; }
+.mkt-empilhada .mkt-nota-metod { flex-shrink: 0; margin-top: 12px; }

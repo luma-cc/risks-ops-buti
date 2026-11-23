@@ -2,6 +2,19 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { valorPerfil, variantePagina1, type LaminaMkt } from "@/lib/mkt";
 import { colidemRotulos, posicaoRotuloBarra, rotulosConcentracao } from "@/lib/rotulos-concentracao";
+import { alturasGraficosEmpilhados } from "@/lib/mkt-layout";
+
+describe("altura útil dos gráficos empilhados", () => {
+  it("distribui 38%, 30% e 32% quando os mínimos cabem", () => {
+    expect(alturasGraficosEmpilhados(1000, [{ peso: .38, minimo: 150 }, { peso: .30, minimo: 150 }, { peso: .32, minimo: 50 }])).toEqual([380, 300, 320]);
+  });
+  it("Performance mantém ao menos 150px de desenho além de seus 64px de cabeçalho e notas", () => {
+    expect(alturasGraficosEmpilhados(492, [{ peso: .38, minimo: 214 }, { peso: .30, minimo: 194 }, { peso: .32, minimo: 50 }])[0]).toBe(214);
+  });
+  it("Concentração mantém ao menos 150px de desenho além de seus 44px de cabeçalho", () => {
+    expect(alturasGraficosEmpilhados(492, [{ peso: .38, minimo: 214 }, { peso: .30, minimo: 194 }, { peso: .32, minimo: 50 }])[1]).toBe(194);
+  });
+});
 
 const dados = (slug: string): LaminaMkt => JSON.parse(readFileSync(`public/data/2026-10/${slug}.json`, "utf8"));
 const perfil = (colunas: number, linhas: number, extras = 0): LaminaMkt => ({ fundo: { slug: "teste", aba: "Teste" }, perfil_risco_retorno: { colunas: Array.from({ length: colunas }, (_, i) => String(i)), linhas: Array.from({ length: linhas }, () => ({ rotulo: "linha" })), extras: Array.from({ length: extras }, () => ({ rotulo: "extra" })) } });

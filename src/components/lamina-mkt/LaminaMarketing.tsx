@@ -181,14 +181,14 @@ function Concentracao({ l }: { l: LaminaMkt }) {
   );
 }
 
-function Composicao({ l }: { l: LaminaMkt }) {
+function Composicao({ l, empilhada = false }: { l: LaminaMkt; empilhada?: boolean }) {
   const c = l.composicao;
   if (!c?.itens?.length) return null;
   const itens = c.itens.filter((x) => x.participacao != null).map((x) => ({ ...x, v: x.participacao }));
   return (
     <div className="mkt-composicao">
       <div className="mkt-grafico-composicao"><ResponsiveContainer width="100%" height="100%"><PieChart>
-        <Pie data={itens} dataKey="v" nameKey="nome" innerRadius={34} outerRadius={60} startAngle={90} endAngle={-270} stroke="#fff" strokeWidth={1.5} isAnimationActive={false}
+        <Pie data={itens} dataKey="v" nameKey="nome" innerRadius={empilhada ? "52%" : 34} outerRadius={empilhada ? "90%" : 60} startAngle={90} endAngle={-270} stroke="#fff" strokeWidth={1.5} isAnimationActive={false}
           label={c.sem_legenda ? ({ value }: { value: number }) => pct(value, 1) : false} labelLine={false}>
           {itens.map((_, i) => <Cell key={i} fill={PALETA[i % PALETA.length]} />)}
         </Pie>
@@ -227,9 +227,9 @@ function Pagina1({ l }: { l: LaminaMkt }) {
         {!blocos.rentabilidades && notas[0] && <p className="mkt-nota">{notas[0]}</p>}
         {empilhada ? <div className={`mkt-grade-empilhada${!blocos.performance && !blocos.concentracao && !blocos.composicao ? " mkt-grade-so-perfil" : ""}`}>
           {(blocos.performance || blocos.concentracao || blocos.composicao) && <div className="mkt-coluna-graficos">
-            {blocos.performance && <div className="mkt-grafico-bloco"><Titulo>PERFORMANCE</Titulo><Performance l={l} /></div>}
-            {blocos.concentracao && <div className="mkt-grafico-bloco"><Titulo>CONCENTRAÇÃO POR FAIXA DE RISCO¹</Titulo><Concentracao l={l} /></div>}
-            {blocos.composicao && <div className="mkt-grafico-bloco"><Titulo>COMPOSIÇÃO DO FUNDO¹</Titulo><Composicao l={l} /></div>}
+            {blocos.performance && <div className="mkt-grafico-bloco" data-grafico="performance"><Titulo>PERFORMANCE</Titulo><Performance l={l} /></div>}
+            {blocos.concentracao && <div className="mkt-grafico-bloco" data-grafico="concentracao"><Titulo>CONCENTRAÇÃO POR FAIXA DE RISCO¹</Titulo><Concentracao l={l} /></div>}
+            {blocos.composicao && <div className="mkt-grafico-bloco" data-grafico="composicao"><Titulo>COMPOSIÇÃO DO FUNDO¹</Titulo><Composicao l={l} empilhada /></div>}
           </div>}
           {blocos.perfil && <div className="mkt-coluna-perfil"><Titulo>PERFIL RISCO × RETORNO</Titulo><Perfil l={l} empilhada /></div>}
         </div> : <>

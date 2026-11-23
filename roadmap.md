@@ -11,3 +11,5 @@
 - [x] Respeitar formato numero nos extras e testar Duration do Debêntures.
 - [x] Implementar seleção pura e página 1 empilhada com ajuste de altura compartilhado.
 - [x] Conferir Debêntures na tela/PDF e preservar Top CP e Plus, exceto rótulos aprovados.
+- [x] Ajustar alturas, rosca, legenda e nota somente na variante empilhada.
+- [x] Conferir duas páginas do Debêntures e comparar imagens/PDFs de Top CP e Plus antes/depois (Plus comparado com os mesmos dados, pois RESGATES recebeu atualização externa).
