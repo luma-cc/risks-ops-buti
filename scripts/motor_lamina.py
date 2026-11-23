@@ -20,6 +20,11 @@ CAD = {"tag": "P", "cnpj": "S", "inicio": "W", "bench": "AB", "classe": "AE", "f
        "fife": "AR", "nome": "BI", "risco": "BN", "estrelas": "BO", "premios": "BP"}
 
 
+CAD_HEADER = {"tag": "codcarteira", "cnpj": "CNPJDACLASSE", "inicio": "INSEPCTION", "bench": "BENCHMARK",
+              "classe": "CLASSIFICACAOCVM", "fic": "FEEDER", "excl": "EXCL", "fife": "RESEAPC",
+              "nome": "RAZAOSOCIALFUNDO", "risco": "RISCO", "estrelas": "MORNINGSTAR", "premios": "AWARDS"}
+
+
 def _norm(t):
     return re.sub(r"[^A-Z0-9]", "", unicodedata.normalize("NFKD", str(t or "")).encode("ascii", "ignore").decode().upper())
 
@@ -54,13 +59,18 @@ def carregar(xlsx):
     while j < len(rows[1]):
         if rows[1][j]:
             c = _cnpj14(rows[0][j])
-            fundos[c] = {"tag": rows[1][j], "pl": col(j + 2), "cota": col(j + 4)}
+            fundos[c] = {"tag": rows[1][j], "capt": col(j), "resg": col(j + 1), "pl": col(j + 2), "cota": col(j + 4)}
             j += 5
         else:
             j += 1
     ws = wb["support"]
+    topo = list(ws.iter_rows(min_row=1, max_row=2, values_only=True))
+    cab = {}
+    for jj, h in enumerate(topo[1] if len(topo) > 1 else ()):
+        cab.setdefault(_norm(h), jj)
+    pos = {k: cab.get(_norm(CAD_HEADER[k]), C(CAD[k]) - 1) for k in CAD}   # cabeçalho (linha 2); letra fixa só como reserva
     sup = list(ws.iter_rows(min_row=3, max_row=80, values_only=True))
-    g = lambda r, k: r[C(CAD[k]) - 1] if len(r) >= C(CAD[k]) else None
+    g = lambda r, k: r[pos[k]] if len(r) > pos[k] else None
     cad = []
     for r in sup:
         c = _cnpj14(g(r, "cnpj"))
