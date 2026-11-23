@@ -453,7 +453,7 @@
   },
   "plus-cp-rf": {
    "pendencias": [
-    "Texto limpo a partir do JSON de 2026-10 (anotações internas do Excel removidas: 'check', 'Termos', '>> fundo de credito…', rótulos soltos). Conferir antes de distribuir."
+    "Textos conferidos com o regulamento e a Política de Gestão de Riscos em 2026-11-23: resgate D+45 corridos / D+1 útil; saldo mínimo R$1,00 confirmado pela Lu (a Política interna ainda indica 0,00: atualizar a Política)."
    ],
    "secoes_texto": [
     {
@@ -509,12 +509,12 @@
     {
      "lado": "esquerda",
      "titulo": "RESGATES",
-     "texto": "Cota de D+45, recursos em D+1."
+     "texto": "Cota de D+45 corridos, recursos em D+1 útil."
     },
     {
      "lado": "direita",
      "titulo": "PÚBLICO ALVO",
-     "texto": "O FUNDO destina-se a receber aplicações de investidores Classificados como qualificados, (individualmente, apenas “Cotista”, e quando tomados coletivamente denominados “Cotistas”)."
+     "texto": "O FUNDO destina-se a receber aplicações de investidores classificados como qualificados, (individualmente, apenas “Cotista”, e quando tomados coletivamente denominados “Cotistas”)."
     },
     {
      "lado": "direita",
