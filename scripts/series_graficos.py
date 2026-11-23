@@ -28,13 +28,15 @@ LAMBDA = 0.97
 
 
 def _ewma_vol_serie(r, lam=LAMBDA, seed=21):
-    """série de vol anualizada EWMA (média zero); semente = variância dos `seed` primeiros retornos (igual ao ewma_sigma do motor)."""
+    """série de vol anualizada EWMA em desvio da média móvel exponencial; semente = média e variância dos `seed` primeiros
+    retornos (igual ao ewma_sigma do motor)."""
     x = r.dropna()
-    v = float(np.mean(x.values[:seed] ** 2))
+    m = float(np.mean(x.values[:seed])); v = float(np.var(x.values[:seed]))
     out = {}
     for i, (d, e) in enumerate(x.items()):
         if i >= seed:
-            v = lam * v + (1 - lam) * e * e
+            m = lam * m + (1 - lam) * e
+            v = lam * v + (1 - lam) * (e - m) ** 2
             out[d] = np.sqrt(v) * np.sqrt(252)
     return pd.Series(out)
 
@@ -70,7 +72,7 @@ def gerar(tipo, f, bench, nomes, corte, com_pl=False):
         "acumulado": f"Rentabilidade acumulada desde a data de abertura do fundo ({ini}), calculada sobre cotas diárias; os benchmarks são medidos no mesmo período.",
         "nivel": f"Cota do fundo e benchmark rebaseados em 1,0 na data de abertura do fundo ({ini}), com base em cotas diárias.",
         "cota_ajustada": f"Cota ajustada por captações e resgates, a partir da cota de {ini}: retorno diário = (patrimônio + resgates − captações) ÷ patrimônio do dia anterior.",
-        "vol_ewma": "Volatilidade anualizada estimada por EWMA (λ = 0,97) sobre os retornos diários da cota, a mesma metodologia da tabela de perfil de risco e retorno.",
+        "vol_ewma": "Volatilidade anualizada estimada por EWMA (λ = 0,97), em desvio da média móvel exponencial, sobre os retornos diários da cota, a mesma metodologia da tabela de perfil de risco e retorno.",
     }[tipo]
     out["nota_estilo"] = "italico"
     if com_pl:

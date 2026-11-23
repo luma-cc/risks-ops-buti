@@ -22,10 +22,10 @@ from motor_lamina import EXTRAS, carregar, carregar_aux, carregar_ajustes, aplic
 from cascata import carregar_cascata, BLOCOS
 from indicadores_estruturais import ler_csv, slug as slug_csv
 
-VERSAO_MOTOR = "1.9"
+VERSAO_MOTOR = "2.0"
 CSV_OBRIGATORIO = {"Fundamental_CIC", "Long_Biased_FIA"}      # fundos que exibem 'Indicadores estruturais da carteira'
 NOTA = ("Volatilidade e VaR calculados sobre a série histórica de cotas do fundo e dos benchmarks, com volatilidade estimada por EWMA "
-        "(λ = 0,97). VaR paramétrico (distribuição normal), 95% de confiança, horizonte de 1 dia útil (21 dias úteis "
+        "(λ = 0,97), calculada em desvio da média móvel exponencial dos retornos diários e anualizada por √252. VaR paramétrico (distribuição normal), 95% de confiança, horizonte de 1 dia útil (21 dias úteis "
         "para os fundos de crédito e os multimercados indicados na lâmina). Metodologia distinta do VaR monitorado "
         "pela Equipe de Risco sobre as posições da carteira. Não representa a perda máxima possível.")
 

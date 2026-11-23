@@ -7,7 +7,7 @@ Premissas (validadas contra as lâminas de set/26 e o print de out/26):
   fundo é parcial (da data de início ao fim do mês) e entra na contagem de meses.
 - retornos de N meses: base = último dia útil <= fim do mês-calendário da competência menos N meses.
 - PL médio 12m = média dos PL diários de [base de 12m, corte] (base inclusive).
-- Volatilidade e VaR: paramétricos sobre a série de COTAS do fundo; sigma diário por EWMA (lambda 0,97, política de
+- Volatilidade e VaR: paramétricos sobre a série de COTAS do fundo; sigma diário por EWMA em desvio da média móvel exponencial (lambda 0,97, política de
   riscos); vol anualizada = sigma*sqrt(252); VaR(h) = 1,645*sigma*sqrt(h).
 """
 import argparse, datetime as dt, json, re, unicodedata
@@ -86,13 +86,15 @@ def carregar(xlsx):
 
 
 def ewma_sigma(r, lam=LAMBDA, seed=21):
-    """sigma diario EWMA (media zero) no ultimo ponto; semente = variancia dos `seed` primeiros retornos."""
+    """sigma diario EWMA no ultimo ponto, em desvio da media movel exponencial (mesmo lambda).
+    Semente: media e variancia dos `seed` primeiros retornos. Recursao: m = l*m + (1-l)*x ; v = l*v + (1-l)*(x-m)^2."""
     x = r.dropna().values
     if len(x) < seed + 1:
         return np.nan
-    v = np.mean(x[:seed] ** 2)
+    m = float(np.mean(x[:seed])); v = float(np.var(x[:seed]))
     for e in x[seed:]:
-        v = lam * v + (1 - lam) * e * e
+        m = lam * m + (1 - lam) * e
+        v = lam * v + (1 - lam) * (e - m) ** 2
     return float(np.sqrt(v))
 
 
@@ -303,7 +305,7 @@ def bloco_padrao(cnpj, calc, aux_fundo, aux_todos=None):
             extras.append({"id": un, "rotulo": rot, "fundo": ((aux_fundo or {}).get("mes") or {}).get(un),
                            "por_benchmark": {b["nome"]: (((aux_todos or {}).get(b["nome"]) or {}).get("mes") or {}).get(un) for b in bs}})
     return {"colunas": cols, "linhas": linhas, "extras": extras,
-            "metodologia": {"vol_var": "EWMA lambda=0,97 sobre retornos diários da cota; VaR paramétrico 95% (z=1,645); VaR 21du = VaR 1du x raiz(21)",
+            "metodologia": {"vol_var": "EWMA lambda=0,97, em desvio da média móvel exponencial, sobre retornos diários da cota; VaR paramétrico 95% (z=1,645); VaR 21du = VaR 1du x raiz(21)",
                             "retornos": "fim do mês-calendário da competência menos N meses", "primeiro_mes": "parcial, conta na contagem de meses",
                             "benchmark": _nota_bench(ex, bs)}}
 
