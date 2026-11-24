@@ -1,8 +1,12 @@
 import { Bar, Cell, ComposedChart, LabelList, ReferenceLine, ResponsiveContainer, XAxis, YAxis } from "recharts";
+import { useLayoutEffect, useRef, useState } from "react";
 import { COR, pct, serieCascata, type JanelaCascata, type PassoCascata } from "@/lib/mkt";
 
 /** 7,5 pt em pixels CSS (96 dpi): tamanho mínimo de todo texto da cascata. */
 const FONTE = 10;
+/** Coluna fixa reservada para os valores, à direita da área de desenho (~7,5 pt × 6 caracteres). */
+const COLUNA_VALOR = 44;
+const MARGEM_DIR = 2;
 const COR_TIPO: Record<PassoCascata["tipo"], string> = { positivo: COR.principal, negativo: COR.medio, ajuste: COR.gelo, total: COR.escuro };
 
 type N = string | number | undefined;
@@ -10,22 +14,32 @@ type RotuloProps = { x?: N; y?: N; width?: N; height?: N; index?: number | undef
 
 /** Horizontal waterfall: categories on rows, running contribution on the value axis. */
 export function GraficoCascata({ janela, id }: { janela: JanelaCascata; id: string }) {
+  const caixa = useRef<HTMLDivElement>(null);
+  const [largura, setLargura] = useState(0);
+  useLayoutEffect(() => {
+    const el = caixa.current;
+    if (!el) return;
+    const medir = () => setLargura(el.clientWidth);
+    medir();
+    const ro = new ResizeObserver(medir);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   const dados = serieCascata(janela);
   const bench = janela.benchmark?.valor ?? null;
   const limites = dados.flatMap((d) => d.faixa).concat(bench ?? 0, 0);
   const min = Math.min(...limites), max = Math.max(...limites);
   const folga = (max - min) * 0.22 || 0.01;
   const rotulo = (p: RotuloProps) => {
-    const x = Number(p.x ?? 0), y = Number(p.y ?? 0), width = Number(p.width ?? 0), height = Number(p.height ?? 0), index = p.index ?? 0;
+    const y = Number(p.y ?? 0), height = Number(p.height ?? 0), index = p.index ?? 0;
     const d = dados[index];
-    if (!d) return null;
-    const direita = d.valor >= 0;
-    return <text x={direita ? x + width + 3 : x - 3} y={y + height / 2} dy="0.35em" textAnchor={direita ? "start" : "end"} fontSize={FONTE} fill={COR.texto}>{pct(d.valor)}</text>;
+    if (!d || !largura) return null;
+    return <text x={largura - MARGEM_DIR} y={y + height / 2} dy="0.35em" textAnchor="end" fontSize={FONTE} fill={COR.texto}>{pct(d.valor)}</text>;
   };
   return (
-    <div className="mkt-grafico-cascata">
+    <div className="mkt-grafico-cascata" ref={caixa}>
       <ResponsiveContainer width="100%" height="100%">
-        <ComposedChart layout="vertical" data={dados} margin={{ top: bench != null ? 14 : 2, right: 8, left: 0, bottom: 0 }} barCategoryGap="22%">
+        <ComposedChart layout="vertical" data={dados} margin={{ top: bench != null ? 14 : 2, right: COLUNA_VALOR + MARGEM_DIR + 4, left: 0, bottom: 0 }} barCategoryGap="22%">
           <defs>
             <pattern id={`mkt-listrado-${id}`} width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
               <rect width="4" height="4" fill={COR.gelo} /><line x1="0" y1="0" x2="0" y2="4" stroke={COR.claro} strokeWidth="2" />
