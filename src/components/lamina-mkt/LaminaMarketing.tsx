@@ -11,7 +11,7 @@ const MESES = ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "O
 const asset = (n: string) => `${import.meta.env.BASE_URL}assets/${n}`;
 const W = 794;
 
-function Pagina({ numero, children, empilhada = false, cascata = false, teto = false }: { numero: 1 | 2; children: ReactNode; empilhada?: boolean; cascata?: boolean; teto?: boolean }) {
+function Pagina({ numero, children, empilhada = false, cascata = false, teto = false, achatado = false }: { numero: 1 | 2; children: ReactNode; empilhada?: boolean; cascata?: boolean; teto?: boolean; achatado?: boolean }) {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     const el = ref.current;
@@ -22,7 +22,7 @@ function Pagina({ numero, children, empilhada = false, cascata = false, teto = f
     void Promise.all([document.fonts.ready, ...[...el.querySelectorAll("img")].map((img) => img.decode().catch(() => {}))]).then(ajustar);
     return () => { ativo = false; };
   }, [children]);
-  return <section ref={ref} className={`mkt-folha mkt-pagina${numero}${empilhada ? " mkt-empilhada" : ""}${cascata ? " mkt-com-cascata" : ""}${teto ? " mkt-perfil-teto" : ""}`}>{children}</section>;
+  return <section ref={ref} className={`mkt-folha mkt-pagina${numero}${empilhada ? " mkt-empilhada" : ""}${cascata ? " mkt-com-cascata" : ""}${teto ? " mkt-perfil-teto" : ""}${achatado ? " mkt-perfil-achatado" : ""}`}>{children}</section>;
 }
 
 function Titulo({ children }: { children: ReactNode }) {
@@ -213,8 +213,10 @@ function Pagina1({ l }: { l: LaminaMkt }) {
   const indicadores = blocos.indicadoresEstruturais ? l.indicadores_estruturais : null;
   const graficos = blocos.performance || blocos.concentracao || blocos.composicao || cascata || Boolean(indicadores);
   const notasRodape = [...notas.slice(1), ...(l.notas_evento ?? [])];
+  // Indicators move under the profile when the left column has its own chart (waterfall or sector exposure).
+  const indicadoresDireita = Boolean(indicadores) && (cascata || blocos.composicao) && blocos.perfil;
   return (
-    <Pagina numero={1} empilhada={empilhada} cascata={cascata} teto={cascata || Boolean(indicadores)}>
+    <Pagina numero={1} empilhada={empilhada} cascata={cascata} teto={cascata || Boolean(indicadores)} achatado={Boolean(indicadores)}>
       <header className="mkt-cab1" style={{ backgroundImage: `url(${asset("cabecalho_pagina1_fundo.svg")})` }}>
         <img src={asset("arcos_decorativos.svg")} alt="" className="mkt-arcos" />
         <img src={asset("butia_investimentos_negativo.svg")} alt="Butiá Investimentos" className="mkt-logo" />
@@ -233,14 +235,16 @@ function Pagina1({ l }: { l: LaminaMkt }) {
         {!blocos.rentabilidades && notas[0] && <p className="mkt-nota">{notas[0]}</p>}
         {empilhada ? <div className={`mkt-grade-empilhada${!graficos ? " mkt-grade-so-perfil" : ""}`}>
           {graficos && <div className="mkt-coluna-graficos">
-            {indicadores && <div className="mkt-grafico-bloco" data-grafico="indicadores"><Titulo>INDICADORES ESTRUTURAIS DA CARTEIRA</Titulo><GraficoIndicadores dados={indicadores} /></div>}
+            {indicadores && !indicadoresDireita && <div className="mkt-grafico-bloco" data-grafico="indicadores"><Titulo>INDICADORES ESTRUTURAIS DA CARTEIRA</Titulo><GraficoIndicadores dados={indicadores} /></div>}
             {blocos.performance && <div className="mkt-grafico-bloco" data-grafico="performance"><Titulo>PERFORMANCE</Titulo><Performance l={l} /></div>}
             {blocos.concentracao && <div className="mkt-grafico-bloco" data-grafico="concentracao"><Titulo>CONCENTRAÇÃO POR FAIXA DE RISCO¹</Titulo><Concentracao l={l} /></div>}
-            {blocos.composicao && <div className="mkt-grafico-bloco" data-grafico="composicao"><Titulo>COMPOSIÇÃO DO FUNDO¹</Titulo><Composicao l={l} empilhada /></div>}
+            {blocos.composicao && <div className="mkt-grafico-bloco" data-grafico="composicao"><Titulo>{indicadores ? "EXPOSIÇÃO POR SETOR" : "COMPOSIÇÃO DO FUNDO¹"}</Titulo><Composicao l={l} empilhada /></div>}
             {blocos.cascataMensal && l.cascata?.mensal && <div className="mkt-grafico-bloco" data-grafico="cascata" data-itens={l.cascata.mensal.itens.length + 1}><Titulo>ATRIBUIÇÃO DE PERFORMANCE — MÊS</Titulo><GraficoCascata janela={l.cascata.mensal} id={`${l.fundo.slug}-m`} /></div>}
             {blocos.cascata12m && l.cascata?.["12m"] && <div className="mkt-grafico-bloco" data-grafico="cascata" data-itens={l.cascata["12m"].itens.length + 1}><Titulo>ATRIBUIÇÃO DE PERFORMANCE — 12 MESES</Titulo><GraficoCascata janela={l.cascata["12m"]} id={`${l.fundo.slug}-12`} /></div>}
           </div>}
-          {blocos.perfil && <div className="mkt-coluna-perfil"><Titulo>PERFIL RISCO × RETORNO</Titulo><Perfil l={l} empilhada /></div>}
+          {blocos.perfil && <div className={`mkt-coluna-perfil${indicadoresDireita ? " mkt-perfil-com-indicadores" : ""}`}><Titulo>PERFIL RISCO × RETORNO</Titulo><Perfil l={l} empilhada />
+            {indicadoresDireita && indicadores && <div className="mkt-bloco-indicadores-dir"><Titulo>INDICADORES ESTRUTURAIS DA CARTEIRA</Titulo><GraficoIndicadores dados={indicadores} largo /></div>}
+          </div>}
         </div> : <>
         {(blocos.performance || blocos.perfil) && <div className={`mkt-duas${!blocos.performance || !blocos.perfil ? " mkt-uma" : multiPerfil ? " mkt-performance-multi" : ""}`}>
           {blocos.performance && <div><Titulo>PERFORMANCE</Titulo><Performance l={l} /></div>}

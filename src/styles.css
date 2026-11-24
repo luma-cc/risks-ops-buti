@@ -338,3 +338,11 @@
 /* Single structural-indicator stack, isolated from all approved charts. */
 .mkt-grafico-indicadores { flex: 1; min-height: 0; width: 100%; }
 .mkt-grafico-indicadores .recharts-surface { overflow: visible; }
+
+.mkt-perfil-com-indicadores .mkt-perfil-conteudo, .mkt-perfil-com-indicadores .mkt-perfil-tabela { flex: 0 0 auto; }
+.mkt-bloco-indicadores-dir { flex: 1; min-height: 0; display: flex; flex-direction: column; margin-top: 12px; }
+.mkt-indicadores-largo { min-height: 290px; }
+.mkt-perfil-achatado .mkt-perfil td { line-height: 1.25; }
+.mkt-perfil-com-indicadores .mkt-patrimonio { margin-top: 6px; padding: 6px 10px; row-gap: 4px; }
+.mkt-perfil-com-indicadores .mkt-nota-metod { margin-top: 5px; line-height: 1.35; }
+.mkt-perfil-com-indicadores .mkt-bloco-indicadores-dir { margin-top: 8px; }
