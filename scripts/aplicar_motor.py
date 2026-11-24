@@ -22,7 +22,7 @@ from motor_lamina import EXTRAS, carregar, carregar_aux, carregar_ajustes, aplic
 from cascata import carregar_cascata, BLOCOS
 from indicadores_estruturais import ler_csv, slug as slug_csv
 
-VERSAO_MOTOR = "3.0"
+VERSAO_MOTOR = "3.2"
 CSV_OBRIGATORIO = {"Fundamental_CIC", "Long_Biased_FIA"}      # fundos que exibem 'Indicadores estruturais da carteira'
 def nota_metodologica(extras):
     """Nota de rodapé específica de cada fundo: só fala de VaR se a lâmina mostra VaR, e só no horizonte daquele fundo."""
@@ -81,7 +81,11 @@ def grupo_anbima(txt):
 
 
 ERROS_GRAFIA = [("analises fundamentalistas", "análises fundamentalistas"), ("juros doméstico.", "juros domésticos."), ("União Fedral", "União Federal"),
-                ("estratégica de investimento", "estratégia de investimento")]
+                ("estratégica de investimento", "estratégia de investimento"),
+                ("EXCLLFF  <<BZ EQUITY>>", "EXCLLFF BZ Equity"), ("<<BZ EQUITY>>", "BZ Equity"),
+                # resgates conferidos com os regulamentos (prazos em dias úteis/corridos explícitos)
+                ("Cotização em D+30 e pagamento em D+1 após cotização.", "Cotização em D+30 dias corridos e pagamento em D+1 dia útil após a cotização."),
+                ("Cotização em D+0 e pagamento em D+3 após cotização.", "Cotização em D+0 e pagamento em D+3 dias úteis após a cotização.")]
 
 
 def corrigir_grafia(txt, titulo=""):
@@ -93,35 +97,43 @@ def corrigir_grafia(txt, titulo=""):
     return txt
 
 
-def aplicar_inicio(txt, inicio):
+def aplicar_inicio(txt, inicio, titulo=""):
     """Linha 'INÍCIO DO FUNDO:' (vazia ou não) passa a vir da coluna W da support. Devolve (texto, data anterior se diferente)."""
     if inicio is None or not hasattr(inicio, "strftime"):
         return txt, None
-    novo, ant = [], None
+    novo, ant, achou = [], None, False
+    v = inicio.strftime("%d/%m/%Y")
     for ln in str(txt).split("\n"):
         m = re.match(r"^(\s*IN[ÍI]CIO DO FUNDO\s*:)\s*(.*)$", ln, re.I)
         if m:
-            v = inicio.strftime("%d/%m/%Y")
+            achou = True
             if m.group(2).strip() and m.group(2).strip() != v:
                 ant = m.group(2).strip()
             ln = f"{m.group(1)} {v}"
         novo.append(ln)
+    if not achou and titulo and str(titulo).strip().upper() == "CARACTERÍSTICAS PRINCIPAIS":
+        novo.insert(0, f"INÍCIO DO FUNDO: {v}")   # padrão: Início, Código ANBIMA, CNPJ, Bloomberg
     return "\n".join(novo), ant
 
 
-def aplicar_codigo(txt, cod):
+def aplicar_codigo(txt, cod, titulo=""):
     """Linha 'CÓDIGO ANBIMA:' vem da coluna BC da support (sem o 'C' e os zeros à esquerda)."""
     n = re.sub(r"\D", "", str(cod or "")).lstrip("0")
     if not n:
         return txt, None
-    novo, ant = [], None
+    novo, ant, achou = [], None, False
     for ln in str(txt).split("\n"):
         m = re.match(r"^(\s*C[ÓO]DIGO ANBIMA\s*:)\s*(.*)$", ln, re.I)
         if m:
             if m.group(2).strip() and m.group(2).strip() != n:
                 ant = m.group(2).strip()
             ln = f"{m.group(1)} {n}"
+            achou = True
         novo.append(ln)
+    if not achou and titulo and str(titulo).strip().upper() == "CARACTERÍSTICAS PRINCIPAIS":
+        # linha ausente: entra antes do CNPJ (ordem padrão das lâminas)
+        k = next((i for i, l in enumerate(novo) if re.match(r"^\s*CNPJ", l, re.I)), len(novo))
+        novo.insert(k, f"CÓDIGO ANBIMA: {n}")
     return "\n".join(novo), ant
 
 
@@ -311,8 +323,8 @@ def main():
                 else: d.pop("destaque", None)
             for sec in d.get("secoes_texto") or []:
                 sec["texto"] = corrigir_grafia(sec.get("texto") or "", sec.get("titulo"))
-                sec["texto"], ant = aplicar_inicio(sec["texto"], c_inicio.get(slug))
-                sec["texto"], ant2 = aplicar_codigo(sec["texto"], c_cod.get(slug))
+                sec["texto"], ant = aplicar_inicio(sec["texto"], c_inicio.get(slug), sec.get("titulo"))
+                sec["texto"], ant2 = aplicar_codigo(sec["texto"], c_cod.get(slug), sec.get("titulo"))
                 if ant2:
                     print(f"AVISO [{slug}] Código ANBIMA no texto ({ant2}) diferia da support col. BC; usei a support")
                 if ant:
