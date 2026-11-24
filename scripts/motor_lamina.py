@@ -81,7 +81,7 @@ def carregar(xlsx):
         benchs = [_ALIAS.get(_norm(b)) for b in str(g(r, "bench") or "").split(";") if _norm(b)]
         cad.append({"cnpj": c, "tag": g(r, "tag"), "inicio": g(r, "inicio"), "benchs": [b for b in benchs if b],
                     "benchs_invalidos": [b for b in str(g(r, "bench") or "").split(";") if _norm(b) and _ALIAS.get(_norm(b)) is None],
-                    "tem_lamina": bool(tem), "classe": g(r, "classe"), "nome": g(r, "nome"), "anbima": g(r, "anbima"), "codanbima": g(r, "codanbima")})
+                    "tem_lamina": bool(tem), "classe": g(r, "classe"), "nome": g(r, "nome"), "anbima": g(r, "anbima"), "codanbima": g(r, "codanbima"), "risco": g(r, "risco")})
     return bench, fundos, cad
 
 

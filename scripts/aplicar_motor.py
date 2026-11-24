@@ -22,7 +22,7 @@ from motor_lamina import EXTRAS, carregar, carregar_aux, carregar_ajustes, aplic
 from cascata import carregar_cascata, BLOCOS
 from indicadores_estruturais import ler_csv, slug as slug_csv
 
-VERSAO_MOTOR = "3.3"
+VERSAO_MOTOR = "3.4"
 CSV_OBRIGATORIO = {"Fundamental_CIC", "Long_Biased_FIA"}      # fundos que exibem 'Indicadores estruturais da carteira'
 def nota_metodologica(extras):
     """Nota de rodapé específica de cada fundo: só fala de VaR se a lâmina mostra VaR, e só no horizonte daquele fundo."""
@@ -199,7 +199,7 @@ def main():
     if padrao:
         print("AVISO: de-para(s) não encontrados na aba support (usando padrão do motor):", ", ".join(padrao))
     problemas, resultados = [], {}
-    c_anbima, c_tag, c_bench, c_inicio, c_cod = {}, {}, {}, {}, {}
+    c_anbima, c_tag, c_bench, c_inicio, c_cod, c_risco = {}, {}, {}, {}, {}, {}
     for slug in alvo:
         d = docs[slug]
         erros, avisos = [], []
@@ -208,7 +208,7 @@ def main():
             erros.append("fundo sem cadastro/série na hist (motor não calculou)")
             resultados[slug] = (d, erros, avisos, None); continue
         tag = c["tag"]
-        c_anbima[slug] = c.get("anbima"); c_tag[slug] = tag; c_inicio[slug] = c.get("inicio"); c_cod[slug] = c.get("codanbima"); c_bench[slug] = (c.get("benchs") or [None])[0]
+        c_anbima[slug] = c.get("anbima"); c_tag[slug] = tag; c_inicio[slug] = c.get("inicio"); c_cod[slug] = c.get("codanbima"); c_risco[slug] = c.get("risco"); c_bench[slug] = (c.get("benchs") or [None])[0]
         if grupo_anbima(c.get("anbima"))[0] is None:
             avisos.append(f"classificação ANBIMA não reconhecida na support ('{c.get('anbima')}'): o fundo ficará sem grupo na visão ANBIMA")
         # ajustes futuros (data_ini depois da competência) não valem para este mês; os anteriores e vigentes ficam (e a nota segue aparecendo)
@@ -323,6 +323,12 @@ def main():
                 d["secoes_texto"] = textos[slug]["secoes_texto"]
                 if textos[slug].get("destaque"): d["destaque"] = textos[slug]["destaque"]
                 else: d.pop("destaque", None)
+            try:   # nível de risco: a coluna Risco da support manda (1 a 5)
+                nr = int(float(str(c_risco.get(slug)).replace(",", ".")))
+                if 1 <= nr <= 5:
+                    d["fundo"]["nivel_risco_1_a_5"] = nr
+            except (TypeError, ValueError):
+                pass
             if (d.get("fundo") or {}).get("nivel_risco_1_a_5") is not None:
                 # padrão: seção "RISCO" com o texto da escala (o app desenha a escala 1-5 nela). Substitui o antigo "PERFIL DE RISCO: <rótulo>"
                 for sec in d.get("secoes_texto") or []:
