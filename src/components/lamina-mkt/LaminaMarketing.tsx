@@ -5,7 +5,7 @@ import { COR, PALETA, blocosMarketing, pct, premiosExibidos, reais, separarTexto
 import { ajustarPaginaMarketing } from "@/lib/mkt-layout";
 import { RotulosConcentracao } from "@/components/lamina/RotulosConcentracao";
 import { GraficoCascata } from "./GraficoCascata";
-import IndicadoresEstruturais from "./IndicadoresEstruturais";
+import GraficoIndicadores from "./GraficoIndicadores";
 
 const MESES = ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"];
 const asset = (n: string) => `${import.meta.env.BASE_URL}assets/${n}`;
@@ -233,7 +233,7 @@ function Pagina1({ l }: { l: LaminaMkt }) {
         {!blocos.rentabilidades && notas[0] && <p className="mkt-nota">{notas[0]}</p>}
         {empilhada ? <div className={`mkt-grade-empilhada${!graficos ? " mkt-grade-so-perfil" : ""}`}>
           {graficos && <div className="mkt-coluna-graficos">
-            {indicadores && <div className="mkt-grafico-bloco" data-grafico="indicadores" data-modo={cascata ? "grade" : "pilha"}><Titulo>INDICADORES ESTRUTURAIS DA CARTEIRA</Titulo><IndicadoresEstruturais dados={indicadores} modo={cascata ? "grade" : "pilha"} /></div>}
+            {indicadores && <div className="mkt-grafico-bloco" data-grafico="indicadores"><Titulo>INDICADORES ESTRUTURAIS DA CARTEIRA</Titulo><GraficoIndicadores dados={indicadores} /></div>}
             {blocos.performance && <div className="mkt-grafico-bloco" data-grafico="performance"><Titulo>PERFORMANCE</Titulo><Performance l={l} /></div>}
             {blocos.concentracao && <div className="mkt-grafico-bloco" data-grafico="concentracao"><Titulo>CONCENTRAÇÃO POR FAIXA DE RISCO¹</Titulo><Concentracao l={l} /></div>}
             {blocos.composicao && <div className="mkt-grafico-bloco" data-grafico="composicao"><Titulo>COMPOSIÇÃO DO FUNDO¹</Titulo><Composicao l={l} empilhada /></div>}

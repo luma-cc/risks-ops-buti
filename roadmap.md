@@ -14,3 +14,5 @@
 - [x] Ajustar alturas, rosca, legenda e nota somente na variante empilhada.
 - [x] Conferir duas páginas do Debêntures e comparar imagens/PDFs de Top CP e Plus antes/depois (Plus comparado com os mesmos dados, pois RESGATES recebeu atualização externa).
 - [x] Lote 3: Fundamental CIC e Long Biased no modelo novo (indicadores normalizados, base, notas_evento), PDFs, ZIP, pixels dos 8.
+- [x] Substituir cartões de indicadores por gráfico único empilhado, preservando valores do JSON.
+- [x] Verificar pixels dos oito aprovados e quatro fundos com cascata; entregar PDFs Fundamental e Long Biased.

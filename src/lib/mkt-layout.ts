@@ -32,9 +32,11 @@ function ajustarGraficosEmpilhados(pagina: HTMLElement) {
   const pesos: Record<string, number> = { performance: .38, concentracao: .30, composicao: .32 };
   const regras = blocos.map((bloco) => {
     if (bloco.dataset['grafico'] === "indicadores") {
-      // Grid sits at its natural height above the waterfall; a lone stack takes the whole column.
-      bloco.style.flex = "0 0 auto";
-      return { peso: bloco.dataset['modo'] === "grade" ? 0 : 1, minimo: bloco.scrollHeight };
+      // Preserve the approved waterfall allocation: 200px drawing + measured heading + 6px axis.
+      const temCascata = blocos.some((b) => b.dataset['grafico'] === "cascata");
+      const grafico = bloco.querySelector<HTMLElement>(".mkt-grafico-indicadores");
+      const extra = (bloco.getBoundingClientRect().height - (grafico?.getBoundingClientRect().height ?? 0)) / escala;
+      return { peso: temCascata ? 0 : 1, minimo: 200 + extra + 6 };
     }
     const grafico = bloco.querySelector<HTMLElement>(".mkt-grafico-performance, .mkt-grafico-concentracao, .mkt-grafico-cascata");
     const extra = (bloco.getBoundingClientRect().height - (grafico?.getBoundingClientRect().height ?? 0)) / escala;
@@ -67,7 +69,7 @@ function ajustarGraficosEmpilhados(pagina: HTMLElement) {
 
 /** Internal overflows count too: a flexible grid alone can conceal an oversized table. */
 export function paginaMarketingCabe(pagina: HTMLElement) {
-  return [...pagina.querySelectorAll<HTMLElement>(".mkt-distribuicao, .mkt-coluna-graficos, .mkt-indicadores, .mkt-coluna-perfil, .mkt-perfil-tabela, .mkt-grafico-bloco")].every((el) => el.scrollHeight <= el.clientHeight + 2 && el.scrollWidth <= el.clientWidth + 2);
+  return [...pagina.querySelectorAll<HTMLElement>(".mkt-distribuicao, .mkt-coluna-graficos, .mkt-coluna-perfil, .mkt-perfil-tabela, .mkt-grafico-bloco")].every((el) => el.scrollHeight <= el.clientHeight + 2 && el.scrollWidth <= el.clientWidth + 2);
 }
 
 /** Fit natural table content first; then spend every remaining pixel on its rows. */
