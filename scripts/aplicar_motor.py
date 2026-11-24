@@ -22,7 +22,7 @@ from motor_lamina import EXTRAS, carregar, carregar_aux, carregar_ajustes, aplic
 from cascata import carregar_cascata, BLOCOS
 from indicadores_estruturais import ler_csv, slug as slug_csv
 
-VERSAO_MOTOR = "2.6"
+VERSAO_MOTOR = "2.9"
 CSV_OBRIGATORIO = {"Fundamental_CIC", "Long_Biased_FIA"}      # fundos que exibem 'Indicadores estruturais da carteira'
 def nota_metodologica(extras):
     """Nota de rodapé específica de cada fundo: só fala de VaR se a lâmina mostra VaR, e só no horizonte daquele fundo."""
@@ -78,6 +78,51 @@ def grupo_anbima(txt):
         if n.startswith(pref):
             return gid, nome
     return None, None
+
+
+ERROS_GRAFIA = [("analises fundamentalistas", "análises fundamentalistas"), ("juros doméstico.", "juros domésticos."), ("União Fedral", "União Federal"),
+                ("estratégica de investimento", "estratégia de investimento")]
+
+
+def corrigir_grafia(txt, titulo=""):
+    """Correções ortográficas conhecidas dos textos herdados do Excel (aplicadas a todos os fundos, depois dos textos fixos)."""
+    for a, b in ERROS_GRAFIA:
+        txt = txt.replace(a, b)
+    if str(titulo).strip().upper() == "RISCO" and txt.startswith("a Butiá"):
+        txt = "A" + txt[1:]
+    return txt
+
+
+def aplicar_inicio(txt, inicio):
+    """Linha 'INÍCIO DO FUNDO:' (vazia ou não) passa a vir da coluna W da support. Devolve (texto, data anterior se diferente)."""
+    if inicio is None or not hasattr(inicio, "strftime"):
+        return txt, None
+    novo, ant = [], None
+    for ln in str(txt).split("\n"):
+        m = re.match(r"^(\s*IN[ÍI]CIO DO FUNDO\s*:)\s*(.*)$", ln, re.I)
+        if m:
+            v = inicio.strftime("%d/%m/%Y")
+            if m.group(2).strip() and m.group(2).strip() != v:
+                ant = m.group(2).strip()
+            ln = f"{m.group(1)} {v}"
+        novo.append(ln)
+    return "\n".join(novo), ant
+
+
+def aplicar_codigo(txt, cod):
+    """Linha 'CÓDIGO ANBIMA:' vem da coluna BC da support (sem o 'C' e os zeros à esquerda)."""
+    n = re.sub(r"\D", "", str(cod or "")).lstrip("0")
+    if not n:
+        return txt, None
+    novo, ant = [], None
+    for ln in str(txt).split("\n"):
+        m = re.match(r"^(\s*C[ÓO]DIGO ANBIMA\s*:)\s*(.*)$", ln, re.I)
+        if m:
+            if m.group(2).strip() and m.group(2).strip() != n:
+                ant = m.group(2).strip()
+            ln = f"{m.group(1)} {n}"
+        novo.append(ln)
+    return "\n".join(novo), ant
 
 
 def digitos(v):
@@ -140,7 +185,7 @@ def main():
     if padrao:
         print("AVISO: de-para(s) não encontrados na aba support (usando padrão do motor):", ", ".join(padrao))
     problemas, resultados = [], {}
-    c_anbima, c_tag, c_bench = {}, {}, {}
+    c_anbima, c_tag, c_bench, c_inicio, c_cod = {}, {}, {}, {}, {}
     for slug in alvo:
         d = docs[slug]
         erros, avisos = [], []
@@ -149,7 +194,7 @@ def main():
             erros.append("fundo sem cadastro/série na hist (motor não calculou)")
             resultados[slug] = (d, erros, avisos, None); continue
         tag = c["tag"]
-        c_anbima[slug] = c.get("anbima"); c_tag[slug] = tag; c_bench[slug] = (c.get("benchs") or [None])[0]
+        c_anbima[slug] = c.get("anbima"); c_tag[slug] = tag; c_inicio[slug] = c.get("inicio"); c_cod[slug] = c.get("codanbima"); c_bench[slug] = (c.get("benchs") or [None])[0]
         if grupo_anbima(c.get("anbima"))[0] is None:
             avisos.append(f"classificação ANBIMA não reconhecida na support ('{c.get('anbima')}'): o fundo ficará sem grupo na visão ANBIMA")
         # ajustes futuros (data_ini depois da competência) não valem para este mês; os anteriores e vigentes ficam (e a nota segue aparecendo)
@@ -257,6 +302,16 @@ def main():
                 d["secoes_texto"] = textos[slug]["secoes_texto"]
                 if textos[slug].get("destaque"): d["destaque"] = textos[slug]["destaque"]
                 else: d.pop("destaque", None)
+            for sec in d.get("secoes_texto") or []:
+                sec["texto"] = corrigir_grafia(sec.get("texto") or "", sec.get("titulo"))
+                sec["texto"], ant = aplicar_inicio(sec["texto"], c_inicio.get(slug))
+                sec["texto"], ant2 = aplicar_codigo(sec["texto"], c_cod.get(slug))
+                if ant2:
+                    print(f"AVISO [{slug}] Código ANBIMA no texto ({ant2}) diferia da support col. BC; usei a support")
+                if ant:
+                    print(f"AVISO [{slug}] Início do Fundo no texto ({ant}) diferia da support col. W; usei a support")
+            if isinstance(d.get("destaque"), str):
+                d["destaque"] = corrigir_grafia(d["destaque"])
             gid, gnome = grupo_anbima(c_anbima.get(slug))
             d["fundo"]["classificacao_anbima"] = c_anbima.get(slug)
             d["fundo"]["nome_interno"] = c_tag.get(slug)
