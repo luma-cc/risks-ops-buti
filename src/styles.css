@@ -333,3 +333,4 @@
 .mkt-empilhada .mkt-patrimonio { flex-shrink: 0; font-size: var(--mkt-perfil-fonte); margin-top: 12px; padding: 12px 10px; }
 .mkt-empilhada .mkt-patrimonio b { font-size: var(--mkt-perfil-fonte); }
 .mkt-empilhada .mkt-nota-metod { flex-shrink: 0; margin-top: 12px; }
+.mkt-empilhada .mkt-grafico-cascata { flex: 1; min-height: 0; }

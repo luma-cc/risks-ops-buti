@@ -6,7 +6,7 @@ import { rotuloMes } from "@/lib/visoes";
 import { BotaoPdf } from "./BotoesPdf";
 import { LaminaMarketing, LARGURA_MKT } from "@/components/lamina-mkt/LaminaMarketing";
 import { FUNDOS_MODELO_MKT } from "@/config/textosFixos";
-import { precisaRevisar, type LaminaMkt } from "@/lib/mkt";
+import { cascatasOmitidas, precisaRevisar, type LaminaMkt } from "@/lib/mkt";
 
 /** Shows the fixed-width A4 sheet zoomed to fit the available width. */
 function LaminaMktAjustada({ l }: { l: LaminaMkt }) {
@@ -21,6 +21,7 @@ function LaminaMktAjustada({ l }: { l: LaminaMkt }) {
   return (
     <div ref={ref} className="w-full">
       {precisaRevisar(l) && <p className="mkt-revisar mx-auto mb-2 max-w-[794px] rounded p-2 text-sm">Revisar dados antes de distribuir</p>}
+      {cascatasOmitidas(l).length > 0 && <p className="mkt-revisar mx-auto mb-2 max-w-[794px] rounded p-2 text-sm">Atribuição de performance omitida ({cascatasOmitidas(l).map((k) => k === "mensal" ? "mês" : "12 meses").join(" e ")}): revisar no cockpit</p>}
       <div className="mx-auto" style={{ width: LARGURA_MKT, zoom }}><LaminaMarketing l={l} /></div>
     </div>
   );

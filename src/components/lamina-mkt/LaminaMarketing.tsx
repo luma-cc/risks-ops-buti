@@ -4,12 +4,13 @@ import { avisoLegal, CONTATOS, NOMES_CURTOS } from "@/config/textosFixos";
 import { COR, PALETA, blocosMarketing, pct, premiosExibidos, reais, separarTextos, valoresPerfil, valorPerfil, variantePagina1, type LaminaMkt, type LinhaPerfil } from "@/lib/mkt";
 import { ajustarPaginaMarketing } from "@/lib/mkt-layout";
 import { RotulosConcentracao } from "@/components/lamina/RotulosConcentracao";
+import { GraficoCascata } from "./GraficoCascata";
 
 const MESES = ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"];
 const asset = (n: string) => `${import.meta.env.BASE_URL}assets/${n}`;
 const W = 794;
 
-function Pagina({ numero, children, empilhada = false }: { numero: 1 | 2; children: ReactNode; empilhada?: boolean }) {
+function Pagina({ numero, children, empilhada = false, cascata = false }: { numero: 1 | 2; children: ReactNode; empilhada?: boolean; cascata?: boolean }) {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     const el = ref.current;
@@ -20,7 +21,7 @@ function Pagina({ numero, children, empilhada = false }: { numero: 1 | 2; childr
     void Promise.all([document.fonts.ready, ...[...el.querySelectorAll("img")].map((img) => img.decode().catch(() => {}))]).then(ajustar);
     return () => { ativo = false; };
   }, [children]);
-  return <section ref={ref} className={`mkt-folha mkt-pagina${numero}${empilhada ? " mkt-empilhada" : ""}`}>{children}</section>;
+  return <section ref={ref} className={`mkt-folha mkt-pagina${numero}${empilhada ? " mkt-empilhada" : ""}${cascata ? " mkt-com-cascata" : ""}`}>{children}</section>;
 }
 
 function Titulo({ children }: { children: ReactNode }) {
@@ -207,8 +208,10 @@ function Pagina1({ l }: { l: LaminaMkt }) {
   const blocos = blocosMarketing(l);
   const multiPerfil = (l.perfil_risco_retorno?.colunas.length ?? 0) > 2;
   const empilhada = variantePagina1(l) === "empilhada";
+  const cascata = blocos.cascataMensal || blocos.cascata12m;
+  const graficos = blocos.performance || blocos.concentracao || blocos.composicao || cascata;
   return (
-    <Pagina numero={1} empilhada={empilhada}>
+    <Pagina numero={1} empilhada={empilhada} cascata={cascata}>
       <header className="mkt-cab1" style={{ backgroundImage: `url(${asset("cabecalho_pagina1_fundo.svg")})` }}>
         <img src={asset("arcos_decorativos.svg")} alt="" className="mkt-arcos" />
         <img src={asset("butia_investimentos_negativo.svg")} alt="Butiá Investimentos" className="mkt-logo" />
@@ -225,11 +228,13 @@ function Pagina1({ l }: { l: LaminaMkt }) {
         {notas[0] && <p className="mkt-nota">{notas[0]}</p>}
         </div>}
         {!blocos.rentabilidades && notas[0] && <p className="mkt-nota">{notas[0]}</p>}
-        {empilhada ? <div className={`mkt-grade-empilhada${!blocos.performance && !blocos.concentracao && !blocos.composicao ? " mkt-grade-so-perfil" : ""}`}>
-          {(blocos.performance || blocos.concentracao || blocos.composicao) && <div className="mkt-coluna-graficos">
+        {empilhada ? <div className={`mkt-grade-empilhada${!graficos ? " mkt-grade-so-perfil" : ""}`}>
+          {graficos && <div className="mkt-coluna-graficos">
             {blocos.performance && <div className="mkt-grafico-bloco" data-grafico="performance"><Titulo>PERFORMANCE</Titulo><Performance l={l} /></div>}
             {blocos.concentracao && <div className="mkt-grafico-bloco" data-grafico="concentracao"><Titulo>CONCENTRAÇÃO POR FAIXA DE RISCO¹</Titulo><Concentracao l={l} /></div>}
             {blocos.composicao && <div className="mkt-grafico-bloco" data-grafico="composicao"><Titulo>COMPOSIÇÃO DO FUNDO¹</Titulo><Composicao l={l} empilhada /></div>}
+            {blocos.cascataMensal && l.cascata?.mensal && <div className="mkt-grafico-bloco" data-grafico="cascata" data-itens={l.cascata.mensal.itens.length + 1}><Titulo>ATRIBUIÇÃO DE PERFORMANCE — MÊS</Titulo><GraficoCascata janela={l.cascata.mensal} id={`${l.fundo.slug}-m`} /></div>}
+            {blocos.cascata12m && l.cascata?.["12m"] && <div className="mkt-grafico-bloco" data-grafico="cascata" data-itens={l.cascata["12m"].itens.length + 1}><Titulo>ATRIBUIÇÃO DE PERFORMANCE — 12 MESES</Titulo><GraficoCascata janela={l.cascata["12m"]} id={`${l.fundo.slug}-12`} /></div>}
           </div>}
           {blocos.perfil && <div className="mkt-coluna-perfil"><Titulo>PERFIL RISCO × RETORNO</Titulo><Perfil l={l} empilhada /></div>}
         </div> : <>

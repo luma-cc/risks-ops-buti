@@ -7,8 +7,8 @@ import { nomePdf } from "@/lib/pdf/nomes";
 const dados = (slug: string): LaminaMkt => JSON.parse(readFileSync(`public/data/2026-10/${slug}.json`, "utf8"));
 
 describe("lote marketing aprovado", () => {
-  it("habilita somente Top CP e os quatro slugs aprovados", () => {
-    expect(FUNDOS_MODELO_MKT).toEqual(["top-cp-cic", "plus-cp-rf", "top-prev-fife", "top-prev-icatu", "debentures-infra-rf"]);
+  it("habilita Top CP, os quatro aprovados e os três Excellence", () => {
+    expect(FUNDOS_MODELO_MKT).toEqual(["top-cp-cic", "plus-cp-rf", "top-prev-fife", "top-prev-icatu", "debentures-infra-rf", "excellence-cic", "excellence-prev-fim", "excellence-prev-cic"]);
   });
   it("Debêntures mantém as quatro colunas do perfil na ordem do JSON", () => {
     expect(dados("debentures-infra-rf").perfil_risco_retorno?.colunas).toEqual(["Fundo", "IMA-B 5", "IDA-IPCA Infra", "CDI"]);
@@ -17,7 +17,7 @@ describe("lote marketing aprovado", () => {
     expect(dados("debentures-infra-rf").grafico_performance?.series.map((s) => s.nome)).toEqual(["Fundo", "CDI", "IPCA"]);
   });
   it("blocos ausentes não ficam habilitados", () => {
-    expect(blocosMarketing({ fundo: { slug: "top-prev-fife", aba: "TOP PREV FIFE" } })).toEqual({ rentabilidades: false, performance: false, perfil: false, concentracao: false, composicao: false, risco: false, morningstar: false });
+    expect(blocosMarketing({ fundo: { slug: "top-prev-fife", aba: "TOP PREV FIFE" } })).toEqual({ rentabilidades: false, performance: false, perfil: false, concentracao: false, composicao: false, risco: false, morningstar: false, cascataMensal: false, cascata12m: false });
   });
   it("arrays vazios não habilitam gráficos nem rentabilidades", () => {
     const l: LaminaMkt = { fundo: { slug: "plus-cp-rf", aba: "PLUS CP RF" }, rentabilidade_anual: { anos: [], linhas: [] }, grafico_performance: { tipo: "acumulado", datas: [], series: [] }, composicao: { itens: [] }, concentracao_faixa_risco: { faixas: [], participacao: [], participacao_acumulada: [] } };

@@ -1,0 +1,45 @@
+import { Bar, Cell, ComposedChart, LabelList, ReferenceLine, ResponsiveContainer, XAxis, YAxis } from "recharts";
+import { COR, pct, serieCascata, type JanelaCascata, type PassoCascata } from "@/lib/mkt";
+
+/** 7,5 pt em pixels CSS (96 dpi): tamanho mínimo de todo texto da cascata. */
+const FONTE = 10;
+const COR_TIPO: Record<PassoCascata["tipo"], string> = { positivo: COR.principal, negativo: COR.medio, ajuste: COR.gelo, total: COR.escuro };
+
+type RotuloProps = { x?: number; y?: number; width?: number; height?: number; index?: number };
+
+/** Horizontal waterfall: categories on rows, running contribution on the value axis. */
+export function GraficoCascata({ janela, id }: { janela: JanelaCascata; id: string }) {
+  const dados = serieCascata(janela);
+  const bench = janela.benchmark?.valor ?? null;
+  const limites = dados.flatMap((d) => d.faixa).concat(bench ?? 0, 0);
+  const min = Math.min(...limites), max = Math.max(...limites);
+  const folga = (max - min) * 0.22 || 0.01;
+  const rotulo = ({ x = 0, y = 0, width = 0, height = 0, index = 0 }: RotuloProps) => {
+    const d = dados[index];
+    if (!d) return null;
+    const direita = d.valor >= 0;
+    return <text x={direita ? x + width + 3 : x - 3} y={y + height / 2} dy="0.35em" textAnchor={direita ? "start" : "end"} fontSize={FONTE} fill={COR.texto}>{pct(d.valor)}</text>;
+  };
+  return (
+    <div className="mkt-grafico-cascata">
+      <ResponsiveContainer width="100%" height="100%">
+        <ComposedChart layout="vertical" data={dados} margin={{ top: bench != null ? 14 : 2, right: 8, left: 0, bottom: 0 }} barCategoryGap="22%">
+          <defs>
+            <pattern id={`mkt-listrado-${id}`} width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="4" height="4" fill={COR.gelo} /><line x1="0" y1="0" x2="0" y2="4" stroke={COR.claro} strokeWidth="2" />
+            </pattern>
+          </defs>
+          <XAxis type="number" hide domain={[min - folga, max + folga]} />
+          <YAxis type="category" dataKey="nome" width={78} interval={0} tick={{ fontSize: FONTE, fill: COR.texto }} axisLine={{ stroke: COR.grade }} tickLine={false} />
+          <ReferenceLine x={0} stroke={COR.grade} />
+          {bench != null && <ReferenceLine x={bench} stroke={COR.escuro} strokeDasharray="4 3" strokeWidth={1}
+            label={{ value: `${janela.benchmark?.nome ?? "CDI"} ${pct(bench)}`, position: "top", fontSize: FONTE, fill: COR.escuro }} />}
+          <Bar dataKey="faixa" isAnimationActive={false}>
+            {dados.map((d, i) => <Cell key={i} fill={d.tipo === "ajuste" ? `url(#mkt-listrado-${id})` : COR_TIPO[d.tipo]} stroke={d.tipo === "ajuste" ? COR.claro : undefined} />)}
+            <LabelList content={rotulo} />
+          </Bar>
+        </ComposedChart>
+      </ResponsiveContainer>
+    </div>
+  );
+}

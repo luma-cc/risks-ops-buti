@@ -1,4 +1,5 @@
 // Helpers puros do modelo de lâmina do marketing.
+import { CASCATA_OMITIR_SE_AVISO } from "@/config/cascata";
 export type V = number | null | undefined;
 
 export const COR = {
@@ -30,6 +31,35 @@ export interface LaminaMkt {
   secoes_texto?: Secao[]; destaque?: string | null;
   notas?: string[];
   validacao?: { ok?: boolean }; campos_manuais_pendentes?: unknown[];
+  cascata?: Partial<Record<"mensal" | "12m", JanelaCascata | null>> | null;
+}
+export interface JanelaCascata { itens: { categoria: string; valor: V; ajuste?: boolean }[]; total?: V; benchmark?: { nome: string; valor: V } | null; aviso?: string | null; erro?: string | null }
+export type ChaveCascata = "mensal" | "12m";
+
+/** A window is drawable when it has items and, while omission is on, no warning/error. */
+export function cascataDisponivel(j: JanelaCascata | null | undefined, omitirSeAviso = CASCATA_OMITIR_SE_AVISO) {
+  if (!j?.itens?.length) return false;
+  return !(omitirSeAviso && (j.aviso || j.erro));
+}
+/** Windows with items that were hidden only because of a warning/error (screen-only notice). */
+export function cascatasOmitidas(l: LaminaMkt, omitirSeAviso = CASCATA_OMITIR_SE_AVISO): ChaveCascata[] {
+  return (["mensal", "12m"] as const).filter((k) => {
+    const j = l.cascata?.[k];
+    return Boolean(j?.itens?.length) && !cascataDisponivel(j, omitirSeAviso);
+  });
+}
+export interface PassoCascata { nome: string; valor: number; faixa: [number, number]; tipo: "positivo" | "negativo" | "ajuste" | "total" }
+/** Running waterfall: each item starts where the previous ended; the Total bar spans 0→total. */
+export function serieCascata(j: JanelaCascata): PassoCascata[] {
+  let acc = 0;
+  const passos: PassoCascata[] = j.itens.filter((i) => i.valor != null).map((i) => {
+    const v = i.valor as number;
+    const ini = acc; acc += v;
+    return { nome: i.categoria, valor: v, faixa: [Math.min(ini, acc), Math.max(ini, acc)], tipo: i.ajuste ? "ajuste" : v < 0 ? "negativo" : "positivo" };
+  });
+  const total = j.total ?? acc;
+  passos.push({ nome: "Total", valor: total, faixa: [Math.min(0, total), Math.max(0, total)], tipo: "total" });
+  return passos;
 }
 
 /** Availability controls the complete block, including its heading and grid track. */
@@ -42,6 +72,8 @@ export function blocosMarketing(l: LaminaMkt) {
     composicao: Boolean(l.composicao?.itens?.length),
     risco: l.fundo.nivel_risco_1_a_5 != null,
     morningstar: l.fundo.morningstar_estrelas != null,
+    cascataMensal: cascataDisponivel(l.cascata?.mensal),
+    cascata12m: cascataDisponivel(l.cascata?.["12m"]),
   };
 }
 

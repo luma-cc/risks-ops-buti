@@ -31,9 +31,11 @@ function ajustarGraficosEmpilhados(pagina: HTMLElement) {
   const escala = pagina.getBoundingClientRect().width / pagina.offsetWidth;
   const pesos: Record<string, number> = { performance: .38, concentracao: .30, composicao: .32 };
   const regras = blocos.map((bloco) => {
-    const grafico = bloco.querySelector<HTMLElement>(".mkt-grafico-performance, .mkt-grafico-concentracao");
+    const grafico = bloco.querySelector<HTMLElement>(".mkt-grafico-performance, .mkt-grafico-concentracao, .mkt-grafico-cascata");
     const extra = (bloco.getBoundingClientRect().height - (grafico?.getBoundingClientRect().height ?? 0)) / escala;
-    return { peso: pesos[bloco.dataset['grafico'] ?? ''] ?? 1, minimo: grafico ? 150 + extra : 50 };
+    // Waterfalls share their height by item count (Total included).
+    const peso = bloco.dataset['grafico'] === "cascata" ? Number(bloco.dataset['itens'] ?? 1) : pesos[bloco.dataset['grafico'] ?? ''] ?? 1;
+    return { peso, minimo: grafico ? 150 + extra : 50 };
   });
   const altura = coluna.clientHeight - parseFloat(getComputedStyle(coluna).gap) * Math.max(0, blocos.length - 1);
   const alturas = alturasGraficosEmpilhados(altura, regras);
@@ -69,8 +71,11 @@ function ajustarPerfilEmpilhado(pagina: HTMLElement) {
   const caixa = pagina.querySelector<HTMLElement>(".mkt-perfil-tabela");
   if (!tabela || !caixa) return;
   tabela.style.height = "auto";
-  for (let fonte = 8.5 * 96 / 72; fonte >= TEXTO_MINIMO - 0.01; fonte -= 0.1) {
-    pagina.style.setProperty("--mkt-perfil-fonte", `${Math.max(TEXTO_MINIMO, fonte)}px`);
+  // Waterfall sheets keep the approved Top CP profile font (base 7.5px); only row spacing adapts.
+  const inicio = pagina.classList.contains("mkt-com-cascata") ? 7.5 : 8.5 * 96 / 72;
+  const minimo = pagina.classList.contains("mkt-com-cascata") ? 7.5 : TEXTO_MINIMO;
+  for (let fonte = inicio; fonte >= minimo - 0.01; fonte -= 0.1) {
+    pagina.style.setProperty("--mkt-perfil-fonte", `${Math.max(minimo, fonte)}px`);
     for (let padding = 6; padding >= 1.5; padding -= 0.5) {
       pagina.style.setProperty("--mkt-perfil-padding", `${padding}px`);
       pagina.style.setProperty("--mkt-perfil-grupo", `${Math.max(2, padding)}px`);
@@ -80,9 +85,8 @@ function ajustarPerfilEmpilhado(pagina: HTMLElement) {
       }
     }
   }
-  pagina.style.setProperty("--mkt-perfil-fonte", `${TEXTO_MINIMO}px`);
+  pagina.style.setProperty("--mkt-perfil-fonte", `${minimo}px`);
 }
-
 /** Measure actual content after fonts/images settle; keep every block in normal flow. */
 export function ajustarPaginaMarketing(pagina: HTMLElement) {
   const corpo = pagina.querySelector<HTMLElement>(".mkt-distribuicao");
