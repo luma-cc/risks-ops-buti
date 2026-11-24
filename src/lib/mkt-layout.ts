@@ -66,20 +66,34 @@ export function paginaMarketingCabe(pagina: HTMLElement) {
 }
 
 /** Fit natural table content first; then spend every remaining pixel on its rows. */
+/** Natural profile row height in the approved Top CP sheet (18px) x 1.25. */
+export const TETO_LINHA_PERFIL_PX = 18 * 1.25;
+
 function ajustarPerfilEmpilhado(pagina: HTMLElement) {
   const tabela = pagina.querySelector<HTMLElement>(".mkt-perfil");
   const caixa = pagina.querySelector<HTMLElement>(".mkt-perfil-tabela");
   if (!tabela || !caixa) return;
   tabela.style.height = "auto";
+  caixa.style.flex = "";
+  const cascata = pagina.classList.contains("mkt-com-cascata");
   // Waterfall sheets keep the approved Top CP profile font (base 7.5px); only row spacing adapts.
   const inicio = pagina.classList.contains("mkt-com-cascata") ? 7.5 : 8.5 * 96 / 72;
   const minimo = pagina.classList.contains("mkt-com-cascata") ? 7.5 : TEXTO_MINIMO;
   for (let fonte = inicio; fonte >= minimo - 0.01; fonte -= 0.1) {
     pagina.style.setProperty("--mkt-perfil-fonte", `${Math.max(minimo, fonte)}px`);
-    for (let padding = 6; padding >= 1.5; padding -= 0.5) {
+    for (let padding = cascata ? 7 : 6; padding >= 1.5; padding -= 0.5) {
       pagina.style.setProperty("--mkt-perfil-padding", `${padding}px`);
       pagina.style.setProperty("--mkt-perfil-grupo", `${Math.max(2, padding)}px`);
       if (tabela.offsetHeight <= caixa.clientHeight) {
+        if (cascata) {
+          // Rows never stretch: cap each at 1.25x the natural Top CP row; leftover space stays blank at the bottom.
+          const comuns = () => [...tabela.querySelectorAll<HTMLElement>("tbody tr:not(.mkt-sep)")];
+          const media = () => comuns().reduce((s, r) => s + r.offsetHeight, 0) / Math.max(1, comuns().length);
+          pagina.style.setProperty("--mkt-perfil-grupo", "5px");
+          for (let p = padding; p >= 1.5 && media() > TETO_LINHA_PERFIL_PX; p -= 0.25) pagina.style.setProperty("--mkt-perfil-padding", `${p}px`);
+          caixa.style.flex = "0 0 auto";
+          return;
+        }
         tabela.style.height = `${caixa.clientHeight}px`;
         return;
       }

@@ -20,7 +20,7 @@
 - Marketing block availability comes from the fund JSON and includes headings/grid tracks; profile columns and performance series follow the JSON exactly, so optional content never creates empty sections or invented data.
 - Dense marketing profiles select a stacked first page through a pure JSON column/row-count helper; only that variant fits its internal table and graph columns, sharing measurement with PDF capture to preserve other layouts.
 - Concentration value labels use a shared pure geometry-based placement through Recharts Customized in both sheet models; empty bars and duplicated values are suppressed and accumulated labels move upward to avoid text collisions.
-- Stacked chart sizing shares a measured allocator between screen and PDF; weighted heights yield to drawing-area minima, and methodological notes inherit the approved base style so spare height expands profile rows.
+- Stacked chart sizing shares a measured allocator between screen and PDF; weighted heights yield to drawing-area minima, and methodological notes inherit the approved base style; spare height expands profile rows except on waterfall sheets, whose rows are capped (TETO_LINHA_PERFIL_PX) and leave blank space below — keeps approved layouts stable.
 
 - Ops URL prefix comes only from PREFIXO_OPS in src/config/rotas.ts (links use its helpers); route files sit in src/routes/ops/, rename that folder with the constant — keeps migration to a single change.
 - Fund grouping per view comes from public/data/categorias.json (group names/order) + manifest fields (classe, mfo_exclusivo, grupo_anbima) via src/lib/visoes.ts; never hardcode group or fund names.
