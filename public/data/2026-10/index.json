@@ -146,8 +146,7 @@
   "avisos": [
    "gráfico 'atribuicao_performance' (ATRIBUIÇÃO DE PERFORMANCE MENSAL): dados perdidos na versão valor - reextrair da planilha original",
    "gráfico 'atribuicao_performance' (ATRIBUIÇÃO DE PERFORMANCE EM 12 MESES): dados perdidos na versão valor - reextrair da planilha original",
-   "sem gráfico de performance nesta aba",
-   "motor: cascata 12m: atribuição não fecha com o total: 'Outros' = +15.91 p.p."
+   "sem gráfico de performance nesta aba"
   ],
   "nome_interno": "Excellence_CIC",
   "classificacao_anbima": "Multimercado livre",
@@ -173,8 +172,7 @@
    "gráfico 'atribuicao_performance' (ATRIBUIÇÃO DE PERFORMANCE MENSAL): dados perdidos na versão valor - reextrair da planilha original",
    "gráfico 'atribuicao_performance' (ATRIBUIÇÃO DE PERFORMANCE EM 12 MESES): dados perdidos na versão valor - reextrair da planilha original",
    "sem gráfico de performance nesta aba",
-   "motor: cota com variação diária de +2.16% em 05/10/2026 - confira a série; a lâmina foi gerada normalmente",
-   "motor: cascata 12m: atribuição não fecha com o total: 'Outros' = -12.30 p.p."
+   "motor: cota com variação diária de +2.16% em 05/10/2026 - confira a série; a lâmina foi gerada normalmente"
   ],
   "nome_interno": "Excellence_PREV_FIM",
   "classificacao_anbima": "Previdência - multimercados livre",
@@ -200,9 +198,7 @@
    "gráfico 'atribuicao_performance' (ATRIBUIÇÃO DE PERFORMANCE MENSAL): dados perdidos na versão valor - reextrair da planilha original",
    "gráfico 'atribuicao_performance' (ATRIBUIÇÃO DE PERFORMANCE EM 12 MESES): dados perdidos na versão valor - reextrair da planilha original",
    "sem gráfico de performance nesta aba",
-   "motor: cota com variação diária de +2.16% em 05/10/2026 - confira a série; a lâmina foi gerada normalmente",
-   "motor: cascata mensal: atribuição não fecha com o total: 'Outros' = -3.19 p.p.",
-   "motor: cascata 12m: atribuição não fecha com o total: 'Outros' = +17.03 p.p."
+   "motor: cota com variação diária de +2.16% em 05/10/2026 - confira a série; a lâmina foi gerada normalmente"
   ],
   "nome_interno": "Excellence_PREV_CIC",
   "classificacao_anbima": "Previdência - multimercados livre",
@@ -249,8 +245,7 @@
   "avisos": [
    "gráfico 'atribuicao_performance' (None): dados perdidos na versão valor - reextrair da planilha original",
    "sem gráfico de performance nesta aba",
-   "motor: série ajustada (2026-10-01 a 2026-10-28, fator 1.000000): Incorporação em 29/10/2026. Cotas oficiais do fundo em todo o período; sem reescalonamento.",
-   "motor: cascata mensal: atribuição não fecha com o total: 'Outros' = +6.16 p.p."
+   "motor: série ajustada (2026-10-01 a 2026-10-28, fator 1.000000): Incorporação em 29/10/2026. Cotas oficiais do fundo em todo o período; sem reescalonamento."
   ],
   "nome_interno": "Long_Biased_FIA",
   "classificacao_anbima": "Ações livre",
