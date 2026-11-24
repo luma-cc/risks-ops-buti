@@ -1,4 +1,5 @@
 // Helpers puros do modelo de lâmina do marketing.
+import { CASCATA_OMITIR_SE_AVISO } from "@/config/cascata";
 export type V = number | null | undefined;
 
 export const COR = {
@@ -30,10 +31,41 @@ export interface LaminaMkt {
   secoes_texto?: Secao[]; destaque?: string | null;
   notas?: string[];
   validacao?: { ok?: boolean }; campos_manuais_pendentes?: unknown[];
+  cascata?: Partial<Record<JanelaCascata, Cascata | null>> | null;
+}
+
+export type JanelaCascata = "mensal" | "12m";
+export interface Cascata {
+  itens: { categoria: string; valor: number; ajuste?: boolean }[];
+  total: number | null;
+  benchmark?: { nome: string; valor: V } | null;
+  aviso?: string | null; erro?: string | null;
+}
+export const JANELAS_CASCATA: JanelaCascata[] = ["mensal", "12m"];
+export type EstadoCascata = "ausente" | "omitida" | "ok";
+/** Missing/empty windows behave as absent blocks; flagged windows are omitted only when configured. */
+export function estadoCascata(c: Cascata | null | undefined, omitirSeAviso: boolean): EstadoCascata {
+  if (!c?.itens?.length) return "ausente";
+  if (omitirSeAviso && (c.erro != null || c.aviso != null)) return "omitida";
+  return "ok";
+}
+export type TipoBarraCascata = "positivo" | "negativo" | "ajuste" | "total";
+/** Each bar starts at the previous accumulated value; the final "Total" bar spans from zero. */
+export function serieCascata(c: Cascata) {
+  let acc = 0;
+  const linhas = c.itens.map((it): { categoria: string; valor: number; inicio: number; fim: number; faixa: [number, number]; tipo: TipoBarraCascata } => {
+    const inicio = acc;
+    acc += it.valor;
+    const tipo: TipoBarraCascata = it.ajuste ? "ajuste" : it.valor < 0 ? "negativo" : "positivo";
+    return { categoria: it.categoria, valor: it.valor, inicio, fim: acc, faixa: [Math.min(inicio, acc), Math.max(inicio, acc)] as [number, number], tipo };
+  });
+  const total = c.total ?? acc;
+  linhas.push({ categoria: "Total", valor: total, inicio: 0, fim: total, faixa: [Math.min(0, total), Math.max(0, total)], tipo: "total" });
+  return linhas;
 }
 
 /** Availability controls the complete block, including its heading and grid track. */
-export function blocosMarketing(l: LaminaMkt) {
+export function blocosMarketing(l: LaminaMkt, omitirSeAviso = CASCATA_OMITIR_SE_AVISO) {
   return {
     rentabilidades: Boolean(l.rentabilidade_anual?.anos?.length || l.rentabilidade_mensal?.some((a) => a.exibir_na_lamina)),
     performance: Boolean(l.grafico_performance?.datas?.length && l.grafico_performance.series?.length),
@@ -42,11 +74,15 @@ export function blocosMarketing(l: LaminaMkt) {
     composicao: Boolean(l.composicao?.itens?.length),
     risco: l.fundo.nivel_risco_1_a_5 != null,
     morningstar: l.fundo.morningstar_estrelas != null,
+    cascataMensal: estadoCascata(l.cascata?.mensal, omitirSeAviso) === "ok",
+    cascata12m: estadoCascata(l.cascata?.["12m"], omitirSeAviso) === "ok",
   };
 }
 
 /** Count the JSON's data columns and all rows, including the separate wealth block. */
 export function variantePagina1(l: LaminaMkt): "atual" | "empilhada" {
+  // Attribution funds put their waterfalls in the stacked left column.
+  if (l.cascata) return "empilhada";
   const p = l.perfil_risco_retorno;
   if (!p) return "atual";
   return p.colunas.length > 2 || (p.linhas?.length ?? 0) + (p.extras?.length ?? 0) >= 14 ? "empilhada" : "atual";

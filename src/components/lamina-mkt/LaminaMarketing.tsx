@@ -3,6 +3,7 @@ import { Fragment, useEffect, useRef, type ReactNode } from "react";
 import { avisoLegal, CONTATOS, NOMES_CURTOS } from "@/config/textosFixos";
 import { COR, PALETA, blocosMarketing, pct, premiosExibidos, reais, separarTextos, valoresPerfil, valorPerfil, variantePagina1, type LaminaMkt, type LinhaPerfil } from "@/lib/mkt";
 import { ajustarPaginaMarketing } from "@/lib/mkt-layout";
+import { GraficoCascata } from "@/components/lamina-mkt/Cascata";
 import { RotulosConcentracao } from "@/components/lamina/RotulosConcentracao";
 
 const MESES = ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"];
@@ -207,6 +208,9 @@ function Pagina1({ l }: { l: LaminaMkt }) {
   const blocos = blocosMarketing(l);
   const multiPerfil = (l.perfil_risco_retorno?.colunas.length ?? 0) > 2;
   const empilhada = variantePagina1(l) === "empilhada";
+  const cascatas = ([["mensal", blocos.cascataMensal, "ATRIBUIÇÃO DE PERFORMANCE — MÊS", l.competencia_texto ?? ""], ["12m", blocos.cascata12m, "ATRIBUIÇÃO DE PERFORMANCE — 12 MESES", "últimos 12 meses"]] as const)
+    .filter(([j, ok]) => ok && l.cascata?.[j]);
+  const graficosEsq = blocos.performance || blocos.concentracao || blocos.composicao || cascatas.length > 0;
   return (
     <Pagina numero={1} empilhada={empilhada}>
       <header className="mkt-cab1" style={{ backgroundImage: `url(${asset("cabecalho_pagina1_fundo.svg")})` }}>
@@ -225,11 +229,12 @@ function Pagina1({ l }: { l: LaminaMkt }) {
         {notas[0] && <p className="mkt-nota">{notas[0]}</p>}
         </div>}
         {!blocos.rentabilidades && notas[0] && <p className="mkt-nota">{notas[0]}</p>}
-        {empilhada ? <div className={`mkt-grade-empilhada${!blocos.performance && !blocos.concentracao && !blocos.composicao ? " mkt-grade-so-perfil" : ""}`}>
-          {(blocos.performance || blocos.concentracao || blocos.composicao) && <div className="mkt-coluna-graficos">
+        {empilhada ? <div className={`mkt-grade-empilhada${!graficosEsq ? " mkt-grade-so-perfil" : ""}${l.cascata ? " mkt-grade-cascata" : ""}`}>
+          {graficosEsq && <div className="mkt-coluna-graficos">
             {blocos.performance && <div className="mkt-grafico-bloco" data-grafico="performance"><Titulo>PERFORMANCE</Titulo><Performance l={l} /></div>}
             {blocos.concentracao && <div className="mkt-grafico-bloco" data-grafico="concentracao"><Titulo>CONCENTRAÇÃO POR FAIXA DE RISCO¹</Titulo><Concentracao l={l} /></div>}
             {blocos.composicao && <div className="mkt-grafico-bloco" data-grafico="composicao"><Titulo>COMPOSIÇÃO DO FUNDO¹</Titulo><Composicao l={l} empilhada /></div>}
+            {cascatas.map(([j, , titulo, sub]) => <div key={j} className="mkt-grafico-bloco" data-grafico="cascata"><Titulo>{titulo}</Titulo><p className="mkt-cascata-sub">{sub}</p><GraficoCascata c={l.cascata![j]!} id={`${l.fundo.slug}-${j}`} /></div>)}
           </div>}
           {blocos.perfil && <div className="mkt-coluna-perfil"><Titulo>PERFIL RISCO × RETORNO</Titulo><Perfil l={l} empilhada /></div>}
         </div> : <>

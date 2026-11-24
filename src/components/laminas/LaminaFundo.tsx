@@ -6,7 +6,8 @@ import { rotuloMes } from "@/lib/visoes";
 import { BotaoPdf } from "./BotoesPdf";
 import { LaminaMarketing, LARGURA_MKT } from "@/components/lamina-mkt/LaminaMarketing";
 import { FUNDOS_MODELO_MKT } from "@/config/textosFixos";
-import { precisaRevisar, type LaminaMkt } from "@/lib/mkt";
+import { CASCATA_OMITIR_SE_AVISO } from "@/config/cascata";
+import { estadoCascata, precisaRevisar, type LaminaMkt } from "@/lib/mkt";
 
 /** Shows the fixed-width A4 sheet zoomed to fit the available width. */
 function LaminaMktAjustada({ l }: { l: LaminaMkt }) {
@@ -46,6 +47,9 @@ export function LaminaFundo({ fundo, comp, lazy = false }: { fundo: ManifestFund
   return (
     <div className="space-y-2">
       <BotaoPdf fundo={fundo} comp={comp} />
+      {FUNDOS_MODELO_MKT.includes(fundo.slug) && (["mensal", "12m"] as const)
+        .filter((j) => estadoCascata((l as unknown as LaminaMkt).cascata?.[j], CASCATA_OMITIR_SE_AVISO) === "omitida")
+        .map((j) => <p key={j} className="rounded border border-border bg-muted px-3 py-1.5 text-xs text-muted-foreground">Atribuição {j === "mensal" ? "mensal" : "12 meses"} não fecha com o total — bloco omitido no PDF. Revisar no cockpit.</p>)}
       {FUNDOS_MODELO_MKT.includes(fundo.slug) ? <LaminaMktAjustada l={l as unknown as LaminaMkt} /> : <LaminaView
       l={{ ...l, fundo: { ...l.fundo, nome_oficial: l.fundo.nome_oficial || fundo.nome_oficial || null, benchmark: fundo.benchmark ?? "" }, erros: fundo.erros, mfo: fundo.mfo_exclusivo }}
     />}

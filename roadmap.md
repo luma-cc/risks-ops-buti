@@ -12,4 +12,6 @@
 - [x] Implementar seleção pura e página 1 empilhada com ajuste de altura compartilhado.
 - [x] Conferir Debêntures na tela/PDF e preservar Top CP e Plus, exceto rótulos aprovados.
 - [x] Ajustar alturas, rosca, legenda e nota somente na variante empilhada.
-- [x] Conferir duas páginas do Debêntures e comparar imagens/PDFs de Top CP e Plus antes/depois (Plus comparado com os mesmos dados, pois RESGATES recebeu atualização externa).
+- [x] Conferir duas páginas do Debêntures e comparar imagens/PDFs de Top CP e Plus antes/depois (Plus comparado com os mesmos dados, pois RESGATES recebeu atualização externa).- [x] Estender modelo marketing aos 3 Excellence com cascatas de atribuição (mensal e 12m).
+- [ ] Testes de omissão com dados simulados (feito); verificar que os JSONs regerados trazem as duas cascatas sem aviso (aguardando os JSONs regerados chegarem ao projeto).
+- [x] PDFs dos 3 fundos, ZIP misto e comparação dos 5 aprovados.

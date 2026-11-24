@@ -31,9 +31,10 @@ function ajustarGraficosEmpilhados(pagina: HTMLElement) {
   const escala = pagina.getBoundingClientRect().width / pagina.offsetWidth;
   const pesos: Record<string, number> = { performance: .38, concentracao: .30, composicao: .32 };
   const regras = blocos.map((bloco) => {
-    const grafico = bloco.querySelector<HTMLElement>(".mkt-grafico-performance, .mkt-grafico-concentracao");
+    const grafico = bloco.querySelector<HTMLElement>(".mkt-grafico-performance, .mkt-grafico-concentracao, .mkt-grafico-cascata");
     const extra = (bloco.getBoundingClientRect().height - (grafico?.getBoundingClientRect().height ?? 0)) / escala;
-    return { peso: pesos[bloco.dataset['grafico'] ?? ''] ?? 1, minimo: grafico ? 150 + extra : 50 };
+    const itens = Number(bloco.querySelector<HTMLElement>(".mkt-grafico-cascata")?.dataset['itens'] ?? 0);
+    return { peso: itens || (pesos[bloco.dataset['grafico'] ?? ''] ?? 1), minimo: grafico ? 150 + extra : 50 };
   });
   const altura = coluna.clientHeight - parseFloat(getComputedStyle(coluna).gap) * Math.max(0, blocos.length - 1);
   const alturas = alturasGraficosEmpilhados(altura, regras);
@@ -69,7 +70,9 @@ function ajustarPerfilEmpilhado(pagina: HTMLElement) {
   const caixa = pagina.querySelector<HTMLElement>(".mkt-perfil-tabela");
   if (!tabela || !caixa) return;
   tabela.style.height = "auto";
-  for (let fonte = 8.5 * 96 / 72; fonte >= TEXTO_MINIMO - 0.01; fonte -= 0.1) {
+  // Attribution sheets keep the profile at the minimum readable size, closest to the current variant.
+  const maximo = pagina.querySelector(".mkt-grade-cascata") ? TEXTO_MINIMO : 8.5 * 96 / 72;
+  for (let fonte = maximo; fonte >= TEXTO_MINIMO - 0.01; fonte -= 0.1) {
     pagina.style.setProperty("--mkt-perfil-fonte", `${Math.max(TEXTO_MINIMO, fonte)}px`);
     for (let padding = 6; padding >= 1.5; padding -= 0.5) {
       pagina.style.setProperty("--mkt-perfil-padding", `${padding}px`);
