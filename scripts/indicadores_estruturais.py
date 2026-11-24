@@ -42,8 +42,7 @@ def ler_csv(caminho):
                 base[k] += 1
             for k in var:
                 itens[k]["valor_bruto"], itens[k]["valor"] = itens[k]["valor"], base[k] / 100
-            g.update({"soma": 100.0, "soma_original": soma, "normalizado": True,
-                      "base": "Percentuais sobre as posições classificadas neste grupo"})
+            g.update({"soma": 100.0, "soma_original": soma, "normalizado": True})
         out["grupos"].append(g)
     extras = set(dados) - {c for _, cs in GRUPOS.values() for c in cs}
     if extras:
