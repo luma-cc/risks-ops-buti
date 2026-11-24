@@ -32,7 +32,11 @@ export interface LaminaMkt {
   notas?: string[];
   validacao?: { ok?: boolean }; campos_manuais_pendentes?: unknown[];
   cascata?: Partial<Record<"mensal" | "12m", JanelaCascata | null>> | null;
+  indicadores_estruturais?: IndicadoresEstruturais | null;
+  notas_evento?: string[] | null;
 }
+export interface GrupoIndicador { id: string; rotulo: string; itens: { categoria: string; valor: V; valor_bruto?: V }[]; soma?: V; normalizado?: boolean; soma_original?: V; base?: string }
+export interface IndicadoresEstruturais { titulo?: string; grupos: GrupoIndicador[] }
 export interface JanelaCascata { itens: { categoria: string; valor: V; ajuste?: boolean }[]; total?: V; benchmark?: { nome: string; valor: V } | null; aviso?: string | null; erro?: string | null }
 export type ChaveCascata = "mensal" | "12m";
 
@@ -74,6 +78,7 @@ export function blocosMarketing(l: LaminaMkt) {
     morningstar: l.fundo.morningstar_estrelas != null,
     cascataMensal: cascataDisponivel(l.cascata?.mensal),
     cascata12m: cascataDisponivel(l.cascata?.["12m"]),
+    indicadoresEstruturais: Boolean(l.indicadores_estruturais?.grupos?.some((g) => g.itens?.length)),
   };
 }
 
@@ -89,6 +94,8 @@ const MENOS = "\u2212";
 const sinal = (s: string, v: number) => (v < 0 ? MENOS + s.replace("-", "") : s);
 /** null → "—"; frações em % com 2 casas; negativo com "−". */
 export const pct = (v: V, casas = 2) => (v == null ? "—" : sinal(`${nf(casas).format(v * 100)}%`, v));
+/** Values already in percent (37.36 → "37,36%"): never scaled, never normalized; shows `valor`, not `valor_bruto`. */
+export const pctDireto = (v: V, casas = 2) => (v == null ? "—" : sinal(`${nf(casas).format(v)}%`, v));
 export const inteiro = (v: V) => (v == null ? "—" : sinal(nf(0).format(v), v));
 export const reais = (v: V) => (v == null ? "—" : sinal(`R$ ${nf(2).format(v)}`, v));
 export const decimal = (v: V) => (v == null ? "—" : sinal(nf(2).format(v), v));

@@ -5,12 +5,13 @@ import { COR, PALETA, blocosMarketing, pct, premiosExibidos, reais, separarTexto
 import { ajustarPaginaMarketing } from "@/lib/mkt-layout";
 import { RotulosConcentracao } from "@/components/lamina/RotulosConcentracao";
 import { GraficoCascata } from "./GraficoCascata";
+import IndicadoresEstruturais from "./IndicadoresEstruturais";
 
 const MESES = ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"];
 const asset = (n: string) => `${import.meta.env.BASE_URL}assets/${n}`;
 const W = 794;
 
-function Pagina({ numero, children, empilhada = false, cascata = false }: { numero: 1 | 2; children: ReactNode; empilhada?: boolean; cascata?: boolean }) {
+function Pagina({ numero, children, empilhada = false, cascata = false, teto = false }: { numero: 1 | 2; children: ReactNode; empilhada?: boolean; cascata?: boolean; teto?: boolean }) {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     const el = ref.current;
@@ -21,7 +22,7 @@ function Pagina({ numero, children, empilhada = false, cascata = false }: { nume
     void Promise.all([document.fonts.ready, ...[...el.querySelectorAll("img")].map((img) => img.decode().catch(() => {}))]).then(ajustar);
     return () => { ativo = false; };
   }, [children]);
-  return <section ref={ref} className={`mkt-folha mkt-pagina${numero}${empilhada ? " mkt-empilhada" : ""}${cascata ? " mkt-com-cascata" : ""}`}>{children}</section>;
+  return <section ref={ref} className={`mkt-folha mkt-pagina${numero}${empilhada ? " mkt-empilhada" : ""}${cascata ? " mkt-com-cascata" : ""}${teto ? " mkt-perfil-teto" : ""}`}>{children}</section>;
 }
 
 function Titulo({ children }: { children: ReactNode }) {
@@ -209,9 +210,11 @@ function Pagina1({ l }: { l: LaminaMkt }) {
   const multiPerfil = (l.perfil_risco_retorno?.colunas.length ?? 0) > 2;
   const empilhada = variantePagina1(l) === "empilhada";
   const cascata = blocos.cascataMensal || blocos.cascata12m;
-  const graficos = blocos.performance || blocos.concentracao || blocos.composicao || cascata;
+  const indicadores = blocos.indicadoresEstruturais ? l.indicadores_estruturais : null;
+  const graficos = blocos.performance || blocos.concentracao || blocos.composicao || cascata || Boolean(indicadores);
+  const notasRodape = [...notas.slice(1), ...(l.notas_evento ?? [])];
   return (
-    <Pagina numero={1} empilhada={empilhada} cascata={cascata}>
+    <Pagina numero={1} empilhada={empilhada} cascata={cascata} teto={cascata || Boolean(indicadores)}>
       <header className="mkt-cab1" style={{ backgroundImage: `url(${asset("cabecalho_pagina1_fundo.svg")})` }}>
         <img src={asset("arcos_decorativos.svg")} alt="" className="mkt-arcos" />
         <img src={asset("butia_investimentos_negativo.svg")} alt="Butiá Investimentos" className="mkt-logo" />
@@ -230,6 +233,7 @@ function Pagina1({ l }: { l: LaminaMkt }) {
         {!blocos.rentabilidades && notas[0] && <p className="mkt-nota">{notas[0]}</p>}
         {empilhada ? <div className={`mkt-grade-empilhada${!graficos ? " mkt-grade-so-perfil" : ""}`}>
           {graficos && <div className="mkt-coluna-graficos">
+            {indicadores && <div className="mkt-grafico-bloco" data-grafico="indicadores" data-modo={cascata ? "grade" : "pilha"}><Titulo>INDICADORES ESTRUTURAIS DA CARTEIRA</Titulo><IndicadoresEstruturais dados={indicadores} modo={cascata ? "grade" : "pilha"} /></div>}
             {blocos.performance && <div className="mkt-grafico-bloco" data-grafico="performance"><Titulo>PERFORMANCE</Titulo><Performance l={l} /></div>}
             {blocos.concentracao && <div className="mkt-grafico-bloco" data-grafico="concentracao"><Titulo>CONCENTRAÇÃO POR FAIXA DE RISCO¹</Titulo><Concentracao l={l} /></div>}
             {blocos.composicao && <div className="mkt-grafico-bloco" data-grafico="composicao"><Titulo>COMPOSIÇÃO DO FUNDO¹</Titulo><Composicao l={l} empilhada /></div>}
@@ -249,7 +253,7 @@ function Pagina1({ l }: { l: LaminaMkt }) {
           </div>
         )}
         </>}
-        {notas.length > 1 && <div className="mkt-notas">{notas.slice(1).map((n) => <p key={n}>{n}</p>)}</div>}
+        {notasRodape.length > 0 && <div className="mkt-notas">{notasRodape.map((n) => <p key={n}>{n}</p>)}</div>}
         </div>
       </div>
       <Rodape l={l} n="01" />

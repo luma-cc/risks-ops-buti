@@ -7,7 +7,7 @@ const AVISO_FIM = "Para maiores informações, favor acessar o site www.butiainv
 export const AVISO_LEGAL_PADRAO = `${AVISO_BASE} ${FRASE_IMPOSTOS} ${AVISO_FIM}`;
 export const AVISO_LEGAL_SEM_IMPOSTOS = `${AVISO_BASE} ${AVISO_FIM}`;
 /** Fundos cujo aviso omite a frase sobre impostos. */
-const SEM_FRASE_IMPOSTOS = ["debentures-infra-rf", "excellence-cic", "excellence-prev-fim", "excellence-prev-cic"];
+const SEM_FRASE_IMPOSTOS = ["debentures-infra-rf", "excellence-cic", "excellence-prev-fim", "excellence-prev-cic", "fundamental-cic", "long-biased-fia"];
 
 export function avisoLegal(slug: string) {
   return SEM_FRASE_IMPOSTOS.includes(slug) ? AVISO_LEGAL_SEM_IMPOSTOS : AVISO_LEGAL_PADRAO;
@@ -26,4 +26,4 @@ export const NOMES_CURTOS: Record<string, [string, string]> = {
 };
 
 /** Fundos que já usam o novo modelo do marketing. */
-export const FUNDOS_MODELO_MKT = ["top-cp-cic", "plus-cp-rf", "top-prev-fife", "top-prev-icatu", "debentures-infra-rf", "excellence-cic", "excellence-prev-fim", "excellence-prev-cic"];
+export const FUNDOS_MODELO_MKT = ["top-cp-cic", "plus-cp-rf", "top-prev-fife", "top-prev-icatu", "debentures-infra-rf", "excellence-cic", "excellence-prev-fim", "excellence-prev-cic", "fundamental-cic", "long-biased-fia"];

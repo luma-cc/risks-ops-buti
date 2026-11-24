@@ -31,6 +31,11 @@ function ajustarGraficosEmpilhados(pagina: HTMLElement) {
   const escala = pagina.getBoundingClientRect().width / pagina.offsetWidth;
   const pesos: Record<string, number> = { performance: .38, concentracao: .30, composicao: .32 };
   const regras = blocos.map((bloco) => {
+    if (bloco.dataset['grafico'] === "indicadores") {
+      // Grid sits at its natural height above the waterfall; a lone stack takes the whole column.
+      bloco.style.flex = "0 0 auto";
+      return { peso: bloco.dataset['modo'] === "grade" ? 0 : 1, minimo: bloco.scrollHeight };
+    }
     const grafico = bloco.querySelector<HTMLElement>(".mkt-grafico-performance, .mkt-grafico-concentracao, .mkt-grafico-cascata");
     const extra = (bloco.getBoundingClientRect().height - (grafico?.getBoundingClientRect().height ?? 0)) / escala;
     // Waterfalls share their height by item count (Total included).
@@ -62,7 +67,7 @@ function ajustarGraficosEmpilhados(pagina: HTMLElement) {
 
 /** Internal overflows count too: a flexible grid alone can conceal an oversized table. */
 export function paginaMarketingCabe(pagina: HTMLElement) {
-  return [...pagina.querySelectorAll<HTMLElement>(".mkt-distribuicao, .mkt-coluna-graficos, .mkt-coluna-perfil, .mkt-perfil-tabela, .mkt-grafico-bloco")].every((el) => el.scrollHeight <= el.clientHeight + 2 && el.scrollWidth <= el.clientWidth + 2);
+  return [...pagina.querySelectorAll<HTMLElement>(".mkt-distribuicao, .mkt-coluna-graficos, .mkt-indicadores, .mkt-coluna-perfil, .mkt-perfil-tabela, .mkt-grafico-bloco")].every((el) => el.scrollHeight <= el.clientHeight + 2 && el.scrollWidth <= el.clientWidth + 2);
 }
 
 /** Fit natural table content first; then spend every remaining pixel on its rows. */
@@ -75,10 +80,10 @@ function ajustarPerfilEmpilhado(pagina: HTMLElement) {
   if (!tabela || !caixa) return;
   tabela.style.height = "auto";
   caixa.style.flex = "";
-  const cascata = pagina.classList.contains("mkt-com-cascata");
-  // Waterfall sheets keep the approved Top CP profile font (base 7.5px); only row spacing adapts.
-  const inicio = pagina.classList.contains("mkt-com-cascata") ? 7.5 : 8.5 * 96 / 72;
-  const minimo = pagina.classList.contains("mkt-com-cascata") ? 7.5 : TEXTO_MINIMO;
+  const cascata = pagina.classList.contains("mkt-perfil-teto");
+  // Capped sheets (waterfall/indicators) keep the approved Top CP profile font (base 7.5px); only row spacing adapts.
+  const inicio = cascata ? 7.5 : 8.5 * 96 / 72;
+  const minimo = cascata ? 7.5 : TEXTO_MINIMO;
   for (let fonte = inicio; fonte >= minimo - 0.01; fonte -= 0.1) {
     pagina.style.setProperty("--mkt-perfil-fonte", `${Math.max(minimo, fonte)}px`);
     for (let padding = cascata ? 7 : 6; padding >= 1.5; padding -= 0.5) {
