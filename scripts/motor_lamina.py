@@ -136,7 +136,7 @@ def calcular(cota, pl, benchs, corte, nomes_bench):
     out["retorno_mes"] = float(_rm0.fundo.iloc[-1])
     for nome in nomes_bench:
         _, b, rm, fm, bm = _meses(cota, benchs[nome], corte)
-        item = {"nome": nome, "meses_acima": int((rm.fundo > rm.bench).sum()), "meses_abaixo": int((rm.fundo < rm.bench).sum()),
+        item = {"nome": nome, "retorno_mes_bench": float(rm.bench.iloc[-1]), "meses_acima": int((rm.fundo > rm.bench).sum()), "meses_abaixo": int((rm.fundo < rm.bench).sum()),
                 "maior_mensal": {"fundo": rm.fundo.max(), "bench": rm.bench.max()},
                 "menor_mensal": {"fundo": rm.fundo.min(), "bench": rm.bench.min()}, "retornos": {}}
         for m in (6, 12, 24, 36, 48):
