@@ -22,7 +22,7 @@ from motor_lamina import EXTRAS, carregar, carregar_aux, carregar_ajustes, aplic
 from cascata import carregar_cascata, BLOCOS
 from indicadores_estruturais import ler_csv, slug as slug_csv
 
-VERSAO_MOTOR = "3.2"
+VERSAO_MOTOR = "3.3"
 CSV_OBRIGATORIO = {"Fundamental_CIC", "Long_Biased_FIA"}      # fundos que exibem 'Indicadores estruturais da carteira'
 def nota_metodologica(extras):
     """Nota de rodapé específica de cada fundo: só fala de VaR se a lâmina mostra VaR, e só no horizonte daquele fundo."""
@@ -80,6 +80,8 @@ def grupo_anbima(txt):
     return None, None
 
 
+TEXTO_ESCALA_RISCO = ("A Butiá Gestão de Investimentos Ltda classifica os fundos sob sua gestão numa escala de 1 a 5 de acordo com o risco "
+                      "envolvido na estratégia de investimento de cada um deles. Nessa escala, a classificação do fundo é:")
 ERROS_GRAFIA = [("analises fundamentalistas", "análises fundamentalistas"), ("juros doméstico.", "juros domésticos."), ("União Fedral", "União Federal"),
                 ("estratégica de investimento", "estratégia de investimento"),
                 ("EXCLLFF  <<BZ EQUITY>>", "EXCLLFF BZ Equity"), ("<<BZ EQUITY>>", "BZ Equity"),
@@ -321,6 +323,13 @@ def main():
                 d["secoes_texto"] = textos[slug]["secoes_texto"]
                 if textos[slug].get("destaque"): d["destaque"] = textos[slug]["destaque"]
                 else: d.pop("destaque", None)
+            if (d.get("fundo") or {}).get("nivel_risco_1_a_5") is not None:
+                # padrão: seção "RISCO" com o texto da escala (o app desenha a escala 1-5 nela). Substitui o antigo "PERFIL DE RISCO: <rótulo>"
+                for sec in d.get("secoes_texto") or []:
+                    if str(sec.get("titulo")).strip().upper() == "PERFIL DE RISCO":
+                        resto = [l for l in str(sec.get("texto") or "").split("\n")[1:] if l.strip()]
+                        sec["titulo"] = "RISCO"
+                        sec["texto"] = TEXTO_ESCALA_RISCO + ("\n" + "\n".join(resto) if resto else "")
             for sec in d.get("secoes_texto") or []:
                 sec["texto"] = corrigir_grafia(sec.get("texto") or "", sec.get("titulo"))
                 sec["texto"], ant = aplicar_inicio(sec["texto"], c_inicio.get(slug), sec.get("titulo"))
