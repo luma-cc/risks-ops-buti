@@ -69,40 +69,39 @@ function ajustarGraficosEmpilhados(pagina: HTMLElement) {
 
 /** Internal overflows count too: a flexible grid alone can conceal an oversized table. */
 export function paginaMarketingCabe(pagina: HTMLElement) {
-  return [...pagina.querySelectorAll<HTMLElement>(".mkt-distribuicao, .mkt-coluna-graficos, .mkt-coluna-perfil, .mkt-perfil-tabela, .mkt-grafico-bloco")].every((el) => el.scrollHeight <= el.clientHeight + 2 && el.scrollWidth <= el.clientWidth + 2);
+  return [...pagina.querySelectorAll<HTMLElement>(".mkt-distribuicao, .mkt-coluna-graficos, .mkt-coluna-perfil, .mkt-perfil-tabela, .mkt-grafico-bloco, .mkt-faixas, .mkt-faixa-superior, .mkt-faixa-inferior")].every((el) => el.scrollHeight <= el.clientHeight + 2 && el.scrollWidth <= el.clientWidth + 2);
 }
 
 /** Fit natural table content first; then spend every remaining pixel on its rows. */
 /** Natural profile row height in the approved Top CP sheet (18px) x 1.25. */
 export const TETO_LINHA_PERFIL_PX = 18 * 1.25;
-/** Equity sheets with structural indicators flatten rows to 0.9x (0.8x if the right-column chart drops below its minimum). */
-export const TETO_LINHA_ACHATADA_PX = 18 * 0.9;
-export const TETO_LINHA_ACHATADA_MIN_PX = 18 * 0.8;
-export const MINIMO_INDICADORES_DIREITA_PX = 260;
+/** Two-band sheets reserve drawing height, not including heading and axes. */
+export function alturasFaixas(alturaUtil: number, alturaNatural: number, extraIndicadores: number) {
+  const desenho = Math.max(240, Math.min(260, alturaUtil - alturaNatural - extraIndicadores - 12));
+  return { superior: Math.max(alturaNatural, alturaUtil - desenho - extraIndicadores - 12), desenho };
+}
+export const alturaCascataLimitada = (itens: number) => Math.min(330, Math.max(150, itens * 30));
 
-function ajustarPerfilEmpilhado(pagina: HTMLElement) {
-  const graficoDir = pagina.querySelector<HTMLElement>(".mkt-bloco-indicadores-dir .mkt-grafico-indicadores");
-  if (graficoDir) graficoDir.style.minHeight = "";
-  if (!pagina.classList.contains("mkt-perfil-achatado")) return ajustarPerfilComTeto(pagina, TETO_LINHA_PERFIL_PX);
-  ajustarPerfilComTeto(pagina, TETO_LINHA_ACHATADA_PX);
-  if (!indicadoresDireitaApertados(pagina)) return;
-  ajustarPerfilComTeto(pagina, TETO_LINHA_ACHATADA_MIN_PX);
-  // Still short: tighten the spacing of the blocks above so the shared grid grows (fonts untouched).
-  const corpo = pagina.querySelector<HTMLElement>(".mkt-distribuicao");
-  for (let d = 0.975; d >= 0.15 && corpo && indicadoresDireitaApertados(pagina); d -= 0.025) {
-    pagina.style.setProperty("--mkt-densidade", `${d}`);
-    ajustarGraficosEmpilhados(pagina);
-  }
-  // Last resort: never clip or add a page — the chart yields below its minimum.
-  if (graficoDir && indicadoresDireitaApertados(pagina)) graficoDir.style.minHeight = "0";
+function ajustarFaixas(pagina: HTMLElement) {
+  const faixas = pagina.querySelector<HTMLElement>(".mkt-faixas");
+  const superior = pagina.querySelector<HTMLElement>(".mkt-faixa-superior");
+  const inferior = pagina.querySelector<HTMLElement>(".mkt-faixa-inferior");
+  const perfil = pagina.querySelector<HTMLElement>(".mkt-faixa-perfil");
+  const grafico = inferior?.querySelector<HTMLElement>(".mkt-grafico-indicadores");
+  const cascata = pagina.querySelector<HTMLElement>(".mkt-cascata-limitada");
+  if (!faixas || !superior || !inferior || !grafico) return;
+  if (cascata) cascata.style.height = `${alturaCascataLimitada(Number(cascata.dataset['itens'] ?? 0))}px`;
+  superior.style.height = "auto";
+  const natural = Math.max(perfil?.offsetHeight ?? 0, pagina.querySelector<HTMLElement>(".mkt-faixa-esquerda")?.offsetHeight ?? 0);
+  const extra = inferior.offsetHeight - grafico.offsetHeight + 30;
+  const alturas = alturasFaixas(faixas.clientHeight, natural, extra);
+  superior.style.height = `${alturas.superior}px`;
+  grafico.style.height = `${alturas.desenho + 30}px`;
+  grafico.style.flex = "0 0 auto";
 }
 
-/** Right-column chart below its drawing minimum, or the column overflows. */
-function indicadoresDireitaApertados(pagina: HTMLElement) {
-  const grafico = pagina.querySelector<HTMLElement>(".mkt-bloco-indicadores-dir .mkt-grafico-indicadores");
-  const coluna = pagina.querySelector<HTMLElement>(".mkt-perfil-com-indicadores");
-  if (!grafico || !coluna) return false;
-  return grafico.clientHeight - 30 < MINIMO_INDICADORES_DIREITA_PX || coluna.scrollHeight > coluna.clientHeight + 1;
+function ajustarPerfilEmpilhado(pagina: HTMLElement) {
+  return ajustarPerfilComTeto(pagina, TETO_LINHA_PERFIL_PX);
 }
 
 function ajustarPerfilComTeto(pagina: HTMLElement, teto: number) {
@@ -145,6 +144,10 @@ export function ajustarPaginaMarketing(pagina: HTMLElement) {
   pagina.style.setProperty("--mkt-texto-tamanho", `${TEXTO_PREFERIDO}px`);
   pagina.style.setProperty("--mkt-espaco-secao", "24px");
   pagina.style.setProperty("--mkt-densidade", "1");
+  if (pagina.classList.contains("mkt-duas-faixas")) {
+    ajustarFaixas(pagina);
+    return;
+  }
   if (pagina.classList.contains("mkt-empilhada")) {
     ajustarGraficosEmpilhados(pagina);
     ajustarPerfilEmpilhado(pagina);

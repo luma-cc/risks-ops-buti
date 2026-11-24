@@ -339,10 +339,32 @@
 .mkt-grafico-indicadores { flex: 1; min-height: 0; width: 100%; }
 .mkt-grafico-indicadores .recharts-surface { overflow: visible; }
 
-.mkt-perfil-com-indicadores .mkt-perfil-conteudo, .mkt-perfil-com-indicadores .mkt-perfil-tabela { flex: 0 0 auto; }
-.mkt-bloco-indicadores-dir { flex: 1; min-height: 0; display: flex; flex-direction: column; margin-top: 12px; }
 .mkt-indicadores-largo { min-height: 290px; }
-.mkt-perfil-achatado .mkt-perfil td { line-height: 1.25; }
-.mkt-perfil-com-indicadores .mkt-patrimonio { margin-top: 6px; padding: 6px 10px; row-gap: 4px; }
-.mkt-perfil-com-indicadores .mkt-nota-metod { margin-top: 5px; line-height: 1.35; }
-.mkt-perfil-com-indicadores .mkt-bloco-indicadores-dir { margin-top: 8px; }
+.mkt-duas-faixas { --mkt-perfil-fonte: 7.5px; --mkt-perfil-padding: 3.675px; --mkt-perfil-grupo: 2.1px; }
+.mkt-duas-faixas .mkt-faixas { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; }
+.mkt-faixa-superior { display: grid; grid-template-columns: minmax(0, .4fr) minmax(0, .6fr); gap: 20px; flex: none; align-items: start; }
+.mkt-faixa-sem-grafico { grid-template-columns: minmax(0, 1fr); }
+.mkt-faixa-inferior { display: flex; flex-direction: column; flex: none; }
+.mkt-duas-faixas .mkt-perfil-conteudo, .mkt-duas-faixas .mkt-perfil-tabela { flex: none; }
+.mkt-duas-faixas .mkt-perfil { height: auto; }
+.mkt-duas-faixas .mkt-patrimonio { margin-top: 8px; padding: 8px 10px; }
+.mkt-duas-faixas .mkt-nota-metod { margin-top: 6px; }
+.mkt-cascata-limitada { height: 330px; }
+.mkt-cascata-limitada .mkt-grafico-cascata { height: 100%; }
+.mkt-duas-faixas .mkt-grafico-composicao { width: 168px; height: 168px; max-width: none; max-height: none; }
+.mkt-duas-faixas .mkt-composicao { display: grid; grid-template-columns: 168px minmax(0, 1fr); align-items: center; }
+.mkt-duas-faixas .mkt-composicao > p { grid-column: 1 / -1; }
+.mkt-faixa-superior:has(.mkt-composicao) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.mkt-duas-faixas .mkt-composicao ul { flex: 1; }
+.mkt-duas-faixas .mkt-composicao li { display: grid; grid-template-columns: 7px minmax(0, 1fr) auto; min-height: 18px; padding: 2px 0; }
+.mkt-duas-faixas .mkt-composicao li span { white-space: normal; }
+.mkt-duas-faixas .mkt-cab1 { height: 60px; }
+.mkt-duas-faixas .mkt-relatorio { margin: 4px 0; }
+.mkt-duas-faixas .mkt-rentabilidades .mkt-tab td { padding-top: 1px; padding-bottom: 1px; }
+.mkt-duas-faixas .mkt-rentabilidades .mkt-mensal { margin-top: 4px; }
+.mkt-duas-faixas .mkt-rentabilidades .mkt-secao { margin-top: 0; }
+.mkt-duas-faixas .mkt-distribuicao { gap: 6px; }
+.mkt-duas-faixas .mkt-legal { margin-top: 4px; margin-bottom: 6px; padding-top: 6px; }
+.mkt-duas-faixas .mkt-legal img { width: 52px; }
+.mkt-duas-faixas .mkt-faixa, .mkt-duas-faixas .mkt-faixa img { height: 40px; }
+.mkt-duas-faixas .mkt-indicadores-largo { min-height: 270px; }

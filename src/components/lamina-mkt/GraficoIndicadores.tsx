@@ -37,8 +37,6 @@ function medir(texto: string, fonte: string): number {
 function rotulosLargos(serie: ReturnType<typeof serieIndicadores>, itensGraficos: NonNullable<PropsRotulos["formattedGraphicalItems"]>, fonte: string) {
   const textos: React.ReactNode[] = [];
   serie.forEach((grupo, coluna) => {
-    let anterior = Infinity;
-    let topo = true;
     [...grupo.itens].reverse().forEach((item) => {
       if (item.valor == null || item.valor <= 0) return;
       const barra = itensGraficos[CATEGORIAS_INDICADORES.indexOf(item.categoria)]?.props?.data?.[coluna];
@@ -51,21 +49,14 @@ function rotulosLargos(serie: ReturnType<typeof serieIndicadores>, itensGraficos
       const cor = claro ? "var(--mkt-escuro)" : "var(--mkt-branco)";
       const umaLinha = `${item.categoria} ${valor}`;
       const chave = `${grupo.id}-${item.categoria}`;
-      const ehTopo = topo;
-      topo = false;
       if (barra.height >= 14 && medir(umaLinha, fonte) <= util) {
         textos.push(<text key={chave} x={cx} y={cy} dominantBaseline="middle" textAnchor="middle" fontSize={10} fill={cor}>{umaLinha}</text>);
       } else if (barra.height >= 22 && medir(item.categoria, fonte) <= util) {
         textos.push(<text key={chave} x={cx} y={cy - 5.5} dominantBaseline="middle" textAnchor="middle" fontSize={10} fill={cor}><tspan x={cx}>{item.categoria}</tspan><tspan x={cx} dy={11}>{valor}</tspan></text>);
-      } else if (ehTopo) {
-        // Top segment too small: single line just above its own column (reserved top margin).
-        textos.push(<text key={chave} x={cx} y={barra.y - 6} dominantBaseline="middle" textAnchor="middle" fontSize={10} fill="var(--mkt-escuro)">{umaLinha}</text>);
       } else {
-        // Outside, single line; alternate upward when two small segments sit close.
-        let y = cy;
-        if (anterior - y < 12) y = anterior - 12;
-        anterior = y;
-        textos.push(<text key={chave} x={barra.x + barra.width + 3} y={y} dominantBaseline="middle" textAnchor="start" fontSize={10} fill="var(--mkt-escuro)">{umaLinha}</text>);
+        const y = Math.max(20, cy - 5.5);
+        const x = barra.x + barra.width + 4;
+        textos.push(<text key={chave} x={x} y={y} dominantBaseline="middle" textAnchor="start" fontSize={10} fill="var(--mkt-escuro)"><tspan x={x}>{item.categoria}</tspan><tspan x={x} dy={11}>{valor}</tspan></text>);
       }
     });
   });
@@ -115,7 +106,7 @@ export default function GraficoIndicadores({ dados, largo = false }: { dados: In
     return <g className="mkt-indicadores-rotulos">{textos}</g>;
   };
   return <div className={`mkt-grafico-indicadores${largo ? " mkt-indicadores-largo" : ""}`} ref={caixa}><ResponsiveContainer width="100%" height="100%">
-    <BarChart data={serie.map((g) => ({ ...g, ...g.valores }))} margin={largo ? { top: 14, right: 8, left: 0, bottom: 0 } : { top: 0, right: 28, left: 0, bottom: 0 }} {...(largo ? { barCategoryGap: "10%" } : { barSize: 28 })} barGap={0}>
+    <BarChart data={serie.map((g) => ({ ...g, ...g.valores }))} margin={largo ? { top: 14, right: 8, left: 0, bottom: 0 } : { top: 0, right: 28, left: 0, bottom: 0 }} barSize={largo ? 76 : 28} barGap={0}>
       <CartesianGrid vertical={false} stroke="var(--mkt-linha)" />
       <YAxis domain={[0, 100]} ticks={[0, 20, 40, 60, 80, 100]} interval={0} width={29} tickFormatter={(v: number) => `${v}%`} tick={{ fontSize: 10, fill: "var(--mkt-cinza)" }} axisLine={false} tickLine={false} />
       <XAxis dataKey="nome" height={largo ? 16 : 6} interval={0} axisLine={false} tickLine={false} tick={({ x, y, payload }) => <text x={x} y={y + 4} textAnchor="middle" fontSize={10} fill="var(--mkt-texto)" {...(largo ? { dy: 6 } : { textLength: Math.min(String(payload.value).length * 5, 50), lengthAdjust: "spacingAndGlyphs" })}>{payload.value}</text>} />

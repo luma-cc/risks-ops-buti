@@ -16,3 +16,5 @@
 - [x] Lote 3: Fundamental CIC e Long Biased no modelo novo (indicadores normalizados, base, notas_evento), PDFs, ZIP, pixels dos 8.
 - [x] Substituir cartões de indicadores por gráfico único empilhado, preservando valores do JSON.
 - [x] Verificar pixels dos oito aprovados e quatro fundos com cascata; entregar PDFs Fundamental e Long Biased.
+- [x] Reorganizar apenas Fundamental e Long Biased em duas faixas; perfil natural, indicadores largos e cascata limitada.
+- [x] Comparar oito lâminas aprovadas e seis cascatas Excellence (idênticas); Long Biased redimensionada conforme pedido, faixas medidas e quatro páginas dos PDFs inspecionadas.
