@@ -21,5 +21,5 @@
 "nota_metodologica_marca":"*",
 "rentabilidade_meta":{"anos_parciais":{"2018":"29/01/2018"},"inicio_serie":"2018-01-29"},
 "cascata":{"mensal":{"itens":[{"categoria":"Bolsa Brasil","valor":0.0437},{"categoria":"Caixa","valor":0.0206},{"categoria":"Dir. PRÉ","valor":0.008},{"categoria":"Crédito","valor":-0.0003},{"categoria":"Alternativo","valor":-0.003},{"categoria":"Bolsa EM.","valor":-0.0046},{"categoria":"Dólar","valor":-0.0063},{"categoria":"Commodities","valor":-0.0064},{"categoria":"Outros","valor":-0.031900000000000005,"ajuste":true},{"categoria":"Despesas ADM.","valor":-0.0055}],"total":0.0143,"benchmark":{"nome":"CDI","valor":0.0107},"aviso":"atribuição não fecha com o total: 'Outros' = -3.19 p.p.","erro":null},"12m":{"itens":[{"categoria":"Caixa","valor":0.0074},{"categoria":"Bolsa Brasil","valor":0.0045},{"categoria":"Dir. PRÉ","valor":-0.0003},{"categoria":"Outros","valor":0.1703,"ajuste":true},{"categoria":"Despesas ADM.","valor":-0.0791}],"total":0.1028,"benchmark":{"nome":"CDI","valor":0.1448},"aviso":"atribuição não fecha com o total: 'Outros' = +17.03 p.p.","erro":null}},
-"motor":{"versao":"2.9","corte":"2026-10-30","hist_sha256":"dbf7f13870b1ad32","gerado_em":"2026-11-24T09:14:37"}
+"motor":{"versao":"2.9","corte":"2026-10-30","hist_sha256":"122ee3963666fc80","gerado_em":"2026-11-24T10:13:34"}
 }
