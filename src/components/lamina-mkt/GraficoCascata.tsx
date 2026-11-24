@@ -5,7 +5,8 @@ import { COR, pct, serieCascata, type JanelaCascata, type PassoCascata } from "@
 const FONTE = 10;
 const COR_TIPO: Record<PassoCascata["tipo"], string> = { positivo: COR.principal, negativo: COR.medio, ajuste: COR.gelo, total: COR.escuro };
 
-type RotuloProps = { x?: number; y?: number; width?: number; height?: number; index?: number };
+type N = string | number | undefined;
+type RotuloProps = { x?: N; y?: N; width?: N; height?: N; index?: number | undefined };
 
 /** Horizontal waterfall: categories on rows, running contribution on the value axis. */
 export function GraficoCascata({ janela, id }: { janela: JanelaCascata; id: string }) {
@@ -14,7 +15,8 @@ export function GraficoCascata({ janela, id }: { janela: JanelaCascata; id: stri
   const limites = dados.flatMap((d) => d.faixa).concat(bench ?? 0, 0);
   const min = Math.min(...limites), max = Math.max(...limites);
   const folga = (max - min) * 0.22 || 0.01;
-  const rotulo = ({ x = 0, y = 0, width = 0, height = 0, index = 0 }: RotuloProps) => {
+  const rotulo = (p: RotuloProps) => {
+    const x = Number(p.x ?? 0), y = Number(p.y ?? 0), width = Number(p.width ?? 0), height = Number(p.height ?? 0), index = p.index ?? 0;
     const d = dados[index];
     if (!d) return null;
     const direita = d.valor >= 0;
