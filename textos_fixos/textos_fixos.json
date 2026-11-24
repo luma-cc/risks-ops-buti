@@ -538,6 +538,171 @@
     }
    ],
    "destaque": "O fundo poderá adquirir ativos ou modalidades operacionais de responsabilidade de pessoas jurídicas de direito privado, ou de emissores públicos que não a União Federal, que em conjunto excedam 50% do patrimônio líquido do fundo. O fundo estará sujeito a significativas perdas em caso de não pagamento de tais ativos e/ou modalidades operacionais."
+  },
+  "top-prev-fife": {
+   "pendencias": [
+    "Início do Fundo vem da support (col. W); código ANBIMA vem da support (col. BC); resgate conferido com o regulamento (FIFE: conversão D+4 úteis + pagamento D+1 útil; Icatu: conversão D+5 úteis, pagamento D+7 úteis).",
+    "Perfil de risco do FIFE na lâmina diz 'Conservador'; a Política diz 'Moderado'. Decidir."
+   ],
+   "secoes_texto": [
+    {
+     "lado": "esquerda",
+     "titulo": "CARACTERÍSTICAS PRINCIPAIS",
+     "texto": "INÍCIO DO FUNDO:\nCÓDIGO ANBIMA: 518697\nCNPJ: 33.520.988/0001-79"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "OBJETIVO DO FUNDO",
+     "texto": "O fundo tem como objetivo superar a variação do CDI a médio/longo prazo, por meio de analises fundamentalistas e gestão ativa nos mercados de juros doméstico. Para atingir seus objetivos, o fundo deverá manter uma carteira em ativos relacionados diretamente à exposição de riscos de crédito privado high grade e títulos soberanos."
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "CLASSIFICAÇÃO ANBIMA",
+     "texto": "Previdência Renda Fixa Duração Livre Crédito Livre"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "ADMINISTRADOR",
+     "texto": "BTG Pactual Serviços Financeiros S/A DTVM"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "GESTOR",
+     "texto": "Butiá Gestão de Investimentos Ltda"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "CONTROLADORIA E ESCRITURAÇÃO",
+     "texto": "BTG Pactual Serviços Financeiros S/A DTVM"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "CUSTÓDIA E TESOURARIA",
+     "texto": "Banco BTG Pactual S/A"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "PERFIL DE RISCO",
+     "texto": "Conservador\nO fundo pode aplicar até 50% (cinquenta por cento) do seu patrimônio líquido em ativos financeiros classificados como Crédito Privado."
+    },
+    {
+     "lado": "direita",
+     "titulo": "PÚBLICO ALVO",
+     "texto": "O FUNDO destina-se a receber, indiretamente, aplicações de recursos provenientes de fundos de investimento especialmente constituídos e/ou fundos de investimento em cotas especialmente constituídos e recursos referentes às reservas técnicas de Planos Geradores de Benefícios Livre – PGBL e Vida Geradores de Benefícios Livre – VGBL (conjuntamente os “Planos”), de acordo com as normas vigentes do Conselho Monetário Nacional - CMN, Conselho Nacional de Seguros Privados - CNSP e Superintendência de Seguros Privados – SUSEP, investidores profissionais (individualmente, apenas “Cotista”, e quando tomados coletivamente denominados “Cotistas”)."
+    },
+    {
+     "lado": "direita",
+     "titulo": "TAXA DE ADMINISTRAÇÃO",
+     "texto": "0,3% a.a. sobre o patrimônio líquido do Fundo, apropriada diariamente no valor da cota."
+    },
+    {
+     "lado": "direita",
+     "titulo": "TAXA DE PERFORMANCE",
+     "texto": "Não há."
+    },
+    {
+     "lado": "direita",
+     "titulo": "APLICAÇÕES",
+     "texto": "Cotização em D+0 da efetiva disponibilidade dos recursos."
+    },
+    {
+     "lado": "direita",
+     "titulo": "RESGATES",
+     "texto": "Cotização em D+4 úteis e pagamento em D+1 útil após a cotização."
+    },
+    {
+     "lado": "direita",
+     "titulo": "TAXA DE SAÍDA",
+     "texto": "Não há."
+    },
+    {
+     "lado": "direita",
+     "titulo": "MOVIMENTAÇÕES",
+     "texto": "Valor mínimo Inicial: não há\nValor mínimo de movimentações: não há\nSaldo mínimo de manutenção: R$1,00"
+    }
+   ]
+  },
+  "top-prev-icatu": {
+   "pendencias": [
+    "Início do Fundo vem da support (col. W); código ANBIMA vem da support (col. BC); resgate conferido com o regulamento (FIFE: conversão D+4 úteis + pagamento D+1 útil; Icatu: conversão D+5 úteis, pagamento D+7 úteis)."
+   ],
+   "secoes_texto": [
+    {
+     "lado": "esquerda",
+     "titulo": "CARACTERÍSTICAS PRINCIPAIS",
+     "texto": "INÍCIO DO FUNDO:\nCÓDIGO ANBIMA: 507261\nCNPJ: 30.507.510/0001-10"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "OBJETIVO DO FUNDO",
+     "texto": "O fundo tem como objetivo superar a variação do CDI a médio/longo prazo, por meio de análises fundamentalistas e gestão ativa nos mercados de juros doméstico. Para atingir seus objetivos, o fundo deverá manter uma carteira em ativos relacionados diretamente à exposição de riscos de crédito privado high grade e títulos soberanos."
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "CLASSIFICAÇÃO ANBIMA",
+     "texto": "Previdência Renda Fixa Duração Livre Crédito Livre"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "ADMINISTRADOR",
+     "texto": "BEM - Distribuição de Títulos e Valores Mobiliários LTDA"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "GESTOR",
+     "texto": "Butiá Gestão de Investimentos Ltda"
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "SEGURADORA",
+     "texto": "Icatu Seguros S.A."
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "CONTROLADORIA E ESCRITURAÇÃO",
+     "texto": "Banco Bradesco S.A."
+    },
+    {
+     "lado": "esquerda",
+     "titulo": "CUSTÓDIA E TESOURARIA",
+     "texto": "Banco Bradesco S.A.\nO fundo pode aplicar até 50% (cinquenta por cento) do seu patrimônio líquido em ativos financeiros classificados como Crédito Privado."
+    },
+    {
+     "lado": "direita",
+     "titulo": "PÚBLICO ALVO",
+     "texto": "O FUNDO destina-se exclusivamente a receber, diretamente, recursos referentes às reservas técnicas de PLANO GERADOR DE BENEFÍCIO LIVRE – PGBL e de VIDA GERADOR DE BENEFÍCIO LIVRE - VGBL conjuntamente os \"Planos\") instituídos pela ICATU SEGUROS S.A, doravante designado (COTISTA) ou (INSTITUIDORA), Investidor Profissional nos termos da Instrução CVM no 539, de 13.11.2013 (ICVM 539/13) e posteriores alterações."
+    },
+    {
+     "lado": "direita",
+     "titulo": "TAXA DE ADMINISTRAÇÃO",
+     "texto": "0,8% a.a. sobre o patrimônio líquido do Fundo, apropriada diariamente no valor da cota."
+    },
+    {
+     "lado": "direita",
+     "titulo": "TAXA DE PERFORMANCE",
+     "texto": "Não há."
+    },
+    {
+     "lado": "direita",
+     "titulo": "APLICAÇÕES",
+     "texto": "Cotização em D+0 da efetiva disponibilidade dos recursos."
+    },
+    {
+     "lado": "direita",
+     "titulo": "RESGATES",
+     "texto": "Cotização em D+5 úteis e pagamento em D+2 úteis após a cotização."
+    },
+    {
+     "lado": "direita",
+     "titulo": "TAXA DE SAÍDA",
+     "texto": "Não há."
+    },
+    {
+     "lado": "direita",
+     "titulo": "RISCO",
+     "texto": "a Butiá Gestão de Investimentos Ltda classifica os fundos sob sua gestão numa escala de 1 a 5 de acordo com o risco envolvido na estratégica de investimento de cada um deles. Nessa escala, a classificação do fundo é:"
+    }
+   ]
   }
  }
 }
