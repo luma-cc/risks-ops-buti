@@ -36,7 +36,7 @@ function ajustarGraficosEmpilhados(pagina: HTMLElement) {
       const temCascata = blocos.some((b) => b.dataset['grafico'] === "cascata");
       const grafico = bloco.querySelector<HTMLElement>(".mkt-grafico-indicadores");
       const extra = (bloco.getBoundingClientRect().height - (grafico?.getBoundingClientRect().height ?? 0)) / escala;
-      return { peso: temCascata ? 0 : 1, minimo: 200 + extra + 6 };
+      return { peso: temCascata ? 0 : 1, minimo: 200 + Math.round(extra) + 6 };
     }
     const grafico = bloco.querySelector<HTMLElement>(".mkt-grafico-performance, .mkt-grafico-concentracao, .mkt-grafico-cascata");
     const extra = (bloco.getBoundingClientRect().height - (grafico?.getBoundingClientRect().height ?? 0)) / escala;
