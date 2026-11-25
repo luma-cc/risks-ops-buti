@@ -124,7 +124,7 @@ function Performance({ l }: { l: LaminaMkt }) {
       <div className="mkt-grafico-performance"><ResponsiveContainer width="100%" height="100%"><LineChart data={dados} margin={{ top: 6, right: 6, left: natural ? 0 : -8, bottom: 0 }}>
         <CartesianGrid vertical={false} stroke={COR.grade} />
         {eixoX}
-        <YAxis tickFormatter={fmtY} domain={natural ? ["auto", "auto"] : undefined} tick={{ fontSize: fonte, fill: COR.cinza }} axisLine={false} tickLine={false} width={natural ? 44 : 40} />
+        <YAxis tickFormatter={fmtY} {...(natural ? { domain: ["auto", "auto"] as [string, string] } : {})} tick={{ fontSize: fonte, fill: COR.cinza }} axisLine={false} tickLine={false} width={natural ? 44 : 40} />
         {g.series.map((s, i) => <Line key={s.nome} dataKey={s.nome} stroke={cores[i]} strokeWidth={1.5} dot={false} isAnimationActive={false} connectNulls={false} />)}
       </LineChart></ResponsiveContainer></div>
       {natural && pl && <>
