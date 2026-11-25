@@ -22,7 +22,7 @@ from motor_lamina import EXTRAS, carregar, carregar_aux, carregar_ajustes, aplic
 from cascata import carregar_cascata, BLOCOS
 from indicadores_estruturais import ler_csv, slug as slug_csv
 
-VERSAO_MOTOR = "3.8"
+VERSAO_MOTOR = "3.9"
 CSV_OBRIGATORIO = {"Fundamental_CIC", "Long_Biased_FIA"}      # fundos que exibem 'Indicadores estruturais da carteira'
 def nota_metodologica(extras):
     """Nota de rodapé específica de cada fundo: só fala de VaR se a lâmina mostra VaR, e só no horizonte daquele fundo."""
@@ -249,7 +249,7 @@ def main():
             if not st["itens"]:
                 erros.append("exposição por setor: bloco da aux sem setores")
             else:
-                novo["composicao"] = {"itens": st["itens"], "total_exposicao": st["total"]}
+                novo["composicao"] = {"titulo": "Exposição por setor", "itens": st["itens"], "total_exposicao": st["total"]}
                 s = sum(i["participacao"] for i in st["itens"])
                 if abs(s - (st["total"] or s)) > 0.015:
                     avisos.append(f"exposição por setor: setores somam {s*100:.1f}% e o total informado é {st['total']*100:.1f}%")
@@ -272,7 +272,7 @@ def main():
                     for i in pos:
                         i["participacao_bruta"] = i["participacao"]
                         i["participacao"] = i["participacao"] / base
-                    novo["composicao"] = {"itens": pos, "base_positivos": base, "negativos_omitidos": neg, "sem_legenda": True}
+                    novo["composicao"] = {"titulo": "Exposição por classe", "itens": pos, "base_positivos": base, "negativos_omitidos": neg, "sem_legenda": True}
                     if neg < -1e-9:
                         avisos.append(f"exposição por classe: posições negativas ({neg*100:.1f}% do PL) fora do gráfico; fatias reescaladas sobre {base*100:.1f}%")
                     if abs(resid) > 0.01:
