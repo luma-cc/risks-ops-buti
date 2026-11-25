@@ -33,32 +33,29 @@ function medir(texto: string, fonte: string): number {
   return ctx.measureText(texto).width;
 }
 
-/** Wide right-column variant: "Name value" inside each segment (1-2 lines); segments under 14px get a single line to the right. */
+export const COLUNA_LATERAL = 142;
+/** Full-width horizontal variant: "Name value" inside each segment; segments too narrow get the label in a side column right after the bar. */
 function rotulosLargos(serie: ReturnType<typeof serieIndicadores>, itensGraficos: NonNullable<PropsRotulos["formattedGraphicalItems"]>, fonte: string) {
   const textos: React.ReactNode[] = [];
-  serie.forEach((grupo, coluna) => {
-    [...grupo.itens].reverse().forEach((item) => {
+  serie.forEach((grupo, linha) => {
+    const laterais: string[] = [];
+    let fim = 0, cy = 0;
+    grupo.itens.forEach((item) => {
       if (item.valor == null || item.valor <= 0) return;
-      const barra = itensGraficos[CATEGORIAS_INDICADORES.indexOf(item.categoria)]?.props?.data?.[coluna];
+      const barra = itensGraficos[CATEGORIAS_INDICADORES.indexOf(item.categoria)]?.props?.data?.[linha];
       if (!barra) return;
-      const valor = pctDireto(item.valor, 1);
-      const util = barra.width - 4;
-      const cx = barra.x + barra.width / 2;
-      const cy = barra.y + barra.height / 2;
+      fim = Math.max(fim, barra.x + barra.width); cy = barra.y + barra.height / 2;
+      const texto = `${item.categoria} ${pctDireto(item.valor, 1)}`;
       const claro = item.categoria === "TOP 5 ações" || item.categoria === "Novo Mercado" || item.categoria === "Outros";
-      const cor = claro ? "var(--mkt-escuro)" : "var(--mkt-branco)";
-      const umaLinha = `${item.categoria} ${valor}`;
-      const chave = `${grupo.id}-${item.categoria}`;
-      if (barra.height >= 14 && medir(umaLinha, fonte) <= util) {
-        textos.push(<text key={chave} x={cx} y={cy} dominantBaseline="middle" textAnchor="middle" fontSize={10} fill={cor}>{umaLinha}</text>);
-      } else if (barra.height >= 22 && medir(item.categoria, fonte) <= util) {
-        textos.push(<text key={chave} x={cx} y={cy - 5.5} dominantBaseline="middle" textAnchor="middle" fontSize={10} fill={cor}><tspan x={cx}>{item.categoria}</tspan><tspan x={cx} dy={11}>{valor}</tspan></text>);
-      } else {
-        const y = Math.max(20, cy - 5.5);
-        const x = barra.x + barra.width + 4;
-        textos.push(<text key={chave} x={x} y={y} dominantBaseline="middle" textAnchor="start" fontSize={10} fill="var(--mkt-escuro)"><tspan x={x}>{item.categoria}</tspan><tspan x={x} dy={11}>{valor}</tspan></text>);
-      }
+      const valor = pctDireto(item.valor, 1);
+      const cx = barra.x + barra.width / 2;
+      if (!(medir(texto, fonte) <= barra.width - 6 && barra.height >= 11) && barra.height >= 22 && Math.max(medir(item.categoria, fonte), medir(valor, fonte)) <= barra.width - 6) {
+        textos.push(<text key={`${grupo.id}-${item.categoria}`} x={cx} y={cy - 5.5} dominantBaseline="middle" textAnchor="middle" fontSize={10} fill={claro ? "var(--mkt-escuro)" : "var(--mkt-branco)"}><tspan x={cx}>{item.categoria}</tspan><tspan x={cx} dy={11}>{valor}</tspan></text>);
+      } else if (medir(texto, fonte) <= barra.width - 6 && barra.height >= 11) {
+        textos.push(<text key={`${grupo.id}-${item.categoria}`} x={barra.x + barra.width / 2} y={cy} dominantBaseline="middle" textAnchor="middle" fontSize={10} fill={claro ? "var(--mkt-escuro)" : "var(--mkt-branco)"}>{texto}</text>);
+      } else laterais.push(texto);
     });
+    if (laterais.length) textos.push(<text key={`${grupo.id}-lateral`} data-lateral={laterais.join(" · ")} x={fim + 5} y={cy} dominantBaseline="middle" textAnchor="start" fontSize={10} fill="var(--mkt-escuro)">{laterais.join(" · ")}</text>);
   });
   return <g className="mkt-indicadores-rotulos">{textos}</g>;
 }
@@ -105,6 +102,15 @@ export default function GraficoIndicadores({ dados, largo = false }: { dados: In
     });
     return <g className="mkt-indicadores-rotulos">{textos}</g>;
   };
+  if (largo) return <div className="mkt-grafico-indicadores mkt-indicadores-largo" ref={caixa}><ResponsiveContainer width="100%" height="100%">
+    <BarChart layout="vertical" data={serie.map((g) => ({ ...g, ...g.valores }))} margin={{ top: 4, right: COLUNA_LATERAL, left: 0, bottom: 0 }} barCategoryGap="18%">
+      <CartesianGrid horizontal={false} stroke="var(--mkt-linha)" strokeDasharray="2 3" />
+      <XAxis type="number" domain={[0, 100]} ticks={[0, 20, 40, 60, 80, 100]} height={16} tickFormatter={(v: number) => `${v}%`} tick={{ fontSize: 10, fill: "var(--mkt-cinza)" }} axisLine={false} tickLine={false} />
+      <YAxis type="category" dataKey="nome" width={78} interval={0} axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: "var(--mkt-texto)" }} />
+      {CATEGORIAS_INDICADORES.map((categoria) => <Bar key={categoria} dataKey={categoria} stackId="carteira" fill={CORES[categoria]} isAnimationActive={false} />)}
+      <Customized component={rotulos} />
+    </BarChart>
+  </ResponsiveContainer></div>;
   return <div className={`mkt-grafico-indicadores${largo ? " mkt-indicadores-largo" : ""}`} ref={caixa}><ResponsiveContainer width="100%" height="100%">
     <BarChart data={serie.map((g) => ({ ...g, ...g.valores }))} margin={largo ? { top: 14, right: 8, left: 0, bottom: 0 } : { top: 0, right: 28, left: 0, bottom: 0 }} barSize={largo ? 76 : 28} barGap={0}>
       <CartesianGrid vertical={false} stroke="var(--mkt-linha)" />

@@ -78,6 +78,8 @@ export const TETO_LINHA_PERFIL_PX = 18 * 1.25;
 /** Two-band sheets reserve drawing height, not including heading and axes. */
 export const DESENHO_INDICADORES_MIN_PX = 190;
 export const DESENHO_INDICADORES_MAX_PX = 230;
+/** Accepted floor when band 1 leaves too little height (indicators are the only block that yields). */
+export const DESENHO_INDICADORES_PISO_PX = 90;
 /** Priority: header/returns fixed > band 1 natural > indicators (190-230px drawing); leftover stays blank. */
 export function alturasFaixas(alturaUtil: number, alturaNatural: number, extraIndicadores: number) {
   const desenho = Math.max(DESENHO_INDICADORES_MIN_PX, Math.min(DESENHO_INDICADORES_MAX_PX, alturaUtil - alturaNatural - extraIndicadores - 12));
@@ -96,14 +98,14 @@ function ajustarFaixas(pagina: HTMLElement) {
   if (cascata) cascata.style.height = `${alturaCascataLimitada(Number(cascata.dataset['itens'] ?? 0))}px`;
   superior.style.height = "auto";
   const natural = Math.max(perfil?.offsetHeight ?? 0, pagina.querySelector<HTMLElement>(".mkt-faixa-esquerda")?.offsetHeight ?? 0);
-  const extra = inferior.offsetHeight - grafico.offsetHeight + 30;
+  const extra = inferior.offsetHeight - grafico.offsetHeight + 20;
   const alturas = alturasFaixas(faixas.clientHeight, natural, extra);
   superior.style.height = `${alturas.superior}px`;
-  grafico.style.height = `${alturas.desenho + 30}px`;
+  grafico.style.height = `${alturas.desenho + 20}px`;
   grafico.style.flex = "0 0 auto";
   // Never overlap the footer: if band 1 at natural size leaves too little, the shortfall comes only from the indicators.
   const falta = faixas.scrollHeight - faixas.clientHeight;
-  if (falta > 0) grafico.style.height = `${Math.max(80, alturas.desenho - falta) + 30}px`;
+  if (falta > 0) grafico.style.height = `${Math.max(DESENHO_INDICADORES_PISO_PX, alturas.desenho - falta) + 20}px`;
 }
 
 function ajustarPerfilEmpilhado(pagina: HTMLElement) {
