@@ -22,7 +22,7 @@ from motor_lamina import EXTRAS, carregar, carregar_aux, carregar_ajustes, aplic
 from cascata import carregar_cascata, BLOCOS
 from indicadores_estruturais import ler_csv, slug as slug_csv
 
-VERSAO_MOTOR = "3.7"
+VERSAO_MOTOR = "3.8"
 CSV_OBRIGATORIO = {"Fundamental_CIC", "Long_Biased_FIA"}      # fundos que exibem 'Indicadores estruturais da carteira'
 def nota_metodologica(extras):
     """Nota de rodapé específica de cada fundo: só fala de VaR se a lâmina mostra VaR, e só no horizonte daquele fundo."""
@@ -341,6 +341,11 @@ def main():
                         resto = [l for l in str(sec.get("texto") or "").split("\n")[1:] if l.strip()]
                         sec["titulo"] = "RISCO"
                         sec["texto"] = TEXTO_ESCALA_RISCO + ("\n" + "\n".join(resto) if resto else "")
+            else:
+                # sem nível na support a escala fica oculta; então o texto da escala ("...a classificação do fundo é:") ficaria sem conclusão. Omite a seção RISCO.
+                d["secoes_texto"] = [s for s in (d.get("secoes_texto") or [])
+                                     if not (str(s.get("titulo")).strip().upper() in ("RISCO", "PERFIL DE RISCO")
+                                             and "classificação do fundo é" in str(s.get("texto") or ""))]
             for sec in d.get("secoes_texto") or []:
                 sec["texto"] = corrigir_grafia(sec.get("texto") or "", sec.get("titulo"))
                 sec["texto"], ant = aplicar_inicio(sec["texto"], c_inicio.get(slug), sec.get("titulo"))
