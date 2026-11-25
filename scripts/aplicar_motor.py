@@ -22,7 +22,7 @@ from motor_lamina import EXTRAS, carregar, carregar_aux, carregar_ajustes, aplic
 from cascata import carregar_cascata, BLOCOS
 from indicadores_estruturais import ler_csv, slug as slug_csv
 
-VERSAO_MOTOR = "3.6"
+VERSAO_MOTOR = "3.7"
 CSV_OBRIGATORIO = {"Fundamental_CIC", "Long_Biased_FIA"}      # fundos que exibem 'Indicadores estruturais da carteira'
 def nota_metodologica(extras):
     """Nota de rodapé específica de cada fundo: só fala de VaR se a lâmina mostra VaR, e só no horizonte daquele fundo."""
@@ -319,6 +319,11 @@ def main():
             d.update(n)
             if isinstance(d.get("notas"), list):
                 d["notas"] = [_sobrescritos(x) if isinstance(x, str) else x for x in d["notas"]]
+                ini = c_inicio.get(slug)
+                if ini is not None and hasattr(ini, "strftime"):
+                    # data de abertura da nota (i) = coluna W da support (mesma fonte da página 2)
+                    d["notas"] = [re.sub(r"(abertura do fundo:\s*)\d{2}/\d{2}/\d{4}", lambda m: m.group(1) + ini.strftime("%d/%m/%Y"), x, flags=re.I)
+                                  if isinstance(x, str) else x for x in d["notas"]]
             if slug in textos:   # texto fixo da página 2 vem do arquivo textos_fixos.json (congela junto com o mês)
                 d["secoes_texto"] = textos[slug]["secoes_texto"]
                 if textos[slug].get("destaque"): d["destaque"] = textos[slug]["destaque"]
