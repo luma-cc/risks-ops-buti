@@ -76,9 +76,12 @@ export function paginaMarketingCabe(pagina: HTMLElement) {
 /** Natural profile row height in the approved Top CP sheet (18px) x 1.25. */
 export const TETO_LINHA_PERFIL_PX = 18 * 1.25;
 /** Two-band sheets reserve drawing height, not including heading and axes. */
+export const DESENHO_INDICADORES_MIN_PX = 190;
+export const DESENHO_INDICADORES_MAX_PX = 230;
+/** Priority: header/returns fixed > band 1 natural > indicators (190-230px drawing); leftover stays blank. */
 export function alturasFaixas(alturaUtil: number, alturaNatural: number, extraIndicadores: number) {
-  const desenho = Math.max(240, Math.min(260, alturaUtil - alturaNatural - extraIndicadores - 12));
-  return { superior: Math.max(alturaNatural, alturaUtil - desenho - extraIndicadores - 12), desenho };
+  const desenho = Math.max(DESENHO_INDICADORES_MIN_PX, Math.min(DESENHO_INDICADORES_MAX_PX, alturaUtil - alturaNatural - extraIndicadores - 12));
+  return { superior: alturaNatural, desenho };
 }
 export const alturaCascataLimitada = (itens: number) => Math.min(330, Math.max(150, itens * 30));
 
@@ -98,6 +101,9 @@ function ajustarFaixas(pagina: HTMLElement) {
   superior.style.height = `${alturas.superior}px`;
   grafico.style.height = `${alturas.desenho + 30}px`;
   grafico.style.flex = "0 0 auto";
+  // Never overlap the footer: if band 1 at natural size leaves too little, the shortfall comes only from the indicators.
+  const falta = faixas.scrollHeight - faixas.clientHeight;
+  if (falta > 0) grafico.style.height = `${Math.max(80, alturas.desenho - falta) + 30}px`;
 }
 
 function ajustarPerfilEmpilhado(pagina: HTMLElement) {

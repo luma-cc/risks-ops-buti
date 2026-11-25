@@ -358,13 +358,4 @@
 .mkt-duas-faixas .mkt-composicao ul { flex: 1; }
 .mkt-duas-faixas .mkt-composicao li { display: grid; grid-template-columns: 7px minmax(0, 1fr) auto; min-height: 18px; padding: 2px 0; }
 .mkt-duas-faixas .mkt-composicao li span { white-space: normal; }
-.mkt-duas-faixas .mkt-cab1 { height: 60px; }
-.mkt-duas-faixas .mkt-relatorio { margin: 4px 0; }
-.mkt-duas-faixas .mkt-rentabilidades .mkt-tab td { padding-top: 1px; padding-bottom: 1px; }
-.mkt-duas-faixas .mkt-rentabilidades .mkt-mensal { margin-top: 4px; }
-.mkt-duas-faixas .mkt-rentabilidades .mkt-secao { margin-top: 0; }
-.mkt-duas-faixas .mkt-distribuicao { gap: 6px; }
-.mkt-duas-faixas .mkt-legal { margin-top: 4px; margin-bottom: 6px; padding-top: 6px; }
-.mkt-duas-faixas .mkt-legal img { width: 52px; }
-.mkt-duas-faixas .mkt-faixa, .mkt-duas-faixas .mkt-faixa img { height: 40px; }
-.mkt-duas-faixas .mkt-indicadores-largo { min-height: 270px; }
+.mkt-duas-faixas .mkt-indicadores-largo { min-height: 0; }
