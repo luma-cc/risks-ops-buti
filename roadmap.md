@@ -18,3 +18,5 @@
 - [x] Verificar pixels dos oito aprovados e quatro fundos com cascata; entregar PDFs Fundamental e Long Biased.
 - [x] Reorganizar apenas Fundamental e Long Biased em duas faixas; perfil natural, indicadores largos e cascata limitada.
 - [x] Comparar oito lâminas aprovadas e seis cascatas Excellence (idênticas); Long Biased redimensionada conforme pedido, faixas medidas e quatro páginas dos PDFs inspecionadas.
+
+- [x] Lote 4: 5 fundos exclusivos no modelo novo (aviso padrão com impostos), pixels dos 10 aprovados, ZIP com 15

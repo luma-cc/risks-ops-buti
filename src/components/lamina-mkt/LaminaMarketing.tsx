@@ -1,7 +1,7 @@
-import { Bar, CartesianGrid, Cell, ComposedChart, Customized, Line, LineChart, Pie, PieChart, ResponsiveContainer, XAxis, YAxis } from "recharts";
+import { Area, AreaChart, Bar, CartesianGrid, Cell, ComposedChart, Customized, Line, LineChart, Pie, PieChart, ResponsiveContainer, XAxis, YAxis } from "recharts";
 import { Fragment, useEffect, useRef, type ReactNode } from "react";
 import { avisoLegal, CONTATOS, NOMES_CURTOS } from "@/config/textosFixos";
-import { COR, PALETA, blocosMarketing, corSetor, pct, premiosExibidos, reais, separarTextos, valoresPerfil, valorPerfil, variantePagina1, type LaminaMkt, type LinhaPerfil } from "@/lib/mkt";
+import { COR, PALETA, blocosMarketing, corSetor, pct, premiosExibidos, reais, separarTextos, valoresPerfil, valorPerfil, variantePagina1, layoutNatural, tituloPerformance, formatoEixoPerformance, amostrarIndices, tituloComposicao, pctComposicao, type LaminaMkt, type LinhaPerfil } from "@/lib/mkt";
 import { ajustarPaginaMarketing } from "@/lib/mkt-layout";
 import { RotulosConcentracao } from "@/components/lamina/RotulosConcentracao";
 import { GraficoCascata } from "./GraficoCascata";
@@ -11,7 +11,7 @@ const MESES = ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "O
 const asset = (n: string) => `${import.meta.env.BASE_URL}assets/${n}`;
 const W = 794;
 
-function Pagina({ numero, children, empilhada = false, cascata = false, teto = false, faixas = false }: { numero: 1 | 2; children: ReactNode; empilhada?: boolean; cascata?: boolean; teto?: boolean; faixas?: boolean }) {
+function Pagina({ numero, children, empilhada = false, cascata = false, teto = false, faixas = false, natural = false }: { numero: 1 | 2; children: ReactNode; empilhada?: boolean; cascata?: boolean; teto?: boolean; faixas?: boolean; natural?: boolean }) {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     const el = ref.current;
@@ -22,7 +22,7 @@ function Pagina({ numero, children, empilhada = false, cascata = false, teto = f
     void Promise.all([document.fonts.ready, ...[...el.querySelectorAll("img")].map((img) => img.decode().catch(() => {}))]).then(ajustar);
     return () => { ativo = false; };
   }, [children]);
-  return <section ref={ref} className={`mkt-folha mkt-pagina${numero}${empilhada ? " mkt-empilhada" : ""}${cascata ? " mkt-com-cascata" : ""}${teto ? " mkt-perfil-teto" : ""}${faixas ? " mkt-duas-faixas" : ""}`}>{children}</section>;
+  return <section ref={ref} className={`mkt-folha mkt-pagina${numero}${empilhada ? " mkt-empilhada" : ""}${cascata ? " mkt-com-cascata" : ""}${teto ? " mkt-perfil-teto" : ""}${faixas ? " mkt-duas-faixas" : ""}${natural ? " mkt-natural" : ""}`}>{children}</section>;
 }
 
 function Titulo({ children }: { children: ReactNode }) {
@@ -103,24 +103,39 @@ function TabelaMensal({ l }: { l: LaminaMkt }) {
 function Performance({ l }: { l: LaminaMkt }) {
   const g = l.grafico_performance;
   if (!g?.datas?.length) return null;
-  const dados = g.datas.map((d, i) => {
-    const p: Record<string, string | number | null> = { d };
+  const natural = layoutNatural(l);
+  const idx = natural ? amostrarIndices(g.datas) : g.datas.map((_, i) => i);
+  const pl = g.pl?.valores;
+  const dados = idx.map((i) => {
+    const p: Record<string, string | number | null> = { d: g.datas[i]! };
     g.series.forEach((s) => { p[s.nome] = s.valores[i] ?? null; });
+    if (pl) p["__pl"] = pl[i] ?? null;
     return p;
   });
   const anos = [...new Set(g.datas.map((d) => d.slice(0, 4)))];
-  const ticks = anos.flatMap((a) => { const d = g.datas.find((data) => data.startsWith(a)); return d ? [d] : []; }).filter((_, i, arr) => arr.length < 8 || i % 2 === 0);
+  const ticks = anos.flatMap((a) => { const d = dados.find((p) => String(p["d"]).startsWith(a)); return d ? [String(d["d"])] : []; }).filter((_, i, arr) => arr.length < 8 || i % 2 === 0);
   const cores = [COR.principal, COR.claro, COR.escuro, COR.medio];
-  const fmtY = (v: number) => g.tipo === "nivel" ? v.toFixed(2).replace(".", ",") : g.tipo === "cota_ajustada" ? v.toFixed(4).replace(".", ",") : `${Math.round(v * 100)}%`;
+  const fmtY = (v: number) => formatoEixoPerformance(g.tipo, v) ?? (g.tipo === "nivel" ? v.toFixed(2).replace(".", ",") : `${Math.round(v * 100)}%`);
+  const fonte = natural ? 10 : 7;
+  const eixoX = <XAxis dataKey="d" ticks={ticks} tickFormatter={(d: string) => d.slice(0, 4)} tick={{ fontSize: fonte, fill: COR.cinza }} axisLine={{ stroke: COR.grade }} tickLine={false} />;
   return (
     <div className="mkt-performance-conteudo">
       <div className="mkt-legenda">{g.series.map((s, i) => <span key={s.nome}><i style={{ background: cores[i] }} className="mkt-traco" />{s.nome}</span>)}</div>
-      <div className="mkt-grafico-performance"><ResponsiveContainer width="100%" height="100%"><LineChart data={dados} margin={{ top: 6, right: 6, left: -8, bottom: 0 }}>
+      <div className="mkt-grafico-performance"><ResponsiveContainer width="100%" height="100%"><LineChart data={dados} margin={{ top: 6, right: 6, left: natural ? 0 : -8, bottom: 0 }}>
         <CartesianGrid vertical={false} stroke={COR.grade} />
-        <XAxis dataKey="d" ticks={ticks} tickFormatter={(d: string) => d.slice(0, 4)} tick={{ fontSize: 7, fill: COR.cinza }} axisLine={{ stroke: COR.grade }} tickLine={false} />
-        <YAxis tickFormatter={fmtY} tick={{ fontSize: 7, fill: COR.cinza }} axisLine={false} tickLine={false} width={40} />
+        {eixoX}
+        <YAxis tickFormatter={fmtY} domain={natural ? ["auto", "auto"] : undefined} tick={{ fontSize: fonte, fill: COR.cinza }} axisLine={false} tickLine={false} width={natural ? 44 : 40} />
         {g.series.map((s, i) => <Line key={s.nome} dataKey={s.nome} stroke={cores[i]} strokeWidth={1.5} dot={false} isAnimationActive={false} connectNulls={false} />)}
       </LineChart></ResponsiveContainer></div>
+      {natural && pl && <>
+        <div className="mkt-legenda mkt-legenda-pl"><span><i style={{ background: COR.claro }} className="mkt-quad" />{g.pl?.nome ?? "Patrimônio"} (R$ milhões)</span></div>
+        <div className="mkt-grafico-pl"><ResponsiveContainer width="100%" height="100%"><AreaChart data={dados} margin={{ top: 4, right: 6, left: 0, bottom: 0 }}>
+          <CartesianGrid vertical={false} stroke={COR.grade} />
+          {eixoX}
+          <YAxis tickFormatter={(v: number) => (v / 1e6).toFixed(0)} domain={["auto", "auto"]} tickCount={3} tick={{ fontSize: 10, fill: COR.cinza }} axisLine={false} tickLine={false} width={44} />
+          <Area dataKey="__pl" stroke={COR.medio} fill={COR.gelo} strokeWidth={1} isAnimationActive={false} />
+        </AreaChart></ResponsiveContainer></div>
+      </>}
       {g.nota && <p className="mkt-nota-grafico">{g.nota}</p>}
       {l.fundo.morningstar_estrelas != null ? (
         <div className="mkt-morningstar"><img src={asset("morningstar.svg")} alt="Morningstar" /><span>{"★".repeat(l.fundo.morningstar_estrelas)}<em>{"★".repeat(5 - l.fundo.morningstar_estrelas)}</em></span><span className="mkt-morningstar-nota">²</span></div>
@@ -187,19 +202,20 @@ function Composicao({ l, empilhada = false }: { l: LaminaMkt; empilhada?: boolea
   const c = l.composicao;
   if (!c?.itens?.length) return null;
   const itens = c.itens.filter((x) => x.participacao != null).map((x) => ({ ...x, v: x.participacao }));
-  const setores = l.fundo.slug === "fundamental-cic";
+  const natural = layoutNatural(l);
+  const setores = l.fundo.slug === "fundamental-cic" || natural;
   const cores = itens.map((x, i) => (setores ? corSetor(x, i) : PALETA[i % PALETA.length]!));
   const legenda = setores ? itens : c.itens;
   return (
     <div className="mkt-composicao">
       <div className="mkt-grafico-composicao"><ResponsiveContainer width="100%" height="100%"><PieChart>
         <Pie data={itens} dataKey="v" nameKey="nome" innerRadius={empilhada ? "52%" : 34} outerRadius={empilhada ? "90%" : 60} startAngle={90} endAngle={-270} stroke="#fff" strokeWidth={1.5} isAnimationActive={false}
-          label={c.sem_legenda ? ({ value }: { value: number }) => pct(value, 1) : false} labelLine={false}>
+          label={c.sem_legenda && !natural ? ({ value }: { value: number }) => pct(value, 1) : false} labelLine={false}>
           {itens.map((_, i) => <Cell key={i} fill={cores[i]} />)}
         </Pie>
       </PieChart></ResponsiveContainer></div>
-      {!c.sem_legenda && (
-        <ul>{legenda.map((x, i) => <li key={x.nome}><i className="mkt-quad" style={{ background: setores ? cores[i] : PALETA[i % PALETA.length] }} /><span>{x.residuo ? "Outros" : x.nome}</span><b>{pct(x.participacao)}</b></li>)}</ul>
+      {(!c.sem_legenda || natural) && (
+        <ul>{legenda.map((x, i) => <li key={x.nome}><i className="mkt-quad" style={{ background: setores ? cores[i] : PALETA[i % PALETA.length] }} /><span>{x.residuo ? "Outros" : x.nome}</span><b>{natural ? pctComposicao(x.participacao) : pct(x.participacao)}</b></li>)}</ul>
       )}
       {c.total_exposicao != null && <p className="mkt-nota-grafico">Exposição total: {pct(c.total_exposicao, 1)}</p>}
     </div>
@@ -215,11 +231,12 @@ function Pagina1({ l }: { l: LaminaMkt }) {
   const cascata = blocos.cascataMensal || blocos.cascata12m;
   const indicadores = blocos.indicadoresEstruturais ? l.indicadores_estruturais : null;
   const graficos = blocos.performance || blocos.concentracao || blocos.composicao || cascata || Boolean(indicadores);
+  const natural = layoutNatural(l);
   const faixas = ["fundamental-cic", "long-biased-fia"].includes(l.fundo.slug) && Boolean(indicadores);
   const notasRodape = [...(faixas && l.nota_metodologica ? [`${l.nota_metodologica_marca ?? "*"} ${l.nota_metodologica}`] : []), ...notas.slice(1), ...(l.notas_evento ?? [])];
   const esquerdaFaixas = l.fundo.slug === "fundamental-cic" ? blocos.composicao : blocos.cascataMensal;
   return (
-    <Pagina numero={1} empilhada={empilhada} cascata={cascata} teto={!faixas && (cascata || Boolean(indicadores))} faixas={faixas}>
+    <Pagina numero={1} empilhada={empilhada} cascata={cascata} teto={!faixas && (cascata || Boolean(indicadores) || natural)} faixas={faixas} natural={natural}>
       <header className="mkt-cab1" style={{ backgroundImage: `url(${asset("cabecalho_pagina1_fundo.svg")})` }}>
         <img src={asset("arcos_decorativos.svg")} alt="" className="mkt-arcos" />
         <img src={asset("butia_investimentos_negativo.svg")} alt="Butiá Investimentos" className="mkt-logo" />
@@ -247,9 +264,9 @@ function Pagina1({ l }: { l: LaminaMkt }) {
         </div> : empilhada ? <div className={`mkt-grade-empilhada${!graficos ? " mkt-grade-so-perfil" : ""}`}>
           {graficos && <div className="mkt-coluna-graficos">
             {indicadores && <div className="mkt-grafico-bloco" data-grafico="indicadores"><Titulo>INDICADORES ESTRUTURAIS DA CARTEIRA</Titulo><GraficoIndicadores dados={indicadores} /></div>}
-            {blocos.performance && <div className="mkt-grafico-bloco" data-grafico="performance"><Titulo>PERFORMANCE</Titulo><Performance l={l} /></div>}
+            {blocos.performance && <div className="mkt-grafico-bloco" data-grafico="performance"><Titulo>{natural ? tituloPerformance(l.grafico_performance?.tipo) : "PERFORMANCE"}</Titulo><Performance l={l} /></div>}
             {blocos.concentracao && <div className="mkt-grafico-bloco" data-grafico="concentracao"><Titulo>CONCENTRAÇÃO POR FAIXA DE RISCO¹</Titulo><Concentracao l={l} /></div>}
-            {blocos.composicao && <div className="mkt-grafico-bloco" data-grafico="composicao"><Titulo>{indicadores ? "EXPOSIÇÃO POR SETOR" : "COMPOSIÇÃO DO FUNDO¹"}</Titulo><Composicao l={l} empilhada /></div>}
+            {blocos.composicao && <div className="mkt-grafico-bloco" data-grafico="composicao"><Titulo>{natural ? tituloComposicao(l) : indicadores ? "EXPOSIÇÃO POR SETOR" : "COMPOSIÇÃO DO FUNDO¹"}</Titulo><Composicao l={l} empilhada /></div>}
             {blocos.cascataMensal && l.cascata?.mensal && <div className="mkt-grafico-bloco" data-grafico="cascata" data-itens={l.cascata.mensal.itens.length + 1}><Titulo>ATRIBUIÇÃO DE PERFORMANCE — MÊS</Titulo><GraficoCascata janela={l.cascata.mensal} id={`${l.fundo.slug}-m`} /></div>}
             {blocos.cascata12m && l.cascata?.["12m"] && <div className="mkt-grafico-bloco" data-grafico="cascata" data-itens={l.cascata["12m"].itens.length + 1}><Titulo>ATRIBUIÇÃO DE PERFORMANCE — 12 MESES</Titulo><GraficoCascata janela={l.cascata["12m"]} id={`${l.fundo.slug}-12`} /></div>}
           </div>}

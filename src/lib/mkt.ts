@@ -35,7 +35,8 @@ export interface LaminaMkt {
   nota_metodologica?: string; nota_metodologica_marca?: string;
   concentracao_faixa_risco?: { faixas: string[]; participacao: V[]; participacao_acumulada: V[] } | null;
   composicao?: { itens: { nome: string; participacao: V; residuo?: boolean }[]; sem_legenda?: boolean; total_exposicao?: V } | null;
-  grafico_performance?: { tipo: string; datas: string[]; series: { nome: string; valores: V[] }[]; nota?: string; pl?: V[] } | null;
+  graficos?: { papel?: string; titulo_na_aba?: string | null }[] | null;
+  grafico_performance?: { tipo: string; datas: string[]; series: { nome: string; valores: V[] }[]; nota?: string; pl?: { nome?: string; valores: V[] } | null; nota_estilo?: string } | null;
   secoes_texto?: Secao[]; destaque?: string | null;
   notas?: string[];
   validacao?: { ok?: boolean }; campos_manuais_pendentes?: unknown[];
@@ -162,3 +163,39 @@ export function separarTextos(secoes: Secao[] = [], destaque?: string | null) {
 }
 
 export const precisaRevisar = (l: LaminaMkt) => l.validacao?.ok === false || (l.campos_manuais_pendentes?.length ?? 0) > 0;
+
+/* ---------- Gráficos de série única dos fundos exclusivos (layout natural) ---------- */
+export const TIPOS_NATURAIS = ["nivel", "cota_ajustada", "vol_ewma"] as const;
+/** Sheets whose performance chart is level / adjusted quota / EWMA volatility use the natural-height layout. */
+export function layoutNatural(l: LaminaMkt) {
+  return (TIPOS_NATURAIS as readonly string[]).includes(l.grafico_performance?.tipo ?? "");
+}
+export function tituloPerformance(tipo: string | undefined) {
+  return tipo === "cota_ajustada" ? "COTA AJUSTADA" : tipo === "vol_ewma" ? "VOLATILIDADE (EWMA)" : "PERFORMANCE";
+}
+const virg = (v: number, c: number) => v.toFixed(c).replace(".", ",");
+/** Y-axis label per chart type: level 1 decimal, quota R$ 2 decimals, EWMA fraction as % with 1 decimal. */
+export function formatoEixoPerformance(tipo: string | undefined, v: number) {
+  if (tipo === "nivel") return virg(v, 1);
+  if (tipo === "cota_ajustada") return virg(v, 2);
+  if (tipo === "vol_ewma") return `${virg(v * 100, 1)}%`;
+  return null;
+}
+/** Weekly sampling for drawing: keeps the last point of each ISO week and always the final point (the competence). */
+export function amostrarIndices(datas: string[], limite = 600): number[] {
+  if (datas.length <= limite) return datas.map((_, i) => i);
+  const semana = (d: string) => Math.floor(Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)) / 86400000 / 7 + 4 / 7);
+  const r: number[] = [];
+  datas.forEach((d, i) => { const prox = datas[i + 1]; if (prox == null || semana(prox) !== semana(d)) r.push(i); });
+  return r;
+}
+/** Composition heading for natural sheets: the same Excel title the legacy sheet showed (zero-width chars removed). */
+export function tituloComposicao(l: LaminaMkt) {
+  const t = l.graficos?.find((g) => g.papel === "composicao")?.titulo_na_aba?.replace(/[\u200b\s]+/g, " ").trim();
+  return (t || "Exposição por setor").toUpperCase();
+}
+/** Tiny composition shares keep a visible non-zero value: extra decimals (up to 4) instead of rounding to 0,00%. */
+export function pctComposicao(v: V) {
+  if (v == null || v === 0 || Math.abs(v) >= 0.0001) return pct(v);
+  return pct(v, Math.min(4, Math.ceil(-Math.log10(Math.abs(v) * 100)) + 1));
+}

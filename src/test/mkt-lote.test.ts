@@ -8,7 +8,7 @@ const dados = (slug: string): LaminaMkt => JSON.parse(readFileSync(`public/data/
 
 describe("lote marketing aprovado", () => {
   it("habilita Top CP, os quatro aprovados e os três Excellence", () => {
-    expect(FUNDOS_MODELO_MKT).toEqual(["top-cp-cic", "plus-cp-rf", "top-prev-fife", "top-prev-icatu", "debentures-infra-rf", "excellence-cic", "excellence-prev-fim", "excellence-prev-cic", "fundamental-cic", "long-biased-fia"]);
+    expect(FUNDOS_MODELO_MKT).toEqual(["top-cp-cic", "plus-cp-rf", "top-prev-fife", "top-prev-icatu", "debentures-infra-rf", "excellence-cic", "excellence-prev-fim", "excellence-prev-cic", "fundamental-cic", "long-biased-fia", "alpha-8-fia", "campeche-fia", "mamc-fia", "vila-fim-cp", "jabuticaba-fim"]);
   });
   it("Debêntures mantém as quatro colunas do perfil na ordem do JSON", () => {
     expect(dados("debentures-infra-rf").perfil_risco_retorno?.colunas).toEqual(["Fundo", "IMA-B 5", "IDA-IPCA Infra", "CDI"]);

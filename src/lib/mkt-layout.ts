@@ -157,7 +157,8 @@ export function ajustarPaginaMarketing(pagina: HTMLElement) {
     return;
   }
   if (pagina.classList.contains("mkt-empilhada")) {
-    ajustarGraficosEmpilhados(pagina);
+    // Natural sheets keep every chart at its CSS height; blank space at the column end is accepted.
+    if (!pagina.classList.contains("mkt-natural")) ajustarGraficosEmpilhados(pagina);
     ajustarPerfilEmpilhado(pagina);
     return;
   }

@@ -359,3 +359,19 @@
 .mkt-duas-faixas .mkt-composicao li { display: grid; grid-template-columns: 7px minmax(0, 1fr) auto; min-height: 18px; padding: 2px 0; }
 .mkt-duas-faixas .mkt-composicao li span { white-space: normal; }
 .mkt-duas-faixas .mkt-indicadores-largo { min-height: 0; }
+
+/* Natural-height sheets (exclusive funds): charts keep fixed natural sizes, never stretch. */
+.mkt-natural .mkt-coluna-graficos { gap: 14px; }
+.mkt-natural .mkt-grafico-bloco { flex: none; }
+.mkt-natural .mkt-performance-conteudo { display: block; }
+.mkt-natural .mkt-legenda { font-size: 10px; }
+.mkt-natural .mkt-grafico-performance { flex: none; height: 200px; }
+.mkt-natural .mkt-grafico-pl { width: 100%; height: 80px; }
+.mkt-natural .mkt-legenda-pl { margin-top: 6px; }
+.mkt-natural .mkt-nota-grafico { font-size: 10px; line-height: 1.3; }
+.mkt-natural .mkt-composicao { flex: none; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 10px; align-items: center; }
+.mkt-natural .mkt-grafico-composicao { width: 150px; height: 150px; max-width: none; max-height: none; }
+.mkt-natural .mkt-composicao ul { font-size: 10px; }
+.mkt-natural .mkt-composicao li { display: grid; grid-template-columns: 7px minmax(0, 1fr) auto; gap: 4px; min-height: 18px; padding: 2px 0; align-items: center; }
+.mkt-natural .mkt-composicao li span { white-space: normal; line-height: 1.15; }
+.mkt-natural .mkt-composicao li b { white-space: nowrap; text-align: right; }
