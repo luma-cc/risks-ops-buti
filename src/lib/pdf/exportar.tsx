@@ -3,9 +3,7 @@
 import { createRoot } from "react-dom/client";
 import { flushSync } from "react-dom";
 import type { QueryClient } from "@tanstack/react-query";
-import { LaminaView } from "@/components/lamina/Lamina";
 import { LaminaMarketing } from "@/components/lamina-mkt/LaminaMarketing";
-import { FUNDOS_MODELO_MKT } from "@/config/textosFixos";
 import type { LaminaMkt } from "@/lib/mkt";
 import { ajustarPaginaMarketing, paginaMarketingCabe } from "@/lib/mkt-layout";
 import { laminaQuery, type Lamina, type ManifestFundo } from "@/lib/laminas";
@@ -14,7 +12,6 @@ import { gerarEmSerie, nomePdf, nomeZip, type ResultadoZip } from "./nomes";
 export const LARGURA = 794;
 export const ALTURA = 1123;
 /** Sheets are laid out at the on-screen width (900px, A4 ratio) then scaled into the fixed 794x1123 box. */
-const LAYOUT_ANTIGO = 900;
 
 export function enriquecer(l: Lamina, f: ManifestFundo) {
   return { ...l, fundo: { ...l.fundo, nome_oficial: l.fundo.nome_oficial || f.nome_oficial || null, benchmark: f.benchmark ?? "" }, erros: f.erros, mfo: f.mfo_exclusivo };
@@ -60,16 +57,14 @@ async function capturarPagina(l: ReturnType<typeof enriquecer>, pagina: 1 | 2): 
   const caixa = document.createElement("div");
   caixa.className = "lamina-captura";
   Object.assign(caixa.style, { width: `${LARGURA}px`, height: `${ALTURA}px`, overflow: "hidden", background: "var(--card)" });
-  const mkt = FUNDOS_MODELO_MKT.includes(l.fundo.slug);
-  const LAYOUT = mkt ? LARGURA : LAYOUT_ANTIGO;
   const interno = document.createElement("div");
-  Object.assign(interno.style, { width: `${LAYOUT}px`, transformOrigin: "top left" });
+  Object.assign(interno.style, { width: `${LARGURA}px`, transformOrigin: "top left" });
   caixa.appendChild(interno); palco.appendChild(caixa); document.body.appendChild(palco);
   let erroRender: unknown = null;
   const root = createRoot(interno, { onUncaughtError: (e) => { erroRender = e; }, onCaughtError: (e) => { erroRender = e; } });
   try {
-    flushSync(() => root.render(mkt ? <LaminaMarketing l={l as unknown as LaminaMkt} pagina={pagina} /> : <LaminaView l={l} pagina={pagina} />));
-    if (erroRender || !interno.querySelector(".lamina-folha, .mkt-folha")) throw new Error(`Erro ao montar a lâmina: ${String(erroRender ?? "vazia")}`);
+    flushSync(() => root.render(<LaminaMarketing l={l as unknown as LaminaMkt} pagina={pagina} />));
+    if (erroRender || !interno.querySelector(".mkt-folha")) throw new Error(`Erro ao montar a lâmina: ${String(erroRender ?? "vazia")}`);
     const fontEmbedCSS = await cssDasFontes();
     await document.fonts.ready;
     await Promise.all([...interno.querySelectorAll("img")].map((i) => i.decode().catch(() => {})));
@@ -83,16 +78,14 @@ async function capturarPagina(l: ReturnType<typeof enriquecer>, pagina: 1 | 2): 
       el.style.overflow = "visible";
     }
     await quadro();
-    if (mkt) {
-      for (const folha of interno.querySelectorAll<HTMLElement>(".mkt-folha")) {
-        if (!paginaMarketingCabe(folha)) throw new Error("O conteúdo excede o A4 mesmo com texto de 7,5 pt. Revise a distribuição antes de exportar.");
-      }
+    for (const folha of interno.querySelectorAll<HTMLElement>(".mkt-folha")) {
+      if (!paginaMarketingCabe(folha)) throw new Error("O conteúdo excede o A4 mesmo com texto de 7,5 pt. Revise a distribuição antes de exportar.");
     }
     const h = interno.scrollHeight;
-    const escala = Math.min(LARGURA / LAYOUT, ALTURA / h);
-    const dx = (LARGURA - LAYOUT * escala) / 2;
+    const escala = Math.min(1, ALTURA / h);
+    const dx = (LARGURA - LARGURA * escala) / 2;
     interno.style.transform = `translateX(${dx}px) scale(${escala})`;
-    if (h * (LARGURA / LAYOUT) > ALTURA + 1) console.info(`Lâmina ${l.fundo.slug} p.${pagina} reduzida para caber no A4 (${h}px)`);
+    if (h > ALTURA + 1) console.info(`Lâmina ${l.fundo.slug} p.${pagina} reduzida para caber no A4 (${h}px)`);
     const bg = getComputedStyle(document.documentElement).getPropertyValue("--card").trim();
     return await toJpeg(caixa, { width: LARGURA, height: ALTURA, pixelRatio: 3, quality: 0.92, backgroundColor: bg ? `${bg}` : "#ffffff", cacheBust: false, fontEmbedCSS });
   } finally {
