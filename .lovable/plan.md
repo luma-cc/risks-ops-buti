@@ -33,11 +33,17 @@ Nenhum visual, texto ou valor de lâmina muda. Só sai código que não é mais 
 4. Gero o ZIP "Baixar todas" e confirmo que tem 15 PDFs, cada um com 2 páginas A4.
 5. Todos os testes passando.
 
-## Confirmação: campo `graficos` vazio a partir de novembro (nada será alterado)
+## Etapa 1 (antes da limpeza): título da composição vem do JSON
 
-A busca no código mostra **um único ponto** do modelo novo que lê `graficos`: `tituloComposicao()` em `src/lib/mkt.ts`. Ela pega o título da composição ("titulo_na_aba" do item com papel "composicao"), e só nos 5 exclusivos.
+Em `tituloComposicao()` (`src/lib/mkt.ts`), a ordem de leitura passa a ser:
+1. `composicao.titulo` do JSON ("Exposição por setor" ou "Exposição por classe");
+2. se não existir, o `titulo_na_aba` do item "composicao" de `graficos` (como hoje);
+3. se não existir, o título padrão atual ("EXPOSIÇÃO POR SETOR").
 
-- Com `graficos: []`, nenhuma lâmina quebra: a leitura é protegida e cai no título padrão "EXPOSIÇÃO POR SETOR".
-- Efeito visível a partir de novembro: Alpha 8 continua "EXPOSIÇÃO POR SETOR". **Vila e Jabuticaba passariam de "EXPOSIÇÃO POR CLASSE" para "EXPOSIÇÃO POR SETOR"**. Campeche e MAMC não têm composição.
-- Conforme pedido, não altero isso agora. Se quiser, numa próxima etapa o título pode vir de outro campo do JSON ou de uma lista fixa por fundo.
-- O tipo `graficos` de `src/lib/laminas.ts` também é lido pelo modelo antigo. Ele sai junto com o modelo antigo só se nada mais o usar.
+Mantém a caixa alta e a limpeza de espaços. Acrescenta `titulo?` ao tipo da composição. Nenhuma outra mudança.
+O teste de `tituloComposicao` passa a cobrir os 3 casos.
+Outubro não tem o campo novo, então segue pelo caminho 2 e fica igual. A comparação de pixels confirma isso.
+
+## Campo `graficos` vazio a partir de novembro
+
+Depois da Etapa 1, o único ponto do modelo novo que lê `graficos` (`tituloComposicao`) fica em segundo lugar na ordem de leitura. Com `graficos: []`, nenhuma lâmina quebra. Vila e Jabuticaba mantêm "EXPOSIÇÃO POR CLASSE" desde que o JSON traga `composicao.titulo`.
