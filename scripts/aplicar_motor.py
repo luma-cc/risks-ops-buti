@@ -277,6 +277,10 @@ def main():
                         avisos.append(f"exposição por classe: posições negativas ({neg*100:.1f}% do PL) fora do gráfico; fatias reescaladas sobre {base*100:.1f}%")
                     if abs(resid) > 0.01:
                         avisos.append(f"exposição por classe: 'Outros' = {resid*100:.1f}% do PL (categorias fora do de-para: {fora})")
+        # patrimônio (campo legado, mesmos rótulos do esqueleto) vem da hist, não do Excel mensal
+        if isinstance(d.get("patrimonio"), list):
+            novo["patrimonio"] = [dict(x, valor=(calc["pl_medio_12m"] if "méd" in str(x.get("rotulo")).lower() else calc["patrimonio"]))
+                                  for x in d["patrimonio"]]
         if regs:
             novo["ajustes_serie"] = regs
             novo["notas_evento"] = [r["nota_lamina"] for r in regs if r["nota_lamina"]]
