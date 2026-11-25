@@ -374,3 +374,6 @@
 .mkt-natural .mkt-composicao li { display: grid; grid-template-columns: 7px minmax(0, 1fr) auto; gap: 4px; min-height: 18px; padding: 2px 0; align-items: center; }
 .mkt-natural .mkt-composicao li span { white-space: normal; line-height: 1.15; }
 .mkt-natural .mkt-composicao li b { white-space: nowrap; text-align: right; }
+/* Exclusivos: mesma divisão de colunas e gap da página 1 do Top CP (.mkt-duas) */
+.mkt-natural .mkt-grade-empilhada { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 34px; }
+.mkt-natural .mkt-grade-so-perfil { grid-template-columns: minmax(0, 1fr); }
