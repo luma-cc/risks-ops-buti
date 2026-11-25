@@ -1,4 +1,4 @@
-import { Area, AreaChart, Bar, CartesianGrid, Cell, ComposedChart, Customized, Line, LineChart, Pie, PieChart, ResponsiveContainer, XAxis, YAxis } from "recharts";
+import { Area, Bar, CartesianGrid, Cell, ComposedChart, Customized, Line, LineChart, Pie, PieChart, ResponsiveContainer, XAxis, YAxis } from "recharts";
 import { Fragment, useEffect, useRef, type ReactNode } from "react";
 import { avisoLegal, CONTATOS, NOMES_CURTOS } from "@/config/textosFixos";
 import { COR, PALETA, blocosMarketing, corSetor, pct, premiosExibidos, reais, separarTextos, valoresPerfil, valorPerfil, variantePagina1, layoutNatural, tituloPerformance, formatoEixoPerformance, amostrarIndices, tituloComposicao, pctComposicao, type LaminaMkt, type LinhaPerfil } from "@/lib/mkt";
@@ -118,6 +118,25 @@ function Performance({ l }: { l: LaminaMkt }) {
   const fmtY = (v: number) => formatoEixoPerformance(g.tipo, v) ?? (g.tipo === "nivel" ? v.toFixed(2).replace(".", ",") : `${Math.round(v * 100)}%`);
   const fonte = natural ? 10 : 7;
   const eixoX = <XAxis dataKey="d" ticks={ticks} tickFormatter={(d: string) => d.slice(0, 4)} tick={{ fontSize: fonte, fill: COR.cinza }} axisLine={{ stroke: COR.grade }} tickLine={false} />;
+  if (natural && pl) {
+    return (
+      <div className="mkt-performance-conteudo">
+        <div className="mkt-legenda">
+          {g.series.map((s, i) => <span key={s.nome}><i style={{ background: cores[i] }} className="mkt-traco" />{s.nome}</span>)}
+          <span><i style={{ background: COR.gelo, border: `1px solid ${COR.medio}` }} className="mkt-quad" />Patrimônio (R$ milhões)</span>
+        </div>
+        <div className="mkt-grafico-performance mkt-grafico-cota-pl"><ResponsiveContainer width="100%" height="100%"><ComposedChart data={dados} margin={{ top: 6, right: 0, left: 0, bottom: 0 }}>
+          <CartesianGrid vertical={false} stroke={COR.grade} />
+          {eixoX}
+          <YAxis yAxisId="cota" tickFormatter={fmtY} domain={["auto", "auto"]} tick={{ fontSize: fonte, fill: COR.cinza }} axisLine={false} tickLine={false} width={44} />
+          <YAxis yAxisId="pl" orientation="right" tickFormatter={(v: number) => (v / 1e6).toFixed(0)} domain={[0, "auto"]} tick={{ fontSize: fonte, fill: "#A6ADB8" }} axisLine={false} tickLine={false} width={34} />
+          <Area yAxisId="pl" dataKey="__pl" stroke={COR.medio} fill={COR.gelo} strokeWidth={1} isAnimationActive={false} />
+          {g.series.map((s, i) => <Line key={s.nome} yAxisId="cota" dataKey={s.nome} stroke={cores[i]} strokeWidth={1.5} dot={false} isAnimationActive={false} connectNulls={false} />)}
+        </ComposedChart></ResponsiveContainer></div>
+        {g.nota && <p className="mkt-nota-grafico">{g.nota}</p>}
+      </div>
+    );
+  }
   return (
     <div className="mkt-performance-conteudo">
       <div className="mkt-legenda">{g.series.map((s, i) => <span key={s.nome}><i style={{ background: cores[i] }} className="mkt-traco" />{s.nome}</span>)}</div>
@@ -127,15 +146,6 @@ function Performance({ l }: { l: LaminaMkt }) {
         <YAxis tickFormatter={fmtY} {...(natural ? { domain: ["auto", "auto"] as [string, string] } : {})} tick={{ fontSize: fonte, fill: COR.cinza }} axisLine={false} tickLine={false} width={natural ? 44 : 40} />
         {g.series.map((s, i) => <Line key={s.nome} dataKey={s.nome} stroke={cores[i]} strokeWidth={1.5} dot={false} isAnimationActive={false} connectNulls={false} />)}
       </LineChart></ResponsiveContainer></div>
-      {natural && pl && <>
-        <div className="mkt-legenda mkt-legenda-pl"><span><i style={{ background: COR.claro }} className="mkt-quad" />{g.pl?.nome ?? "Patrimônio"} (R$ milhões)</span></div>
-        <div className="mkt-grafico-pl"><ResponsiveContainer width="100%" height="100%"><AreaChart data={dados} margin={{ top: 4, right: 6, left: 0, bottom: 0 }}>
-          <CartesianGrid vertical={false} stroke={COR.grade} />
-          {eixoX}
-          <YAxis tickFormatter={(v: number) => (v / 1e6).toFixed(0)} domain={["auto", "auto"]} tickCount={3} tick={{ fontSize: 10, fill: COR.cinza }} axisLine={false} tickLine={false} width={44} />
-          <Area dataKey="__pl" stroke={COR.medio} fill={COR.gelo} strokeWidth={1} isAnimationActive={false} />
-        </AreaChart></ResponsiveContainer></div>
-      </>}
       {g.nota && <p className="mkt-nota-grafico">{g.nota}</p>}
       {l.fundo.morningstar_estrelas != null ? (
         <div className="mkt-morningstar"><img src={asset("morningstar.svg")} alt="Morningstar" /><span>{"★".repeat(l.fundo.morningstar_estrelas)}<em>{"★".repeat(5 - l.fundo.morningstar_estrelas)}</em></span><span className="mkt-morningstar-nota">²</span></div>
