@@ -55,7 +55,6 @@ async function capturarPagina(l: ReturnType<typeof enriquecer>, pagina: 1 | 2): 
   palco.setAttribute("aria-hidden", "true");
   Object.assign(palco.style, { position: "fixed", left: "-10000px", top: "0", pointerEvents: "none", zIndex: "-1" });
   const caixa = document.createElement("div");
-  caixa.className = "lamina-captura";
   Object.assign(caixa.style, { width: `${LARGURA}px`, height: `${ALTURA}px`, overflow: "hidden", background: "var(--card)" });
   const interno = document.createElement("div");
   Object.assign(interno.style, { width: `${LARGURA}px`, transformOrigin: "top left" });
@@ -73,10 +72,6 @@ async function capturarPagina(l: ReturnType<typeof enriquecer>, pagina: 1 | 2): 
     await graficosProntos(interno);
     await quadro();
     // Never cut regulatory text: shrink the whole page to fit if it overflows A4.
-    for (const el of interno.querySelectorAll<HTMLElement>(".overflow-x-auto")) {
-      if (el.scrollWidth > el.clientWidth + 1) console.info(`tabela larga ${el.scrollWidth}/${el.clientWidth}`);
-      el.style.overflow = "visible";
-    }
     await quadro();
     for (const folha of interno.querySelectorAll<HTMLElement>(".mkt-folha")) {
       if (!paginaMarketingCabe(folha)) throw new Error("O conteúdo excede o A4 mesmo com texto de 7,5 pt. Revise a distribuição antes de exportar.");

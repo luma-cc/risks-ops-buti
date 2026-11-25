@@ -15,21 +15,6 @@ export interface IndexItem {
   avisos: string[];
 }
 
-export interface Grafico {
-  papel: string;
-  titulo_na_aba: string | null;
-  tipo_excel?: string;
-  datas?: string[];
-  series?: { nome: string; tipo_serie?: string; escala?: string; valores: Valor[] }[];
-  itens?: { nome: string; participacao: number }[];
-  faixas?: string[];
-  participacao?: number[];
-  participacao_acumulada?: number[];
-  categorias?: string[];
-  perdido_na_versao_valor?: boolean;
-  observacao?: string;
-}
-
 export interface Lamina {
   fundo: {
     slug: string;
@@ -51,7 +36,6 @@ export interface Lamina {
   }[];
   perfil_risco_retorno: { colunas: string[]; linhas: { rotulo: string; valores: Record<string, Valor> }[] } | null;
   patrimonio: { rotulo: string; valor: Valor }[];
-  graficos: Grafico[];
   secoes_texto: { lado: string; titulo: string; texto: string }[];
   notas: string[];
   avisos: string[];
