@@ -1,0 +1,15 @@
+COMO ENVIAR UM MÊS NOVO (a partir de 2026-11)
+
+Basta criar a pasta entrada/AAAA-MM/ (ex.: entrada/2026-11/) e subir dentro dela:
+  1. base_laminas_hist.xlsx
+  2. os 2 CSVs: informacoes_relevantes_fundamental-cic.csv e informacoes_relevantes_long-biased-fia.csv
+
+NÃO é mais necessário subir o Excel mensal (AAAA-MM.xlsx).
+O workflow "Atualizar dados das lâminas" roda sozinho ao subir a base. Ele copia a "casca" das lâminas do mês anterior
+(identificação, textos da página 2, notas, aviso legal) e calcula todo o resto a partir da base_laminas_hist.xlsx
+(cotas, PL, benchmarks, support, aux, cockpit, ajustes).
+
+Textos da página 2 e aviso legal: editar em textos_fixos/textos_fixos.json (valem para os meses novos).
+Para refazer um mês já existente depois de corrigir a base: Actions > Run workflow > regerar = todos
+(só quando nenhum outro workflow ou build do Lovable estiver rodando).
+Fundo NOVO (que não existia no mês anterior): subir também o Excel do mês (AAAA-MM.xlsx) uma vez; o workflow avisa.
