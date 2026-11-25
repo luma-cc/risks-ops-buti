@@ -49,8 +49,8 @@ function rotulosLargos(serie: ReturnType<typeof serieIndicadores>, itensGraficos
       const claro = item.categoria === "TOP 5 ações" || item.categoria === "Novo Mercado" || item.categoria === "Outros";
       const valor = pctDireto(item.valor, 1);
       const cx = barra.x + barra.width / 2;
-      if (!(medir(texto, fonte) <= barra.width - 6 && barra.height >= 11) && barra.height >= 22 && Math.max(medir(item.categoria, fonte), medir(valor, fonte)) <= barra.width - 6) {
-        textos.push(<text key={`${grupo.id}-${item.categoria}`} x={cx} y={cy - 5.5} dominantBaseline="middle" textAnchor="middle" fontSize={10} fill={claro ? "var(--mkt-escuro)" : "var(--mkt-branco)"}><tspan x={cx}>{item.categoria}</tspan><tspan x={cx} dy={11}>{valor}</tspan></text>);
+      if (!(medir(texto, fonte) <= barra.width - 6 && barra.height >= 11) && barra.height >= 21 && Math.max(medir(item.categoria, fonte), medir(valor, fonte)) <= barra.width - 6) {
+        textos.push(<text key={`${grupo.id}-${item.categoria}`} x={cx} y={cy - 5} dominantBaseline="middle" textAnchor="middle" fontSize={10} fill={claro ? "var(--mkt-escuro)" : "var(--mkt-branco)"}><tspan x={cx}>{item.categoria}</tspan><tspan x={cx} dy={10}>{valor}</tspan></text>);
       } else if (medir(texto, fonte) <= barra.width - 6 && barra.height >= 11) {
         textos.push(<text key={`${grupo.id}-${item.categoria}`} x={barra.x + barra.width / 2} y={cy} dominantBaseline="middle" textAnchor="middle" fontSize={10} fill={claro ? "var(--mkt-escuro)" : "var(--mkt-branco)"}>{texto}</text>);
       } else laterais.push(texto);
@@ -103,7 +103,7 @@ export default function GraficoIndicadores({ dados, largo = false }: { dados: In
     return <g className="mkt-indicadores-rotulos">{textos}</g>;
   };
   if (largo) return <div className="mkt-grafico-indicadores mkt-indicadores-largo" ref={caixa}><ResponsiveContainer width="100%" height="100%">
-    <BarChart layout="vertical" data={serie.map((g) => ({ ...g, ...g.valores }))} margin={{ top: 4, right: COLUNA_LATERAL, left: 0, bottom: 0 }} barCategoryGap="18%">
+    <BarChart layout="vertical" data={serie.map((g) => ({ ...g, ...g.valores }))} margin={{ top: 4, right: COLUNA_LATERAL, left: 0, bottom: 0 }} barCategoryGap="5%">
       <CartesianGrid horizontal={false} stroke="var(--mkt-linha)" strokeDasharray="2 3" />
       <XAxis type="number" domain={[0, 100]} ticks={[0, 20, 40, 60, 80, 100]} height={16} tickFormatter={(v: number) => `${v}%`} tick={{ fontSize: 10, fill: "var(--mkt-cinza)" }} axisLine={false} tickLine={false} />
       <YAxis type="category" dataKey="nome" width={78} interval={0} axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: "var(--mkt-texto)" }} />

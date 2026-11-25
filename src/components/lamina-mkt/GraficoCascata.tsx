@@ -13,6 +13,38 @@ type N = string | number | undefined;
 type RotuloProps = { x?: N; y?: N; width?: N; height?: N; index?: number | undefined };
 
 /** Horizontal waterfall: categories on rows, running contribution on the value axis. */
+let tela: HTMLCanvasElement | null = null;
+function larguraTexto(t: string): number {
+  if (typeof document === "undefined") return t.length * 5.6;
+  tela ??= document.createElement("canvas");
+  const ctx = tela.getContext("2d");
+  if (!ctx) return t.length * 5.6;
+  ctx.font = `${FONTE}px Inter, sans-serif`;
+  return ctx.measureText(t).width;
+}
+const LARGURA_NOMES = 78;
+/** Category name never clipped: wraps on words into up to 2 lines that fit the name column. */
+function linhasCategoria(nome: string, max: number): string[] {
+  if (larguraTexto(nome) <= max) return [nome];
+  const palavras = nome.split(" ");
+  let melhor: string[] = [nome];
+  let pior = Infinity;
+  for (let i = 1; i < palavras.length; i++) {
+    const l = [palavras.slice(0, i).join(" "), palavras.slice(i).join(" ")];
+    const w = Math.max(...l.map(larguraTexto));
+    if (w < pior) { pior = w; melhor = l; }
+  }
+  return melhor;
+}
+function TickCategoria({ x, y, payload }: { x?: N; y?: N; payload?: { value?: string } }) {
+  const nome = String(payload?.value ?? "");
+  const linhas = linhasCategoria(nome, LARGURA_NOMES - 6);
+  const px = Number(x ?? 0) - 3, py = Number(y ?? 0);
+  return <text x={px} y={py - (linhas.length - 1) * 5} textAnchor="end" fontSize={FONTE} fill={COR.texto}>
+    {linhas.map((l, i) => <tspan key={i} x={px} dy={i ? 10 : "0.35em"}>{l}</tspan>)}
+  </text>;
+}
+
 export function GraficoCascata({ janela, id }: { janela: JanelaCascata; id: string }) {
   const caixa = useRef<HTMLDivElement>(null);
   const [largura, setLargura] = useState(0);
@@ -46,7 +78,7 @@ export function GraficoCascata({ janela, id }: { janela: JanelaCascata; id: stri
             </pattern>
           </defs>
           <XAxis type="number" hide domain={[min - folga, max + folga]} />
-          <YAxis type="category" dataKey="nome" width={78} interval={0} tick={{ fontSize: FONTE, fill: COR.texto }} axisLine={{ stroke: COR.grade }} tickLine={false} />
+          <YAxis type="category" dataKey="nome" width={LARGURA_NOMES} interval={0} tick={<TickCategoria />} axisLine={{ stroke: COR.grade }} tickLine={false} />
           <ReferenceLine x={0} stroke={COR.grade} />
           {bench != null && <ReferenceLine x={bench} stroke={COR.escuro} strokeDasharray="4 3" strokeWidth={1}
             label={{ value: `${janela.benchmark?.nome ?? "CDI"} ${pct(bench)}`, position: "top", fontSize: FONTE, fill: COR.escuro }} />}
