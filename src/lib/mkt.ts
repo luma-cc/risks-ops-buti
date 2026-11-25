@@ -34,7 +34,7 @@ export interface LaminaMkt {
   perfil_risco_retorno?: { colunas: string[]; linhas: LinhaPerfil[]; extras?: LinhaPerfil[] } | null;
   nota_metodologica?: string; nota_metodologica_marca?: string;
   concentracao_faixa_risco?: { faixas: string[]; participacao: V[]; participacao_acumulada: V[] } | null;
-  composicao?: { itens: { nome: string; participacao: V; residuo?: boolean }[]; sem_legenda?: boolean; total_exposicao?: V } | null;
+  composicao?: { itens: { nome: string; participacao: V; residuo?: boolean }[]; sem_legenda?: boolean; total_exposicao?: V; titulo?: string | null } | null;
   graficos?: { papel?: string; titulo_na_aba?: string | null }[] | null;
   grafico_performance?: { tipo: string; datas: string[]; series: { nome: string; valores: V[] }[]; nota?: string; pl?: { nome?: string; valores: V[] } | null; nota_estilo?: string } | null;
   secoes_texto?: Secao[]; destaque?: string | null;
@@ -189,9 +189,10 @@ export function amostrarIndices(datas: string[], limite = 600): number[] {
   datas.forEach((d, i) => { const prox = datas[i + 1]; if (prox == null || semana(prox) !== semana(d)) r.push(i); });
   return r;
 }
-/** Composition heading for natural sheets: the same Excel title the legacy sheet showed (zero-width chars removed). */
+/** Composition heading for natural sheets: composicao.titulo, else the legacy graficos[] title, else default (zero-width chars removed). */
 export function tituloComposicao(l: LaminaMkt) {
-  const t = l.graficos?.find((g) => g.papel === "composicao")?.titulo_na_aba?.replace(/[\u200b\s]+/g, " ").trim();
+  const limpar = (v?: string | null) => v?.replace(/[\u200b\s]+/g, " ").trim();
+  const t = limpar(l.composicao?.titulo) || limpar(l.graficos?.find((g) => g.papel === "composicao")?.titulo_na_aba);
   return (t || "Exposição por setor").toUpperCase();
 }
 /** Tiny composition shares keep a visible non-zero value: extra decimals (up to 4) instead of rounding to 0,00%. */
