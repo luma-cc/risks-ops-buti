@@ -7,6 +7,14 @@ export const COR = {
   card: "#F1F2F2", texto: "#1A1A1A", cinza: "#8A8F99", grade: "#E6E8EC", negativo: "#B3261E",
 };
 export const PALETA = [COR.escuro, COR.principal, COR.medio, COR.claro, COR.gelo, "#E3EBF5"];
+/** 8 tons de azul do marinho ao bem claro, sem repetição, para a rosca de setores. */
+export const PALETA_SETORES = ["#06255A", "#004AAD", "#2F6FC4", "#4E86CB", "#6FA0D8", "#8FB3E0", "#AEC8E8", "#C9D9EE"];
+export const CINZA_OUTROS = "#C9CDD4";
+/** Cor da fatia/legenda da rosca de setores: "Outros" (ou residuo) sempre cinza fixo. */
+export function corSetor(item: { nome: string; residuo?: boolean }, indice: number) {
+  if (item.residuo || item.nome.trim().toLowerCase() === "outros") return CINZA_OUTROS;
+  return PALETA_SETORES[indice % PALETA_SETORES.length]!;
+}
 
 export interface Premio { premio: string; concedido_por?: string; data?: string }
 export interface LinhaPerfil { id?: string; rotulo: string; fundo?: V; por_benchmark?: Record<string, V>; nota_ref?: string; formato?: string }

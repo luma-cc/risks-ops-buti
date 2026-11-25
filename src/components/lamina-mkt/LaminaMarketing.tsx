@@ -1,7 +1,7 @@
 import { Bar, CartesianGrid, Cell, ComposedChart, Customized, Line, LineChart, Pie, PieChart, ResponsiveContainer, XAxis, YAxis } from "recharts";
 import { Fragment, useEffect, useRef, type ReactNode } from "react";
 import { avisoLegal, CONTATOS, NOMES_CURTOS } from "@/config/textosFixos";
-import { COR, PALETA, blocosMarketing, pct, premiosExibidos, reais, separarTextos, valoresPerfil, valorPerfil, variantePagina1, type LaminaMkt, type LinhaPerfil } from "@/lib/mkt";
+import { COR, PALETA, blocosMarketing, corSetor, pct, premiosExibidos, reais, separarTextos, valoresPerfil, valorPerfil, variantePagina1, type LaminaMkt, type LinhaPerfil } from "@/lib/mkt";
 import { ajustarPaginaMarketing } from "@/lib/mkt-layout";
 import { RotulosConcentracao } from "@/components/lamina/RotulosConcentracao";
 import { GraficoCascata } from "./GraficoCascata";
@@ -187,16 +187,19 @@ function Composicao({ l, empilhada = false }: { l: LaminaMkt; empilhada?: boolea
   const c = l.composicao;
   if (!c?.itens?.length) return null;
   const itens = c.itens.filter((x) => x.participacao != null).map((x) => ({ ...x, v: x.participacao }));
+  const setores = l.fundo.slug === "fundamental-cic";
+  const cores = itens.map((x, i) => (setores ? corSetor(x, i) : PALETA[i % PALETA.length]!));
+  const legenda = setores ? itens : c.itens;
   return (
     <div className="mkt-composicao">
       <div className="mkt-grafico-composicao"><ResponsiveContainer width="100%" height="100%"><PieChart>
         <Pie data={itens} dataKey="v" nameKey="nome" innerRadius={empilhada ? "52%" : 34} outerRadius={empilhada ? "90%" : 60} startAngle={90} endAngle={-270} stroke="#fff" strokeWidth={1.5} isAnimationActive={false}
           label={c.sem_legenda ? ({ value }: { value: number }) => pct(value, 1) : false} labelLine={false}>
-          {itens.map((_, i) => <Cell key={i} fill={PALETA[i % PALETA.length]} />)}
+          {itens.map((_, i) => <Cell key={i} fill={cores[i]} />)}
         </Pie>
       </PieChart></ResponsiveContainer></div>
       {!c.sem_legenda && (
-        <ul>{c.itens.map((x, i) => <li key={x.nome}><i className="mkt-quad" style={{ background: PALETA[i % PALETA.length] }} /><span>{x.residuo ? "Outros" : x.nome}</span><b>{pct(x.participacao)}</b></li>)}</ul>
+        <ul>{legenda.map((x, i) => <li key={x.nome}><i className="mkt-quad" style={{ background: setores ? cores[i] : PALETA[i % PALETA.length] }} /><span>{x.residuo ? "Outros" : x.nome}</span><b>{pct(x.participacao)}</b></li>)}</ul>
       )}
       {c.total_exposicao != null && <p className="mkt-nota-grafico">Exposição total: {pct(c.total_exposicao, 1)}</p>}
     </div>
