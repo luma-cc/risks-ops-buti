@@ -1,1 +1,55 @@
+name: Atualizar lâminas
 
+# Dispara sozinho quando um arquivo novo é enviado para entrada/AAAA-MM/laminas/
+# (basta subir base_laminas_hist.xlsx + os 2 CSVs de informações relevantes),
+# ou manualmente (aba Actions -> "Atualizar lâminas" -> Run workflow).
+on:
+  push:
+    paths:
+      - "entrada/*/laminas/**"
+  workflow_dispatch:
+    inputs:
+      regerar:
+        description: "Refazer mês(es) já existentes: 'todos' ou slugs separados por vírgula (ex.: top-cp-cic). Vazio = não refaz."
+        required: false
+        default: ""
+      permitir_erros:
+        description: "Gravar mesmo com erros de validação (use só com aprovação)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+# nunca duas execuções ao mesmo tempo: a segunda espera a primeira terminar
+concurrency:
+  group: atualizar-dados
+  cancel-in-progress: false
+
+jobs:
+  laminas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install openpyxl pandas numpy
+      - name: Gerar JSONs (um mês por vez, em ordem cronológica)
+        env:
+          REGERAR: ${{ inputs.regerar }}
+          PERMITIR: ${{ inputs.permitir_erros }}
+        run: bash scripts/laminas/rodar_laminas.sh
+      - name: Gravar no repositório
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add public/data/laminas
+          git diff --cached --quiet && { echo "sem mudanças"; exit 0; }
+          git commit -m "Atualiza dados das lâminas"
+          # o Lovable também grava na main: integra o que chegou durante a execução e tenta de novo
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            echo "push recusado (tentativa $i); aguardando e tentando de novo"; sleep 10
+          done
+          echo "não consegui publicar após 3 tentativas"; exit 1
