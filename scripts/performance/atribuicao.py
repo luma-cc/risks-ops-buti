@@ -116,6 +116,9 @@ def processar(base, df_todos, mes, config=None):
         if (df.fund == f).any():
             avisos.append(f"{f}: PENDENTE — {config['pendentes'][f]} (não processado neste mês)"); df = df[df.fund != f]
     if df.empty: return None
+    dup = df.groupby(["desk", "date"]).arquivo.nunique()
+    for (desk, d), n in dup[dup > 1].items():
+        erros.append(f"{desk}: {d:%d/%m/%Y} aparece em mais de um txt da mesma pasta (períodos sobrepostos geram contagem dupla)")
     for d in df[df.fund.isna()].desk.unique(): erros.append(f"fundo do txt sem cadastro na support (col. H): {d}")
     df = df[df.fund.notna()].copy(); df["cat"] = categorizar(df, base)
     esp = set(base.dias_uteis(mes))
