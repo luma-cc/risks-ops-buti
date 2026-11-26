@@ -1,0 +1,164 @@
+{
+ "meses": [
+  {
+   "mes": "2026-01",
+   "fundos": [
+    "Debentures_INFRA_RF",
+    "Excellence_FIM",
+    "Excellence_PREV_FIM",
+    "Fundamental_FIA",
+    "Jabuticaba_FIM",
+    "PLUS_CP_RF",
+    "TOP_CP_RF",
+    "TOP_PREV_FIFE",
+    "Vila_FIM_CP"
+   ],
+   "avisos": 1,
+   "erros": 0
+  },
+  {
+   "mes": "2026-02",
+   "fundos": [
+    "Debentures_INFRA_RF",
+    "Excellence_FIM",
+    "Excellence_PREV_FIM",
+    "Fundamental_FIA",
+    "Jabuticaba_FIM",
+    "PLUS_CP_RF",
+    "TOP_CP_RF",
+    "TOP_PREV_FIFE",
+    "Vila_FIM_CP"
+   ],
+   "avisos": 1,
+   "erros": 0
+  },
+  {
+   "mes": "2026-03",
+   "fundos": [
+    "Debentures_INFRA_RF",
+    "Excellence_FIM",
+    "Excellence_PREV_FIM",
+    "Fundamental_FIA",
+    "Jabuticaba_FIM",
+    "PLUS_CP_RF",
+    "TOP_CP_RF",
+    "TOP_PREV_FIFE",
+    "Vila_FIM_CP"
+   ],
+   "avisos": 1,
+   "erros": 0
+  },
+  {
+   "mes": "2026-04",
+   "fundos": [
+    "Debentures_INFRA_RF",
+    "Excellence_FIM",
+    "Excellence_PREV_FIM",
+    "Fundamental_FIA",
+    "Jabuticaba_FIM",
+    "PLUS_CP_RF",
+    "TOP_CP_RF",
+    "TOP_PREV_FIFE",
+    "Vila_FIM_CP"
+   ],
+   "avisos": 2,
+   "erros": 0
+  },
+  {
+   "mes": "2026-05",
+   "fundos": [
+    "Debentures_INFRA_RF",
+    "Excellence_FIM",
+    "Excellence_PREV_FIM",
+    "Fundamental_FIA",
+    "Jabuticaba_FIM",
+    "PLUS_CP_RF",
+    "TOP_CP_RF",
+    "TOP_PREV_FIFE",
+    "Vila_FIM_CP"
+   ],
+   "avisos": 3,
+   "erros": 0
+  },
+  {
+   "mes": "2026-06",
+   "fundos": [
+    "Debentures_INFRA_RF",
+    "Excellence_FIM",
+    "Excellence_PREV_FIM",
+    "Fundamental_FIA",
+    "Jabuticaba_FIM",
+    "PLUS_CP_RF",
+    "TOP_CP_RF",
+    "TOP_PREV_FIFE",
+    "Vila_FIM_CP"
+   ],
+   "avisos": 1,
+   "erros": 0
+  },
+  {
+   "mes": "2026-07",
+   "fundos": [
+    "Debentures_INFRA_RF",
+    "Excellence_FIM",
+    "Excellence_PREV_FIM",
+    "Fundamental_FIA",
+    "Jabuticaba_FIM",
+    "PLUS_CP_RF",
+    "TOP_CP_RF",
+    "TOP_PREV_FIFE",
+    "Vila_FIM_CP"
+   ],
+   "avisos": 1,
+   "erros": 0
+  },
+  {
+   "mes": "2026-08",
+   "fundos": [
+    "Debentures_INFRA_RF",
+    "Excellence_FIM",
+    "Excellence_PREV_FIM",
+    "Fundamental_FIA",
+    "Jabuticaba_FIM",
+    "PLUS_CP_RF",
+    "TOP_CP_RF",
+    "TOP_PREV_FIFE",
+    "Vila_FIM_CP"
+   ],
+   "avisos": 1,
+   "erros": 0
+  },
+  {
+   "mes": "2026-09",
+   "fundos": [
+    "Debentures_INFRA_RF",
+    "Excellence_FIM",
+    "Excellence_PREV_FIM",
+    "Fundamental_FIA",
+    "Jabuticaba_FIM",
+    "PLUS_CP_RF",
+    "TOP_CP_RF",
+    "TOP_PREV_FIFE",
+    "Vila_FIM_CP"
+   ],
+   "avisos": 3,
+   "erros": 0
+  },
+  {
+   "mes": "2026-10",
+   "fundos": [
+    "Debentures_INFRA_RF",
+    "Excellence_FIM",
+    "Excellence_PREV_FIM",
+    "Fundamental_FIA",
+    "Jabuticaba_FIM",
+    "PLUS_CP_RF",
+    "TOP_CP_RF",
+    "TOP_PREV_FIFE",
+    "Vila_FIM_CP"
+   ],
+   "avisos": 3,
+   "erros": 0
+  }
+ ]
+}
