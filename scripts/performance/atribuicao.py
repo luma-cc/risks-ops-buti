@@ -38,6 +38,25 @@ class Base:
         self.fundos = {}                       # nome txt normalizado -> tag do fundo
         for r in range(3, 50):
             if g(r, "H") and g(r, "P"): self.fundos[norm(g(r, "H")).replace("HISTORICALBOOKPERFORMANCE", "")] = g(r, "P")
+        # master de cada feeder, derivado da support (colunas por CABEÇALHO, linha 2): estrutura master-feeder = "single" Não e "excl." Não;
+        # feeder = "feeder" Sim; o master é o outro fundo da estrutura, com o mesmo prefixo de "cod carteira" até o último "_".
+        hd = {str(v).strip().casefold(): c for c, v in enumerate(S[1]) if v}
+        self.masters = {}
+        if all(k in hd for k in ("feeder", "excl.", "single", "cod carteira")):
+            grupos = {}
+            for r in range(3, 50):
+                row = S[r - 1]; tag = row[hd["cod carteira"]]
+                if not tag or tag == "DESTINO": continue
+                if str(row[hd["single"]]).strip().casefold() != "não" or str(row[hd["excl."]]).strip().casefold() != "não": continue
+                grupos.setdefault(tag.rsplit("_", 1)[0], []).append((tag, str(row[hd["feeder"]]).strip().casefold() == "sim"))
+            for pref, itens in grupos.items():
+                masters = [t for t, fd in itens if not fd]; feeders = [t for t, fd in itens if fd]
+                if len(masters) == 1:
+                    for t in feeders: self.masters[t] = masters[0]
+        if "master" in hd:                                   # coluna opcional "master" sobrepõe a regra automática
+            for r in range(3, 50):
+                row = S[r - 1]
+                if row[hd["cod carteira"]] and row[hd["master"]]: self.masters[row[hd["cod carteira"]]] = str(row[hd["master"]]).strip()
         self.bench = {}                        # tag -> primeiro benchmark da support (col. AB; separador ';')
         for r in range(3, 50):
             if g(r, "P") and g(r, "AB") and str(g(r, "AB")).strip(): self.bench[g(r, "P")] = str(g(r, "AB")).split(";")[0].strip()
@@ -170,7 +189,8 @@ def processar(base, df_todos, mes, config=None):
         fundos[f] = {"retorno_mes": R, "benchmark": {"nome": bn, "retorno_mes": bmes}, "contribuicao_mes": {c: v for c, v in sorted(mensal.items()) if abs(v) > 1e-12},
                      "residuo_mes": res_m, "dias": dlist, "contribuicao_diaria": {c: v for c, v in diario.items() if any(abs(x) > 1e-12 for x in v)},
                      "retorno_diario_cota": rets, "alertas": alertas}
-        for ft in (config or {}).get("feeders", {}).get(f, []):        # CIC/feeder: mesma atribuição do master + linha explícita da diferença
+        feeders = [t for t, m in base.masters.items() if m == f] or (config or {}).get("feeders", {}).get(f, [])   # a support manda; config é reserva (só se a regra não achar nenhum)
+        for ft in feeders:        # CIC/feeder: mesma atribuição do master + linha explícita da diferença
             try: rc = [base.cota_ret(ft, d) for d in dias]
             except Exception: avisos.append(f"{ft}: sem série de cota na hist (feeder de {f}) — não derivado"); continue
             dc = {c: list(v) for c, v in diario.items()}
