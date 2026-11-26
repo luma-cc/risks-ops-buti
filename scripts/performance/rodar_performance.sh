@@ -25,4 +25,6 @@ for d in public/data/performance/*/; do
   m=$(basename "$d"); [[ "$m" =~ ^[0-9]{4}-[0-9]{2}$ ]] || continue
   [ -f "$d/atribuicao.json" ] && python scripts/performance/janelas.py --saida public/data/performance --mes "$m"
 done
+# conferência: retornos mensais (fundo e benchmark) idênticos entre Lâminas e Atribuição
+python scripts/performance/conferir_modulos.py
 python scripts/performance/indice.py --saida public/data/performance

@@ -18,6 +18,7 @@ from openpyxl.utils import column_index_from_string as ci
 
 VERSAO = "0.1"
 RESIDUO = "Taxas e provisões (fora do Lote45)"
+DIF_CIC = "Diferença master → CIC (taxas do CIC)"
 SEM_CARREGO = {"Debentures_INFRA_RF", "PLUS_CP_RF", "TOP_CP_RF", "TOP_PREV_FIFE"}   # T = J+L (sem desconto de carrego)
 CAIXA_ADD = {"Excellence_FIM", "Excellence_PREV_FIM", "Jabuticaba_FIM"}              # carrego devolvido a Caixa
 TATICO_ADD = {"Vila_FIM_CP"}                                                         # carrego devolvido a Bolsa tático
@@ -37,6 +38,9 @@ class Base:
         self.fundos = {}                       # nome txt normalizado -> tag do fundo
         for r in range(3, 50):
             if g(r, "H") and g(r, "P"): self.fundos[norm(g(r, "H")).replace("HISTORICALBOOKPERFORMANCE", "")] = g(r, "P")
+        self.bench = {}                        # tag -> primeiro benchmark da support (col. AB; separador ';')
+        for r in range(3, 50):
+            if g(r, "P") and g(r, "AB") and str(g(r, "AB")).strip(): self.bench[g(r, "P")] = str(g(r, "AB")).split(";")[0].strip()
         self.book, self.exc, self.deb = {}, {}, {}
         for r in range(51, 171):
             if g(r, "H") is not None: self.book.setdefault(str(g(r, "H")).casefold(), g(r, "I"))
@@ -49,7 +53,15 @@ class Base:
         self.linhas = [r for r in H[3:] if isinstance(r[0], dt.datetime)]
         self.idx = {r[0]: i for i, r in enumerate(self.linhas)}
         self.c_cdi = self.campos.index("CDI"); self.c_imab = self.campos.index("IMA-B 5")
+        self.indices = {norm(v): (c, v) for c, v in enumerate(self.campos[:8]) if v and c > 0}   # CDI, Ibovespa, IDA..., IMA..., IPCA
     def _lin(self, d): return self.idx[d]
+    def benchmark_de(self, tag):
+        """(nome na hist, coluna) do primeiro benchmark da support; tag sem o 'x' final como alternativa; padrão CDI."""
+        for t in (tag, tag[:-1] if tag.endswith("x") else None):
+            if t and t in self.bench:
+                k = norm(self.bench[t])
+                if k in self.indices: c, v = self.indices[k]; return v, c
+        return "CDI", self.c_cdi
     def pl_ant(self, f, d):
         c = self.nomes.index(f) + 2; return self.linhas[self._lin(d) - 1][c]
     def cota_ret(self, f, d):
@@ -150,12 +162,24 @@ def processar(base, df_todos, mes, config=None):
             for c in set(v) | set(diario): diario.setdefault(c, [0.0] * (len(dlist) - 1)).append(v.get(c, 0.0))
             for c in diario:
                 if len(diario[c]) < len(dlist): diario[c].append(0.0)
+        bn, bc = base.benchmark_de(f)
+        bmes = float(np.prod([1 + base.idx_ret(bc, d) for d in dias]) - 1)
         R, mensal = ligar(diario, rets)
         res_m = mensal.get(RESIDUO, 0.0)
         if abs(res_m) > 0.0005: avisos.append(f"{f}: '{RESIDUO}' no mês = {res_m:+.4%} (taxas/provisões não vindas do Lote45)")
-        fundos[f] = {"retorno_mes": R, "contribuicao_mes": {c: v for c, v in sorted(mensal.items()) if abs(v) > 1e-12},
+        fundos[f] = {"retorno_mes": R, "benchmark": {"nome": bn, "retorno_mes": bmes}, "contribuicao_mes": {c: v for c, v in sorted(mensal.items()) if abs(v) > 1e-12},
                      "residuo_mes": res_m, "dias": dlist, "contribuicao_diaria": {c: v for c, v in diario.items() if any(abs(x) > 1e-12 for x in v)},
                      "retorno_diario_cota": rets, "alertas": alertas}
+        for ft in (config or {}).get("feeders", {}).get(f, []):        # CIC/feeder: mesma atribuição do master + linha explícita da diferença
+            try: rc = [base.cota_ret(ft, d) for d in dias]
+            except Exception: avisos.append(f"{ft}: sem série de cota na hist (feeder de {f}) — não derivado"); continue
+            dc = {c: list(v) for c, v in diario.items()}
+            dc[DIF_CIC] = [x - y for x, y in zip(rc, rets)]
+            Rc, mc = ligar(dc, rc); bn2, bc2 = base.benchmark_de(ft); bm2 = float(np.prod([1 + base.idx_ret(bc2, d) for d in dias]) - 1)
+            fundos[ft] = {"retorno_mes": Rc, "benchmark": {"nome": bn2, "retorno_mes": bm2}, "master": f,
+                          "contribuicao_mes": {c: v for c, v in sorted(mc.items()) if abs(v) > 1e-12}, "residuo_mes": mc.get(RESIDUO, 0.0),
+                          "diferenca_master_mes": mc.get(DIF_CIC, 0.0), "dias": dlist,
+                          "contribuicao_diaria": {c: v for c, v in dc.items() if any(abs(x) > 1e-12 for x in v)}, "retorno_diario_cota": rc, "alertas": []}
     ds = base.dias_uteis(mes)
     cdi_mes = float(np.prod([1 + base.idx_ret(base.c_cdi, d) for d in ds]) - 1) if ds else None
     return {"mes": mes, "versao": VERSAO, "cdi_mes": cdi_mes, "gerado_em": dt.datetime.now().isoformat(timespec="seconds"),

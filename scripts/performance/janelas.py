@@ -27,7 +27,7 @@ def main():
     a = ap.parse_args(); raiz = Path(a.saida)
     meses = sorted(p.parent.name for p in raiz.glob("*/atribuicao.json") if p.parent.name <= a.mes)
     brutos = {m: json.loads((raiz / m / "atribuicao.json").read_text(encoding="utf-8")) for m in meses}
-    dados = {m: b["fundos"] for m, b in brutos.items()}; cdi = {m: b.get("cdi_mes") for m, b in brutos.items()}
+    dados = {m: b["fundos"] for m, b in brutos.items()}
     ano = a.mes[:4]; out = {"mes": a.mes, "janelas": ["mes", "ano", "12m", "24m", "inicio"], "fundos": {}}
     fundos = sorted(dados[a.mes]) if a.mes in dados else []
     # meses consecutivos esperados
@@ -48,19 +48,19 @@ def main():
             else: d[nome] = {"retorno": None, "categorias": {}, "completa": False, "meses": 0, "meses_esperados": len(alvo)}
         ok = [m for m in meses if f in dados[m]]
         R, c = janela([(dados[m][f]["retorno_mes"], dados[m][f]["contribuicao_mes"]) for m in ok])
-        # CDI composto na mesma janela
+        # benchmark do fundo, composto na mesma janela
         for nome, alvo in (("mes", [a.mes]), ("ano", [m for m in retro(12) if m.startswith(ano)]), ("12m", retro(12)), ("24m", retro(24))):
-            cs = [cdi[m] for m in alvo if cdi.get(m) is not None]
-            if cs and d[nome]["retorno"] is not None:
+            bs = [dados[m][f]["benchmark"]["retorno_mes"] for m in alvo if m in dados and f in dados[m] and dados[m][f].get("benchmark")]
+            if bs and d[nome]["retorno"] is not None:
                 x = 1.0
-                for u in cs: x *= 1 + u
-                d[nome]["cdi"] = x - 1
+                for u in bs: x *= 1 + u
+                d[nome]["benchmark"] = {"nome": dados[a.mes][f]["benchmark"]["nome"], "retorno": x - 1}
         d["inicio"] = {"retorno": R, "categorias": {k_: v for k_, v in sorted(c.items()) if abs(v) > 1e-12}, "completa": True, "meses": len(ok), "desde": ok[0]}
-        xs = [cdi[m] for m in ok if cdi.get(m) is not None]
-        if xs:
+        bs = [dados[m][f]["benchmark"]["retorno_mes"] for m in ok if dados[m][f].get("benchmark")]
+        if bs:
             x = 1.0
-            for u in xs: x *= 1 + u
-            d["inicio"]["cdi"] = x - 1
+            for u in bs: x *= 1 + u
+            d["inicio"]["benchmark"] = {"nome": dados[a.mes][f]["benchmark"]["nome"], "retorno": x - 1}
         out["fundos"][f] = d
     (raiz / a.mes / "janelas.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print("gravado", raiz / a.mes / "janelas.json")
