@@ -1,8 +1,8 @@
 """Aplica o motor de cálculo (a partir da aba `hist`) aos JSON mensais já gerados por extrair_laminas.py.
 
 Uso (na raiz do repositório):
-  python scripts/aplicar_motor.py --hist entrada/2026-10/base_laminas_hist.xlsx --pasta public/data/2026-10 \
-         --csv-dir entrada/2026-10 --exigir-sem-erros
+  python scripts/laminas/aplicar_motor.py --hist entrada/2026-10/laminas/base_laminas_hist.xlsx --pasta public/data/laminas/2026-10 \
+         --csv-dir entrada/2026-10/laminas --exigir-sem-erros
 
 Para cada fundo do mês substitui `perfil_risco_retorno` pelo bloco padronizado (o original do Excel é guardado em
 `perfil_risco_retorno_excel`) e acrescenta `cascata` (cockpit), `indicadores_estruturais` (CSV) e `motor`.
@@ -12,6 +12,7 @@ import re, argparse, datetime as dt, hashlib, json, re, shutil, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "comum"))   # motor_lamina.py e depara.py (compartilhados entre módulos)
 import pandas as pd
 from tabelas_hist import calcular_tabelas
 from composicao_aux import carregar_composicao_aux, montar_graficos, definir_mapas, carregar_exposicao_setor
@@ -162,7 +163,7 @@ def main():
     ap.add_argument("--hist", required=True); ap.add_argument("--pasta", required=True)
     ap.add_argument("--csv-dir"); ap.add_argument("--regerar", action="store_true")
     ap.add_argument("--exigir-sem-erros", action="store_true")
-    ap.add_argument("--textos", default=str(Path(__file__).resolve().parent.parent / "textos_fixos" / "textos_fixos.json"),
+    ap.add_argument("--textos", default=str(Path(__file__).resolve().parents[2] / "config" / "laminas" / "textos_fixos.json"),
                     help="arquivo com os textos fixos da página 2 (editável pela Lu)")
     a = ap.parse_args()
     pasta = Path(a.pasta)

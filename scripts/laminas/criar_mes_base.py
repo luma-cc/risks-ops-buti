@@ -11,7 +11,7 @@ support, aux, cockpit). Este script copia a casca do mês anterior e atualiza, a
 Depois o aplicar_motor.py calcula tudo o mais (tabelas, perfil, gráficos, cascata, composição, patrimônio).
 
 Uso:
-    python scripts/criar_mes_base.py --hist entrada/2026-11/base_laminas_hist.xlsx --mes 2026-11 --saida public/data
+    python scripts/laminas/criar_mes_base.py --hist entrada/2026-11/laminas/base_laminas_hist.xlsx --mes 2026-11 --saida public/data/laminas
 
 Se o fundo não existia no mês anterior (fundo NOVO), não há casca para copiar: o script avisa e sai com erro;
 nesse caso suba o Excel do mês (AAAA-MM.xlsx), como antes.
@@ -26,6 +26,7 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "comum"))
 from motor_lamina import carregar
 from aplicar_motor import escrever
 from extrair_laminas import _premios, _inteiro, _formata_cnpj, gerar_manifest
@@ -46,7 +47,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     ap.add_argument("--hist", required=True)
     ap.add_argument("--mes", required=True, help="AAAA-MM")
-    ap.add_argument("--saida", default="public/data")
+    ap.add_argument("--saida", default="public/data/laminas")
     ap.add_argument("--anterior", help="pasta do mês-base (padrão: o mês mais recente anterior em --saida)")
     a = ap.parse_args()
     raiz = Path(a.saida); pasta = raiz / a.mes
