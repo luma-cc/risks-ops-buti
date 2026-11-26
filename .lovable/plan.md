@@ -1,33 +1,26 @@
-# Nova página: Atribuição de performance
+# Atribuição de performance — Etapa 1
 
 ## O que você vai ver
-- Novo item "Atribuição de performance" (ícone de barras) no grupo OPS, acima de "Lâminas".
-- Página única com título, filtros **Mês** (padrão: último do manifest) e **Classe** (RF, Ações, MM, MFO; padrão RF), botão **Exportar Excel** à direita e ícone de alerta discreto ao lado do mês quando houver avisos/erros (lista no hover/clique).
-- Abas dos fundos da classe, na ordem do cadastro, no estilo da home das lâminas. O fundo escolhido mostra:
-  1. Três cascatas lado a lado (Mês, No ano, 12 meses), com "CDI x,xx%" ao lado do título; empilham em tela estreita. Janela incompleta: "Histórico insuficiente (X de Y meses)".
-  2. Tabela completa: categorias × Mês | Ano | 12m | 24m | Desde o início ("desde AAAA-MM" em letra pequena). Ordem: alfabética, Despesas ADM., Taxas e provisões, **Total**, *CDI*. Colunas incompletas em cinza claro com dica "Histórico incompleto (X de Y meses)". Aviso vermelho pequeno se a soma das categorias diferir do Total em mais de 0,005 p.p.
-- Fundo do cadastro sem dados no mês (hoje: Long Biased, pendente no processamento): aba aparece com "Em atualização: dados deste mês ainda não disponíveis".
+- Novo item "Atribuição de performance" (ícone de barras) no grupo OPS, acima de "Lâminas", abrindo `/ops/atribuicao-performance`.
+- Título, filtros **Mês** (padrão: último do manifest) e **Classe** (RF, Ações, MM, MFO; padrão RF), e ícone de alerta discreto ao lado do mês quando o processamento tiver avisos/erros (lista ao passar o mouse ou clicar).
+- Abas dos fundos da classe, na ordem do cadastro, no estilo da home das lâminas (azuis).
+- Tabela completa do fundo escolhido: categorias × Mês | Ano | 12m | 24m | Desde o início ("desde AAAA-MM" em letra pequena). Ordem: alfabética, Despesas ADM., Taxas e provisões, **Total**, *CDI*. "—" sem valor. Colunas incompletas (exceto Desde o início) em cinza claro com dica "Histórico incompleto (X de Y meses)". Aviso vermelho pequeno se a soma das categorias diferir do Total em mais de 0,005 p.p.
+- Fundo sem dados no mês (hoje Long Biased): "Em atualização: dados deste mês ainda não disponíveis".
+- Sem cascatas e sem Excel nesta etapa. Lâminas e cabeçalho intocados. Não publicar.
 
-## Regras da cascata
-- Até 7 maiores categorias em valor absoluto (sem Despesas ADM. e Taxas), decrescente se o total da janela for positivo, crescente se negativo; depois "Demais categorias" (soma das restantes, nunca "Outros"); depois Despesas ADM.; depois Taxas e provisões só se |valor| ≥ 0,01 p.p.; por fim Total = `retorno`.
-- Valores em % com 2 casas e vírgula; "p.p." só no eixo.
+## Guardado para a Etapa 2
+- Cascatas (top 7, "Demais categorias", Despesas ADM., Taxas ≥ 0,01 p.p., Total), cores azuis das lâminas.
+- Quando Taxas e provisões for omitida por ser < 0,01 p.p., somar o valor a "Demais categorias" para fechar com o Total.
+- Exportar Excel.
 
-## Excel
-- `Atribuicao_<Classe>_<AAAA-MM>.xlsx`, uma aba por fundo (nome de exibição), mesma tabela, valores numéricos com formato %.
-
-## Observações sobre o pedido
-- **Endereço:** o projeto põe todas as páginas OPS sob o prefixo único `/ops`. A página ficará em `/ops/atribuicao-performance` (mesma regra das lâminas). Se precisar ser exatamente `/atribuicao-performance`, me diga.
-- **Cores:** as cascatas das lâminas usam azul (positivo azul principal, negativo azul médio), não verde/vermelho. Vou usar essas mesmas cores das lâminas; troco para verde/vermelho se preferir.
-- **Histórico:** já existem 10 meses (2026-01 a 2026-10) na pasta, então "No ano" pode vir completo; as colunas em cinza seguirão o campo `completa` do JSON, não um valor fixo.
-- **Privacidade:** os arquivos em `public/data/performance` são servidos para qualquer pessoa que souber o endereço, mesmo sem link no menu, assim que o app for publicado. Não vou publicar; antes de publicar, é preciso acesso restrito (login) e mover esses dados para fora da pasta pública.
+## Observação
+- Os arquivos em `public/data/performance` ficam acessíveis a quem souber o endereço quando o app for publicado; antes de publicar, será preciso login e tirar esses dados da pasta pública.
 
 ## Detalhes técnicos
-- `src/config/dados.ts`: `DATA_PERFORMANCE = "/data/performance"` (com `BASE_URL`, como as lâminas).
-- `src/config/performanceFundos.ts`: cadastro tag → nome, classe, na ordem pedida.
-- `src/config/rotas.ts`: `ROTA_ATRIBUICAO`; item novo em `menuOps.ts` (ícone `BarChart3`).
-- `src/routes/ops/atribuicao-performance.tsx` com `validateSearch` opcional (`mes`, `classe`, `fundo`) e `head()` próprio com `noindex`.
-- `src/lib/atribuicao.ts` (puro): `barrasCascata(janela)`, `linhasTabela(janelas)`, `confereSoma(coluna)`, formatadores. Queries React Query para manifest/janelas/atribuicao.
-- Componentes em `src/components/atribuicao/`: `CascataAtribuicao` (Recharts, mesma lógica de barra flutuante de `serieCascata`), `TabelaAtribuicao`, `AbasFundos`, `AvisosProcessamento`.
-- Exportação: `exceljs` carregado sob demanda no clique.
-- Testes (`src/test/atribuicao.test.ts`): top 7 + Demais fecha com o Total; ordem crescente para total negativo; Taxas < 0,01 p.p. omitida; ordem das linhas da tabela; aviso de soma; janela incompleta.
-- Lâminas e cabeçalho intocados; conferência na prévia das 4 classes em 2026-10. Sem publicar.
+- `src/config/dados.ts`: `DATA_PERFORMANCE`; `src/config/performanceFundos.ts`: cadastro tag → nome, classe.
+- `src/config/rotas.ts`: `ROTA_ATRIBUICAO`; item em `menuOps.ts` (`BarChart3`).
+- `src/routes/ops/atribuicao-performance.tsx`: search opcional `mes`, `classe`, `fundo`; `head()` com noindex.
+- `src/lib/atribuicao.ts` (puro): `linhasTabela`, `confereSoma`, formatadores; React Query para manifest/janelas/atribuicao.
+- Componentes em `src/components/atribuicao/`: AbasFundos, TabelaAtribuicao, AvisosProcessamento.
+- Testes: ordem das linhas, aviso de soma, coluna incompleta, fundo ausente.
+- roadmap.md com a Etapa 2 registrada.
