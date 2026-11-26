@@ -1,0 +1,138 @@
+{
+ "mes": "2026-08",
+ "itens": [
+  {
+   "slug": "plus-cp-rf",
+   "tag": "PLUS_CP_RF",
+   "fundo_lamina": 0.010706943049,
+   "fundo_atribuicao": 0.010706943049441087,
+   "dif_fundo": -4.4108640351314676e-13,
+   "benchmark": "CDI",
+   "bench_lamina": 0.010940102007,
+   "bench_atribuicao": 0.01094010200710649,
+   "dif_bench": -1.0648947001978826e-13,
+   "ok": true
+  },
+  {
+   "slug": "top-cp-cic",
+   "tag": "TOP_CP_CIC",
+   "fundo_lamina": 0.010963702981,
+   "fundo_atribuicao": 0.010963702980550716,
+   "dif_fundo": 4.4928470666061315e-13,
+   "benchmark": "CDI",
+   "bench_lamina": 0.010940102007,
+   "bench_atribuicao": 0.01094010200710649,
+   "dif_bench": -1.0648947001978826e-13,
+   "ok": true
+  },
+  {
+   "slug": "top-prev-fife",
+   "tag": "TOP_PREV_FIFE",
+   "fundo_lamina": 0.011078084471,
+   "fundo_atribuicao": 0.01107808447090819,
+   "dif_fundo": 9.181023996607252e-14,
+   "benchmark": "CDI",
+   "bench_lamina": 0.010940102007,
+   "bench_atribuicao": 0.01094010200710649,
+   "dif_bench": -1.0648947001978826e-13,
+   "ok": true
+  },
+  {
+   "slug": "top-prev-icatu",
+   "tag": "TOP_PREV_ICATU",
+   "fundo_lamina": 0.01060090077,
+   "fundo_atribuicao": 0.010600900769905497,
+   "dif_fundo": 9.450253080078852e-14,
+   "benchmark": "CDI",
+   "bench_lamina": 0.010940102007,
+   "bench_atribuicao": 0.01094010200710649,
+   "dif_bench": -1.0648947001978826e-13,
+   "ok": true
+  },
+  {
+   "slug": "debentures-infra-rf",
+   "tag": "Debentures_INFRA_RF",
+   "fundo_lamina": 0.011510831233,
+   "fundo_atribuicao": 0.011510831232656393,
+   "dif_fundo": 3.4360708722758204e-13,
+   "benchmark": "IMA-B 5",
+   "bench_lamina": 0.01277335099,
+   "bench_atribuicao": 0.012773350990206822,
+   "dif_bench": -2.0682240642333483e-13,
+   "ok": true
+  },
+  {
+   "slug": "excellence-cic",
+   "tag": "Excellence_CIC",
+   "fundo_lamina": 0.00783628453,
+   "fundo_atribuicao": 0.007836284529787685,
+   "dif_fundo": 2.123145409482774e-13,
+   "benchmark": "CDI",
+   "bench_lamina": 0.010940102007,
+   "bench_atribuicao": 0.01094010200710649,
+   "dif_bench": -1.0648947001978826e-13,
+   "ok": true
+  },
+  {
+   "slug": "excellence-prev-cic",
+   "tag": "Excellence_PREV_CIC",
+   "fundo_lamina": 0.008095105812,
+   "fundo_atribuicao": 0.008095105811957382,
+   "dif_fundo": 4.2618686357798197e-14,
+   "benchmark": "CDI",
+   "bench_lamina": 0.010940102007,
+   "bench_atribuicao": 0.01094010200710649,
+   "dif_bench": -1.0648947001978826e-13,
+   "ok": true
+  },
+  {
+   "slug": "excellence-prev-fim",
+   "tag": "Excellence_PREV_FIM",
+   "fundo_lamina": 0.00863566769,
+   "fundo_atribuicao": 0.008635667690081394,
+   "dif_fundo": -8.139496021630777e-14,
+   "benchmark": "CDI",
+   "bench_lamina": 0.010940102007,
+   "bench_atribuicao": 0.01094010200710649,
+   "dif_bench": -1.0648947001978826e-13,
+   "ok": true
+  },
+  {
+   "slug": "fundamental-cic",
+   "tag": "Fundamental_CIC",
+   "fundo_lamina": -0.011330213816,
+   "fundo_atribuicao": -0.011330213816237666,
+   "dif_fundo": 2.3766578982620246e-13,
+   "benchmark": "Ibovespa",
+   "bench_lamina": -0.003259681234,
+   "bench_atribuicao": -0.0032596812341643133,
+   "dif_bench": 1.6431344132539216e-13,
+   "ok": true
+  },
+  {
+   "slug": "vila-fim-cp",
+   "tag": "Vila_FIM_CP",
+   "fundo_lamina": 0.008155090957,
+   "fundo_atribuicao": 0.008155090957400635,
+   "dif_fundo": -4.006343867768436e-13,
+   "benchmark": "CDI",
+   "bench_lamina": 0.010940102007,
+   "bench_atribuicao": 0.01094010200710649,
+   "dif_bench": -1.0648947001978826e-13,
+   "ok": true
+  },
+  {
+   "slug": "jabuticaba-fim",
+   "tag": "Jabuticaba_FIM",
+   "fundo_lamina": 0.007463853492,
+   "fundo_atribuicao": 0.007463853492399641,
+   "dif_fundo": -3.996412575868469e-13,
+   "benchmark": "CDI",
+   "bench_lamina": 0.010940102007,
+   "bench_atribuicao": 0.01094010200710649,
+   "dif_bench": -1.0648947001978826e-13,
+   "ok": true
+  }
+ ],
+ "divergencias": 0
+}
