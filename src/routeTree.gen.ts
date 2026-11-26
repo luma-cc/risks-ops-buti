@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LaminasGrupoRouteImport } from './routes/laminas.$grupo'
+import { Route as OpsAtribuicaoPerformanceRouteImport } from './routes/ops/atribuicao-performance'
 import { Route as FundoSlugIndexRouteImport } from './routes/fundo.$slug.index'
 import { Route as FundoSlugCompetenciaRouteImport } from './routes/fundo.$slug.$competencia'
 import { Route as LaminasCompetenciaSlugRouteImport } from './routes/laminas.$competencia.$slug'
@@ -28,6 +29,12 @@ const LaminasGrupoRoute = LaminasGrupoRouteImport.update({
   path: '/laminas/$grupo',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OpsAtribuicaoPerformanceRoute =
+  OpsAtribuicaoPerformanceRouteImport.update({
+    id: '/ops/atribuicao-performance',
+    path: '/ops/atribuicao-performance',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const FundoSlugIndexRoute = FundoSlugIndexRouteImport.update({
   id: '/fundo/$slug/',
   path: '/fundo/$slug/',
@@ -62,6 +69,7 @@ const OpsLaminasVisaoSlugRoute = OpsLaminasVisaoSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/laminas/$grupo': typeof LaminasGrupoRoute
+  '/ops/atribuicao-performance': typeof OpsAtribuicaoPerformanceRoute
   '/fundo/$slug/$competencia': typeof FundoSlugCompetenciaRoute
   '/laminas/$competencia/$slug': typeof LaminasCompetenciaSlugRoute
   '/fundo/$slug/': typeof FundoSlugIndexRoute
@@ -72,6 +80,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/laminas/$grupo': typeof LaminasGrupoRoute
+  '/ops/atribuicao-performance': typeof OpsAtribuicaoPerformanceRoute
   '/fundo/$slug/$competencia': typeof FundoSlugCompetenciaRoute
   '/laminas/$competencia/$slug': typeof LaminasCompetenciaSlugRoute
   '/fundo/$slug': typeof FundoSlugIndexRoute
@@ -83,6 +92,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/laminas/$grupo': typeof LaminasGrupoRoute
+  '/ops/atribuicao-performance': typeof OpsAtribuicaoPerformanceRoute
   '/fundo/$slug/$competencia': typeof FundoSlugCompetenciaRoute
   '/laminas/$competencia/$slug': typeof LaminasCompetenciaSlugRoute
   '/fundo/$slug/': typeof FundoSlugIndexRoute
@@ -95,6 +105,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/laminas/$grupo'
+    | '/ops/atribuicao-performance'
     | '/fundo/$slug/$competencia'
     | '/laminas/$competencia/$slug'
     | '/fundo/$slug/'
@@ -105,6 +116,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/laminas/$grupo'
+    | '/ops/atribuicao-performance'
     | '/fundo/$slug/$competencia'
     | '/laminas/$competencia/$slug'
     | '/fundo/$slug'
@@ -115,6 +127,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/laminas/$grupo'
+    | '/ops/atribuicao-performance'
     | '/fundo/$slug/$competencia'
     | '/laminas/$competencia/$slug'
     | '/fundo/$slug/'
@@ -126,6 +139,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   LaminasGrupoRoute: typeof LaminasGrupoRoute
+  OpsAtribuicaoPerformanceRoute: typeof OpsAtribuicaoPerformanceRoute
   FundoSlugCompetenciaRoute: typeof FundoSlugCompetenciaRoute
   LaminasCompetenciaSlugRoute: typeof LaminasCompetenciaSlugRoute
   FundoSlugIndexRoute: typeof FundoSlugIndexRoute
@@ -148,6 +162,13 @@ declare module '@tanstack/react-router' {
       path: '/laminas/$grupo'
       fullPath: '/laminas/$grupo'
       preLoaderRoute: typeof LaminasGrupoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ops/atribuicao-performance': {
+      id: '/ops/atribuicao-performance'
+      path: '/ops/atribuicao-performance'
+      fullPath: '/ops/atribuicao-performance'
+      preLoaderRoute: typeof OpsAtribuicaoPerformanceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/fundo/$slug/': {
@@ -198,6 +219,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   LaminasGrupoRoute: LaminasGrupoRoute,
+  OpsAtribuicaoPerformanceRoute: OpsAtribuicaoPerformanceRoute,
   FundoSlugCompetenciaRoute: FundoSlugCompetenciaRoute,
   LaminasCompetenciaSlugRoute: LaminasCompetenciaSlugRoute,
   FundoSlugIndexRoute: FundoSlugIndexRoute,

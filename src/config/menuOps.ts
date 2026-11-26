@@ -1,6 +1,6 @@
 import type { LucideIcon } from "lucide-react";
-import { FileText } from "lucide-react";
-import { ROTA_LAMINAS, ROTA_VISAO } from "./rotas";
+import { BarChart3, FileText } from "lucide-react";
+import { ROTA_ATRIBUICAO, ROTA_LAMINAS, ROTA_VISAO } from "./rotas";
 
 export interface SubitemMenu { id: string; titulo: string; to: typeof ROTA_VISAO; params: { visao: string } }
 export interface ItemMenu {
@@ -17,6 +17,14 @@ export interface ItemMenu {
 
 // Add an Ops module (e.g. "Termos") = add an item here.
 export const MENU_OPS: ItemMenu[] = [
+  {
+    id: "atribuicao",
+    titulo: "Atribuição de performance",
+    descricao: "Contribuição de cada categoria para o retorno dos fundos.",
+    icone: BarChart3,
+    prefixo: ROTA_ATRIBUICAO,
+    to: ROTA_ATRIBUICAO,
+  },
   {
     id: "laminas",
     titulo: "Lâminas",

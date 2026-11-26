@@ -20,3 +20,7 @@
 - [x] Comparar oito lâminas aprovadas e seis cascatas Excellence (idênticas); Long Biased redimensionada conforme pedido, faixas medidas e quatro páginas dos PDFs inspecionadas.
 
 - [x] Lote 4: 5 fundos exclusivos no modelo novo (aviso padrão com impostos), pixels dos 10 aprovados, ZIP com 15
+
+## Atribuição de performance
+- [x] Etapa 1: menu, rota, dados, cadastro, filtros, abas, tabela e alertas
+- [ ] Etapa 2: cascatas (azuis das lâminas; Taxas < 0,01 p.p. somada a "Demais categorias") e Exportar Excel — aguarda pedido

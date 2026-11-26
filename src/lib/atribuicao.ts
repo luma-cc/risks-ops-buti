@@ -1,0 +1,60 @@
+import { queryOptions } from "@tanstack/react-query";
+import { DATA_PERFORMANCE } from "@/config/dados";
+// Attribution data is pre-computed in JSON; the app only orders, formats and checks sums.
+
+export interface Janela {
+  retorno: number | null;
+  cdi: number | null;
+  categorias: Record<string, number | null>;
+  completa?: boolean;
+  meses?: number;
+  meses_esperados?: number;
+  desde?: string;
+}
+export const JANELAS = ["mes", "ano", "12m", "24m", "inicio"] as const;
+export type ChaveJanela = (typeof JANELAS)[number];
+export type JanelasFundo = Partial<Record<ChaveJanela, Janela>>;
+export interface JanelasMes { mes: string; fundos: Record<string, JanelasFundo> }
+export interface AtribuicaoMes { mes: string; avisos?: string[]; erros?: string[] }
+export interface ManifestPerformance { meses: { mes: string; fundos: string[]; avisos: number; erros: number }[] }
+
+export const DESPESAS = "Despesas ADM.";
+export const TAXAS = "Taxas e provisões (fora do Lote45)";
+export const TOLERANCIA_SOMA = 0.00005; // 0,005 p.p.
+
+const url = (c: string) => {
+  const b = import.meta.env.BASE_URL || "/";
+  return `${b.endsWith("/") ? b : `${b}/`}${DATA_PERFORMANCE.replace(/^\/+|\/+$/g, "")}/${c}`;
+};
+async function getJson<T>(c: string): Promise<T | null> {
+  const r = await fetch(url(c));
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(`Falha ao carregar ${c}`);
+  if (!(r.headers.get("content-type") ?? "").includes("json")) return null;
+  return (await r.json()) as T;
+}
+export const manifestPerfQuery = () => queryOptions({ queryKey: ["perf", "manifest"], queryFn: () => getJson<ManifestPerformance>("manifest.json"), staleTime: 300_000 });
+export const janelasQuery = (mes: string) => queryOptions({ queryKey: ["perf", mes, "janelas"], queryFn: () => getJson<JanelasMes>(`${mes}/janelas.json`), staleTime: 300_000, enabled: !!mes });
+export const atribuicaoQuery = (mes: string) => queryOptions({ queryKey: ["perf", mes, "atribuicao"], queryFn: () => getJson<AtribuicaoMes>(`${mes}/atribuicao.json`), staleTime: 300_000, enabled: !!mes });
+
+/** Table row order: regular categories A→Z, then Despesas ADM., then Taxas. */
+export function linhasTabela(j: JanelasFundo): string[] {
+  const todas = new Set<string>();
+  for (const k of JANELAS) Object.keys(j[k]?.categorias ?? {}).forEach((c) => todas.add(c));
+  const normais = [...todas].filter((c) => c !== DESPESAS && c !== TAXAS).sort((a, b) => a.localeCompare(b, "pt-BR"));
+  return [...normais, ...[DESPESAS, TAXAS].filter((c) => todas.has(c))];
+}
+
+export const incompleta = (j?: Janela) => !!j && j.completa === false;
+
+/** True when the categories of a complete window add up to its total (±0,005 p.p.). */
+export function confereSoma(j?: Janela): boolean {
+  if (!j || incompleta(j) || j.retorno == null) return true;
+  const soma = Object.values(j.categorias ?? {}).reduce<number>((s, v) => s + (v ?? 0), 0);
+  return Math.abs(soma - j.retorno) <= TOLERANCIA_SOMA;
+}
+
+export const pctAtrib = (v: number | null | undefined) =>
+  v == null || !Number.isFinite(v) ? "—" : `${(v * 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
+
+export const textoIncompleto = (j?: Janela) => `Histórico incompleto (${j?.meses ?? 0} de ${j?.meses_esperados ?? "?"} meses)`;

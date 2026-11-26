@@ -1,0 +1,85 @@
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { zodValidator, fallback } from "@tanstack/zod-adapter";
+import { z } from "zod";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { TabelaAtribuicao } from "@/components/atribuicao/TabelaAtribuicao";
+import { AvisosProcessamento } from "@/components/atribuicao/AvisosProcessamento";
+import { CLASSES_PERFORMANCE, FUNDOS_PERFORMANCE, type ClassePerformance } from "@/config/performanceFundos";
+import { atribuicaoQuery, janelasQuery, manifestPerfQuery } from "@/lib/atribuicao";
+
+export const Route = createFileRoute("/ops/atribuicao-performance")({
+  validateSearch: zodValidator(z.object({
+    mes: fallback(z.string(), "").optional(),
+    classe: fallback(z.string(), "").optional(),
+    fundo: fallback(z.string(), "").optional(),
+  })),
+  head: () => ({
+    meta: [
+      { title: "Atribuição de performance — Butiá Ops" },
+      { name: "description", content: "Contribuição de cada categoria para o retorno dos fundos Butiá por janela." },
+      { property: "og:title", content: "Atribuição de performance — Butiá Ops" },
+      { property: "og:description", content: "Atribuição de performance dos fundos Butiá." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      { name: "robots", content: "noindex, nofollow" },
+    ],
+  }),
+  component: Pagina,
+});
+
+const Discreto = ({ children }: { children: React.ReactNode }) => <p className="px-4 py-10 text-center text-sm text-muted-foreground">{children}</p>;
+
+function Pagina() {
+  const s = Route.useSearch();
+  const navigate = useNavigate({ from: Route.fullPath });
+  const mq = useQuery(manifestPerfQuery());
+  const meses = (mq.data?.meses ?? []).map((m) => m.mes).sort();
+  const mes = s.mes && meses.includes(s.mes) ? s.mes : meses[meses.length - 1] ?? "";
+  const classe: ClassePerformance = (CLASSES_PERFORMANCE as readonly string[]).includes(s.classe ?? "") ? (s.classe as ClassePerformance) : "RF";
+  const fundos = FUNDOS_PERFORMANCE.filter((f) => f.classe === classe);
+  const fundo = fundos.find((f) => f.tag === s.fundo) ?? fundos[0];
+  const jq = useQuery(janelasQuery(mes));
+  const aq = useQuery(atribuicaoQuery(mes));
+  const ir = (p: Partial<typeof s>) => navigate({ search: (a) => ({ ...a, ...p }) });
+
+  if (mq.isPending) return <Discreto>Carregando…</Discreto>;
+  if (mq.isError || !mq.data) return <Discreto>Não foi possível carregar a lista de meses.</Discreto>;
+  const dados = fundo ? jq.data?.fundos?.[fundo.tag] : undefined;
+
+  return (
+    <div>
+      <div className="sticky top-0 z-10 flex flex-wrap items-center gap-3 border-b bg-background/95 px-4 py-3 backdrop-blur sm:px-6">
+        <h1 className="mr-auto font-display text-xl font-semibold text-primary">Atribuição de performance</h1>
+        <div className="flex items-center gap-1">
+          <Select value={mes} onValueChange={(v) => ir({ mes: v })}>
+            <SelectTrigger className="w-32" aria-label="Mês"><SelectValue /></SelectTrigger>
+            <SelectContent>{[...meses].reverse().map((m) => <SelectItem key={m} value={m}>{m}</SelectItem>)}</SelectContent>
+          </Select>
+          <AvisosProcessamento avisos={aq.data?.avisos ?? []} erros={aq.data?.erros ?? []} />
+        </div>
+        <Select value={classe} onValueChange={(v) => ir({ classe: v, fundo: undefined })}>
+          <SelectTrigger className="w-28" aria-label="Classe"><SelectValue /></SelectTrigger>
+          <SelectContent>{CLASSES_PERFORMANCE.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent>
+        </Select>
+      </div>
+      <main className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6">
+        <nav className="flex flex-wrap gap-1 border-b" role="tablist">
+          {fundos.map((f) => {
+            const ativo = f.tag === fundo?.tag;
+            return (
+              <button key={f.tag} role="tab" aria-selected={ativo} onClick={() => ir({ fundo: f.tag })}
+                className={`-mb-px border-b-2 px-3 py-2 font-display text-sm font-semibold transition-colors ${ativo ? "border-accent text-primary" : "border-transparent text-primary/60 hover:text-primary"}`}>
+                {f.nome}
+              </button>
+            );
+          })}
+        </nav>
+        {jq.isPending ? <Discreto>Carregando…</Discreto>
+          : jq.isError ? <Discreto>Não foi possível carregar os dados do mês.</Discreto>
+          : !dados ? <Discreto>Em atualização: dados deste mês ainda não disponíveis</Discreto>
+          : <TabelaAtribuicao j={dados} />}
+      </main>
+    </div>
+  );
+}

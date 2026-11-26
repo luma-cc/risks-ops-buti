@@ -2,3 +2,5 @@
 export const DATA_LAMINAS = "/data/laminas";
 /** Shared config files that stay at the data root (e.g. categorias.json). */
 export const DATA_RAIZ = "/data";
+/** Performance-attribution data (manifest.json and <AAAA-MM>/janelas.json, atribuicao.json). */
+export const DATA_PERFORMANCE = "/data/performance";
