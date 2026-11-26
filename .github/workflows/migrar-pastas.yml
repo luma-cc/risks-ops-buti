@@ -1,1 +1,56 @@
+name: Migração única das pastas (rodar uma vez)
 
+# Reorganiza o repositório por módulo (laminas / performance). Preserva o histórico do Git (git mv).
+# Rodar UMA vez: aba Actions -> "Migração única das pastas" -> Run workflow.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizar-dados
+  cancel-in-progress: false
+
+jobs:
+  migrar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mover arquivos
+        run: |
+          set -e
+          shopt -s nullglob
+          mv_seguro() { mkdir -p "$(dirname "$2")"; git mv "$1" "$2"; echo "  $1 -> $2"; }
+          # scripts: módulo lâminas e comuns
+          for f in aplicar_motor criar_mes_base extrair_laminas cascata composicao_aux exposicao_performance indicadores_estruturais series_graficos tabelas_hist; do
+            [ -f "scripts/$f.py" ] && mv_seguro "scripts/$f.py" "scripts/laminas/$f.py"
+          done
+          for f in motor_lamina depara; do
+            [ -f "scripts/$f.py" ] && mv_seguro "scripts/$f.py" "scripts/comum/$f.py"
+          done
+          # textos fixos
+          [ -f textos_fixos/textos_fixos.json ] && mv_seguro textos_fixos/textos_fixos.json config/laminas/textos_fixos.json
+          # entrada: arquivos de cada mês vão para a subpasta laminas/
+          for d in entrada/*/; do
+            m=$(basename "$d"); [[ "$m" =~ ^[0-9]{4}-[0-9]{2}$ ]] || continue
+            for f in "$d"*; do
+              [ -f "$f" ] && mv_seguro "$f" "${d}laminas/$(basename "$f")"
+            done
+          done
+          for f in entrada/*.xlsx; do          # Excel mensal solto na raiz (modelo antigo)
+            m=$(basename "$f" .xlsx); mv_seguro "$f" "entrada/$m/laminas/$m.xlsx"
+          done
+          # dados publicados
+          for d in public/data/*/; do
+            m=$(basename "$d"); [[ "$m" =~ ^[0-9]{4}-[0-9]{2}$ ]] || continue
+            mv_seguro "public/data/$m" "public/data/laminas/$m"
+          done
+          [ -f public/data/manifest.json ] && mv_seguro public/data/manifest.json public/data/laminas/manifest.json
+          true
+      - name: Gravar
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          git diff --cached --quiet && { echo "nada a mover"; exit 0; }
+          git commit -m "Reorganiza pastas por módulo (laminas/performance/comum)"
+          for i in 1 2 3; do git pull --rebase origin main && git push && exit 0; sleep 10; done; exit 1
