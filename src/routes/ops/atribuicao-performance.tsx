@@ -48,7 +48,6 @@ function Pagina() {
 
   if (mq.isPending) return <Discreto>Carregando…</Discreto>;
   if (mq.isError || !mq.data) return <Discreto>Não foi possível carregar a lista de meses.</Discreto>;
-  const dados = fundo ? jq.data?.fundos?.[fundo.tag] : undefined;
 
   return (
     <div>
@@ -86,8 +85,15 @@ function Pagina() {
         </nav>
         {jq.isPending ? <Discreto>Carregando…</Discreto>
           : jq.isError ? <Discreto>Não foi possível carregar os dados do mês.</Discreto>
-          : !dados ? <Discreto>Em atualização: dados deste mês ainda não disponíveis</Discreto>
-          : <TabelaAtribuicao j={dados} />}
+          : fundo?.blocos.map((bloco) => {
+            const dados = jq.data?.fundos?.[bloco.tag];
+            return (
+              <section key={bloco.tag} aria-label={bloco.rotulo ?? fundo.nome}>
+                {bloco.rotulo && <h2 className="mb-2 bg-muted/60 px-3 py-1.5 text-xs font-medium text-muted-foreground">{bloco.rotulo}</h2>}
+                {dados ? <TabelaAtribuicao j={dados} /> : <Discreto>Em atualização: dados deste mês ainda não disponíveis</Discreto>}
+              </section>
+            );
+          })}
       </main>
     </div>
   );

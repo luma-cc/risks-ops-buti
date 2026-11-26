@@ -28,3 +28,4 @@
 - Structural indicators render literal JSON `valor` through one shared stacked column chart; their isolated measured allocation preserves waterfall geometry and capped profile rows — keeps approved layouts unchanged.
 - The two equity sheets keep header/returns at the approved reference size and band 1 natural; full-width horizontal 100% indicator bars are the only block that yields height (bounded by layout constants) — keeps approved tables legible without changing other sheets.
 - Exclusive-fund sheets (performance tipo nivel/cota_ajustada/vol_ewma, via layoutNatural in src/lib/mkt.ts) use the stacked page with the `mkt-natural` class: charts keep fixed CSS heights and skip the measured allocator, profile rows are capped — keeps the 10 approved layouts untouched.
+- Attribution tabs use ordered blocks from the performance registry, each resolving its own JSON tag and table independently — keeps master/feeder data and missing-data states separate.

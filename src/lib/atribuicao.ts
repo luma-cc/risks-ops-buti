@@ -20,6 +20,7 @@ export interface ManifestPerformance { meses: { mes: string; fundos: string[]; a
 
 export const DESPESAS = "Despesas ADM.";
 export const TAXAS = "Taxas e provisões (fora do Lote45)";
+export const DIFERENCA_CIC = "Diferença master → CIC (taxas do CIC)";
 export const TOLERANCIA_SOMA = 0.00005; // 0,005 p.p.
 
 const url = (c: string) => {
@@ -37,12 +38,13 @@ export const manifestPerfQuery = () => queryOptions({ queryKey: ["perf", "manife
 export const janelasQuery = (mes: string) => queryOptions({ queryKey: ["perf", mes, "janelas"], queryFn: () => getJson<JanelasMes>(`${mes}/janelas.json`), staleTime: 300_000, enabled: !!mes });
 export const atribuicaoQuery = (mes: string) => queryOptions({ queryKey: ["perf", mes, "atribuicao"], queryFn: () => getJson<AtribuicaoMes>(`${mes}/atribuicao.json`), staleTime: 300_000, enabled: !!mes });
 
-/** Table row order: regular categories A→Z, then Despesas ADM., then Taxas. */
+/** Table row order: regular categories A→Z, then Despesas ADM., Taxas and CIC difference when present. */
 export function linhasTabela(j: JanelasFundo): string[] {
   const todas = new Set<string>();
   for (const k of JANELAS) Object.keys(j[k]?.categorias ?? {}).forEach((c) => todas.add(c));
-  const normais = [...todas].filter((c) => c !== DESPESAS && c !== TAXAS).sort((a, b) => a.localeCompare(b, "pt-BR"));
-  return [...normais, ...[DESPESAS, TAXAS].filter((c) => todas.has(c))];
+  const finais = [DESPESAS, TAXAS, DIFERENCA_CIC];
+  const normais = [...todas].filter((c) => !finais.includes(c)).sort((a, b) => a.localeCompare(b, "pt-BR"));
+  return [...normais, ...finais.filter((c) => todas.has(c))];
 }
 
 export const incompleta = (j?: Janela) => !!j && j.completa === false;

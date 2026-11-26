@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { confereSoma, linhasTabela, pctAtrib, textoIncompleto, type JanelasMes } from "@/lib/atribuicao";
+import { confereSoma, DIFERENCA_CIC, linhasTabela, pctAtrib, textoIncompleto, type JanelasMes } from "@/lib/atribuicao";
 import { FUNDOS_PERFORMANCE } from "@/config/performanceFundos";
 
 const out = JSON.parse(readFileSync("public/data/performance/2026-10/janelas.json", "utf8")) as JanelasMes;
@@ -13,6 +13,13 @@ describe("atribuição — tabela", () => {
   it("detecta soma diferente do total acima de 0,005 p.p.", () => {
     expect(confereSoma({ retorno: 0.01, categorias: { a: 0.006, b: 0.004 } })).toBe(true);
     expect(confereSoma({ retorno: 0.01, categorias: { a: 0.006, b: 0.0041 } })).toBe(false);
+  });
+  it("põe a diferença do CIC depois de Taxas somente quando presente em alguma janela", () => {
+    expect(linhasTabela({
+      mes: { retorno: 0, categorias: { Caixa: 0, "Despesas ADM.": 0, "Taxas e provisões (fora do Lote45)": 0 } },
+      ano: { retorno: 0, categorias: { [DIFERENCA_CIC]: -0.001 } },
+    })).toEqual(["Caixa", "Despesas ADM.", "Taxas e provisões (fora do Lote45)", DIFERENCA_CIC]);
+    expect(linhasTabela({ mes: { retorno: 0, categorias: { Caixa: 0 } } })).not.toContain(DIFERENCA_CIC);
   });
   it("janela incompleta não é conferida e mostra X de Y meses", () => {
     const j = { retorno: 1, categorias: {}, completa: false, meses: 10, meses_esperados: 12 };
@@ -29,6 +36,23 @@ describe("atribuição — tabela", () => {
   });
   it("em 2026-10 todas as janelas completas fecham com o Total", () => {
     for (const f of Object.values(out.fundos)) for (const j of Object.values(f)) expect(confereSoma(j)).toBe(true);
+  });
+});
+
+describe("cadastro — blocos por aba", () => {
+  it.each([
+    ["Plus CP", [["PLUS_CP_RF", "Plus CP"]]],
+    ["Top CP", [["TOP_CP_RF", "MASTER"], ["TOP_CP_CIC", "CIC"]]],
+    ["Top Prev", [["TOP_PREV_FIFE", "MASTER"], ["TOP_PREV_ICATU", "ICATU"]]],
+    ["Debêntures INFRA", [["Debentures_INFRA_RF", null]]],
+    ["Fundamental", [["Fundamental_FIA", "MASTER"], ["Fundamental_CIC", "CIC"]]],
+    ["Long Biased", [["Long_Biased_FIAx", null]]],
+    ["Excellence", [["Excellence_FIM", "MASTER"], ["Excellence_CIC", "CIC"]]],
+    ["Excellence Prev", [["Excellence_PREV_FIM", "MASTER"], ["Excellence_PREV_CIC", "CIC"]]],
+    ["Vila", [["Vila_FIM_CP", null]]],
+    ["Jabuticaba", [["Jabuticaba_FIM", null]]],
+  ])("%s tem as tags e os rótulos solicitados na ordem", (nome, blocos) => {
+    expect(FUNDOS_PERFORMANCE.find((f) => f.nome === nome)?.blocos.map((b) => [b.tag, b.rotulo ?? null])).toEqual(blocos);
   });
 });
 

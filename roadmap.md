@@ -22,5 +22,6 @@
 - [x] Lote 4: 5 fundos exclusivos no modelo novo (aviso padrão com impostos), pixels dos 10 aprovados, ZIP com 15
 
 ## Atribuição de performance
+- [x] Mostrar blocos master/feeder por aba e ordenar a diferença do CIC; verificar tabelas e testes
 - [x] Etapa 1: menu, rota, dados, cadastro, filtros, abas, tabela e alertas
 - [ ] Etapa 2: cascatas (azuis das lâminas; Taxas < 0,01 p.p. somada a "Demais categorias") e Exportar Excel — aguarda pedido
