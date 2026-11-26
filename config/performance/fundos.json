@@ -1,5 +1,36 @@
 {
   "pendentes": {
     "Long_Biased_FIAx": "carteira do ex-master/ex-CIC em transição (incorporação em 29/10/2026); aguardando novo txt do Lote45"
+  },
+  "feeders": {
+    "TOP_CP_RF": [
+      "TOP_CP_CIC"
+    ],
+    "Fundamental_FIA": [
+      "Fundamental_CIC"
+    ],
+    "Excellence_FIM": [
+      "Excellence_CIC"
+    ],
+    "Excellence_PREV_FIM": [
+      "Excellence_PREV_CIC"
+    ],
+    "TOP_PREV_FIFE": [
+      "TOP_PREV_ICATU"
+    ]
+  },
+  "slug_laminas": {
+    "plus-cp-rf": "PLUS_CP_RF",
+    "top-cp-cic": "TOP_CP_CIC",
+    "top-prev-fife": "TOP_PREV_FIFE",
+    "top-prev-icatu": "TOP_PREV_ICATU",
+    "debentures-infra-rf": "Debentures_INFRA_RF",
+    "excellence-cic": "Excellence_CIC",
+    "excellence-prev-cic": "Excellence_PREV_CIC",
+    "excellence-prev-fim": "Excellence_PREV_FIM",
+    "fundamental-cic": "Fundamental_CIC",
+    "long-biased-fia": "Long_Biased_FIA",
+    "vila-fim-cp": "Vila_FIM_CP",
+    "jabuticaba-fim": "Jabuticaba_FIM"
   }
 }
