@@ -5,7 +5,8 @@ import { z } from "zod";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { TabelaAtribuicao } from "@/components/atribuicao/TabelaAtribuicao";
 import { AvisosProcessamento } from "@/components/atribuicao/AvisosProcessamento";
-import { CLASSES_PERFORMANCE, FUNDOS_PERFORMANCE, type ClassePerformance } from "@/config/performanceFundos";
+import { categoriasQuery, nomeGrupo } from "@/lib/visoes";
+import { CLASSES_PERFORMANCE, GRUPO_BUTIA, FUNDOS_PERFORMANCE, type ClassePerformance } from "@/config/performanceFundos";
 import { atribuicaoQuery, janelasQuery, manifestPerfQuery } from "@/lib/atribuicao";
 
 export const Route = createFileRoute("/ops/atribuicao-performance")({
@@ -34,6 +35,8 @@ function Pagina() {
   const s = Route.useSearch();
   const navigate = useNavigate({ from: Route.fullPath });
   const mq = useQuery(manifestPerfQuery());
+  const cq = useQuery(categoriasQuery());
+  const rotuloClasse = (c: ClassePerformance) => nomeGrupo(cq.data, "butia", GRUPO_BUTIA[c]) ?? c;
   const meses = (mq.data?.meses ?? []).map((m) => m.mes).sort();
   const mes = s.mes && meses.includes(s.mes) ? s.mes : meses[meses.length - 1] ?? "";
   const classe: ClassePerformance = (CLASSES_PERFORMANCE as readonly string[]).includes(s.classe ?? "") ? (s.classe as ClassePerformance) : "RF";
@@ -51,17 +54,23 @@ function Pagina() {
     <div>
       <div className="sticky top-0 z-10 flex flex-wrap items-center gap-3 border-b bg-background/95 px-4 py-3 backdrop-blur sm:px-6">
         <h1 className="mr-auto font-display text-xl font-semibold text-primary">Atribuição de performance</h1>
-        <div className="flex items-center gap-1">
+        <div className="flex flex-col gap-1">
+          <span className="text-xs text-muted-foreground">Período</span>
+          <div className="flex items-center gap-1">
           <Select value={mes} onValueChange={(v) => ir({ mes: v })}>
             <SelectTrigger className="w-32" aria-label="Mês"><SelectValue /></SelectTrigger>
             <SelectContent>{[...meses].reverse().map((m) => <SelectItem key={m} value={m}>{m}</SelectItem>)}</SelectContent>
           </Select>
           <AvisosProcessamento avisos={aq.data?.avisos ?? []} erros={aq.data?.erros ?? []} />
+          </div>
         </div>
+        <div className="flex flex-col gap-1">
+        <span className="text-xs text-muted-foreground">Classe</span>
         <Select value={classe} onValueChange={(v) => ir({ classe: v, fundo: undefined })}>
-          <SelectTrigger className="w-28" aria-label="Classe"><SelectValue /></SelectTrigger>
-          <SelectContent>{CLASSES_PERFORMANCE.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent>
+          <SelectTrigger className="w-40" aria-label="Classe"><SelectValue>{rotuloClasse(classe)}</SelectValue></SelectTrigger>
+          <SelectContent>{CLASSES_PERFORMANCE.map((c) => <SelectItem key={c} value={c}>{rotuloClasse(c)}</SelectItem>)}</SelectContent>
         </Select>
+        </div>
       </div>
       <main className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6">
         <nav className="flex flex-wrap gap-1 border-b" role="tablist">

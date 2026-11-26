@@ -1,6 +1,8 @@
 // Attribution page fund registry: JSON tag → display name and class, in display order.
 export const CLASSES_PERFORMANCE = ["RF", "Ações", "MM", "MFO"] as const;
 export type ClassePerformance = (typeof CLASSES_PERFORMANCE)[number];
+/** Class → group id of the Lâminas "Visão Butiá" (categorias.json), whose `nome` is the displayed label. */
+export const GRUPO_BUTIA: Record<ClassePerformance, string> = { RF: "renda-fixa", "Ações": "equities", MM: "multimercado", MFO: "mfo" };
 
 export interface FundoPerformance { tag: string; nome: string; classe: ClassePerformance }
 

@@ -1,5 +1,5 @@
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { confereSoma, incompleta, JANELAS, linhasTabela, pctAtrib, textoIncompleto, type ChaveJanela, type JanelasFundo } from "@/lib/atribuicao";
+import { confereSoma, incompleta, JANELAS, linhasTabela, nomeBenchmark, pctAtrib, textoIncompleto, type ChaveJanela, type JanelasFundo } from "@/lib/atribuicao";
 
 const TITULOS: Record<ChaveJanela, string> = { mes: "Mês", ano: "Ano", "12m": "12m", "24m": "24m", inicio: "Desde o início" };
 
@@ -42,8 +42,8 @@ export function TabelaAtribuicao({ j }: { j: JanelasFundo }) {
               {JANELAS.map((k) => <td key={k} className={cls(k)}>{celula(k, j[k]?.retorno)}</td>)}
             </tr>
             <tr className="border-t italic text-muted-foreground">
-              <td className="px-3 py-1.5">CDI</td>
-              {JANELAS.map((k) => <td key={k} className={cls(k)}>{celula(k, j[k]?.cdi)}</td>)}
+              <td className="px-3 py-1.5">{nomeBenchmark(j) ?? "—"}</td>
+              {JANELAS.map((k) => <td key={k} className={cls(k)}>{celula(k, j[k]?.benchmark?.retorno)}</td>)}
             </tr>
           </tbody>
         </table>

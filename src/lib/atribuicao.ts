@@ -4,7 +4,7 @@ import { DATA_PERFORMANCE } from "@/config/dados";
 
 export interface Janela {
   retorno: number | null;
-  cdi: number | null;
+  benchmark?: { nome?: string | null; retorno?: number | null } | null;
   categorias: Record<string, number | null>;
   completa?: boolean;
   meses?: number;
@@ -56,5 +56,16 @@ export function confereSoma(j?: Janela): boolean {
 
 export const pctAtrib = (v: number | null | undefined) =>
   v == null || !Number.isFinite(v) ? "—" : `${(v * 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
+
+/** Benchmark name for the fund (first window that carries one); never a hardcoded index. */
+export function nomeBenchmark(j: JanelasFundo): string | null {
+  for (const k of JANELAS) { const n = j[k]?.benchmark?.nome; if (n) return n; }
+  return null;
+}
+/** Text beside a waterfall title: "<benchmark> x,xx%" or "—". */
+export function rotuloBenchmarkJanela(j?: Janela): string {
+  const b = j?.benchmark;
+  return b?.nome && b.retorno != null ? `${b.nome} ${pctAtrib(b.retorno)}` : "—";
+}
 
 export const textoIncompleto = (j?: Janela) => `Histórico incompleto (${j?.meses ?? 0} de ${j?.meses_esperados ?? "?"} meses)`;

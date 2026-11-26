@@ -13,6 +13,11 @@ export interface Visao { id: string; nome: string; grupos: GrupoCategoria[] }
 export interface Categorias { visoes: Visao[] }
 export interface GrupoVisao { id: string; nome: string; fundos: FundoVisao[] }
 
+/** Display name of a group in a view, as defined in categorias.json (shared by Lâminas and other modules). */
+export function nomeGrupo(cat: Categorias | undefined, visaoId: string, grupoId: string): string | undefined {
+  return cat?.visoes.find((v) => v.id === visaoId)?.grupos.find((g) => g.id === grupoId)?.nome;
+}
+
 export const SEM_CATEGORIA = { id: "sem-categoria", nome: "Sem categoria" };
 
 export const categoriasQuery = () =>
