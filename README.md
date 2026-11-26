@@ -1,24 +1,23 @@
-# Lâminas de Desempenho | Butiá
+# Butiá Ops & Risks — dados e automações
 
-Implement exactly the screenshot and nothing else
+Este repositório alimenta o app (Lovable). O app só **exibe**; todo cálculo é feito aqui, por scripts Python, e gravado em JSON.
 
-This project was built with [Lovable](https://lovable.dev).
+## Mapa de pastas
 
-## Build with Lovable
+| Pasta | O que tem |
+|---|---|
+| `entrada/AAAA-MM/<módulo>/` | arquivos que a equipe sobe todo mês (um subdiretório por módulo) |
+| `public/data/<módulo>/AAAA-MM/` | JSONs gerados (o app lê daqui). Meses fechados ficam congelados; versões antigas em `_anteriores/` |
+| `scripts/<módulo>/` | código de cada módulo |
+| `scripts/comum/` | código compartilhado (leitura da base `hist`, de-para da `support`) |
+| `config/<módulo>/` | textos e parâmetros fixos editáveis |
+| `.github/workflows/` | automações (rodam sozinhas quando os arquivos de entrada são enviados) |
+| `docs/` | documentação de cada módulo |
+| `src/` | código do app (Lovable) |
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/99c0cfa7-b266-44ee-970a-1317b28e33e3).
+## Módulos
+- **laminas** — lâminas dos 15 fundos (ver `docs/laminas.md`).
+- **performance** — atribuição de performance (em construção).
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+## Regra de ouro
+Nada é calculado no app. Se um número está errado, corrige-se a entrada ou o script e reprocessa-se o mês.
