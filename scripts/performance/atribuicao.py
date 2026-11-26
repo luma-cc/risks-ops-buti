@@ -21,6 +21,7 @@ RESIDUO = "Taxas e provisões (fora do Lote45)"
 SEM_CARREGO = {"Debentures_INFRA_RF", "PLUS_CP_RF", "TOP_CP_RF", "TOP_PREV_FIFE"}   # T = J+L (sem desconto de carrego)
 CAIXA_ADD = {"Excellence_FIM", "Excellence_PREV_FIM", "Jabuticaba_FIM"}              # carrego devolvido a Caixa
 TATICO_ADD = {"Vila_FIM_CP"}                                                         # carrego devolvido a Bolsa tático
+TOL_BOOK_RS = 1.00   # book sem categoria: abaixo de R$ 1,00 de PnL no mês é só aviso (arredondamento); acima, erro
 TOL_DIA = 0.0010   # |resíduo diário| acima de 0,10% do PL gera alerta
 
 def norm(s):
@@ -128,9 +129,9 @@ def processar(base, df_todos, mes, config=None):
     zeros = {}
     for (f, b, p), x in nm.groupby(["fund", "book", "prod"]):
         pnl = float(x["T"].sum())
-        if abs(pnl) > 0.005: erros.append(f"book sem categoria na support ({f}): {b} / {p} — PnL R$ {pnl:,.2f}")
+        if abs(pnl) > TOL_BOOK_RS: erros.append(f"book sem categoria na support ({f}): {b} / {p} — PnL R$ {pnl:,.2f}")
         else: zeros.setdefault(f, []).append(str(p))
-    for f, ps in zeros.items(): avisos.append(f"{f}: {len(ps)} produto(s) sem categoria na support, todos com PnL zero (ignorados): {', '.join(sorted(ps))}")
+    for f, ps in zeros.items(): avisos.append(f"{f}: {len(ps)} produto(s) sem categoria na support, todos com PnL desprezível (< R$ 1,00; ignorados): {', '.join(sorted(ps))}")
     df = df[df.cat.notna() & (df.cat != 0)]
     fundos = {}
     for f, xf in df.groupby("fund"):
