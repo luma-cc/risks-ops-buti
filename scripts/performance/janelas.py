@@ -50,17 +50,17 @@ def main():
         R, c = janela([(dados[m][f]["retorno_mes"], dados[m][f]["contribuicao_mes"]) for m in ok])
         # benchmark do fundo, composto na mesma janela
         for nome, alvo in (("mes", [a.mes]), ("ano", [m for m in retro(12) if m.startswith(ano)]), ("12m", retro(12)), ("24m", retro(24))):
-            bs = [dados[m][f]["benchmark"]["retorno_mes"] for m in alvo if m in dados and f in dados[m] and dados[m][f].get("benchmark")]
-            if bs and d[nome]["retorno"] is not None:
+            bs = [dados[m][f]["benchmark"] for m in alvo if m in dados and f in dados[m] and dados[m][f].get("benchmark")]
+            if bs and len(bs) == len([m for m in alvo if m in dados and f in dados[m]]) and d[nome]["retorno"] is not None:
                 x = 1.0
-                for u in bs: x *= 1 + u
-                d[nome]["benchmark"] = {"nome": dados[a.mes][f]["benchmark"]["nome"], "retorno": x - 1}
+                for u in bs: x *= 1 + u["retorno_mes"]
+                d[nome]["benchmark"] = {"nome": bs[-1]["nome"], "retorno": x - 1}
         d["inicio"] = {"retorno": R, "categorias": {k_: v for k_, v in sorted(c.items()) if abs(v) > 1e-12}, "completa": True, "meses": len(ok), "desde": ok[0]}
-        bs = [dados[m][f]["benchmark"]["retorno_mes"] for m in ok if dados[m][f].get("benchmark")]
-        if bs:
+        bs = [dados[m][f]["benchmark"] for m in ok if dados[m][f].get("benchmark")]
+        if bs and len(bs) == len(ok):
             x = 1.0
-            for u in bs: x *= 1 + u
-            d["inicio"]["benchmark"] = {"nome": dados[a.mes][f]["benchmark"]["nome"], "retorno": x - 1}
+            for u in bs: x *= 1 + u["retorno_mes"]
+            d["inicio"]["benchmark"] = {"nome": bs[-1]["nome"], "retorno": x - 1}
         out["fundos"][f] = d
     (raiz / a.mes / "janelas.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print("gravado", raiz / a.mes / "janelas.json")
