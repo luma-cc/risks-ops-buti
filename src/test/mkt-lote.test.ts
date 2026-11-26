@@ -4,7 +4,7 @@ import { FUNDOS_MODELO_MKT, avisoLegal } from "@/config/textosFixos";
 import { blocosMarketing, pct, separarTextos, type LaminaMkt } from "@/lib/mkt";
 import { nomePdf } from "@/lib/pdf/nomes";
 
-const dados = (slug: string): LaminaMkt => JSON.parse(readFileSync(`public/data/2026-10/${slug}.json`, "utf8"));
+const dados = (slug: string): LaminaMkt => JSON.parse(readFileSync(`public/data/laminas/2026-10/${slug}.json`, "utf8"));
 
 describe("lote marketing aprovado", () => {
   it("habilita Top CP, os quatro aprovados e os três Excellence", () => {

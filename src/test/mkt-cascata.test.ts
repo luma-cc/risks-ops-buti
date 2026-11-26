@@ -5,7 +5,7 @@ import { CASCATA_OMITIR_SE_AVISO } from "@/config/cascata";
 import { blocosMarketing, cascatasOmitidas, serieCascata, variantePagina1, type LaminaMkt } from "@/lib/mkt";
 import { alturasGraficosEmpilhados } from "@/lib/mkt-layout";
 
-const ler = (s: string) => JSON.parse(readFileSync(`public/data/2026-10/${s}.json`, "utf8")) as LaminaMkt;
+const ler = (s: string) => JSON.parse(readFileSync(`public/data/laminas/2026-10/${s}.json`, "utf8")) as LaminaMkt;
 const EXC = ["excellence-cic", "excellence-prev-fim", "excellence-prev-cic"];
 const janela = (aviso: string | null = null) => ({ itens: [{ categoria: "Caixa", valor: 0.01 }, { categoria: "Dólar", valor: -0.004 }, { categoria: "Outros", valor: 0.001, ajuste: true }], total: 0.007, benchmark: { nome: "CDI", valor: 0.01 }, aviso, erro: null });
 

@@ -1,4 +1,5 @@
-// Data layer: fetches static JSON from public/data/ (manifest.json and <AAAA-MM>/<slug>.json) using BASE_URL.
+import { DATA_LAMINAS, DATA_RAIZ } from "@/config/dados";
+// Data layer: fetches static JSON from public/data/laminas/ (manifest.json and <AAAA-MM>/<slug>.json) using BASE_URL.
 // The app never computes returns — it only formats what's in the JSON.
 
 export type Valor = number | null;
@@ -64,7 +65,9 @@ const base = () => {
   const b = import.meta.env.BASE_URL || "/";
   return b.endsWith("/") ? b : `${b}/`;
 };
-export const urlDados = (caminho: string) => `${base()}data/${caminho}`;
+const juntar = (prefixo: string, caminho: string) => `${base()}${prefixo.replace(/^\/+|\/+$/g, "")}/${caminho}`;
+export const urlDados = (caminho: string) => juntar(DATA_LAMINAS, caminho);
+export const urlDadosRaiz = (caminho: string) => juntar(DATA_RAIZ, caminho);
 
 async function getJson<T>(caminho: string): Promise<T | null> {
   const r = await fetch(urlDados(caminho));

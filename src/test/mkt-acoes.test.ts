@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { FUNDOS_MODELO_MKT } from "@/config/textosFixos";
 import { blocosMarketing, cascatasOmitidas, pctDireto, variantePagina1, type LaminaMkt } from "@/lib/mkt";
 
-const ler = (s: string) => JSON.parse(readFileSync(`public/data/2026-10/${s}.json`, "utf8")) as LaminaMkt;
+const ler = (s: string) => JSON.parse(readFileSync(`public/data/laminas/2026-10/${s}.json`, "utf8")) as LaminaMkt;
 
 describe("lote 3 — fundos de ações", () => {
   it("inclui Fundamental e Long Biased no modelo novo", () => {

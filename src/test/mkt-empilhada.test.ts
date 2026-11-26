@@ -16,7 +16,7 @@ describe("altura útil dos gráficos empilhados", () => {
   });
 });
 
-const dados = (slug: string): LaminaMkt => JSON.parse(readFileSync(`public/data/2026-10/${slug}.json`, "utf8"));
+const dados = (slug: string): LaminaMkt => JSON.parse(readFileSync(`public/data/laminas/2026-10/${slug}.json`, "utf8"));
 const perfil = (colunas: number, linhas: number, extras = 0): LaminaMkt => ({ fundo: { slug: "teste", aba: "Teste" }, perfil_risco_retorno: { colunas: Array.from({ length: colunas }, (_, i) => String(i)), linhas: Array.from({ length: linhas }, () => ({ rotulo: "linha" })), extras: Array.from({ length: extras }, () => ({ rotulo: "extra" })) } });
 
 describe("seleção pura da página 1", () => {

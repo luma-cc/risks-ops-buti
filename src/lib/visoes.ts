@@ -1,6 +1,6 @@
 import { queryOptions } from "@tanstack/react-query";
 import type { Lamina, Manifest, ManifestFundo } from "./laminas";
-import { urlDados } from "./laminas";
+import { urlDadosRaiz } from "./laminas";
 
 export interface FundoVisao extends ManifestFundo {
   grupo_anbima?: string | null;
@@ -19,7 +19,7 @@ export const categoriasQuery = () =>
   queryOptions({
     queryKey: ["categorias"],
     queryFn: async () => {
-      const r = await fetch(urlDados("categorias.json"));
+      const r = await fetch(urlDadosRaiz("categorias.json"));
       if (!r.ok || !(r.headers.get("content-type") ?? "").includes("json")) throw new Error("categorias.json não encontrado");
       return (await r.json()) as Categorias;
     },
