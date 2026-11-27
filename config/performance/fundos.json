@@ -38,5 +38,9 @@
     "Excellence_PREV_CIC",
     "Excellence_PREV_FIM",
     "Long_Biased_FIA"
-  ]
+  ],
+  "rotulos_laminas": {
+    "Taxas e provisões (fora do Lote45)": "Taxas e provisões",
+    "Diferença master → CIC (taxas do CIC)": "Diferença master → CIC"
+  }
 }
