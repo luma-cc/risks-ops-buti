@@ -1,6 +1,7 @@
 import { Bar, Cell, ComposedChart, LabelList, ReferenceLine, ResponsiveContainer, XAxis, YAxis } from "recharts";
 import { useLayoutEffect, useRef, useState } from "react";
 import { COR, pct, serieCascata, type JanelaCascata, type PassoCascata } from "@/lib/mkt";
+import { categoriaEmUmaLinha } from "@/lib/mkt-cascata-rotulos";
 
 /** 7,5 pt em pixels CSS (96 dpi): tamanho mínimo de todo texto da cascata. */
 const FONTE = 10;
@@ -22,26 +23,13 @@ function larguraTexto(t: string): number {
   ctx.font = `${FONTE}px Inter, sans-serif`;
   return ctx.measureText(t).width;
 }
-const LARGURA_NOMES = 78;
-/** Category name never clipped: wraps on words into up to 2 lines that fit the name column. */
-function linhasCategoria(nome: string, max: number): string[] {
-  if (larguraTexto(nome) <= max) return [nome];
-  const palavras = nome.split(" ");
-  let melhor: string[] = [nome];
-  let pior = Infinity;
-  for (let i = 1; i < palavras.length; i++) {
-    const l = [palavras.slice(0, i).join(" "), palavras.slice(i).join(" ")];
-    const w = Math.max(...l.map(larguraTexto));
-    if (w < pior) { pior = w; melhor = l; }
-  }
-  return melhor;
-}
+const LARGURA_NOMES = 150;
 function TickCategoria({ x, y, payload }: { x?: N; y?: N; payload?: { value?: string } }) {
   const nome = String(payload?.value ?? "");
-  const linhas = linhasCategoria(nome, LARGURA_NOMES - 6);
+  const texto = categoriaEmUmaLinha(nome, LARGURA_NOMES - 6, larguraTexto);
   const px = Number(x ?? 0) - 3, py = Number(y ?? 0);
-  return <text x={px} y={py - (linhas.length - 1) * 5} textAnchor="end" fontSize={FONTE} fill={COR.texto}>
-    {linhas.map((l, i) => <tspan key={i} x={px} dy={i ? 10 : "0.35em"}>{l}</tspan>)}
+  return <text x={px} y={py} dy="0.35em" textAnchor="end" fontSize={FONTE} fill={COR.texto}>
+    <title>{nome}</title>{texto}
   </text>;
 }
 

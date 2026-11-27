@@ -339,6 +339,15 @@
 .mkt-duas-faixas .mkt-composicao li span { white-space: normal; }
 .mkt-duas-faixas .mkt-indicadores-largo { min-height: 0; }
 
+/* Only waterfall sheets: widen category names without changing row/graph heights. */
+.mkt-com-cascata .mkt-grade-empilhada,
+.mkt-com-cascata .mkt-faixa-superior {
+  grid-template-columns: minmax(0, 58fr) minmax(0, 38fr);
+  column-gap: 4%;
+}
+.mkt-com-cascata .mkt-perfil th:first-child { width: auto; }
+.mkt-com-cascata .mkt-perfil th:not(:first-child) { width: 65px; }
+
 /* Natural-height sheets (exclusive funds): charts keep fixed natural sizes, never stretch. */
 .mkt-natural .mkt-coluna-graficos { gap: 14px; }
 .mkt-natural .mkt-grafico-bloco { flex: none; }
