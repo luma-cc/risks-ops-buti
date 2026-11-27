@@ -18,7 +18,6 @@ from tabelas_hist import calcular_tabelas
 from composicao_aux import carregar_composicao_aux, montar_graficos, definir_mapas, carregar_exposicao_setor
 from depara import carregar_depara
 from series_graficos import gerar as gerar_serie
-from exposicao_performance import carregar_performance, exposicao
 from motor_lamina import EXTRAS, carregar, carregar_aux, carregar_ajustes, aplicar_ajustes, calcular, bloco_padrao
 from indicadores_estruturais import ler_csv, slug as slug_csv
 
@@ -193,8 +192,6 @@ def main():
     comp_aux = carregar_composicao_aux(a.hist)
     setores = carregar_exposicao_setor(a.hist, dict(depara["EXPOSICAO_SETOR_AUX"]), [c["tag"] for c in cad])
     graf = {r[0]: r for r in depara["GRAFICO_LINHA"]}
-    exp_tags = {r[0] for r in depara["EXPOSICAO_CLASSE"]}
-    perf = carregar_performance(a.hist, corte) if any(c["tag"] in exp_tags for c in cad) else None
     if padrao:
         print("AVISO: de-para(s) não encontrados na aba support (usando padrão do motor):", ", ".join(padrao))
     problemas, resultados = [], {}
@@ -252,30 +249,7 @@ def main():
                 s = sum(i["participacao"] for i in st["itens"])
                 if abs(s - (st["total"] or s)) > 0.015:
                     avisos.append(f"exposição por setor: setores somam {s*100:.1f}% e o total informado é {st['total']*100:.1f}%")
-        if perf is not None and tag in exp_tags:
-            r = exposicao(perf, tag, depara["EXPOSICAO_CLASSE"], float(fundos[cnpj]["pl"].loc[corte]))
-            if r is None:
-                avisos.append("exposição por classe: sem posições do fundo na aba performance na data da competência")
-            else:
-                itens, soma, fora = r
-                if soma > 1.05:
-                    avisos.append(f"exposição por classe soma {soma*100:.1f}% do PL (posições acima do PL); gráfico não gerado, revisar a aba performance")
-                else:
-                    # rosca só com valores positivos; negativos (posições vendidas) ficam fora do gráfico e o conjunto é reescalado a 100%
-                    neg = sum(i["participacao"] for i in itens if i["participacao"] < 0)
-                    pos = [dict(i) for i in itens if i["participacao"] > 1e-9]
-                    resid = 1 - soma
-                    if resid > 1e-9:
-                        pos.append({"nome": "Outros", "participacao": resid, "residuo": True})
-                    base = sum(i["participacao"] for i in pos)
-                    for i in pos:
-                        i["participacao_bruta"] = i["participacao"]
-                        i["participacao"] = i["participacao"] / base
-                    novo["composicao"] = {"titulo": "Exposição por classe", "itens": pos, "base_positivos": base, "negativos_omitidos": neg, "sem_legenda": True}
-                    if neg < -1e-9:
-                        avisos.append(f"exposição por classe: posições negativas ({neg*100:.1f}% do PL) fora do gráfico; fatias reescaladas sobre {base*100:.1f}%")
-                    if abs(resid) > 0.01:
-                        avisos.append(f"exposição por classe: 'Outros' = {resid*100:.1f}% do PL (categorias fora do de-para: {fora})")
+        # exposição por classe (Vila, Jabuticaba): gravada por scripts/laminas/injetar_cascata.py a partir da atribuição de performance
         # patrimônio (campo legado, mesmos rótulos do esqueleto) vem da hist, não do Excel mensal
         if isinstance(d.get("patrimonio"), list):
             novo["patrimonio"] = [dict(x, valor=(calc["pl_medio_12m"] if "méd" in str(x.get("rotulo")).lower() else calc["patrimonio"]))
