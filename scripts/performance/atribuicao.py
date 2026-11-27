@@ -109,6 +109,8 @@ class Base:
         return "CDI", self.c_cdi
     def pl_ant(self, f, d):
         c = self.nomes.index(f) + 2; return self.linhas[self._lin(d) - 1][c]
+    def pl_dia(self, f, d):
+        return self.linhas[self._lin(d)][self.nomes.index(f) + 2]
     def cota_ret(self, f, d):
         c = self.nomes.index(f) + 4; i = self._lin(d)
         return self.linhas[i][c] / self.linhas[i - 1][c] - 1
@@ -189,6 +191,7 @@ def processar(base, df_todos, mes, config=None):
         if abs(pnl) > TOL_BOOK_RS: erros.append(f"book sem categoria na support ({f}): {b} / {p} — PnL R$ {pnl:,.2f}")
         else: zeros.setdefault(f, []).append(str(p))
     for f, ps in zeros.items(): avisos.append(f"{f}: {len(ps)} produto(s) sem categoria na support, todos com PnL desprezível (< R$ 1,00; ignorados): {', '.join(sorted(ps))}")
+    dpos = df.assign(cat=df.cat.where(df.cat.notna() & (df.cat != 0), "(sem categoria)"))   # posições do último dia (exposição); inclui books sem categoria
     df = df[df.cat.notna() & (df.cat != 0)]
     fundos = {}
     for f, xf in df.groupby("fund"):
@@ -214,7 +217,10 @@ def processar(base, df_todos, mes, config=None):
         if abs(res_m) > 0.0005: avisos.append(f"{f}: '{RESIDUO}' no mês = {res_m:+.4%} (taxas/provisões não vindas do Lote45)")
         fundos[f] = {"retorno_mes": R, "benchmark": {"nome": bn, "retorno_mes": bmes}, "contribuicao_mes": {c: v for c, v in sorted(mensal.items()) if abs(v) > 1e-12},
                      "residuo_mes": res_m, "dias": dlist, "contribuicao_diaria": {c: v for c, v in diario.items() if any(abs(x) > 1e-12 for x in v)},
-                     "retorno_diario_cota": rets, "alertas": alertas}
+                     "retorno_diario_cota": rets, "alertas": alertas,
+                     # posição por categoria (R$) no último dia do mês e PL da hist na mesma data: base da "Exposição por classe" das lâminas
+                     "exposicao_final": {"data": dlist[-1], "pl": float(base.pl_dia(f, dias[-1])),
+                                         "posicao": {c: float(v) for c, v in dpos[(dpos.fund == f) & (dpos.date == dias[-1])].groupby("cat")["H"].sum().items() if abs(v) > 1e-9}}}
         feeders = [t for t, m in base.masters.items() if m == f] or (config or {}).get("feeders", {}).get(f, [])   # a support manda; config é reserva (só se a regra não achar nenhum)
         for ft in feeders:        # CIC/feeder: mesma atribuição do master + linha explícita da diferença
             try: rc = [base.cota_ret(ft, d) for d in dias]
