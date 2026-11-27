@@ -28,3 +28,5 @@ done
 # conferência: retornos mensais (fundo e benchmark) idênticos entre Lâminas e Atribuição
 python scripts/performance/conferir_modulos.py
 python scripts/performance/indice.py --saida public/data/performance
+# fase 2: cascatas das lâminas vêm daqui (config/performance/fundos.json -> cascata_laminas). Só grava se o total fechar com o retorno do fundo.
+python scripts/laminas/injetar_cascata.py || { echo "ERRO: cascata das lâminas não fechou (veja as linhas ERRO acima); as demais saídas foram gravadas"; exit 1; }

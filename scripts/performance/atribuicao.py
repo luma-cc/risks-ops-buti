@@ -30,43 +30,69 @@ def norm(s):
     return re.sub(r"[^A-Z0-9]", "", s)
 
 # ----------------------------------------------------------------------------- base
+OBRIGATORIOS = ("cod performance Lote45", "cod carteira", "Benchmark", "feeder", "excl.", "single")
+# de-paras lidos por marcador. Enquanto o marcador não existir na support, usa a posição antiga SE as âncoras (títulos) ainda estiverem lá:
+# nome -> (col. inicial, col. final, 1ª linha, última linha, (linha, coluna, texto esperado do título))
+LEGADO = {"BOOK_CATEGORIA": ("H", "I", 51, 170, (49, "H", "BOOKS")),
+          "BOOK_EXCELLENCE": ("H", "I", 172, 185, (171, "H", "Books Excellence")),
+          "SETOR_TICKER": ("L", "M", 51, 400, (49, "L", "SETORES"))}
+
 class Base:
+    def _tabela(self, S, nome):
+        """Linhas (col1, col2) do de-para [DEPARA] <nome>. Sem marcador: posição antiga validada pelo título; senão, erro claro."""
+        ach = [(i, j) for i, r in enumerate(S) for j, v in enumerate(r) if isinstance(v, str) and v.strip().upper().replace("  ", " ") == f"[DEPARA] {nome}"]
+        if len(ach) > 1: raise SystemExit(f"ERRO: o marcador '[DEPARA] {nome}' aparece {len(ach)} vezes na aba support; deixe só um.")
+        if ach:
+            i, j = ach[0]; out, k = [], i + 2
+            while k < len(S) and S[k][j] not in (None, "") and not str(S[k][j]).strip().upper().startswith("[DEPARA]"):
+                out.append((S[k][j], S[k][j + 1] if j + 1 < len(S[k]) else None)); k += 1
+            return out
+        c1, c2, r1, r2, (ra, ca, tit) = LEGADO[nome]
+        achou = S[ra - 1][ci(ca) - 1] if len(S) >= ra else None
+        if not (isinstance(achou, str) and achou.strip().casefold().startswith(tit.casefold())):
+            raise SystemExit(f"ERRO: de-para '{nome}' não encontrado na aba support. Coloque o marcador '[DEPARA] {nome}' acima do cabeçalho da tabela "
+                             f"(célula do marcador na 1ª coluna da tabela; cabeçalho na linha de baixo; dados em seguida, sem linhas em branco).")
+        self.avisos.append(f"de-para '{nome}' lido pela posição antiga ({c1}{r1}:{c2}{r2}); coloque o marcador '[DEPARA] {nome}' na support para proteger contra inserção de linhas")
+        return [(S[r - 1][ci(c1) - 1], S[r - 1][ci(c2) - 1]) for r in range(r1, r2 + 1) if S[r - 1][ci(c1) - 1] is not None]
+
     def __init__(self, path):
         wb = openpyxl.load_workbook(path, read_only=True, data_only=True, keep_vba=False)
-        S = list(wb["support"].iter_rows(min_row=1, max_row=420, max_col=80, values_only=True))
-        g = lambda r, c: S[r - 1][ci(c) - 1]
-        self.fundos = {}                       # nome txt normalizado -> tag do fundo
-        for r in range(3, 50):
-            if g(r, "H") and g(r, "P"): self.fundos[norm(g(r, "H")).replace("HISTORICALBOOKPERFORMANCE", "")] = g(r, "P")
-        # master de cada feeder, derivado da support (colunas por CABEÇALHO, linha 2): estrutura master-feeder = "single" Não e "excl." Não;
-        # feeder = "feeder" Sim; o master é o outro fundo da estrutura, com o mesmo prefixo de "cod carteira" até o último "_".
+        S = list(wb["support"].iter_rows(min_row=1, max_row=3000, max_col=80, values_only=True))
+        self.avisos = []
+        # cadastro dos fundos: colunas pelo CABEÇALHO (linha 2 da support), como nas lâminas; sem cabeçalho não há como seguir
         hd = {str(v).strip().casefold(): c for c, v in enumerate(S[1]) if v}
-        self.masters = {}
-        if all(k in hd for k in ("feeder", "excl.", "single", "cod carteira")):
-            grupos = {}
-            for r in range(3, 50):
-                row = S[r - 1]; tag = row[hd["cod carteira"]]
-                if not tag or tag == "DESTINO": continue
-                if str(row[hd["single"]]).strip().casefold() != "não" or str(row[hd["excl."]]).strip().casefold() != "não": continue
-                grupos.setdefault(tag.rsplit("_", 1)[0], []).append((tag, str(row[hd["feeder"]]).strip().casefold() == "sim"))
-            for pref, itens in grupos.items():
-                masters = [t for t, fd in itens if not fd]; feeders = [t for t, fd in itens if fd]
-                if len(masters) == 1:
-                    for t in feeders: self.masters[t] = masters[0]
+        faltam = [n for n in OBRIGATORIOS if n.casefold() not in hd]
+        if faltam:
+            raise SystemExit("ERRO: cabeçalho(s) não encontrado(s) na linha 2 da aba support: " + ", ".join(f"'{n}'" for n in faltam)
+                             + ". Se o nome da coluna mudou, volte ao nome original (o motor procura pelo texto do cabeçalho).")
+        col = lambda n: hd[n.casefold()]
+        cad = [r for r in S[2:] if r[col("cod carteira")]]      # todos os fundos do cadastro (feeders não têm txt próprio)
+        self.fundos = {}                       # nome txt normalizado -> tag do fundo
+        for r in cad:
+            if r[col("cod performance Lote45")]:
+                self.fundos[norm(r[col("cod performance Lote45")]).replace("HISTORICALBOOKPERFORMANCE", "")] = r[col("cod carteira")]
+        # master de cada feeder, derivado da support: estrutura master-feeder = "single" Não e "excl." Não;
+        # feeder = "feeder" Sim; o master é o outro fundo da estrutura, com o mesmo prefixo de "cod carteira" até o último "_".
+        self.masters, grupos = {}, {}
+        for r in cad:
+            tag = r[col("cod carteira")]
+            if tag == "DESTINO": continue
+            if str(r[col("single")]).strip().casefold() != "não" or str(r[col("excl.")]).strip().casefold() != "não": continue
+            grupos.setdefault(tag.rsplit("_", 1)[0], []).append((tag, str(r[col("feeder")]).strip().casefold() == "sim"))
+        for pref, itens in grupos.items():
+            masters = [t for t, fd in itens if not fd]; feeders = [t for t, fd in itens if fd]
+            if len(masters) == 1:
+                for t in feeders: self.masters[t] = masters[0]
         if "master" in hd:                                   # coluna opcional "master" sobrepõe a regra automática
-            for r in range(3, 50):
-                row = S[r - 1]
-                if row[hd["cod carteira"]] and row[hd["master"]]: self.masters[row[hd["cod carteira"]]] = str(row[hd["master"]]).strip()
-        self.bench = {}                        # tag -> primeiro benchmark da support (col. AB; separador ';')
-        for r in range(3, 50):
-            if g(r, "P") and g(r, "AB") and str(g(r, "AB")).strip(): self.bench[g(r, "P")] = str(g(r, "AB")).split(";")[0].strip()
-        self.book, self.exc, self.deb = {}, {}, {}
-        for r in range(51, 171):
-            if g(r, "H") is not None: self.book.setdefault(str(g(r, "H")).casefold(), g(r, "I"))
-        for r in range(172, 186):
-            if g(r, "H") is not None: self.exc[str(g(r, "H")).casefold()] = g(r, "I")
-        for r in range(51, 401):
-            if g(r, "L") is not None: self.deb.setdefault(str(g(r, "L")).casefold(), g(r, "M"))
+            for r in cad:
+                if r[hd["master"]]: self.masters[r[col("cod carteira")]] = str(r[hd["master"]]).strip()
+        self.bench = {}                        # tag -> primeiro benchmark da support (separador ';')
+        for r in cad:
+            if r[col("Benchmark")] and str(r[col("Benchmark")]).strip(): self.bench[r[col("cod carteira")]] = str(r[col("Benchmark")]).split(";")[0].strip()
+        # de-paras: por marcador "[DEPARA] NOME" (cabeçalho na linha seguinte; dados até a 1ª linha vazia ou o próximo marcador)
+        self.book = {str(a).casefold(): b for a, b in reversed(self._tabela(S, "BOOK_CATEGORIA"))}
+        self.exc = {str(a).casefold(): b for a, b in self._tabela(S, "BOOK_EXCELLENCE")}
+        self.deb = {str(a).casefold(): b for a, b in reversed(self._tabela(S, "SETOR_TICKER"))}
         H = list(wb["hist"].iter_rows(min_row=1, max_row=7000, max_col=140, values_only=True))
         self.nomes, self.campos = H[1], H[2]
         self.linhas = [r for r in H[3:] if isinstance(r[0], dt.datetime)]
@@ -215,6 +241,7 @@ def main():
     a = ap.parse_args()
     cfg = json.loads(Path(a.config).read_text(encoding="utf-8")) if Path(a.config).exists() else {}
     base = Base(a.base); df = ler_txts(a.txt_dir, base)
+    for w in base.avisos: print("AVISO:", w)
     presentes = sorted(df.date.dt.strftime("%Y-%m").unique())
     meses = presentes if a.mes == "auto" else [a.mes]
     falhou = False
