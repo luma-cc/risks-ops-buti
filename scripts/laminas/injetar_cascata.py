@@ -28,13 +28,14 @@ ADM = "Despesas ADM."
 JANELAS = (("mensal", "mes"), ("12m", "12m"))
 
 
-def itens_da_janela(cats):
+def itens_da_janela(cats, rotulos=None):
     fixas = {k: cats[k] for k in (*TAXAS, ADM) if k in cats and abs(cats[k]) > 1e-12}
     livres = sorted(((k, v) for k, v in cats.items() if k not in (*TAXAS, ADM) and abs(v) > 1e-12), key=lambda kv: kv[1], reverse=True)
-    itens = [{"categoria": k, "valor": v} for k, v in livres]
-    itens += [{"categoria": k, "valor": fixas[k]} for k in TAXAS if k in fixas]
+    rot = lambda k: (rotulos or {}).get(k, k)      # rótulos curtos só nas lâminas (a coluna de nomes é estreita)
+    itens = [{"categoria": rot(k), "valor": v} for k, v in livres]
+    itens += [{"categoria": rot(k), "valor": fixas[k]} for k in TAXAS if k in fixas]
     if ADM in fixas:
-        itens.append({"categoria": ADM, "valor": fixas[ADM]})
+        itens.append({"categoria": rot(ADM), "valor": fixas[ADM]})
     return itens
 
 
@@ -61,7 +62,7 @@ def composto(serie, ano, mes, n):
     return x - 1
 
 
-def montar(tag, jan, lam, ano, mes):
+def montar(tag, jan, lam, ano, mes, rotulos=None):
     """Retorna (cascata, avisos, erros)."""
     out, avisos, erros = {}, [], []
     for chave, nome_jan in JANELAS:
@@ -72,7 +73,7 @@ def montar(tag, jan, lam, ano, mes):
         if not j.get("completa"):
             avisos.append(f"{chave}: janela incompleta na atribuição ({j.get('meses')} de {j.get('meses_esperados')} meses); não gravada")
             continue
-        itens = itens_da_janela(j["categorias"])
+        itens = itens_da_janela(j["categorias"], rotulos)
         bloco = {"itens": itens, "total": j["retorno"], "benchmark": None, "aviso": None, "erro": None}
         n = 1 if chave == "mensal" else 12
         # total = retorno do fundo nas séries da própria lâmina
@@ -183,7 +184,7 @@ def main():
                 print(f"{mes} {tag}: fundo não está na atribuição do mês; cascata mantida como estava")
                 continue
             lam = json.loads(pl.read_text(encoding="utf-8"))
-            casc, av, er = montar(tag, jan[tag], lam, ano, mm)
+            casc, av, er = montar(tag, jan[tag], lam, ano, mm, cfg.get("rotulos_laminas"))
             for x in av: print(f"AVISO {mes} {tag}: {x}")
             for x in er: print(f"ERRO  {mes} {tag}: {x}"); problemas += 1
             if er or not casc:
