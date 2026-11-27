@@ -5,7 +5,7 @@ Uso (na raiz do repositório):
          --csv-dir entrada/2026-10/laminas --exigir-sem-erros
 
 Para cada fundo do mês substitui `perfil_risco_retorno` pelo bloco padronizado (o original do Excel é guardado em
-`perfil_risco_retorno_excel`) e acrescenta `cascata` (cockpit), `indicadores_estruturais` (CSV) e `motor`.
+`perfil_risco_retorno_excel`) e acrescenta `indicadores_estruturais` (CSV) e `motor`.
 Mês já processado pelo motor é congelado: só refaz com --regerar (o JSON anterior vai para _anteriores/).
 """
 import re, argparse, datetime as dt, hashlib, json, re, shutil, sys
@@ -20,7 +20,6 @@ from depara import carregar_depara
 from series_graficos import gerar as gerar_serie
 from exposicao_performance import carregar_performance, exposicao
 from motor_lamina import EXTRAS, carregar, carregar_aux, carregar_ajustes, aplicar_ajustes, calcular, bloco_padrao
-from cascata import carregar_cascata, BLOCOS
 from indicadores_estruturais import ler_csv, slug as slug_csv
 
 VERSAO_MOTOR = "3.9"
@@ -177,7 +176,6 @@ def main():
     bench, fundos, cad = carregar(a.hist)
     por_cnpj = {c["cnpj"]: c for c in cad if c["tem_lamina"]}
     aux = carregar_aux(a.hist, corte)
-    cascatas = carregar_cascata(a.hist)
     ajustes = carregar_ajustes(a.hist)
     csvs = {}
     if a.csv_dir:
@@ -285,23 +283,7 @@ def main():
         if regs:
             novo["ajustes_serie"] = regs
             novo["notas_evento"] = [r["nota_lamina"] for r in regs if r["nota_lamina"]]
-        if tag in BLOCOS:
-            if tag not in cascatas:
-                erros.append("cascata esperada e não encontrada no cockpit")
-            else:
-                novo["cascata"] = cascatas[tag]
-                for j, b in cascatas[tag].items():
-                    # benchmark da cascata = o MESMO número do resto da lâmina (série da hist), nunca o do cockpit
-                    b0 = calc["benchmarks"][0]
-                    ref = b0["retorno_mes_bench"] if j == "mensal" else (b0["retornos"]["12"] or {}).get("bench")
-                    if ref is not None:
-                        if b.get("benchmark") and abs(b["benchmark"]["valor"] - ref) > 0.0005:
-                            avisos.append(f"cascata {j}: {b['benchmark']['nome']} do cockpit ({b['benchmark']['valor']*100:.2f}%) difere da hist ({ref*100:.2f}%); usei a hist")
-                        b["benchmark"] = {"nome": b0["nome"], "valor": ref}
-                    if b["erro"]: erros.append(f"cascata {j}: {b['erro']}")
-                    if b["aviso"]: avisos.append(f"cascata {j}: {b['aviso']}")
-                    if abs(b["total"] - (calc["benchmarks"][0]["retornos"]["12"]["fundo"] if j == "12m" else calc["retorno_mes"])) > 0.0005:
-                        avisos.append(f"cascata {j}: total ({b['total']*100:.2f}%) difere do retorno calculado pela cota")
+        # cascata: não vem mais da aba cockpit; é gravada por scripts/laminas/injetar_cascata.py a partir da atribuição de performance
         arq = csvs.get(slug_csv(tag))
         if arq:
             ind, e = ler_csv(arq); novo["indicadores_estruturais"] = ind; erros += [f"indicadores: {x}" for x in e]

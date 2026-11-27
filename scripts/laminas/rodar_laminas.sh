@@ -35,3 +35,5 @@ for mes in "${meses[@]}"; do
     echo "$mes já existe (congelado): pulado"
   fi
 done
+# cascatas das lâminas vêm da atribuição de performance (se o mês ainda não foi gerado lá, o passo avisa e não mexe em nada)
+python scripts/laminas/injetar_cascata.py || { echo "ERRO: cascata das lâminas não fechou (veja as linhas ERRO acima)"; exit 1; }
