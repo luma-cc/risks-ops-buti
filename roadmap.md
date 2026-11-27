@@ -28,4 +28,4 @@
 - [x] Mostrar blocos master/feeder por aba e ordenar a diferença do CIC; verificar tabelas e testes
 - [x] Etapa 1: menu, rota, dados, cadastro, filtros, abas, tabela e alertas
 - [x] Etapa 2A: cascatas Mês/Ano/12m por bloco, agrupamento e taxa omitida, validação e testes
-- [ ] Etapa 2B: Exportar Excel — aguarda pedido
+- [x] Etapa 2B: Excel por classe/período, abas por fundo com MASTER/CIC, formatos, download e testes

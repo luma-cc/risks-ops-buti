@@ -2,6 +2,10 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { zodValidator, fallback } from "@tanstack/zod-adapter";
 import { z } from "zod";
+import { useState } from "react";
+import { Download, Loader2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { montarAbasExcel, nomeArquivoExcel } from "@/lib/atribuicao-excel";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { TabelaAtribuicao } from "@/components/atribuicao/TabelaAtribuicao";
 import { CascatasAtribuicao } from "@/components/atribuicao/CascatasAtribuicao";
@@ -33,6 +37,8 @@ export const Route = createFileRoute("/ops/atribuicao-performance")({
 const Discreto = ({ children }: { children: React.ReactNode }) => <p className="px-4 py-10 text-center text-sm text-muted-foreground">{children}</p>;
 
 function Pagina() {
+  const [gerando, setGerando] = useState(false);
+  const [erroExcel, setErroExcel] = useState("");
   const s = Route.useSearch();
   const navigate = useNavigate({ from: Route.fullPath });
   const mq = useQuery(manifestPerfQuery());
@@ -49,6 +55,18 @@ function Pagina() {
   const dadosMaster = master ? jq.data?.fundos[master.tag] : undefined;
   const ordemMaster = dadosMaster ? linhasTabela(dadosMaster) : [];
   const ir = (p: Partial<typeof s>) => navigate({ search: (a) => ({ ...a, ...p }) });
+  const exportarExcel = async () => {
+    if (!jq.data || gerando) return;
+    setGerando(true);
+    setErroExcel("");
+    try {
+      const abas = montarAbasExcel(fundos, jq.data, rotuloClasse(classe), mes);
+      const { baixarExcelAtribuicao } = await import("@/lib/atribuicao-excel-download");
+      await baixarExcelAtribuicao(abas, nomeArquivoExcel(rotuloClasse(classe), mes));
+    } catch {
+      setErroExcel("Não foi possível gerar o Excel. Tente novamente.");
+    } finally { setGerando(false); }
+  };
 
   if (mq.isPending) return <Discreto>Carregando…</Discreto>;
   if (mq.isError || !mq.data) return <Discreto>Não foi possível carregar a lista de meses.</Discreto>;
@@ -74,7 +92,11 @@ function Pagina() {
           <SelectContent>{CLASSES_PERFORMANCE.map((c) => <SelectItem key={c} value={c}>{rotuloClasse(c)}</SelectItem>)}</SelectContent>
         </Select>
         </div>
+        <Button className="self-end" variant="outline" disabled={gerando || !jq.data || jq.isPending || cq.isPending} onClick={exportarExcel}>
+          {gerando ? <Loader2 className="animate-spin" /> : <Download />}{gerando ? "Gerando..." : "Exportar Excel"}
+        </Button>
       </div>
+      {erroExcel && <p role="alert" className="px-4 pt-3 text-sm text-destructive sm:px-6">{erroExcel}</p>}
       <main className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6">
         <nav className="flex flex-wrap gap-1 border-b" role="tablist">
           {fundos.map((f) => {

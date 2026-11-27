@@ -31,3 +31,4 @@
 - Attribution tabs resolve each registry block's JSON independently but share the master's category sequence through the pure row-order helper — preserves feeder comparisons without changing contributions or fixed trailing rows.
 - Attribution-page waterfalls use a separate pure presentation aggregator over loaded windows; omitted and alternate feeder fees join the remainder — ensures every contribution is retained and chart sums can be checked independently of tables.
 - Attribution waterfall axis and category wrapping use browser-safe presentation helpers; charts measure their container and fit all bars without horizontal overflow — preserves round scales and contribution calculations at every width.
+- Attribution Excel builds pure per-fund sheet rows with the screen order resolver and dynamically loads ExcelJS only on export — preserves numeric data and avoids adding workbook code to initial page loading.
