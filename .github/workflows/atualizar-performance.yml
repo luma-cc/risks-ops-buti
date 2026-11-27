@@ -39,10 +39,11 @@ jobs:
           PERMITIR: ${{ inputs.permitir_erros }}
         run: bash scripts/performance/rodar_performance.sh
       - name: Gravar no repositório
+        if: always()
         run: |
           git config user.name "github-actions"
           git config user.email "actions@users.noreply.github.com"
-          git add public/data/performance
+          git add public/data/performance public/data/laminas
           git diff --cached --quiet && { echo "sem mudanças"; exit 0; }
           git commit -m "Atualiza atribuição de performance"
           for i in 1 2 3; do
