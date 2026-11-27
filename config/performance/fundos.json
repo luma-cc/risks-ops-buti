@@ -32,5 +32,11 @@
     "long-biased-fia": "Long_Biased_FIA",
     "vila-fim-cp": "Vila_FIM_CP",
     "jabuticaba-fim": "Jabuticaba_FIM"
-  }
+  },
+  "cascata_laminas": [
+    "Excellence_CIC",
+    "Excellence_PREV_CIC",
+    "Excellence_PREV_FIM",
+    "Long_Biased_FIA"
+  ]
 }
