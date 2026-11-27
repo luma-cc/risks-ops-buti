@@ -12,9 +12,9 @@ export const Route = createFileRoute("/ops/laminas/$visao/$slug")({
   validateSearch: zodValidator(z.object({ mes: fallback(z.string(), "").optional() })),
   head: ({ params }) => ({
     meta: [
-      { title: `Lâmina ${params.slug} — Butiá Ops` },
+      { title: `Lâmina ${params.slug} — Butiá Ops & Risks` },
       { name: "description", content: "Lâmina mensal de desempenho do fundo Butiá, pronta para baixar em PDF." },
-      { property: "og:title", content: `Lâmina ${params.slug} — Butiá Ops` },
+      { property: "og:title", content: `Lâmina ${params.slug} — Butiá Ops & Risks` },
       { property: "og:description", content: "Lâmina mensal de desempenho do fundo Butiá." },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary" },

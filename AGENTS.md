@@ -11,7 +11,7 @@
 
 - public/data/manifest.json is the source of truth for fund list, class, official name, MFO flag, error count, order and months; menu groups and filters derive from it (never hardcode class or fund names).
 - Fund sheet data lives in public/data/<AAAA-MM>/<slug>.json, fetched client-side via React Query with import.meta.env.BASE_URL so the app can run under a subpath; never overwrite past months.
-- Sidebar is split OPS/RISK; items live only in src/config/menuOps.ts and menuRisk.ts so modules are added without touching components.
+- Home and sidebar render the same grouped module lists from src/config/menuOps.ts and menuRisk.ts; adding a module requires only a configuration item, not handwritten cards.
 - PDF/ZIP export runs fully in the browser (src/lib/pdf): each marketing page is rendered off-screen in a fixed 794x1123 box, so the visible sheet never changes and nothing is clipped.
 - All funds use the marketing sheet model in src/components/lamina-mkt (fixed 794px A4 pages, brand colors scoped under `.mkt` in styles.css); the legacy model was removed and FUNDOS_MODELO_MKT is no longer read by the app — one model to maintain.
 - Fixed regulatory/contact copy lives only in src/config/textosFixos.ts; the sheet ignores `avisos[]` from JSON.

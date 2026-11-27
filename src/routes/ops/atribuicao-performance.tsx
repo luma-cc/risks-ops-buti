@@ -22,9 +22,9 @@ export const Route = createFileRoute("/ops/atribuicao-performance")({
   })),
   head: () => ({
     meta: [
-      { title: "Atribuição de performance — Butiá Ops" },
+      { title: "Atribuição de performance — Butiá Ops & Risks" },
       { name: "description", content: "Contribuição de cada categoria para o retorno dos fundos Butiá por janela." },
-      { property: "og:title", content: "Atribuição de performance — Butiá Ops" },
+      { property: "og:title", content: "Atribuição de performance — Butiá Ops & Risks" },
       { property: "og:description", content: "Atribuição de performance dos fundos Butiá." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

@@ -22,6 +22,8 @@
 - [x] Lote 4: 5 fundos exclusivos no modelo novo (aviso padrão com impostos), pixels dos 10 aprovados, ZIP com 15
 
 ## Atribuição de performance
+- [x] Acrescentar legenda tracejada do benchmark sem alterar gráficos e conferir testes/prévia.
+- [x] Organizar início e sidebar em OPS/RISKS, padronizar marca e conferir testes/prévia.
 - [x] Ajustar cascatas a 100% sem rolagem e conferir rótulos em 1280/1024/768px e testes
 - [x] Empilhar cascatas, melhorar nomes/valores/eixo e conferir prévia e testes sem mudar tabelas
 - [x] Ajustar zeros e ordenação Mês/Ano, alinhar CIC ao MASTER e verificar tabelas/testes

@@ -80,7 +80,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Butiá Ops" },
+      { title: "Butiá Ops & Risks" },
       { name: "description", content: "Ferramentas internas da Butiá Investimentos." },
     ],
     links: [
@@ -125,7 +125,7 @@ function RootComponent() {
           <div className="flex min-w-0 flex-1 flex-col">
             <header className="sticky top-0 z-20 flex h-12 items-center gap-2 border-b bg-background px-2">
               <SidebarTrigger />
-              <span className="font-display text-sm font-semibold text-primary">Butiá Ops</span>
+              <span className="font-display text-sm font-semibold text-primary">Butiá Ops &amp; Risks</span>
             </header>
             <div className="flex-1">
               <Outlet />

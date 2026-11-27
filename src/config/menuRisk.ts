@@ -1,4 +1,4 @@
 import type { ItemMenu } from "./menuOps";
 
-// Risk items (Portfólio, Performance, Controles, Operações) arrive with the migration to the Butiá app.
+// Risks modules are added here; the home and sidebar use the same list.
 export const MENU_RISK: ItemMenu[] = [];

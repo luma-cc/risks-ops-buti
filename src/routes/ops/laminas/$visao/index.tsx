@@ -11,9 +11,9 @@ export const Route = createFileRoute("/ops/laminas/$visao/")({
   validateSearch: zodValidator(z.object({ mes: fallback(z.string(), "").optional() })),
   head: () => ({
     meta: [
-      { title: "Lâminas por visão — Butiá Ops" },
+      { title: "Lâminas por visão — Butiá Ops & Risks" },
       { name: "description", content: "Fundos Butiá agrupados pela Visão Butiá ou pela Visão ANBIMA, com retorno de 12 meses e lâminas para baixar." },
-      { property: "og:title", content: "Lâminas por visão — Butiá Ops" },
+      { property: "og:title", content: "Lâminas por visão — Butiá Ops & Risks" },
       { property: "og:description", content: "Fundos Butiá por visão, com lâminas mensais em PDF." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

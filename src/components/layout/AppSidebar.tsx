@@ -59,6 +59,7 @@ function Area({ rotulo, itens }: { rotulo: string; itens: ItemMenu[] }) {
       <SidebarGroupLabel className="uppercase tracking-[0.15em]">{rotulo}</SidebarGroupLabel>
       <SidebarGroupContent>
         <SidebarMenu>{itens.map((m) => <Item key={m.id} m={m} />)}</SidebarMenu>
+        {itens.length === 0 && <p className="px-2 py-2 text-xs text-sidebar-foreground/50 group-data-[collapsible=icon]:hidden">Em breve</p>}
       </SidebarGroupContent>
     </SidebarGroup>
   );
@@ -76,7 +77,7 @@ export function AppSidebar() {
       <SidebarContent>
         <Area rotulo="Ops" itens={MENU_OPS} />
         <SidebarSeparator />
-        <Area rotulo="Risk" itens={MENU_RISK} />
+        <Area rotulo="Risks" itens={MENU_RISK} />
       </SidebarContent>
     </Sidebar>
   );

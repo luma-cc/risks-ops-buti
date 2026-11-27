@@ -7,6 +7,7 @@ import { JANELAS_CASCATA, montarCascata, type BarraAtribuicao } from "@/lib/atri
 
 const TITULOS = { mes: "Mês", ano: "Ano", "12m": "12m" };
 const CORES = { positivo: "var(--attribution-positive)", negativo: "var(--attribution-negative)", total: "var(--primary)" };
+const ESTILO_BENCHMARK = { stroke: "var(--primary)", strokeWidth: 1, strokeDasharray: "4 3" };
 const valorComSinal = (b: BarraAtribuicao) => `${b.tipo !== "total" && b.valor > 0 && pctAtrib(b.valor) !== "0,00%" ? "+" : ""}${pctAtrib(b.valor)}`;
 
 type Geometria = { x?: number; y?: number; width?: number; height?: number };
@@ -77,7 +78,10 @@ function CascataJanela({ janela, tag, chave, feeder }: { janela: Janela | undefi
   return <section aria-label={`Cascata ${tag} ${TITULOS[chave]}`} className="min-w-0">
     <div className="flex min-h-10 flex-wrap items-center justify-between gap-2 border-b py-2">
       <h3 className="text-sm font-semibold text-primary">{TITULOS[chave]}</h3>
-      {c.estado === "disponivel" && <span className="text-xs italic text-muted-foreground">{rotuloBenchmarkJanela(janela)}</span>}
+      {c.estado === "disponivel" && janela?.benchmark?.nome && bench != null && <span className="inline-flex items-center gap-2 text-xs italic text-muted-foreground">
+        <svg width="24" height="8" viewBox="0 0 24 8" aria-hidden="true" className="shrink-0"><line x1="0" y1="4" x2="24" y2="4" {...ESTILO_BENCHMARK} /></svg>
+        {rotuloBenchmarkJanela(janela)}
+      </span>}
       {c.estado === "incompleta" && <Tooltip><TooltipTrigger asChild><span tabIndex={0} className="text-sm text-muted-foreground">Histórico incompleto</span></TooltipTrigger>
         <TooltipContent>{textoIncompleto(janela)}</TooltipContent></Tooltip>}
       {c.estado === "ausente" && <span className="text-sm text-muted-foreground">—</span>}
@@ -90,7 +94,7 @@ function CascataJanela({ janela, tag, chave, feeder }: { janela: Janela | undefi
             <XAxis dataKey="nome" interval={0} height={48} tick={<TickCategoria largura={larguraCategoria} />} tickLine={false} axisLine={{ stroke: "var(--border)" }} />
             <YAxis width={76} domain={escala.domain} ticks={escala.ticks} tickFormatter={pctAtrib} tick={{ fontSize: 12, fill: "var(--muted-foreground)" }} tickLine={false} axisLine={false} />
             <ReferenceLine y={0} stroke="var(--muted-foreground)" />
-            {bench != null && <ReferenceLine y={bench} stroke="var(--primary)" strokeDasharray="4 3" />}
+            {bench != null && <ReferenceLine y={bench} {...ESTILO_BENCHMARK} />}
             <ChartTooltip cursor={false} content={({ active, payload }) => {
               const b = payload?.[0]?.payload as BarraAtribuicao | undefined;
               return active && b ? <div className="max-w-64 rounded-md border bg-popover px-3 py-2 text-xs text-popover-foreground shadow-sm"><p>{b.nome}</p><p className="mt-1 font-semibold tabular-nums">{valorComSinal(b)}</p></div> : null;
