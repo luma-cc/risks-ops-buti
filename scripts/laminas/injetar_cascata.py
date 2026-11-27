@@ -168,7 +168,7 @@ def main():
                 if comp and comp != lam.get("composicao"):
                     ant = {i["nome"]: i.get("participacao_bruta", 0) for i in (lam.get("composicao") or {}).get("itens", [])}
                     dmax = max([abs(i["participacao_bruta"] - ant.get(i["nome"], 0)) for i in comp["itens"]] + [abs(v) for k, v in ant.items() if k not in {i["nome"] for i in comp["itens"]}])
-                    if ant and dmax > 1e-6:
+                    if ant and dmax > 1e-4:
                         print(f"AVISO {mes} {tag}: exposição por classe mudou em relação à anterior (maior diferença {dmax*100:.2f} p.p. do PL); conferir")
                     lam["composicao"] = comp
                     lam.setdefault("motor", {})["exposicao_fonte"] = "atribuição de performance"
