@@ -91,6 +91,8 @@
   --chart-1: oklch(0.62 0.13 230);
   --chart-2: oklch(0.72 0.03 255);
   --chart-3: oklch(0.3 0.09 258);
+  --attribution-positive: oklch(0.62 0.13 230);
+  --attribution-negative: oklch(0.72 0.03 255);
   --chart-4: oklch(0.75 0.12 190);
   --chart-5: oklch(0.8 0.13 85);
   --chart-6: oklch(0.55 0.08 300);
@@ -130,6 +132,8 @@
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
+  --attribution-positive: oklch(0.62 0.13 230);
+  --attribution-negative: oklch(0.72 0.03 255);
   --chart-4: oklch(0.627 0.265 303.9);
   --chart-5: oklch(0.645 0.246 16.439);
   --sidebar: oklch(0.208 0.042 265.755);

@@ -25,4 +25,5 @@
 - [x] Ajustar zeros e ordenação Mês/Ano, alinhar CIC ao MASTER e verificar tabelas/testes
 - [x] Mostrar blocos master/feeder por aba e ordenar a diferença do CIC; verificar tabelas e testes
 - [x] Etapa 1: menu, rota, dados, cadastro, filtros, abas, tabela e alertas
-- [ ] Etapa 2: cascatas (azuis das lâminas; Taxas < 0,01 p.p. somada a "Demais categorias") e Exportar Excel — aguarda pedido
+- [x] Etapa 2A: cascatas Mês/Ano/12m por bloco, agrupamento e taxa omitida, validação e testes
+- [ ] Etapa 2B: Exportar Excel — aguarda pedido

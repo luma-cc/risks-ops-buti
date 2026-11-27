@@ -4,6 +4,7 @@ import { zodValidator, fallback } from "@tanstack/zod-adapter";
 import { z } from "zod";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { TabelaAtribuicao } from "@/components/atribuicao/TabelaAtribuicao";
+import { CascatasAtribuicao } from "@/components/atribuicao/CascatasAtribuicao";
 import { AvisosProcessamento } from "@/components/atribuicao/AvisosProcessamento";
 import { categoriasQuery, nomeGrupo } from "@/lib/visoes";
 import { CLASSES_PERFORMANCE, GRUPO_BUTIA, FUNDOS_PERFORMANCE, type ClassePerformance } from "@/config/performanceFundos";
@@ -94,6 +95,7 @@ function Pagina() {
               <section key={bloco.tag} aria-label={bloco.rotulo ?? fundo.nome}>
                 {bloco.rotulo && <h2 className="mb-2 bg-muted/60 px-3 py-1.5 text-xs font-medium text-muted-foreground">{bloco.rotulo}</h2>}
                 {dados ? <TabelaAtribuicao j={dados} ordemMaster={bloco.tag === master?.tag ? [] : ordemMaster} /> : <Discreto>Em atualização: dados deste mês ainda não disponíveis</Discreto>}
+                {dados && <CascatasAtribuicao j={dados} tag={bloco.tag} feeder={bloco.rotulo === "CIC" || bloco.rotulo === "ICATU"} />}
               </section>
             );
           })}
