@@ -7,7 +7,7 @@ import { TabelaAtribuicao } from "@/components/atribuicao/TabelaAtribuicao";
 import { AvisosProcessamento } from "@/components/atribuicao/AvisosProcessamento";
 import { categoriasQuery, nomeGrupo } from "@/lib/visoes";
 import { CLASSES_PERFORMANCE, GRUPO_BUTIA, FUNDOS_PERFORMANCE, type ClassePerformance } from "@/config/performanceFundos";
-import { atribuicaoQuery, janelasQuery, manifestPerfQuery } from "@/lib/atribuicao";
+import { atribuicaoQuery, janelasQuery, linhasTabela, manifestPerfQuery } from "@/lib/atribuicao";
 
 export const Route = createFileRoute("/ops/atribuicao-performance")({
   validateSearch: zodValidator(z.object({
@@ -44,6 +44,9 @@ function Pagina() {
   const fundo = fundos.find((f) => f.tag === s.fundo) ?? fundos[0];
   const jq = useQuery(janelasQuery(mes));
   const aq = useQuery(atribuicaoQuery(mes));
+  const master = fundo?.blocos.find((b) => b.rotulo === "MASTER");
+  const dadosMaster = master ? jq.data?.fundos[master.tag] : undefined;
+  const ordemMaster = dadosMaster ? linhasTabela(dadosMaster) : [];
   const ir = (p: Partial<typeof s>) => navigate({ search: (a) => ({ ...a, ...p }) });
 
   if (mq.isPending) return <Discreto>Carregando…</Discreto>;
@@ -90,7 +93,7 @@ function Pagina() {
             return (
               <section key={bloco.tag} aria-label={bloco.rotulo ?? fundo.nome}>
                 {bloco.rotulo && <h2 className="mb-2 bg-muted/60 px-3 py-1.5 text-xs font-medium text-muted-foreground">{bloco.rotulo}</h2>}
-                {dados ? <TabelaAtribuicao j={dados} /> : <Discreto>Em atualização: dados deste mês ainda não disponíveis</Discreto>}
+                {dados ? <TabelaAtribuicao j={dados} ordemMaster={bloco.tag === master?.tag ? [] : ordemMaster} /> : <Discreto>Em atualização: dados deste mês ainda não disponíveis</Discreto>}
               </section>
             );
           })}

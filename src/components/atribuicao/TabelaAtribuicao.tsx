@@ -1,10 +1,10 @@
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { confereSoma, incompleta, JANELAS, linhasTabela, nomeBenchmark, pctAtrib, textoIncompleto, type ChaveJanela, type JanelasFundo } from "@/lib/atribuicao";
+import { confereSoma, incompleta, JANELAS, linhasTabela, nomeBenchmark, pctAtrib, pctCategoria, textoIncompleto, type ChaveJanela, type JanelasFundo } from "@/lib/atribuicao";
 
 const TITULOS: Record<ChaveJanela, string> = { mes: "Mês", ano: "Ano", "6m": "6m", "12m": "12m", "24m": "24m" };
 
-export function TabelaAtribuicao({ j }: { j: JanelasFundo }) {
-  const linhas = linhasTabela(j);
+export function TabelaAtribuicao({ j, ordemMaster = [] }: { j: JanelasFundo; ordemMaster?: readonly string[] }) {
+  const linhas = linhasTabela(j, ordemMaster);
   const cinza = (k: ChaveJanela) => incompleta(j[k]);
   const celula = (k: ChaveJanela, v: number | null | undefined) => (cinza(k) ? "—" : pctAtrib(v));
   const cls = (k: ChaveJanela) => `px-3 py-1.5 text-right tabular-nums ${cinza(k) ? "bg-muted/60 text-muted-foreground/60" : ""}`;
@@ -33,7 +33,7 @@ export function TabelaAtribuicao({ j }: { j: JanelasFundo }) {
             {linhas.map((c) => (
               <tr key={c} className="border-t">
                 <td className="px-3 py-1.5">{c}</td>
-                {JANELAS.map((k) => <td key={k} className={cls(k)} title={cinza(k) ? textoIncompleto(j[k]) : undefined}>{celula(k, j[k]?.categorias?.[c])}</td>)}
+                {JANELAS.map((k) => <td key={k} className={cls(k)} title={cinza(k) ? textoIncompleto(j[k]) : undefined}>{pctCategoria(j[k], c)}</td>)}
               </tr>
             ))}
             <tr className="border-t-2 border-primary font-bold text-primary">

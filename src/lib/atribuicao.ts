@@ -37,13 +37,17 @@ export const manifestPerfQuery = () => queryOptions({ queryKey: ["perf", "manife
 export const janelasQuery = (mes: string) => queryOptions({ queryKey: ["perf", mes, "janelas"], queryFn: () => getJson<JanelasMes>(`${mes}/janelas.json`), staleTime: 300_000, enabled: !!mes });
 export const atribuicaoQuery = (mes: string) => queryOptions({ queryKey: ["perf", mes, "atribuicao"], queryFn: () => getJson<AtribuicaoMes>(`${mes}/atribuicao.json`), staleTime: 300_000, enabled: !!mes });
 
-/** Table row order: regular categories A→Z, then Despesas ADM., Taxas and CIC difference when present. */
-export function linhasTabela(j: JanelasFundo): string[] {
+/** Regular categories follow month/year contributions or the master's sequence; fixed rows stay last. */
+export function linhasTabela(j: JanelasFundo, ordemMaster: readonly string[] = []): string[] {
   const todas = new Set<string>();
   for (const k of JANELAS) Object.keys(j[k]?.categorias ?? {}).forEach((c) => todas.add(c));
   const finais = [DESPESAS, TAXAS, DIFERENCA_CIC];
-  const normais = [...todas].filter((c) => !finais.includes(c)).sort((a, b) => a.localeCompare(b, "pt-BR"));
-  return [...normais, ...finais.filter((c) => todas.has(c))];
+  const referencia = [...new Set(ordemMaster)].filter((c) => !finais.includes(c));
+  const normais = [...todas].filter((c) => !finais.includes(c) && !referencia.includes(c)).sort((a, b) =>
+    (j.mes?.categorias[b] ?? 0) - (j.mes?.categorias[a] ?? 0)
+    || (j.ano?.categorias[b] ?? 0) - (j.ano?.categorias[a] ?? 0)
+    || a.localeCompare(b, "pt-BR"));
+  return [...referencia, ...normais, ...finais.filter((c) => todas.has(c))];
 }
 
 export const incompleta = (j?: Janela) => !!j && j.completa === false;
@@ -55,8 +59,16 @@ export function confereSoma(j?: Janela): boolean {
   return Math.abs(soma - j.retorno) <= TOLERANCIA_SOMA;
 }
 
-export const pctAtrib = (v: number | null | undefined) =>
-  v == null || !Number.isFinite(v) ? "—" : `${(v * 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
+export const pctAtrib = (v: number | null | undefined) => {
+  if (v == null || !Number.isFinite(v)) return "—";
+  const texto = (v * 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return `${texto === "-0,00" ? "0,00" : texto}%`;
+};
+
+/** Missing category contributions are zero only in existing complete windows. */
+export function pctCategoria(j: Janela | undefined, categoria: string): string {
+  return !j || incompleta(j) ? "—" : pctAtrib(j.categorias[categoria] ?? 0);
+}
 
 /** Benchmark name for the fund (first window that carries one); never a hardcoded index. */
 export function nomeBenchmark(j: JanelasFundo): string | null {
