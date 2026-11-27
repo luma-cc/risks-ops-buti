@@ -1,6 +1,6 @@
 # Módulo Atribuição de performance
 
-Substitui as abas `performance` e `hist_perf` do cotas_mensal e a agregação do cockpit que alimenta as cascatas (páginas de atribuição e lâminas).
+Substitui as abas `performance` e `hist_perf` do cotas_mensal e a agregação do cockpit que alimenta as cascatas (páginas de atribuição e lâminas) e a aba performance que alimentava a exposição por classe.
 
 ## Rotina mensal
 1. No fechamento, gerar no Lote45 os txts `*_HistoricalBookperformance.txt` (um por fundo).
@@ -36,6 +36,12 @@ Substitui as abas `performance` e `hist_perf` do cotas_mensal e a agregação do
 - O passo roda no fim dos dois workflows e pode rodar várias vezes, em qualquer ordem. Se a atribuição do mês ainda não existe, avisa e não mexe em nada.
 - Conferência: o total da cascata tem que ser igual ao retorno do fundo na lâmina, e a soma das categorias igual ao total. Se não for, **não grava** e o workflow fica vermelho (linhas `ERRO` no log). O benchmark é sempre o da própria lâmina.
 - Janela incompleta (12m sem 12 meses): não grava e avisa; a lâmina mantém o que já tinha.
+
+## Exposição por classe das lâminas (Vila e Jabuticaba)
+- A rosca vem dos txts, não mais da aba `performance` da base: a atribuição guarda, por fundo, a posição por categoria no último dia do mês (`exposicao_final` no `atribuicao.json`) e o PL da hist na mesma data.
+- `injetar_cascata.py` divide posição por PL, agrupa pelo de-para `[DEPARA] EXPOSICAO_CLASSE` da support (os fundos que mostram a rosca são os que aparecem nesse de-para) e grava `composicao` na lâmina. Posições negativas ficam fora da rosca e o resto é reescalado a 100%, como antes.
+- Se a data da posição nos txts não for a competência da lâmina, não grava e avisa. Se a rosca mudar mais de 0,01 p.p. em relação à anterior, avisa.
+- As abas `cockpit`, `performance` e `hist_perf` não são mais lidas por nenhum passo do pipeline e podem sair da base.
 
 ## Reprocessar
 Actions → "Atualizar atribuição de performance" → Run workflow → `regerar` = true.
