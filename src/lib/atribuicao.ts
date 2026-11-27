@@ -9,9 +9,8 @@ export interface Janela {
   completa?: boolean;
   meses?: number;
   meses_esperados?: number;
-  desde?: string;
 }
-export const JANELAS = ["mes", "ano", "12m", "24m", "inicio"] as const;
+export const JANELAS = ["mes", "ano", "6m", "12m", "24m"] as const;
 export type ChaveJanela = (typeof JANELAS)[number];
 export type JanelasFundo = Partial<Record<ChaveJanela, Janela>>;
 export interface JanelasMes { mes: string; fundos: Record<string, JanelasFundo> }

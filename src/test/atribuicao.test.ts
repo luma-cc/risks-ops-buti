@@ -66,3 +66,10 @@ describe("benchmark do fundo", () => {
     expect(nomeBenchmark({ mes: { retorno: 0, categorias: {} } })).toBeNull();
   });
 });
+
+import { JANELAS as JANELAS_NOVAS } from "@/lib/atribuicao";
+describe("janelas", () => {
+  it("ordem mes, ano, 6m, 12m, 24m sem 'inicio'", () => {
+    expect([...JANELAS_NOVAS]).toEqual(["mes", "ano", "6m", "12m", "24m"]);
+  });
+});

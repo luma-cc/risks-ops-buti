@@ -1,11 +1,11 @@
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { confereSoma, incompleta, JANELAS, linhasTabela, nomeBenchmark, pctAtrib, textoIncompleto, type ChaveJanela, type JanelasFundo } from "@/lib/atribuicao";
 
-const TITULOS: Record<ChaveJanela, string> = { mes: "Mês", ano: "Ano", "12m": "12m", "24m": "24m", inicio: "Desde o início" };
+const TITULOS: Record<ChaveJanela, string> = { mes: "Mês", ano: "Ano", "6m": "6m", "12m": "12m", "24m": "24m" };
 
 export function TabelaAtribuicao({ j }: { j: JanelasFundo }) {
   const linhas = linhasTabela(j);
-  const cinza = (k: ChaveJanela) => k !== "inicio" && incompleta(j[k]);
+  const cinza = (k: ChaveJanela) => incompleta(j[k]);
   const celula = (k: ChaveJanela, v: number | null | undefined) => (cinza(k) ? "—" : pctAtrib(v));
   const cls = (k: ChaveJanela) => `px-3 py-1.5 text-right tabular-nums ${cinza(k) ? "bg-muted/60 text-muted-foreground/60" : ""}`;
   const falhas = JANELAS.filter((k) => !cinza(k) && !confereSoma(j[k]));
@@ -21,7 +21,6 @@ export function TabelaAtribuicao({ j }: { j: JanelasFundo }) {
                 const th = (
                   <th key={k} className={`px-3 py-2 text-right font-semibold ${cinza(k) ? "opacity-60" : ""}`}>
                     {TITULOS[k]}
-                    {k === "inicio" && j.inicio?.desde && <span className="block text-[10px] font-normal opacity-80">desde {j.inicio.desde}</span>}
                   </th>
                 );
                 return cinza(k) ? (
