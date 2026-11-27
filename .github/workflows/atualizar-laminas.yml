@@ -41,6 +41,7 @@ jobs:
           PERMITIR: ${{ inputs.permitir_erros }}
         run: bash scripts/laminas/rodar_laminas.sh
       - name: Gravar no repositório
+        if: always()
         run: |
           git config user.name "github-actions"
           git config user.email "actions@users.noreply.github.com"
