@@ -1,0 +1,173 @@
+{
+ "mes": "2025-07",
+ "janelas": [
+  "mes",
+  "ano",
+  "6m",
+  "12m",
+  "24m"
+ ],
+ "fundos": {
+  "Debentures_INFRA_RF": {
+   "mes": {
+    "retorno": -0.00016603246039936792,
+    "categorias": {
+     "Caixa": 0.0014274925495702322,
+     "Concessão Ferroviária": -0.00042660844920849807,
+     "Concessão Rodoviária": -0.00023823152973470233,
+     "Despesas ADM.": -0.0012337131787134397,
+     "Distribuição de Energia": -0.00026330787940523023,
+     "Energia": -0.00010967145269925974,
+     "Energia Integrada": -0.00023111029998598652,
+     "Geração": 0.00032378104803483553,
+     "Hedge": 0.002824272384526853,
+     "Mineração e Siderurgia": -0.00033268888307455677,
+     "Papel e Celulose": -0.00015593261392858436,
+     "Saneamento": -0.0005095583541435002,
+     "Sucroenergético": -0.00018932129810878012,
+     "Taxas e provisões (fora do Lote45)": 3.5647736424784096e-08,
+     "Telecom": -0.00040784451939855,
+     "Transmissão": -0.00017568165148283959,
+     "Transporte e Logística": -0.00021244356816761063,
+     "Varejo": -7.302943092805181e-05,
+     "Óleo, gás e combustíveis": -0.00018247098128835242
+    },
+    "completa": true,
+    "meses": 1,
+    "meses_esperados": 1,
+    "benchmark": {
+     "nome": "IMA-B 5",
+     "retorno": 0.002890785223789827
+    }
+   },
+   "ano": {
+    "retorno": 0.079144196656592,
+    "categorias": {
+     "Caixa": 0.006961073381246288,
+     "Concessão Ferroviária": 0.003248222873767977,
+     "Concessão Rodoviária": 0.006625129915153114,
+     "Corporativo": 0.0010626307598717443,
+     "Despesas ADM.": -0.008765574707643692,
+     "Distribuição de Energia": 0.009556221629320464,
+     "Energia": 0.00925070667783113,
+     "Energia Integrada": 0.005357892259811374,
+     "Geração": 0.014133758836385601,
+     "Hedge": -0.004932779687427016,
+     "Mineração e Siderurgia": 0.0034378765211644066,
+     "Papel e Celulose": 0.00036972880678122955,
+     "Saneamento": 0.005891124322126482,
+     "Sucroenergético": 0.0027004863213427968,
+     "Taxas e provisões (fora do Lote45)": -7.621283226938474e-06,
+     "Telecom": 0.008822400368826889,
+     "Transmissão": 0.00874275779003106,
+     "Transporte e Logística": 0.0022583862896748148,
+     "Varejo": 0.0001313270577187923,
+     "Óleo, gás e combustíveis": 0.004300448523835224
+    },
+    "completa": true,
+    "meses": 7,
+    "meses_esperados": 7,
+    "benchmark": {
+     "nome": "IMA-B 5",
+     "retorno": 0.06347420663526293
+    }
+   },
+   "6m": {
+    "retorno": 0.06210401918538344,
+    "categorias": {
+     "Caixa": 0.006076903656502134,
+     "Concessão Ferroviária": 0.002670978437973732,
+     "Concessão Rodoviária": 0.005633476069712329,
+     "Corporativo": 0.0010619670898713582,
+     "Despesas ADM.": -0.007428407928325304,
+     "Distribuição de Energia": 0.007202904225730705,
+     "Energia": 0.008278215368437787,
+     "Energia Integrada": 0.0036805056247095863,
+     "Geração": 0.010733247608080589,
+     "Hedge": -0.006162264417745042,
+     "Mineração e Siderurgia": 0.003142649568337246,
+     "Papel e Celulose": 0.0003667649176613883,
+     "Saneamento": 0.005132452531173807,
+     "Sucroenergético": 0.002603372940570739,
+     "Taxas e provisões (fora do Lote45)": -7.557182275798731e-06,
+     "Telecom": 0.007223690298738635,
+     "Transmissão": 0.006921606966214306,
+     "Transporte e Logística": 0.0017632665208224194,
+     "Varejo": -3.411671253344126e-05,
+     "Óleo, gás e combustíveis": 0.003244363601725778
+    },
+    "completa": true,
+    "meses": 6,
+    "meses_esperados": 6,
+    "benchmark": {
+     "nome": "IMA-B 5",
+     "retorno": 0.04381368741721836
+    }
+   },
+   "12m": {
+    "retorno": 0.079144196656592,
+    "categorias": {
+     "Caixa": 0.006961073381246288,
+     "Concessão Ferroviária": 0.003248222873767977,
+     "Concessão Rodoviária": 0.006625129915153114,
+     "Corporativo": 0.0010626307598717443,
+     "Despesas ADM.": -0.008765574707643692,
+     "Distribuição de Energia": 0.009556221629320464,
+     "Energia": 0.00925070667783113,
+     "Energia Integrada": 0.005357892259811374,
+     "Geração": 0.014133758836385601,
+     "Hedge": -0.004932779687427016,
+     "Mineração e Siderurgia": 0.0034378765211644066,
+     "Papel e Celulose": 0.00036972880678122955,
+     "Saneamento": 0.005891124322126482,
+     "Sucroenergético": 0.0027004863213427968,
+     "Taxas e provisões (fora do Lote45)": -7.621283226938474e-06,
+     "Telecom": 0.008822400368826889,
+     "Transmissão": 0.00874275779003106,
+     "Transporte e Logística": 0.0022583862896748148,
+     "Varejo": 0.0001313270577187923,
+     "Óleo, gás e combustíveis": 0.004300448523835224
+    },
+    "completa": false,
+    "meses": 7,
+    "meses_esperados": 12,
+    "benchmark": {
+     "nome": "IMA-B 5",
+     "retorno": 0.06347420663526293
+    }
+   },
+   "24m": {
+    "retorno": 0.079144196656592,
+    "categorias": {
+     "Caixa": 0.006961073381246288,
+     "Concessão Ferroviária": 0.003248222873767977,
+     "Concessão Rodoviária": 0.006625129915153114,
+     "Corporativo": 0.0010626307598717443,
+     "Despesas ADM.": -0.008765574707643692,
+     "Distribuição de Energia": 0.009556221629320464,
+     "Energia": 0.00925070667783113,
+     "Energia Integrada": 0.005357892259811374,
+     "Geração": 0.014133758836385601,
+     "Hedge": -0.004932779687427016,
+     "Mineração e Siderurgia": 0.0034378765211644066,
+     "Papel e Celulose": 0.00036972880678122955,
+     "Saneamento": 0.005891124322126482,
+     "Sucroenergético": 0.0027004863213427968,
+     "Taxas e provisões (fora do Lote45)": -7.621283226938474e-06,
+     "Telecom": 0.008822400368826889,
+     "Transmissão": 0.00874275779003106,
+     "Transporte e Logística": 0.0022583862896748148,
+     "Varejo": 0.0001313270577187923,
+     "Óleo, gás e combustíveis": 0.004300448523835224
+    },
+    "completa": false,
+    "meses": 7,
+    "meses_esperados": 24,
+    "benchmark": {
+     "nome": "IMA-B 5",
+     "retorno": 0.06347420663526293
+    }
+   }
+  }
+ }
+}

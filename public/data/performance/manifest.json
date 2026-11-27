@@ -1,6 +1,102 @@
 {
  "meses": [
   {
+   "mes": "2025-01",
+   "fundos": [
+    "Debentures_INFRA_RF"
+   ],
+   "avisos": 0,
+   "erros": 0
+  },
+  {
+   "mes": "2025-02",
+   "fundos": [
+    "Debentures_INFRA_RF"
+   ],
+   "avisos": 0,
+   "erros": 0
+  },
+  {
+   "mes": "2025-03",
+   "fundos": [
+    "Debentures_INFRA_RF"
+   ],
+   "avisos": 0,
+   "erros": 0
+  },
+  {
+   "mes": "2025-04",
+   "fundos": [
+    "Debentures_INFRA_RF"
+   ],
+   "avisos": 0,
+   "erros": 0
+  },
+  {
+   "mes": "2025-05",
+   "fundos": [
+    "Debentures_INFRA_RF"
+   ],
+   "avisos": 0,
+   "erros": 0
+  },
+  {
+   "mes": "2025-06",
+   "fundos": [
+    "Debentures_INFRA_RF"
+   ],
+   "avisos": 0,
+   "erros": 0
+  },
+  {
+   "mes": "2025-07",
+   "fundos": [
+    "Debentures_INFRA_RF"
+   ],
+   "avisos": 0,
+   "erros": 0
+  },
+  {
+   "mes": "2025-08",
+   "fundos": [
+    "Debentures_INFRA_RF"
+   ],
+   "avisos": 0,
+   "erros": 0
+  },
+  {
+   "mes": "2025-09",
+   "fundos": [
+    "Debentures_INFRA_RF"
+   ],
+   "avisos": 0,
+   "erros": 0
+  },
+  {
+   "mes": "2025-10",
+   "fundos": [
+    "Debentures_INFRA_RF"
+   ],
+   "avisos": 0,
+   "erros": 0
+  },
+  {
+   "mes": "2025-11",
+   "fundos": [
+    "Debentures_INFRA_RF"
+   ],
+   "avisos": 0,
+   "erros": 0
+  },
+  {
+   "mes": "2025-12",
+   "fundos": [
+    "Debentures_INFRA_RF"
+   ],
+   "avisos": 0,
+   "erros": 0
+  },
+  {
    "mes": "2026-01",
    "fundos": [
     "Debentures_INFRA_RF",
