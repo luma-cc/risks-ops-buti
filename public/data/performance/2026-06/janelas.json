@@ -137,35 +137,35 @@
     }
    },
    "24m": {
-    "retorno": 0.1535795843558121,
+    "retorno": 0.13537116332499322,
     "categorias": {
-     "Caixa": 0.0128908197430715,
-     "Concessão Ferroviária": 0.005303769740945158,
-     "Concessão Rodoviária": 0.012590540525785137,
-     "Corporativo": 0.0025676132349105917,
-     "Despesas ADM.": -0.02267624379536729,
-     "Distribuição de Energia": 0.01989793431085267,
-     "Energia": 0.01671723086501697,
-     "Energia Integrada": 0.009703252794507835,
-     "Geração": 0.02674999916181189,
-     "Hedge": 0.00024954982750091063,
-     "Mineração e Siderurgia": -0.0004966457557402317,
-     "Papel e Celulose": 0.0010550399049805998,
-     "Saneamento": 0.008218686897892265,
-     "Sucroenergético": 0.0051120092838862685,
-     "Taxas e provisões (fora do Lote45)": 0.0009712389645395512,
-     "Telecom": 0.024541766327205984,
-     "Transmissão": 0.016063682728263556,
-     "Transporte e Logística": 0.004438753005998768,
-     "Varejo": 0.0005419782510710098,
-     "Óleo, gás e combustíveis": 0.009138608338677776
+     "Caixa": 0.014365608197219819,
+     "Concessão Ferroviária": 0.0036137568284750057,
+     "Concessão Rodoviária": 0.010423972854649658,
+     "Corporativo": 0.0025155175659514585,
+     "Despesas ADM.": -0.026049970326657967,
+     "Distribuição de Energia": 0.017238519505503775,
+     "Energia": 0.01215825000172789,
+     "Energia Integrada": 0.007553457129617208,
+     "Geração": 0.02188239324085673,
+     "Hedge": 0.011871370951237402,
+     "Mineração e Siderurgia": -0.001997764005372948,
+     "Papel e Celulose": 0.001046493111701773,
+     "Saneamento": 0.0057968095097892785,
+     "Sucroenergético": 0.004478940078977456,
+     "Taxas e provisões (fora do Lote45)": 0.0009660289517987468,
+     "Telecom": 0.02250879039049523,
+     "Transmissão": 0.01388215138738708,
+     "Transporte e Logística": 0.0039023597833192252,
+     "Varejo": 0.0018077232105938915,
+     "Óleo, gás e combustíveis": 0.0074067549577208425
     },
     "completa": false,
-    "meses": 18,
+    "meses": 21,
     "meses_esperados": 24,
     "benchmark": {
      "nome": "IMA-B 5",
-     "retorno": 0.18888958847041515
+     "retorno": 0.19858189352473277
     }
    }
   },

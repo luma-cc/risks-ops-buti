@@ -1,6 +1,30 @@
 {
  "meses": [
   {
+   "mes": "2024-10",
+   "fundos": [
+    "Debentures_INFRA_RF"
+   ],
+   "avisos": 0,
+   "erros": 0
+  },
+  {
+   "mes": "2024-11",
+   "fundos": [
+    "Debentures_INFRA_RF"
+   ],
+   "avisos": 0,
+   "erros": 0
+  },
+  {
+   "mes": "2024-12",
+   "fundos": [
+    "Debentures_INFRA_RF"
+   ],
+   "avisos": 0,
+   "erros": 0
+  },
+  {
    "mes": "2025-01",
    "fundos": [
     "Debentures_INFRA_RF"
