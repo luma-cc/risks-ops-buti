@@ -22,6 +22,7 @@
 - [x] Lote 4: 5 fundos exclusivos no modelo novo (aviso padrão com impostos), pixels dos 10 aprovados, ZIP com 15
 
 ## Atribuição de performance
+- [x] Empilhar cascatas, melhorar nomes/valores/eixo e conferir prévia e testes sem mudar tabelas
 - [x] Ajustar zeros e ordenação Mês/Ano, alinhar CIC ao MASTER e verificar tabelas/testes
 - [x] Mostrar blocos master/feeder por aba e ordenar a diferença do CIC; verificar tabelas e testes
 - [x] Etapa 1: menu, rota, dados, cadastro, filtros, abas, tabela e alertas
