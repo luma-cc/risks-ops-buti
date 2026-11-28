@@ -6288,31 +6288,31 @@
   "itens": [
    {
     "nome": "Ações BR",
-    "participacao": 2.9877633895692216e-05,
+    "participacao": 2.988227630853991e-05,
     "participacao_bruta": 2.9926169618977153e-05
    },
    {
     "nome": "Fundos Multimercados",
-    "participacao": 0.7019893948804102,
+    "participacao": 0.702098470605654,
     "participacao_bruta": 0.7031297650696235
    },
    {
     "nome": "Caixa e provisões",
-    "participacao": 0.1695684614345409,
-    "participacao_bruta": 0.16984392260227502
+    "participacao": 0.16943942825683933,
+    "participacao_bruta": 0.169688313493961
    },
    {
     "nome": "Renda Fixa",
-    "participacao": 0.1284115584131371,
+    "participacao": 0.12843151111322876,
     "participacao_bruta": 0.1286201608709986
    },
    {
     "nome": "Alternativo",
-    "participacao": 7.076380160733301e-07,
+    "participacao": 7.077479694862679e-07,
     "participacao_bruta": 7.087875623544695e-07
    }
   ],
-  "base_positivos": 1.0016244835000785,
+  "base_positivos": 1.0014688743917644,
   "negativos_omitidos": 0,
   "sem_legenda": true
  },

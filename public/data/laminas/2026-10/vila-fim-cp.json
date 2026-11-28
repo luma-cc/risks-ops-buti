@@ -10864,33 +10864,33 @@
   "itens": [
    {
     "nome": "CDI +",
-    "participacao": 0.03943885114723923,
+    "participacao": 0.039426051326506006,
     "participacao_bruta": 0.04075828922960409
    },
    {
     "nome": "Fundos FIDCs",
-    "participacao": 0.37163872896912314,
+    "participacao": 0.37151811417001124,
     "participacao_bruta": 0.3840720092909273
    },
    {
     "nome": "IPCA +",
-    "participacao": 0.1675910790874768,
+    "participacao": 0.16753668765095148,
     "participacao_bruta": 0.17319788672969477
    },
    {
     "nome": "Fundos FIFs",
-    "participacao": 0.4213166930746049,
+    "participacao": 0.4211799553658127,
     "participacao_bruta": 0.4354119639409717
    },
    {
     "nome": "Outros",
-    "participacao": 1.4647721556030095e-05,
+    "participacao": 0.00033919148671855427,
     "residuo": true,
-    "participacao_bruta": 1.5137765283945726e-05
+    "participacao_bruta": 0.00035065303916448354
    }
   ],
-  "base_positivos": 1.0334552869564817,
-  "negativos_omitidos": -0.03345528702562148,
+  "base_positivos": 1.0337908022303623,
+  "negativos_omitidos": -0.033790802299501974,
   "sem_legenda": true
  },
  "destaque": "O fundo poderá adquirir ativos ou modalidades operacionais de responsabilidade de pessoas jurídicas de direito privado, ou de emissores públicos que não a União Federal, que em conjunto excedam 50% do patrimônio líquido do fundo. O fundo estará sujeito a significativas perdas em caso de não pagamento de tais ativos e/ou modalidades operacionais.",

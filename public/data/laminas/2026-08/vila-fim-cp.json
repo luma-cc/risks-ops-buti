@@ -7110,33 +7110,33 @@
   "itens": [
    {
     "nome": "Fundos FIDCs",
-    "participacao": 0.376252849190625,
+    "participacao": 0.37612727874012697,
     "participacao_bruta": 0.3823770759927134
    },
    {
     "nome": "IPCA +",
-    "participacao": 0.16877389533268405,
+    "participacao": 0.16871756881152994,
     "participacao_bruta": 0.17152100971470863
    },
    {
     "nome": "Fundos FIFs",
-    "participacao": 0.4283366286267649,
+    "participacao": 0.42819367575999684,
     "participacao_bruta": 0.43530861745554106
    },
    {
     "nome": "Bolsa",
-    "participacao": 0.02662186748851247,
+    "participacao": 0.02661298271886668,
     "participacao_bruta": 0.027055188737097068
    },
    {
     "nome": "Outros",
-    "participacao": 1.4759361413518327e-05,
+    "participacao": 0.0003484939694795469,
     "residuo": true,
-    "participacao_bruta": 1.4999597937825904e-05
+    "participacao_bruta": 0.00035428460678799123
    }
   ],
-  "base_positivos": 1.016276891497998,
-  "negativos_omitidos": -0.01627689156790405,
+  "base_positivos": 1.0166161765068482,
+  "negativos_omitidos": -0.016616176576754182,
   "sem_legenda": true
  },
  "motor": {
