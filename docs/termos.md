@@ -1,0 +1,27 @@
+# Termos (fase 1: base, em aberto e eventos)
+
+Substitui, no `cotas.xlsm`, o bloco `termos!M:X` (entradas) + `A1:J66`/`A97:J` (vencimentos e antecipações) por uma base única, com status por contrato.
+
+## Rotina diária
+1. Baixar `Contratos a Termo.csv` do ADM e salvar como `entrada/termos/adm/AAAA-MM-DD.csv` (a data é a de referência do ADM, a "cob"). Um arquivo por dia útil.
+2. (Opcional, enriquece as entradas novas) salvar o `Alocacao.csv` do pregão em `entrada/termos/alocacao/AAAA-MM-DD.csv`.
+3. O workflow **Atualizar termos** roda sozinho no envio e grava `public/data/termos/`.
+
+## Regras
+- **Contrato = número do ADM.** Contrato que some do snapshot: *Vencimento* se o vencimento <= data do snapshot, senão *Antecipação total*. Quantidade menor: *Antecipação parcial* (o contrato mantém o número; conferido em 11 parciais do histórico). Quantidade maior = erro.
+- **Dia útil sem arquivo** (aviso): os eventos saem datados do arquivo seguinte e marcados como data aproximada.
+- **Ligação contrato -> entrada:** conta + ativo + vencimento + quantidade (1 para 1; corretora e preço só desempatam). O código de corretora do ADM **não** é o da entrada: a corretora 120 aparece no ADM como 120, 186 ou 1026 (conferido em 162 contratos). Entradas novas do `Alocacao.csv` ligam por ativo + vencimento + preço, e o fundo vem da conta do contrato (não precisa da planilha de rateio).
+- **Status das entradas:** `Aberto`, `Aberto (antecipação parcial)`, `Vencido`, `Antecipado`, `A liquidar`. Origem do status (`status_fonte`): `contrato` (snapshots do ADM, confiável), `evento_legado` (planilhas antigas), `historico` (coluna Antecipou) ou `inferido` (vencimento <= último snapshot = Vencido; senão Antecipado, data n/d). Os snapshots do ADM só existem a partir de 25/11/2026: de 14/11 a 25/11 não há registro de eventos e o status é inferido.
+- **Contratos sem entrada na base** (`origem = anterior_a_base`): entradas que o histórico não tem (pregões de 19 a 25/11, ainda fora da cópia do `cotas.xlsm` usada na carga). Ficam visíveis, sem enriquecimento.
+- **B_Eq** (preço à vista médio) = média ponderada das compras à vista do mesmo ativo-base **e da mesma corretora** das pernas TER (a query antiga agrupava só por ativo-base).
+
+## Faixas de prazo (dias corridos até o vencimento, a partir da data do snapshot)
+até 30 | 31 a 60 | 61 a 90 | 91 a 180 | acima de 180. Cor da tabela: até 60 dias (`curto`) e acima de 60 (`longo`).
+
+## Arquivos
+- `scripts/termos/semente.py`: carga histórica, **uso único** (Historico de termos do termos.xlsm + `termos!M:X` do cotas.xlsm + eventos). Já foi rodada; os CSVs em `entrada/termos/base/` não devem ser apagados.
+- `scripts/termos/motor.py`: motor diário. `scripts/termos/testar.py`: testes (rodam antes do motor no workflow).
+- Saídas: `em_aberto.json` (contratos, totais por faixa e fundo, por vencimento, a liquidar), `eventos.json` (consolidado e por contrato, com o histórico), `entradas.json` (base com status), `manifest.json`.
+
+## Acesso
+`public/data/termos/` traz posição por fundo e corretora. Como a Atribuição, não publicar a página no link compartilhado antes do acesso restrito.
