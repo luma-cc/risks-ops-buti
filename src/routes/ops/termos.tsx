@@ -4,7 +4,10 @@ import { useMemo, useState } from "react";
 import { ArrowDown, ArrowUp, Info } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import { ARQUIVOS_TERMOS, ehCurto, fmtBRL, fmtData, fmtPreco, fmtQtd, termosQuery, type Contrato, type EmAberto } from "@/lib/termos";
+import { ARQUIVOS_TERMOS, ehCurto, fmtBRL, fmtData, fmtPreco, fmtQtd, termosQuery, type Contrato, type EmAberto, type Entradas, type Eventos, nomeArquivoTermos, tabelaContratos } from "@/lib/termos";
+import { BotaoExcel } from "@/components/termos/BotaoExcel";
+import { SecaoEventos } from "@/components/termos/SecaoEventos";
+import { SecaoEntradas } from "@/components/termos/SecaoEntradas";
 
 export const Route = createFileRoute("/ops/termos")({
   head: () => ({
@@ -58,6 +61,8 @@ function Pagina() {
           <Contratos d={d} />
           <ALiquidarBloco d={d} />
         </section>
+        <SecaoEventos ev={qs[2]!.data as Eventos} dataRef={d.data_ref} fundos={d.fundos} />
+        <SecaoEntradas en={qs[3]!.data as Entradas} dataRef={d.data_ref} fundos={d.fundos} />
       </div>
     </TooltipProvider>
   );
@@ -169,7 +174,10 @@ function Contratos({ d }: { d: EmAberto }) {
   const sel = "h-9 rounded-md border bg-background px-2 text-sm";
   return (
     <div className="space-y-3">
-      <h3 className="text-sm font-semibold text-foreground">Contratos</h3>
+      <div className="flex flex-wrap items-center gap-3">
+        <h3 className="mr-auto text-sm font-semibold text-foreground">Contratos</h3>
+        <BotaoExcel montar={() => tabelaContratos(linhas)} arquivo={nomeArquivoTermos("EmAberto", d.data_ref)} />
+      </div>
       <div className="flex flex-wrap items-end gap-3 text-sm">
         <fieldset className="flex flex-col gap-1"><legend className="mb-1 text-xs text-muted-foreground">Fundo</legend>
           <div className="flex flex-wrap gap-1">{d.fundos.map((f) => {

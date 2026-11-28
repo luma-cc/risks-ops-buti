@@ -45,3 +45,53 @@ export function fmtData(s: string | null | undefined): string {
 }
 /** Short-term colour: days up to the limit (inclusive). A range with no upper bound is long. */
 export const ehCurto = (dias: number | null | undefined, limite: number) => dias != null && dias <= limite;
+
+export interface Evento {
+  data: string; tipo: string; fundo: string; corretora: number | string; ativo: string; vencimento: string;
+  qtd: number | null; valor: number | null; contratos: number | null; fonte: string; aproximada: boolean;
+}
+export interface Eventos { consolidado: Evento[]; ultimo_evento?: string | null }
+export interface EntradaBase {
+  id: string; data_operacao: string; fundo: string; ativo: string; vencimento: string; qtd: number | null; qtd_aberta: number | null;
+  preco_termo: number | null; preco_spot: number | null; status: string; status_fonte: string; data_evento: string | null;
+}
+export interface Entradas { data_ref: string; entradas: EntradaBase[]; por_status: Record<string, number> }
+export const TIPOS_EVENTO = ["Vencimento", "Antecipação total", "Antecipação parcial"] as const;
+export const STATUS_PADRAO = ["Aberto", "Aberto (antecipação parcial)"];
+export const TAM_PAGINA_ENTRADAS = 50;
+
+/** Shift an "AAAA-MM-DD" date by n days using UTC arithmetic (no local timezone). */
+export function somarDias(iso: string, n: number): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
+  if (!m) return iso;
+  const t = new Date(Date.UTC(+m[1]!, +m[2]! - 1, +m[3]! + n));
+  return t.toISOString().slice(0, 10);
+}
+export interface FiltroEventos { de: string; ate: string; tipos: string[]; fundos: string[] }
+export const filtrarEventos = (ev: Evento[], f: FiltroEventos) => ev
+  .filter((e) => (!f.de || e.data >= f.de) && (!f.ate || e.data <= f.ate) && (!f.tipos.length || f.tipos.includes(e.tipo)) && (!f.fundos.length || f.fundos.includes(e.fundo)))
+  .sort((a, b) => b.data.localeCompare(a.data));
+export interface FiltroEntradas { ativo: string; fundos: string[]; status: string[] }
+export const filtrarEntradas = (en: EntradaBase[], f: FiltroEntradas) => en
+  .filter((e) => (!f.ativo || e.ativo.toLowerCase().includes(f.ativo.trim().toLowerCase())) && (!f.fundos.length || f.fundos.includes(e.fundo)) && (!f.status.length || f.status.includes(e.status)))
+  .sort((a, b) => b.data_operacao.localeCompare(a.data_operacao));
+
+// Excel: pure table description; exceljs is loaded only on click (termos-excel-download.ts).
+export type TipoCol = "texto" | "data" | "brl" | "qtd" | "preco";
+export interface TabelaExcel { nome: string; colunas: { titulo: string; tipo: TipoCol }[]; linhas: (string | number | null)[][] }
+export const nomeArquivoTermos = (secao: "EmAberto" | "Eventos" | "Entradas", dataRef: string) => `Termos_${secao}_${dataRef}.xlsx`;
+export const tabelaContratos = (cs: Contrato[]): TabelaExcel => ({
+  nome: "Contratos",
+  colunas: [["Fundo", "texto"], ["Ativo", "texto"], ["Vencimento", "data"], ["Dias", "qtd"], ["Qtd", "qtd"], ["Preço", "preco"], ["Valor", "brl"], ["Corretora (ADM)", "texto"], ["Data da operação", "data"], ["Preço à vista", "preco"], ["Origem", "texto"]].map(([titulo, tipo]) => ({ titulo: titulo!, tipo: tipo as TipoCol })),
+  linhas: cs.map((c) => [c.fundo, c.ativo, c.vencimento, c.dias, c.qtd, c.preco, c.valor, String(c.corretora), c.entrada?.data_operacao ?? null, c.entrada?.preco_spot ?? null, c.origem === "anterior_a_base" || !c.entrada ? "Anterior à base" : "Entrada"]),
+});
+export const tabelaEventos = (ev: Evento[]): TabelaExcel => ({
+  nome: "Eventos",
+  colunas: [["Data", "data"], ["Tipo", "texto"], ["Fundo", "texto"], ["Ativo", "texto"], ["Vencimento", "data"], ["Corretora", "texto"], ["Qtd", "qtd"], ["Valor", "brl"], ["Nº de contratos", "qtd"], ["Data aproximada", "texto"], ["Fonte", "texto"]].map(([titulo, tipo]) => ({ titulo: titulo!, tipo: tipo as TipoCol })),
+  linhas: ev.map((e) => [e.data, e.tipo, e.fundo, e.ativo, e.vencimento, String(e.corretora), e.qtd, e.valor, e.contratos, e.aproximada ? "Sim" : "Não", e.fonte]),
+});
+export const tabelaEntradas = (en: EntradaBase[]): TabelaExcel => ({
+  nome: "Entradas",
+  colunas: [["Data da operação", "data"], ["Fundo", "texto"], ["Ativo", "texto"], ["Vencimento", "data"], ["Qtd", "qtd"], ["Qtd aberta", "qtd"], ["Preço termo", "preco"], ["Preço à vista", "preco"], ["Status", "texto"], ["Status inferido", "texto"], ["Data do evento", "data"]].map(([titulo, tipo]) => ({ titulo: titulo!, tipo: tipo as TipoCol })),
+  linhas: en.map((e) => [e.data_operacao, e.fundo, e.ativo, e.vencimento, e.qtd, e.qtd_aberta, e.preco_termo, e.preco_spot, e.status, e.status_fonte === "inferido" ? "Sim" : "Não", e.data_evento || null]),
+});
