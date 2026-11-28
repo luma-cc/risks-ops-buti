@@ -1,1 +1,5 @@
+{
+  "fundos": ["PLUS_CP_RF", "TOP_CP_RF", "TOP_PREV_FIFE", "Debentures_INFRA_RF", "Excellence_FIM"],
+  "observacao": "Fundos que fazem termo (formulário da macro termo_click). A conta de cada fundo vem da aba support (coluna 'Conta BTG'); o nome do app vem de 'cod carteira'."
+}
 
