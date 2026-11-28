@@ -9615,8 +9615,8 @@
    },
    {
     "nome": "Caixa e provisões",
-    "participacao": 0.5298583657639241,
-    "participacao_bruta": 0.5298583657769493
+    "participacao": 0.5300967285892771,
+    "participacao_bruta": 0.5300967286023083
    },
    {
     "nome": "Renda Fixa",
@@ -9630,9 +9630,9 @@
    },
    {
     "nome": "Outros",
-    "participacao": 0.00024184140936261438,
+    "participacao": 3.4785840095341326e-06,
     "residuo": true,
-    "participacao_bruta": 0.00024184140936855947
+    "participacao_bruta": 3.478584009619645e-06
    }
   ],
   "base_positivos": 1.0000000000245826,

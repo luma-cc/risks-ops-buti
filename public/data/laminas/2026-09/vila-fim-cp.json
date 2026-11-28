@@ -3849,8 +3849,8 @@
   "itens": [
    {
     "nome": "Caixa e provisões",
-    "participacao": 0.035022486994822445,
-    "participacao_bruta": 0.03590018408439488
+    "participacao": 0.03534903636153759,
+    "participacao_bruta": 0.03623491709120418
    },
    {
     "nome": "Fundos FIDCs",
@@ -3869,9 +3869,9 @@
    },
    {
     "nome": "Outros",
-    "participacao": 0.0003412763281651839,
+    "participacao": 1.4726961450025372e-05,
     "residuo": true,
-    "participacao_bruta": 0.00034982904002756054
+    "participacao_bruta": 1.5096033218253702e-05
    }
   ],
   "base_positivos": 1.02506095839802,
