@@ -1,1 +1,16 @@
-
+{
+ "data_ref": "2026-11-26",
+ "snapshots": [
+  "2026-11-25",
+  "2026-11-26"
+ ],
+ "fundos_termos": [
+  "PLUS_CP_RF",
+  "TOP_CP_RF",
+  "TOP_PREV_FIFE",
+  "Debentures_INFRA_RF",
+  "Excellence_FIM"
+ ],
+ "avisos": [],
+ "erros": []
+}
