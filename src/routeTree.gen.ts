@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LaminasGrupoRouteImport } from './routes/laminas.$grupo'
 import { Route as OpsAtribuicaoPerformanceRouteImport } from './routes/ops/atribuicao-performance'
+import { Route as OpsTermosRouteImport } from './routes/ops/termos'
 import { Route as FundoSlugIndexRouteImport } from './routes/fundo.$slug.index'
 import { Route as FundoSlugCompetenciaRouteImport } from './routes/fundo.$slug.$competencia'
 import { Route as LaminasCompetenciaSlugRouteImport } from './routes/laminas.$competencia.$slug'
@@ -35,6 +36,11 @@ const OpsAtribuicaoPerformanceRoute =
     path: '/ops/atribuicao-performance',
     getParentRoute: () => rootRouteImport,
   } as any)
+const OpsTermosRoute = OpsTermosRouteImport.update({
+  id: '/ops/termos',
+  path: '/ops/termos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FundoSlugIndexRoute = FundoSlugIndexRouteImport.update({
   id: '/fundo/$slug/',
   path: '/fundo/$slug/',
@@ -70,6 +76,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/laminas/$grupo': typeof LaminasGrupoRoute
   '/ops/atribuicao-performance': typeof OpsAtribuicaoPerformanceRoute
+  '/ops/termos': typeof OpsTermosRoute
   '/fundo/$slug/$competencia': typeof FundoSlugCompetenciaRoute
   '/laminas/$competencia/$slug': typeof LaminasCompetenciaSlugRoute
   '/fundo/$slug/': typeof FundoSlugIndexRoute
@@ -81,6 +88,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/laminas/$grupo': typeof LaminasGrupoRoute
   '/ops/atribuicao-performance': typeof OpsAtribuicaoPerformanceRoute
+  '/ops/termos': typeof OpsTermosRoute
   '/fundo/$slug/$competencia': typeof FundoSlugCompetenciaRoute
   '/laminas/$competencia/$slug': typeof LaminasCompetenciaSlugRoute
   '/fundo/$slug': typeof FundoSlugIndexRoute
@@ -93,6 +101,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/laminas/$grupo': typeof LaminasGrupoRoute
   '/ops/atribuicao-performance': typeof OpsAtribuicaoPerformanceRoute
+  '/ops/termos': typeof OpsTermosRoute
   '/fundo/$slug/$competencia': typeof FundoSlugCompetenciaRoute
   '/laminas/$competencia/$slug': typeof LaminasCompetenciaSlugRoute
   '/fundo/$slug/': typeof FundoSlugIndexRoute
@@ -106,6 +115,7 @@ export interface FileRouteTypes {
     | '/'
     | '/laminas/$grupo'
     | '/ops/atribuicao-performance'
+    | '/ops/termos'
     | '/fundo/$slug/$competencia'
     | '/laminas/$competencia/$slug'
     | '/fundo/$slug/'
@@ -117,6 +127,7 @@ export interface FileRouteTypes {
     | '/'
     | '/laminas/$grupo'
     | '/ops/atribuicao-performance'
+    | '/ops/termos'
     | '/fundo/$slug/$competencia'
     | '/laminas/$competencia/$slug'
     | '/fundo/$slug'
@@ -128,6 +139,7 @@ export interface FileRouteTypes {
     | '/'
     | '/laminas/$grupo'
     | '/ops/atribuicao-performance'
+    | '/ops/termos'
     | '/fundo/$slug/$competencia'
     | '/laminas/$competencia/$slug'
     | '/fundo/$slug/'
@@ -140,6 +152,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   LaminasGrupoRoute: typeof LaminasGrupoRoute
   OpsAtribuicaoPerformanceRoute: typeof OpsAtribuicaoPerformanceRoute
+  OpsTermosRoute: typeof OpsTermosRoute
   FundoSlugCompetenciaRoute: typeof FundoSlugCompetenciaRoute
   LaminasCompetenciaSlugRoute: typeof LaminasCompetenciaSlugRoute
   FundoSlugIndexRoute: typeof FundoSlugIndexRoute
@@ -169,6 +182,13 @@ declare module '@tanstack/react-router' {
       path: '/ops/atribuicao-performance'
       fullPath: '/ops/atribuicao-performance'
       preLoaderRoute: typeof OpsAtribuicaoPerformanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ops/termos': {
+      id: '/ops/termos'
+      path: '/ops/termos'
+      fullPath: '/ops/termos'
+      preLoaderRoute: typeof OpsTermosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/fundo/$slug/': {
@@ -220,6 +240,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   LaminasGrupoRoute: LaminasGrupoRoute,
   OpsAtribuicaoPerformanceRoute: OpsAtribuicaoPerformanceRoute,
+  OpsTermosRoute: OpsTermosRoute,
   FundoSlugCompetenciaRoute: FundoSlugCompetenciaRoute,
   LaminasCompetenciaSlugRoute: LaminasCompetenciaSlugRoute,
   FundoSlugIndexRoute: FundoSlugIndexRoute,

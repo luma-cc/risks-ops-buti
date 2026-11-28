@@ -9,3 +9,4 @@ export const VISAO_PADRAO = "butia";
 export const rotaVisao = (visao: string, mes?: string) => ({ to: ROTA_VISAO, params: { visao }, search: { mes } });
 export const rotaLamina = (visao: string, slug: string, mes?: string) => ({ to: ROTA_LAMINA, params: { visao, slug }, search: { mes } });
 export const ROTA_ATRIBUICAO = `${PREFIXO_OPS}/atribuicao-performance` as const;
+export const ROTA_TERMOS = `${PREFIXO_OPS}/termos` as const;
