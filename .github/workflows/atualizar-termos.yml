@@ -1,1 +1,49 @@
+name: Atualizar termos
+
+# Dispara quando um arquivo do ADM (entrada/termos/adm/AAAA-MM-DD.csv) ou do Alocacao.csv é enviado,
+# ou manualmente (aba Actions -> "Atualizar termos" -> Run workflow).
+on:
+  push:
+    paths:
+      - "entrada/termos/**"
+  workflow_dispatch:
+    inputs:
+      permitir_erros:
+        description: "Gravar mesmo com erros de validação (use só com aprovação)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizar-dados
+  cancel-in-progress: false
+
+jobs:
+  termos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install openpyxl
+      - name: Calcular termos (em aberto, eventos, entradas)
+        env:
+          PERMITIR: ${{ inputs.permitir_erros }}
+        run: bash scripts/termos/rodar_termos.sh
+      - name: Gravar no repositório
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add public/data/termos
+          git diff --cached --quiet && { echo "sem mudanças"; exit 0; }
+          git commit -m "Atualiza termos"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            echo "push recusado (tentativa $i); aguardando"; sleep 10
+          done
+          exit 1
 
