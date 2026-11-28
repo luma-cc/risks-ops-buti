@@ -1,1 +1,10 @@
+ENTRADA DO MÓDULO TERMOS
+
+adm/AAAA-MM-DD.csv       'Contratos a Termo.csv' baixado do ADM. O nome precisa começar com a data de referência (a "cob"): 2026-11-26.csv.
+                         Um arquivo por dia útil. O motor compara cada dia com o anterior; o 'Contratos a Termo1.csv' (cob-1) não é mais necessário.
+alocacao/AAAA-MM-DD.csv  'Alocacao.csv' do carrying broker do pregão (opcional). Traz o preço à vista (B_Eq) e a ordem de cada termo novo.
+base/entradas.csv        histórico de entradas (carga histórica). Não apagar.
+base/eventos_legado.csv  vencimentos/antecipações anteriores aos snapshots do ADM. Não apagar.
+
+Saídas: public/data/termos/ (em_aberto.json, eventos.json, entradas.json, manifest.json).
 
