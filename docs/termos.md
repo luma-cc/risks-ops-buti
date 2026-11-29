@@ -28,3 +28,12 @@ até 30 | 31 a 60 | 61 a 90 | 91 a 180 | acima de 180. Cor da tabela: até 60 di
 
 ## De-para de corretoras
 Lido da aba `support` da `base_laminas_hist.xlsx` pelo marcador `[DEPARA] CORRETORAS` (colunas por posição a partir do marcador: Corretora | cadastro | cod Prime | nome oficial). Aceita linhas em branco entre o marcador e o cabeçalho; os dados vão até a primeira célula vazia da coluna "Corretora". A coluna "cadastro" (e-mails/sites) não é lida nem publicada. Nos JSONs aparecem `corretora` (código) e `corretora_nome`; código sem de-para aparece só como número e gera aviso no log e no `manifest.json`.
+
+## Fase 2 — Alocação dos termos (substitui `termo_click` + aba `ordens`)
+- **Entradas:** `entrada/termos/alocacao/AAAA-MM-DD.csv` (Alocacao.csv do Prime, D0) e `entrada/termos/pl/AAAA-MM-DD.csv` (colunas `fundo,pl`; usa o mais recente até a data da alocação). Sem PL, as linhas são geradas mas a alocação não é calculada.
+- **Saída:** `public/data/termos/alocacao.json` — linhas da boleta, colunas de fundos da boleta (`config/termos/boleta_fundos.json`) e a alocação já calculada para as 31 combinações dos 5 fundos de termo, com os 3 checks.
+- **Linhas:** operações cuja (ativo-base de 5 letras, corretora) tem perna TER no dia; ordem corretora → ativo → lado (C antes de V).
+- **Rateio:** peso = PL ÷ soma dos PLs marcados; o fundo de maior peso recebe o resto; os demais `INT(qtd × peso)`.
+- **Checks:** (1) quantidades inteiras; (2) soma dos fundos = total da linha; (3) compra = venda por ativo-base e fundo (à vista + fracionário = termo). Se o 3 falha, a diferença é somada à linha de compra do ativo puro de maior quantidade no fundo (uma passada, como a macro) e o check é refeito.
+- **Repasse especial:** `100 − ((1 − r)/1,1)`, `r` = % digitado ÷ 100 (de −100 a 100), calculado na tela.
+- **Limitação conhecida:** a query original (e este motor) trazem todas as operações à vista do mesmo ativo-base e corretora que tiveram perna de termo no dia, mesmo as que não são do termo.
