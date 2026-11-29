@@ -1,5 +1,11 @@
 {
  "data_ref": "2026-11-26",
+ "ordem_status": [
+  "Aberto",
+  "A liquidar",
+  "Antecipado",
+  "Vencido"
+ ],
  "entradas": [
   {
    "id": "T-20261126-235318-TOKY3-20270125-120-002",
@@ -29321,8 +29327,8 @@
   }
  ],
  "por_status": {
-  "A liquidar": 6,
   "Aberto": 183,
+  "A liquidar": 6,
   "Antecipado": 101,
   "Vencido": 782
  }

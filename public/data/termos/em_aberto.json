@@ -1862,7 +1862,7 @@
    "valor": 182517.72,
    "primeira_vez": null,
    "entrada": null,
-   "origem": "anterior_a_base"
+   "origem": "sem_entrada"
   },
   {
    "contrato": "5999774",
@@ -1881,7 +1881,7 @@
    "valor": 203139.69,
    "primeira_vez": null,
    "entrada": null,
-   "origem": "anterior_a_base"
+   "origem": "sem_entrada"
   },
   {
    "contrato": "5999775",
@@ -1900,7 +1900,7 @@
    "valor": 526493.22,
    "primeira_vez": null,
    "entrada": null,
-   "origem": "anterior_a_base"
+   "origem": "sem_entrada"
   },
   {
    "contrato": "5999776",
@@ -1919,7 +1919,7 @@
    "valor": 23080.05,
    "primeira_vez": null,
    "entrada": null,
-   "origem": "anterior_a_base"
+   "origem": "sem_entrada"
   },
   {
    "contrato": "5990555",
@@ -2775,7 +2775,7 @@
    "valor": 3942.12,
    "primeira_vez": null,
    "entrada": null,
-   "origem": "anterior_a_base"
+   "origem": "sem_entrada"
   },
   {
    "contrato": "5999266",
@@ -4279,7 +4279,7 @@
    "valor": 2143.36,
    "primeira_vez": null,
    "entrada": null,
-   "origem": "anterior_a_base"
+   "origem": "sem_entrada"
   },
   {
    "contrato": "5991267",
@@ -4298,7 +4298,7 @@
    "valor": 3785.76,
    "primeira_vez": null,
    "entrada": null,
-   "origem": "anterior_a_base"
+   "origem": "sem_entrada"
   },
   {
    "contrato": "5990762",
@@ -4533,7 +4533,7 @@
    "valor": 1744.2,
    "primeira_vez": null,
    "entrada": null,
-   "origem": "anterior_a_base"
+   "origem": "sem_entrada"
   },
   {
    "contrato": "5995344",
@@ -4552,7 +4552,7 @@
    "valor": 5975.28,
    "primeira_vez": null,
    "entrada": null,
-   "origem": "anterior_a_base"
+   "origem": "sem_entrada"
   },
   {
    "contrato": "5995255",
@@ -5736,6 +5736,7 @@
  "totais": {
   "valor": 8679212.83,
   "contratos": 192,
-  "sem_entrada": 9
+  "sem_entrada": 9,
+  "a_investigar": 9
  }
 }
