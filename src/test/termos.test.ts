@@ -25,3 +25,29 @@ describe("termos: eventos e entradas", () => {
   });
   it("nome do arquivo", () => expect(nomeArquivoTermos("Eventos", "2026-11-26")).toBe("Termos_Eventos_2026-11-26.xlsx"));
 });
+
+import { ordenarStatus, seloOrigem, tabelaContratos, type Contrato } from "@/lib/termos";
+describe("ordem_status", () => {
+  const ordem = ["Novo", "Aberto", "Antecipado", "Vencido"];
+  it("ordena opções pela lista e põe desconhecidos no fim", () => {
+    expect(ordenarStatus(["Vencido", "Outro", "Aberto", "Novo"], ordem)).toEqual(["Novo", "Aberto", "Vencido", "Outro"]);
+  });
+  it("tabela: posição do status e data mais recente primeiro", () => {
+    const e = (status: string, data_operacao: string) => ({ ativo: "X", fundo: "F", status, data_operacao }) as EntradaBase;
+    const r = filtrarEntradas([e("Vencido", "2026-11-01"), e("Aberto", "2026-01-01"), e("Novo", "2026-02-01"), e("Aberto", "2026-05-01"), e("Zeta", "2026-12-01")], { ativo: "", fundos: [], status: [] }, ordem);
+    expect(r.map((x) => `${x.status} ${x.data_operacao}`)).toEqual(["Novo 2026-02-01", "Aberto 2026-05-01", "Aberto 2026-01-01", "Vencido 2026-11-01", "Zeta 2026-12-01"]);
+  });
+});
+describe("selos de origem", () => {
+  it("entrada sem selo, anterior à base cinza, sem entrada Investigar", () => {
+    expect(seloOrigem("entrada")).toBe("");
+    expect(seloOrigem("anterior_a_base")).toBe("Anterior à base");
+    expect(seloOrigem("sem_entrada")).toBe("Investigar");
+  });
+  it("Excel exporta o texto do selo na coluna Origem", () => {
+    const c = (origem: string) => ({ origem, entrada: null, corretora: 1 }) as unknown as Contrato;
+    const t = tabelaContratos([c("entrada"), c("anterior_a_base"), c("sem_entrada")]);
+    const i = t.colunas.findIndex((x) => x.titulo === "Origem");
+    expect(t.linhas.map((l) => l[i])).toEqual(["", "Anterior à base", "Investigar"]);
+  });
+});

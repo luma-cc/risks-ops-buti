@@ -15,7 +15,7 @@ export interface ALiquidar { data_operacao: string; ativo: string; corretora: nu
 export interface EmAberto {
   data_ref: string; limite_cor_dias: number; faixas: Faixa[]; fundos: string[]; contratos: Contrato[];
   por_faixa: Record<string, Record<string, Celula>>; por_vencimento: Vencimento[]; a_liquidar: ALiquidar[];
-  totais: { valor: number; contratos: number; sem_entrada: number };
+  totais: { valor: number; contratos: number; sem_entrada: number; a_investigar?: number };
 }
 export const ARQUIVOS_TERMOS = ["manifest.json", "em_aberto.json", "eventos.json", "entradas.json"] as const;
 
@@ -55,7 +55,7 @@ export interface EntradaBase {
   id: string; data_operacao: string; fundo: string; ativo: string; vencimento: string; qtd: number | null; qtd_aberta: number | null;
   preco_termo: number | null; preco_spot: number | null; status: string; status_fonte: string; data_evento: string | null;
 }
-export interface Entradas { data_ref: string; entradas: EntradaBase[]; por_status: Record<string, number> }
+export interface Entradas { data_ref: string; ordem_status?: string[]; entradas: EntradaBase[]; por_status: Record<string, number> }
 export const TIPOS_EVENTO = ["Vencimento", "Antecipação total", "Antecipação parcial"] as const;
 export const STATUS_PADRAO = ["Aberto", "Aberto (antecipação parcial)"];
 export const TAM_PAGINA_ENTRADAS = 50;
@@ -71,10 +71,25 @@ export interface FiltroEventos { de: string; ate: string; tipos: string[]; fundo
 export const filtrarEventos = (ev: Evento[], f: FiltroEventos) => ev
   .filter((e) => (!f.de || e.data >= f.de) && (!f.ate || e.data <= f.ate) && (!f.tipos.length || f.tipos.includes(e.tipo)) && (!f.fundos.length || f.fundos.includes(e.fundo)))
   .sort((a, b) => b.data.localeCompare(a.data));
+export const DICA_STATUS: Record<string, string> = { Novo: "Operação recente, ainda não apareceu no ADM (D-1)" };
+/** Position of a status in ordem_status; unknown statuses go last. */
+export const posStatus = (s: string, ordem: string[] = []) => { const i = ordem.indexOf(s); return i < 0 ? ordem.length : i; };
+/** Sort statuses by ordem_status (stable for those missing from the list, which go last). */
+export const ordenarStatus = (lista: string[], ordem: string[] = []) => [...lista].sort((a, b) => posStatus(a, ordem) - posStatus(b, ordem));
 export interface FiltroEntradas { ativo: string; fundos: string[]; status: string[] }
-export const filtrarEntradas = (en: EntradaBase[], f: FiltroEntradas) => en
+export const filtrarEntradas = (en: EntradaBase[], f: FiltroEntradas, ordem: string[] = []) => en
   .filter((e) => (!f.ativo || e.ativo.toLowerCase().includes(f.ativo.trim().toLowerCase())) && (!f.fundos.length || f.fundos.includes(e.fundo)) && (!f.status.length || f.status.includes(e.status)))
-  .sort((a, b) => b.data_operacao.localeCompare(a.data_operacao));
+  .sort((a, b) => posStatus(a.status, ordem) - posStatus(b.status, ordem) || b.data_operacao.localeCompare(a.data_operacao));
+
+export const ORIGENS = [
+  { id: "entrada", rotulo: "Com entrada", selo: "" },
+  { id: "anterior_a_base", rotulo: "Anterior à base", selo: "Anterior à base" },
+  { id: "sem_entrada", rotulo: "Investigar", selo: "Investigar" },
+] as const;
+export const DICA_INVESTIGAR = "Contrato recente sem entrada na base; confira a origem";
+/** Badge text for a contract origin: "" (entrada), "Anterior à base" or "Investigar". */
+export const seloOrigem = (origem: string) => ORIGENS.find((o) => o.id === origem)?.selo ?? "";
+export const contarOrigem = (cs: Contrato[], origem: string) => cs.filter((c) => c.origem === origem).length;
 
 // Excel: pure table description; exceljs is loaded only on click (termos-excel-download.ts).
 export type TipoCol = "texto" | "data" | "brl" | "qtd" | "preco";
@@ -83,7 +98,7 @@ export const nomeArquivoTermos = (secao: "EmAberto" | "Eventos" | "Entradas", da
 export const tabelaContratos = (cs: Contrato[]): TabelaExcel => ({
   nome: "Contratos",
   colunas: [["Fundo", "texto"], ["Ativo", "texto"], ["Vencimento", "data"], ["Dias", "qtd"], ["Qtd", "qtd"], ["Preço", "preco"], ["Valor", "brl"], ["Corretora (ADM)", "texto"], ["Data da operação", "data"], ["Preço à vista", "preco"], ["Origem", "texto"]].map(([titulo, tipo]) => ({ titulo: titulo!, tipo: tipo as TipoCol })),
-  linhas: cs.map((c) => [c.fundo, c.ativo, c.vencimento, c.dias, c.qtd, c.preco, c.valor, String(c.corretora), c.entrada?.data_operacao ?? null, c.entrada?.preco_spot ?? null, c.origem === "anterior_a_base" || !c.entrada ? "Anterior à base" : "Entrada"]),
+  linhas: cs.map((c) => [c.fundo, c.ativo, c.vencimento, c.dias, c.qtd, c.preco, c.valor, String(c.corretora), c.entrada?.data_operacao ?? null, c.entrada?.preco_spot ?? null, seloOrigem(c.origem)]),
 });
 export const tabelaEventos = (ev: Evento[]): TabelaExcel => ({
   nome: "Eventos",

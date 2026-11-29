@@ -3,7 +3,7 @@ import { Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { STATUS_PADRAO, TAM_PAGINA_ENTRADAS, filtrarEntradas, fmtData, fmtPreco, fmtQtd, nomeArquivoTermos, tabelaEntradas, type Entradas } from "@/lib/termos";
+import { DICA_STATUS, STATUS_PADRAO, ordenarStatus, TAM_PAGINA_ENTRADAS, filtrarEntradas, fmtData, fmtPreco, fmtQtd, nomeArquivoTermos, tabelaEntradas, type Entradas } from "@/lib/termos";
 import { BotaoExcel } from "./BotaoExcel";
 import { Chips, Selo } from "./Chips";
 
@@ -17,9 +17,11 @@ export function SecaoEntradas({ en, dataRef, fundos }: { en: Entradas; dataRef: 
   const [status, setStatus] = useState<string[]>(STATUS_PADRAO);
   const [pag, setPag] = useState(0);
   const lista = en.entradas ?? [];
-  const opStatus = [...new Set([...Object.keys(en.por_status ?? {}), ...lista.map((e) => e.status)])];
+  const ordem = en.ordem_status ?? [];
+  const opStatus = ordenarStatus([...new Set([...Object.keys(en.por_status ?? {}), ...lista.map((e) => e.status)])], ordem);
+  const resumo = ordenarStatus(Object.keys(en.por_status ?? {}), ordem);
   const opFundos = [...new Set([...fundos, ...lista.map((e) => e.fundo)])];
-  const linhas = useMemo(() => filtrarEntradas(lista, { ativo, fundos: fs, status }), [lista, ativo, fs, status]);
+  const linhas = useMemo(() => filtrarEntradas(lista, { ativo, fundos: fs, status }, ordem), [lista, ativo, fs, status, ordem]);
   const paginas = Math.max(1, Math.ceil(linhas.length / TAM_PAGINA_ENTRADAS));
   const p = Math.min(pag, paginas - 1);
   const visiveis = linhas.slice(p * TAM_PAGINA_ENTRADAS, (p + 1) * TAM_PAGINA_ENTRADAS);
@@ -30,8 +32,8 @@ export function SecaoEntradas({ en, dataRef, fundos }: { en: Entradas; dataRef: 
         <h2 id="sec-entradas" className="mr-auto font-display text-lg font-semibold text-primary">Base de entradas</h2>
         <BotaoExcel montar={() => tabelaEntradas(linhas)} arquivo={nomeArquivoTermos("Entradas", dataRef)} />
       </div>
-      <div className="flex flex-wrap gap-2">{Object.entries(en.por_status ?? {}).map(([s, n]) => (
-        <div key={s} className="rounded-lg border bg-card px-3 py-2"><div className="text-xs text-muted-foreground">{s}</div><div className="font-display text-lg font-semibold text-primary tabular-nums">{fmtQtd(n)}</div></div>
+      <div className="flex flex-wrap gap-2">{resumo.map((s) => (
+        <div key={s} className="rounded-lg border bg-card px-3 py-2"><div className="flex items-center gap-1 text-xs text-muted-foreground">{s}{DICA_STATUS[s] && <Dica texto={DICA_STATUS[s]!} />}</div><div className="font-display text-lg font-semibold text-primary tabular-nums">{fmtQtd(en.por_status?.[s])}</div></div>
       ))}</div>
       <div className="flex flex-wrap items-end gap-3 text-sm">
         <label className="flex flex-col gap-1"><span className="text-xs text-muted-foreground">Ativo</span><Input className="h-9 w-32" value={ativo} onChange={(e) => mudar(setAtivo)(e.target.value)} placeholder="Buscar" /></label>
@@ -49,7 +51,7 @@ export function SecaoEntradas({ en, dataRef, fundos }: { en: Entradas; dataRef: 
               <td className={td}>{fmtData(e.data_operacao)}</td><td className={td}>{e.fundo}</td><td className={`${td} font-medium`}>{e.ativo}</td><td className={td}>{fmtData(e.vencimento)}</td>
               <td className={`${td} text-right tabular-nums`}>{fmtQtd(e.qtd)}</td><td className={`${td} text-right tabular-nums`}>{fmtQtd(e.qtd_aberta)}</td>
               <td className={`${td} text-right tabular-nums`}>{fmtPreco(e.preco_termo)}</td><td className={`${td} text-right tabular-nums`}>{fmtPreco(e.preco_spot)}</td>
-              <td className={td}><div className="flex items-center gap-1.5"><Selo forte={e.status.startsWith("Aberto")}>{e.status}</Selo>
+              <td className={td}><div className="flex items-center gap-1.5"><Selo forte={e.status.startsWith("Aberto")}>{e.status}</Selo>{DICA_STATUS[e.status] && <Dica texto={DICA_STATUS[e.status]!} />}
                 {e.status_fonte === "inferido" && <Tooltip><TooltipTrigger aria-label={INFERIDO}><Info className="h-3.5 w-3.5 text-muted-foreground" /></TooltipTrigger><TooltipContent>{INFERIDO}</TooltipContent></Tooltip>}</div></td>
               <td className={td}>{fmtData(e.data_evento)}</td>
             </tr>
@@ -67,3 +69,5 @@ export function SecaoEntradas({ en, dataRef, fundos }: { en: Entradas; dataRef: 
     </section>
   );
 }
+
+const Dica = ({ texto }: { texto: string }) => <Tooltip><TooltipTrigger aria-label={texto}><Info className="h-3.5 w-3.5 text-muted-foreground" /></TooltipTrigger><TooltipContent>{texto}</TooltipContent></Tooltip>;

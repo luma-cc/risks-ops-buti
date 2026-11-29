@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { ArrowDown, ArrowUp, Info } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import { ARQUIVOS_TERMOS, ehCurto, fmtBRL, fmtData, fmtPreco, fmtQtd, termosQuery, type Contrato, type EmAberto, type Entradas, type Eventos, nomeArquivoTermos, tabelaContratos } from "@/lib/termos";
+import { ARQUIVOS_TERMOS, ehCurto, fmtBRL, fmtData, fmtPreco, fmtQtd, termosQuery, ORIGENS, DICA_INVESTIGAR, contarOrigem, seloOrigem, type Contrato, type EmAberto, type Entradas, type Eventos, nomeArquivoTermos, tabelaContratos } from "@/lib/termos";
 import { BotaoExcel } from "@/components/termos/BotaoExcel";
 import { SecaoEventos } from "@/components/termos/SecaoEventos";
 import { SecaoEntradas } from "@/components/termos/SecaoEntradas";
@@ -48,7 +48,7 @@ function Pagina() {
           <div className="mt-4 grid gap-3 sm:grid-cols-3">
             <Indicador rotulo="Valor total em aberto" valor={fmtBRL(d.totais.valor)} />
             <Indicador rotulo="Contratos" valor={fmtQtd(d.totais.contratos)} />
-            <Indicador rotulo="Sem entrada na base" valor={fmtQtd(d.totais.sem_entrada)} ajuda="Contratos cuja entrada é anterior à base ou ainda não foi carregada" />
+            <Indicador rotulo="Sem entrada na base" valor={fmtQtd(d.totais.a_investigar ?? contarOrigem(d.contratos, "sem_entrada"))} detalhe={`e ${fmtQtd(contarOrigem(d.contratos, "anterior_a_base"))} anteriores à base`} ajuda="Contratos recentes sem entrada na base, a investigar" />
           </div>
         </header>
         <section className="space-y-6">
@@ -68,7 +68,7 @@ function Pagina() {
   );
 }
 
-function Indicador({ rotulo, valor, ajuda }: { rotulo: string; valor: string; ajuda?: string }) {
+function Indicador({ rotulo, valor, ajuda, detalhe }: { rotulo: string; valor: string; ajuda?: string; detalhe?: string }) {
   return (
     <div className="rounded-lg border bg-card p-4">
       <div className="flex items-center gap-1 text-xs text-muted-foreground">
@@ -76,6 +76,7 @@ function Indicador({ rotulo, valor, ajuda }: { rotulo: string; valor: string; aj
         {ajuda && <Tooltip><TooltipTrigger aria-label={ajuda}><Info className="h-3.5 w-3.5" /></TooltipTrigger><TooltipContent>{ajuda}</TooltipContent></Tooltip>}
       </div>
       <div className="mt-1 font-display text-2xl font-semibold text-primary tabular-nums">{valor}</div>
+      {detalhe && <div className="text-xs text-muted-foreground">{detalhe}</div>}
     </div>
   );
 }
@@ -160,17 +161,18 @@ function Contratos({ d }: { d: EmAberto }) {
   const [faixa, setFaixa] = useState("");
   const [de, setDe] = useState("");
   const [ate, setAte] = useState("");
+  const [origem, setOrigem] = useState("");
   const [ordem, setOrdem] = useState<{ k: Coluna; asc: boolean }>({ k: "vencimento", asc: true });
   const corretoras = useMemo(() => [...new Set(d.contratos.map((c) => String(c.corretora)))].sort(), [d]);
   const linhas = useMemo(() => d.contratos
     .filter((c) => (!fundos.length || fundos.includes(c.fundo)) && (!corretora || String(c.corretora) === corretora)
       && (!ativo || c.ativo.toLowerCase().includes(ativo.trim().toLowerCase())) && (!faixa || c.faixa === faixa)
-      && (!de || c.vencimento >= de) && (!ate || c.vencimento <= ate))
+      && (!de || c.vencimento >= de) && (!ate || c.vencimento <= ate) && (!origem || c.origem === origem))
     .sort((a, b) => {
       const x = chave(a, ordem.k), y = chave(b, ordem.k);
       const r = typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y), "pt-BR");
       return ordem.asc ? r : -r;
-    }), [d, fundos, corretora, ativo, faixa, de, ate, ordem]);
+    }), [d, fundos, corretora, ativo, faixa, de, ate, origem, ordem]);
   const sel = "h-9 rounded-md border bg-background px-2 text-sm";
   return (
     <div className="space-y-3">
@@ -192,6 +194,8 @@ function Contratos({ d }: { d: EmAberto }) {
           <Input className="h-9 w-32" value={ativo} onChange={(e) => setAtivo(e.target.value)} placeholder="Buscar" /></label>
         <label className="flex flex-col gap-1"><span className="text-xs text-muted-foreground">Faixa</span>
           <select className={sel} value={faixa} onChange={(e) => setFaixa(e.target.value)}><option value="">Todas</option>{d.faixas.map((f) => <option key={f.id} value={f.id}>{f.rotulo}</option>)}</select></label>
+        <label className="flex flex-col gap-1"><span className="text-xs text-muted-foreground">Origem</span>
+          <select className={sel} value={origem} onChange={(e) => setOrigem(e.target.value)}><option value="">Todas</option>{ORIGENS.map((o) => <option key={o.id} value={o.id}>{o.rotulo}</option>)}</select></label>
         <label className="flex flex-col gap-1"><span className="text-xs text-muted-foreground">Vencimento de</span>
           <Input type="date" className="h-9 w-40" value={de} onChange={(e) => setDe(e.target.value)} /></label>
         <label className="flex flex-col gap-1"><span className="text-xs text-muted-foreground">até</span>
@@ -213,9 +217,12 @@ function Contratos({ d }: { d: EmAberto }) {
               <td className={`${td} text-right tabular-nums`}>{fmtQtd(c.dias)}</td><td className={`${td} text-right tabular-nums`}>{fmtQtd(c.qtd)}</td>
               <td className={`${td} text-right tabular-nums`}>{fmtPreco(c.preco)}</td><td className={`${td} text-right tabular-nums`}>{fmtBRL(c.valor)}</td>
               <td className={td}>{c.corretora}</td>
-              <td className={td}>{c.origem === "anterior_a_base" || !c.entrada
-                ? <span className="rounded-full border border-primary/30 bg-background px-2 py-0.5 text-xs text-primary">Anterior à base</span>
-                : <span className="tabular-nums">{fmtData(c.entrada.data_operacao)} · à vista {fmtPreco(c.entrada.preco_spot)}</span>}</td>
+              <td className={td}><div className="flex items-center gap-1.5">
+                {c.entrada && <span className="tabular-nums">{fmtData(c.entrada.data_operacao)} · à vista {fmtPreco(c.entrada.preco_spot)}</span>}
+                {seloOrigem(c.origem) === "Anterior à base" && <span className="rounded-full border border-border bg-muted px-2 py-0.5 text-xs text-muted-foreground">Anterior à base</span>}
+                {seloOrigem(c.origem) === "Investigar" && <Tooltip><TooltipTrigger aria-label={DICA_INVESTIGAR} className="rounded-full border border-amber-300 bg-amber-100 px-2 py-0.5 text-xs text-amber-800">Investigar</TooltipTrigger><TooltipContent>{DICA_INVESTIGAR}</TooltipContent></Tooltip>}
+                {!c.entrada && !seloOrigem(c.origem) && "—"}
+              </div></td>
             </tr>
           ))}</tbody>
         </table>
