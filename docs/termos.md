@@ -25,3 +25,6 @@ até 30 | 31 a 60 | 61 a 90 | 91 a 180 | acima de 180. Cor da tabela: até 60 di
 
 ## Acesso
 `public/data/termos/` traz posição por fundo e corretora. Como a Atribuição, não publicar a página no link compartilhado antes do acesso restrito.
+
+## De-para de corretoras
+Lido da aba `support` da `base_laminas_hist.xlsx` pelo marcador `[DEPARA] CORRETORAS` (colunas por posição a partir do marcador: Corretora | cadastro | cod Prime | nome oficial). Aceita linhas em branco entre o marcador e o cabeçalho; os dados vão até a primeira célula vazia da coluna "Corretora". A coluna "cadastro" (e-mails/sites) não é lida nem publicada. Nos JSONs aparecem `corretora` (código) e `corretora_nome`; código sem de-para aparece só como número e gera aviso no log e no `manifest.json`.
