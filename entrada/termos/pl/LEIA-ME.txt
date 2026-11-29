@@ -1,1 +1,6 @@
+PL diário dos fundos de termo (usado no rateio da alocação)
+Um arquivo por dia: AAAA-MM-DD.csv  (a data é a do PL, normalmente D-1 da alocação).  Colunas:  fundo,pl
+  fundo = código do app (PLUS_CP_RF, TOP_CP_RF, TOP_PREV_FIFE, Debentures_INFRA_RF, Excellence_FIM)
+  pl    = patrimônio líquido, número com ponto decimal (ex.: 313118868.58)
+O motor usa o arquivo mais recente com data até o dia da alocação. Sem arquivo de PL, as linhas da boleta são geradas mas a alocação não é calculada.
 
