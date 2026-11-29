@@ -2,7 +2,7 @@
 import csv, datetime as dt, json, os, shutil, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(__file__))
 from motor import Motor
-from comum import base_mais_recente
+from comum import base_mais_recente, ler_corretoras
 
 H = ["Número do Contrato", "Conta", "Ativo", "Lado", "Dt Vencimento", "Preço", "Valor", "Qtd Atual", "Corretora Executora"]
 EH = ["id_entrada", "fonte", "data_operacao", "vencimento", "prazo", "conta", "fundo", "corretora", "ativo", "qtd", "preco_termo", "preco_spot", "id_ordem", "valor_termo", "carrego_hist", "resultado_hist",
@@ -77,6 +77,21 @@ def com_entradas_e_alocacao():
     shutil.rmtree(raiz)
 
 
+def corretoras():
+    import openpyxl
+    d = tempfile.mkdtemp(); f = os.path.join(d, "b.xlsx"); wb = openpyxl.Workbook(); ws = wb.active; ws.title = "support"
+    ws["C6"] = "[DEPARA] CORRETORAS"
+    for j, v in enumerate(["Corretora", "cadastro", "cod Prime", None]): ws.cell(7, 3 + j, v)
+    for i, r in enumerate([("Itaú", "a@b.com", None, None), ("Terra", "t@x.com", "107", "Terra DTVM"), ("BTG", None, 1026, "Banco BTG"), (None, None, None, None), ("Fora", None, "999", None)]):
+        for j, v in enumerate(r): ws.cell(8 + i, 3 + j, v)
+    wb.save(f); m, av = ler_corretoras(f)
+    check(m == {107: dict(nome="Terra", razao_social="Terra DTVM"), 1026: dict(nome="BTG", razao_social="Banco BTG")}, "de-para de corretoras: lê por marcador, ignora sem código, para na linha vazia")
+    check("a@b.com" not in json.dumps(m) and "t@x.com" not in json.dumps(m), "e-mail de cadastro não é lido")
+    ws.insert_rows(7); wb.save(f); m2, _ = ler_corretoras(f); check(m2 == m, "linha em branco entre o marcador e o cabeçalho é tolerada")
+    ws["C6"] = "outro"; wb.save(f); m, av = ler_corretoras(f); check(m == {} and len(av) == 1, "sem marcador: vazio + aviso")
+    shutil.rmtree(d)
+
+
 def real():
     raiz = "entrada/termos"
     if not os.path.exists(f"{raiz}/base/entradas.csv"): return
@@ -94,6 +109,5 @@ def real():
 
 
 if __name__ == "__main__":
-    sintetico(); com_entradas_e_alocacao(); real()
+    sintetico(); com_entradas_e_alocacao(); corretoras(); real()
     print(f"OK: {ok} verificações")
-

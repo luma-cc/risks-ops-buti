@@ -18,7 +18,7 @@ def ler_cadastro(base_xlsx):
     c_cod, c_conta, c_bol = hd["cod carteira"], hd["conta btg"], hd["cod boleta"]
     conta2f, f2conta, f2bol = {}, {}, {}
     for r in S[2:]:
-        if not r[c_cod]: continue
+        if not r[c_cod]: break          # o cadastro é o bloco contíguo logo abaixo do cabeçalho; tabelas auxiliares abaixo dele não entram
         f = str(r[c_cod]).strip()
         f2bol[f] = r[c_bol]
         if r[c_conta] not in (None, ""):
@@ -26,6 +26,33 @@ def ler_cadastro(base_xlsx):
             except ValueError: continue
             conta2f[k] = f; f2conta[f] = k
     return conta2f, f2conta, f2bol
+
+
+def ler_corretoras(base_xlsx, marcador="[DEPARA] CORRETORAS"):
+    """Lê o de-para de corretoras da aba support pelo marcador '[DEPARA] CORRETORAS' (a célula do marcador pode estar em qualquer lugar).
+    Layout: linha do marcador; cabeçalho na linha seguinte (linhas em branco entre os dois são toleradas); dados até a primeira célula vazia da 1ª coluna. Colunas por posição, a partir da coluna do marcador:
+      +0 Corretora (nome curto)  +1 cadastro (e-mail/site: NÃO é lido nem publicado)  +2 cod Prime (código que aparece no ADM/Alocação)  +3 nome oficial (opcional).
+    Linhas sem código são ignoradas (corretora sem código ainda). Retorna (dict código(int) -> dict(nome, razao_social), lista de avisos)."""
+    wb = openpyxl.load_workbook(base_xlsx, read_only=True, data_only=True, keep_vba=False)
+    S = list(wb["support"].iter_rows(min_row=1, max_row=400, max_col=120, values_only=True))
+    pos = [(i, j) for i, row in enumerate(S) for j, v in enumerate(row) if isinstance(v, str) and v.strip().casefold() == marcador.casefold()]
+    if not pos: return {}, [f"de-para '{marcador}' não encontrado na aba support: corretoras aparecem só pelo código"]
+    avisos = []
+    if len(pos) > 1: avisos.append(f"marcador '{marcador}' aparece {len(pos)} vezes na aba support; usando o primeiro")
+    i0, j0 = pos[0]; out = {}
+    k0 = i0 + 1
+    while k0 < len(S) - 1 and k0 <= i0 + 3 and (len(S[k0]) <= j0 or S[k0][j0] in (None, "")): k0 += 1      # tolera até 2 linhas em branco entre o marcador e o cabeçalho
+    for row in S[k0 + 1:]:
+        nome = row[j0] if len(row) > j0 else None
+        if nome in (None, ""): break
+        cod = row[j0 + 2] if len(row) > j0 + 2 else None
+        if cod in (None, ""): continue
+        try: k = int(float(str(cod).strip()))
+        except ValueError: avisos.append(f"código de corretora inválido em '{nome}': {cod!r} (linha ignorada)"); continue
+        raz = row[j0 + 3] if len(row) > j0 + 3 and row[j0 + 3] not in (None, "") else ""
+        if k in out and out[k]["nome"] != str(nome).strip(): avisos.append(f"código {k} repetido no de-para de corretoras ({out[k]['nome']} e {nome}); vale o último")
+        out[k] = dict(nome=str(nome).strip(), razao_social=str(raz).strip())
+    return out, avisos
 
 
 def base_mais_recente(raiz="entrada"):
