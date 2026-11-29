@@ -29,7 +29,7 @@ def faixa(dias):
 def r2(x): return round(float(x), 2)
 
 
-ORDEM_STATUS = ["Aberto", "Aberto (antecipação parcial)", "A liquidar", "Antecipado", "Vencido", "Encerrado (sem evento registrado)"]
+ORDEM_STATUS = ["Novo", "Aberto", "Aberto (antecipação parcial)", "Antecipado", "Vencido", "Encerrado (sem evento registrado)"]
 
 
 class Motor:
@@ -232,7 +232,7 @@ class Motor:
             if e["antecipou_hist"] == "Sim" and e["dt_antecipacao_hist"]:
                 e["status"] = "Antecipado"; e["data_evento"] = dparse(e["dt_antecipacao_hist"]); e["status_fonte"] = "historico"; continue
             e["status_fonte"] = "inferido"
-            if somar_uteis(e["data_op"], 2, self.fer) > ult and e["fonte"] != "alocacao": e["status"] = "A liquidar"
+            if somar_uteis(e["data_op"], 2, self.fer) > ult and e["fonte"] != "alocacao": e["status"] = "Novo"
             elif e["vcto"] <= ult: e["status"] = "Vencido"; e["data_evento"] = e["vcto"]
             else: e["status"] = "Antecipado"
         # pernas do Alocacao.csv ainda sem contrato no ADM = a liquidar
