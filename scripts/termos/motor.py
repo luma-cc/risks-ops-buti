@@ -29,6 +29,9 @@ def faixa(dias):
 def r2(x): return round(float(x), 2)
 
 
+ORDEM_STATUS = ["Aberto", "Aberto (antecipação parcial)", "A liquidar", "Antecipado", "Vencido", "Encerrado (sem evento registrado)"]
+
+
 class Motor:
     def __init__(self, raiz, base):
         self.raiz = raiz; self.avisos = []; self.erros = []
@@ -238,6 +241,9 @@ class Motor:
     # ---------- saídas ----------
     def json_em_aberto(self):
         d0 = self.data_ref; cs = []
+        # contratos mais antigos que qualquer contrato ligado a entradas da base do cotas (a partir de 24/07) são "anterior à base"; os mais novos sem entrada precisam ser investigados
+        nums_cotas = [int(n) for e in self.entradas if e["fonte"] == "cotas" for n in e["contratos"] if str(n).isdigit()]
+        corte_num = min(nums_cotas) if nums_cotas else 0
         ent_por_contrato = {n: e for n, e in self.link.items()}
         for n, c in sorted(self.atual.items(), key=lambda kv: (kv[1]["vencimento"], kv[1]["fundo"] if "fundo" in kv[1] else "", kv[1]["ativo"], kv[0])):
             e = ent_por_contrato.get(n); dias = (c["vencimento"] - d0).days
@@ -245,7 +251,7 @@ class Motor:
                            dias=dias, faixa=faixa(dias), cor="curto" if dias <= LIMITE_COR else "longo", qtd=c["qtd"], preco=c["preco"], valor=r2(c["valor"]),
                            primeira_vez=(iso(self.prim_vista[n]) if self.prim_vista.get(n) and self.prim_vista[n] != self.snaps[0][0] else None),
                            entrada=(dict(id=e["id"], data_operacao=iso(e["data_op"]), preco_spot=e["spot"], id_ordem=e["id_ordem"], fonte=e["fonte"], corretora_entrada=e["corr"], corretora_entrada_nome=self.cn(e["corr"])) if e else None),
-                           origem="entrada" if e else "anterior_a_base"))
+                           origem="entrada" if e else ("anterior_a_base" if str(n).isdigit() and int(n) < corte_num else "sem_entrada")))
         funds = [f for f in self.fund_termos] + sorted({c["fundo"] for c in cs} - set(self.fund_termos))
         por_faixa = {f: {k: dict(valor=0.0, contratos=0) for k, _, _ in FAIXAS} for f in funds + ["TOTAL"]}
         for c in cs:
@@ -260,7 +266,7 @@ class Motor:
         usados = sorted({c["corretora"] for c in cs} | {g["corr"] for g in self.a_liquidar})
         return dict(data_ref=iso(d0), limite_cor_dias=LIMITE_COR, faixas=[dict(id=k, rotulo=r, ate_dias=(None if lim > 10**8 else lim)) for k, r, lim in FAIXAS], fundos=funds,
                     contratos=cs, corretoras=[dict(codigo=k, nome=self.cn(k)) for k in usados], por_faixa=por_faixa, por_vencimento=list(por_venc.values()), a_liquidar=liq,
-                    totais=dict(valor=r2(sum(c["valor"] for c in cs)), contratos=len(cs), sem_entrada=sum(1 for c in cs if not c["entrada"])))
+                    totais=dict(valor=r2(sum(c["valor"] for c in cs)), contratos=len(cs), sem_entrada=sum(1 for c in cs if not c["entrada"]), a_investigar=sum(1 for c in cs if c["origem"] == "sem_entrada")))
 
     def json_eventos(self):
         def det(ev):
@@ -292,7 +298,8 @@ class Motor:
                             carrego=(float(e["carrego"]) if e["carrego"] not in ("", None) else None), resultado=(float(e["resultado"]) if e["resultado"] not in ("", None) else None),
                             repasse_corretora=(float(e["repasse"]) if e["repasse"] not in ("", None) else None)))
         cont = collections.Counter(x["status"] for x in out)
-        return dict(data_ref=iso(self.data_ref), entradas=out, por_status=dict(cont))
+        ordem = [x for x in ORDEM_STATUS if x in cont] + sorted(set(cont) - set(ORDEM_STATUS))
+        return dict(data_ref=iso(self.data_ref), ordem_status=ordem, entradas=out, por_status={k: cont[k] for k in ordem})
 
     def json_manifest(self):
         if self.corr_sem:
