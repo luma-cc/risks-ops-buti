@@ -28,9 +28,9 @@ export function PaginaAlocacao() {
   const habilitado = podeBaixar(combo, dev);
   const alternar = (f: string, v: boolean) => setMarcados((m) => (v ? [...m, f] : m.filter((x) => x !== f)));
   const baixar = async () => {
-    if (!combo || dev == null) return;
+    if (!combo || dev == null || !habilitado) return;
     setGerando(true); setErro("");
-    try { const { baixarBoleta } = await import("@/lib/alocacao-excel-download"); await baixarBoleta(linhasBoleta(a, combo, dev), nomeArquivoAlocacao(a.data_alocacao)); }
+    try { const { baixarBoleta } = await import("@/lib/alocacao-excel-download"); await baixarBoleta(linhasBoleta(a, combo, dev, marcados), nomeArquivoAlocacao(a.data_alocacao)); }
     catch { setErro("Não foi possível gerar o Excel. Tente novamente."); } finally { setGerando(false); }
   };
   const ch = combo?.checks;
@@ -43,7 +43,7 @@ export function PaginaAlocacao() {
         <p className="text-xs text-muted-foreground">{fmtQtd(a.resumo?.linhas ?? a.linhas.length)} linhas · {fmtQtd(a.resumo?.linhas_termo ?? a.linhas.filter((l) => l.tipo === "termo").length)} de termo</p>
       </header>
       {semCombos ? (
-        <div role="alert" className="rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">PL dos fundos não encontrado: a alocação não pôde ser calculada</div>
+        <div role="alert" className="rounded-md border border-warning bg-warning/10 p-3 text-sm text-warning-foreground">PL dos fundos não encontrado: a alocação não pôde ser calculada</div>
       ) : (
         <div className="grid gap-4 lg:grid-cols-3">
           <section className="rounded-lg border bg-card p-4" aria-label="Fundos">
@@ -67,10 +67,10 @@ export function PaginaAlocacao() {
             <h2 className="mb-2 text-sm font-semibold text-primary">3. Checks</h2>
             {ch ? <>
               {([["Quantidades inteiras", ch.inteiros], ["Soma dos fundos = total da linha", ch.soma], ["Compra = venda por ativo e fundo", ch.espelho]] as const).map(([t, v]) => (
-                <p key={t} className="flex items-center gap-1.5">{v ? <CheckCircle2 className="h-4 w-4 text-emerald-600" aria-label="ok" /> : <XCircle className="h-4 w-4 text-destructive" aria-label="erro" />}{t}</p>))}
+                <p key={t} className="flex items-center gap-1.5">{v ? <CheckCircle2 className="h-4 w-4 text-primary" aria-label="ok" /> : <XCircle className="h-4 w-4 text-destructive" aria-label="erro" />}{t}</p>))}
               {!!ch.ajustes?.length && <details className="mt-2"><summary className="flex cursor-pointer items-center gap-1 text-xs"><ChevronDown className="h-3 w-3" />{ch.ajustes.length} ajustes automáticos aplicados</summary>
                 <ul className="mt-1 space-y-0.5 text-xs text-muted-foreground">{ch.ajustes.map((j, i) => <li key={i}>{j.ativo_base ?? j.ativo} · {j.fundo} · linha {j.linha} · delta {j.delta}</li>)}</ul></details>}
-              {!!ch.descasamentos?.length && <ul className="mt-2 space-y-0.5 text-xs text-destructive">{ch.descasamentos.map((d, i) => <li key={i}>{typeof d === "string" ? d : Object.values(d as object).join(" · ")}</li>)}</ul>}
+              {!!ch.descasamentos?.length && <ul className="mt-2 space-y-0.5 text-xs text-destructive">{ch.descasamentos.map((d, i) => <li key={i}>{d && typeof d === "object" ? Object.values(d).join(" · ") : String(d)}</li>)}</ul>}
             </> : <p className="text-xs text-muted-foreground">Selecione ao menos um fundo</p>}
           </section>
         </div>

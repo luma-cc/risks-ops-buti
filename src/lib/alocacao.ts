@@ -33,19 +33,20 @@ export const repasseEspecial = (pct: number) => 100 - (1 - pct / 100) / 1.1;
 export const fmtRepasse = (v: number) => v.toLocaleString("pt-BR", { minimumFractionDigits: 4, maximumFractionDigits: 4 });
 
 export const checksOk = (c: ChecksCombo | null | undefined) => !!c && c.inteiros && c.soma && c.espelho;
-export const podeBaixar = (combo: Combo | null | undefined, devolucao: number | null) => !!combo && devolucao != null && checksOk(combo.checks);
+export const podeBaixar = (combo: Combo | null | undefined, devolucao: number | null) => !!combo && devolucao != null && Number.isFinite(devolucao) && devolucao >= -100 && devolucao <= 100 && checksOk(combo.checks);
 
 const isoParaData = (s: string) => {
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s);
-  return m ? new Date(Date.UTC(+m[1]!, +m[2]! - 1, +m[3]!)) : null;
+  const [, ano, mes, dia] = m ?? [];
+  return ano && mes && dia ? new Date(Date.UTC(+ano, +mes - 1, +dia)) : null;
 };
 export const nomeArquivoAlocacao = (data: string) => `${data.slice(0, 10).replace(/-/g, "")}_alocacao_termos.xlsx`;
 
 export type Celula = string | number | Date | null;
 /** Rows of the "Alocacao" sheet: row 1 date + nome_boleta, row 2 headers + conta, then one row per line. */
-export function linhasBoleta(a: Alocacao, combo: Combo, devolucao: number): Celula[][] {
+export function linhasBoleta(a: Alocacao, combo: Combo, devolucao: number, marcados: string[]): Celula[][] {
   const fb = a.fundos_boleta ?? [];
-  const idxTermo = fb.map((b) => a.fundos_termo.findIndex((f) => f.fundo === b.fundo));
+  const idxTermo = fb.map((b) => marcados.includes(b.fundo) ? a.fundos_termo.findIndex((f) => f.fundo === b.fundo) : -1);
   const rep = repasseEspecial(devolucao);
   const r1: Celula[] = [isoParaData(a.data_alocacao), null, null, null, null, null, ...fb.map((b) => b.nome_boleta)];
   const r2: Celula[] = ["ATIVO", "LADO (C/V)", "QUANTIDADE", "PRECO", "COD.CORRETORA", "REPASSE ESPECIAL", ...fb.map((b) => (typeof b.conta === "number" ? b.conta : Number(b.conta)))];

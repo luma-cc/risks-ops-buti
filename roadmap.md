@@ -22,6 +22,8 @@
 - [x] Lote 4: 5 fundos exclusivos no modelo novo (aviso padrão com impostos), pixels dos 10 aprovados, ZIP com 15
 
 ## Atribuição de performance
+- [x] Criar Alocação em Termos: menu, seleção por conjunto, devolução, checks, boleta e Excel com testes.
+- [ ] Conferir Alocação e Excel com dados reais: aguarda public/data/termos/alocacao.json, solicitado ao usuário.
 - [x] Ampliar cascatas das lâminas e estreitar Perfil; Excellence CIC/Prev FIM conferidas em prévia/PDF A4 sem página extra, 26 páginas preservadas e 124 testes passando.
 - [x] Acrescentar legenda tracejada do benchmark sem alterar gráficos e conferir testes/prévia.
 - [x] Organizar início e sidebar em OPS/RISKS, padronizar marca e conferir testes/prévia.
