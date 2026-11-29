@@ -1,8 +1,8 @@
 {
  "data_ref": "2026-11-26",
  "ordem_status": [
+  "Novo",
   "Aberto",
-  "A liquidar",
   "Antecipado",
   "Vencido"
  ],
@@ -26,7 +26,7 @@
    "preco_spot": 3.05,
    "id_ordem": "8617264410623",
    "valor_termo": 9051.12,
-   "status": "A liquidar",
+   "status": "Novo",
    "status_fonte": "inferido",
    "data_evento": "",
    "contratos": [],
@@ -53,7 +53,7 @@
    "preco_spot": 3.05,
    "id_ordem": "8617264410623",
    "valor_termo": 2680.82,
-   "status": "A liquidar",
+   "status": "Novo",
    "status_fonte": "inferido",
    "data_evento": "",
    "contratos": [],
@@ -80,7 +80,7 @@
    "preco_spot": 2.23,
    "id_ordem": "8417949344708",
    "valor_termo": 142185.99,
-   "status": "A liquidar",
+   "status": "Novo",
    "status_fonte": "inferido",
    "data_evento": "",
    "contratos": [],
@@ -107,7 +107,7 @@
    "preco_spot": 2.23,
    "id_ordem": "8417949344708",
    "valor_termo": 140940.38,
-   "status": "A liquidar",
+   "status": "Novo",
    "status_fonte": "inferido",
    "data_evento": "",
    "contratos": [],
@@ -134,7 +134,7 @@
    "preco_spot": 0.68,
    "id_ordem": "8417954834472",
    "valor_termo": 8918.0,
-   "status": "A liquidar",
+   "status": "Novo",
    "status_fonte": "inferido",
    "data_evento": "",
    "contratos": [],
@@ -161,7 +161,7 @@
    "preco_spot": 0.68,
    "id_ordem": "8417954834472",
    "valor_termo": 8459.4,
-   "status": "A liquidar",
+   "status": "Novo",
    "status_fonte": "inferido",
    "data_evento": "",
    "contratos": [],
@@ -29327,8 +29327,8 @@
   }
  ],
  "por_status": {
+  "Novo": 6,
   "Aberto": 183,
-  "A liquidar": 6,
   "Antecipado": 101,
   "Vencido": 782
  }
