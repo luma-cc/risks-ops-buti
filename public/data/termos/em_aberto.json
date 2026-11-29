@@ -41,6 +41,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "AALR3T",
    "ativo_base": "AALR3",
    "vencimento": "2026-11-27",
@@ -57,7 +58,8 @@
     "preco_spot": 2.58,
     "id_ordem": "8616926064487",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -66,6 +68,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "AALR3T",
    "ativo_base": "AALR3",
    "vencimento": "2026-11-27",
@@ -82,7 +85,8 @@
     "preco_spot": 2.58,
     "id_ordem": "8616926064487",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -91,6 +95,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "EMBJ3T",
    "ativo_base": "EMBJ3",
    "vencimento": "2026-11-27",
@@ -107,7 +112,8 @@
     "preco_spot": 114.58,
     "id_ordem": "8617082232292",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -116,6 +122,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "EMBJ3T",
    "ativo_base": "EMBJ3",
    "vencimento": "2026-11-27",
@@ -132,7 +139,8 @@
     "preco_spot": 114.58,
     "id_ordem": "8617082232292",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -141,6 +149,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "INBR34T",
    "ativo_base": "INBR34",
    "vencimento": "2026-11-27",
@@ -157,7 +166,8 @@
     "preco_spot": 21.79,
     "id_ordem": "947650018215",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -166,6 +176,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "INBR34T",
    "ativo_base": "INBR34",
    "vencimento": "2026-11-27",
@@ -182,7 +193,8 @@
     "preco_spot": 21.79,
     "id_ordem": "947650018215",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -191,6 +203,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "AZEV4T",
    "ativo_base": "AZEV4",
    "vencimento": "2026-11-30",
@@ -207,7 +220,8 @@
     "preco_spot": 0.71,
     "id_ordem": "8417676808386",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -216,6 +230,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "AZEV4T",
    "ativo_base": "AZEV4",
    "vencimento": "2026-11-30",
@@ -232,7 +247,8 @@
     "preco_spot": 0.71,
     "id_ordem": "8417676808386",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -241,6 +257,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "TOKY3T",
    "ativo_base": "TOKY3",
    "vencimento": "2026-11-30",
@@ -257,7 +274,8 @@
     "preco_spot": 4.398326,
     "id_ordem": "8616947466406",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -266,6 +284,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "TOKY3T",
    "ativo_base": "TOKY3",
    "vencimento": "2026-11-30",
@@ -282,7 +301,8 @@
     "preco_spot": 4.398326,
     "id_ordem": "8616947466406",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -291,6 +311,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "RDOR3T",
    "ativo_base": "RDOR3",
    "vencimento": "2026-12-04",
@@ -307,7 +328,8 @@
     "preco_spot": 44.67,
     "id_ordem": "",
     "fonte": "historico",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -316,6 +338,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "RDOR3T",
    "ativo_base": "RDOR3",
    "vencimento": "2026-12-04",
@@ -332,7 +355,8 @@
     "preco_spot": 44.67,
     "id_ordem": "",
     "fonte": "historico",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -341,6 +365,7 @@
    "conta": "1965813",
    "fundo": "PLUS_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "PETR4T",
    "ativo_base": "PETR4",
    "vencimento": "2026-12-07",
@@ -357,7 +382,8 @@
     "preco_spot": 48.28,
     "id_ordem": "",
     "fonte": "historico",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -366,6 +392,7 @@
    "conta": "1965813",
    "fundo": "PLUS_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "PETR4T",
    "ativo_base": "PETR4",
    "vencimento": "2026-12-07",
@@ -382,7 +409,8 @@
     "preco_spot": 48.28,
     "id_ordem": "",
     "fonte": "historico",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -391,6 +419,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "AZTE3T",
    "ativo_base": "AZTE3",
    "vencimento": "2026-12-11",
@@ -407,7 +436,8 @@
     "preco_spot": 0.68,
     "id_ordem": "8617075932166",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -416,6 +446,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "AZTE3T",
    "ativo_base": "AZTE3",
    "vencimento": "2026-12-11",
@@ -432,7 +463,8 @@
     "preco_spot": 0.68,
     "id_ordem": "8617075932166",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -441,6 +473,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "BBDC4T",
    "ativo_base": "BBDC4",
    "vencimento": "2026-12-11",
@@ -457,7 +490,8 @@
     "preco_spot": 14.54,
     "id_ordem": "907874281416",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -466,6 +500,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "BBDC4T",
    "ativo_base": "BBDC4",
    "vencimento": "2026-12-11",
@@ -482,7 +517,8 @@
     "preco_spot": 14.54,
     "id_ordem": "907874281416",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -491,6 +527,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "CSMG3T",
    "ativo_base": "CSMG3",
    "vencimento": "2026-12-11",
@@ -507,7 +544,8 @@
     "preco_spot": 54.46,
     "id_ordem": "8617080029325",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -516,6 +554,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "CSMG3T",
    "ativo_base": "CSMG3",
    "vencimento": "2026-12-11",
@@ -532,7 +571,8 @@
     "preco_spot": 54.46,
     "id_ordem": "8617080029325",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -541,6 +581,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "EQTL3T",
    "ativo_base": "EQTL3",
    "vencimento": "2026-12-11",
@@ -557,7 +598,8 @@
     "preco_spot": 34.7,
     "id_ordem": "8417793382795",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -566,6 +608,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "EQTL3T",
    "ativo_base": "EQTL3",
    "vencimento": "2026-12-11",
@@ -582,7 +625,8 @@
     "preco_spot": 34.7,
     "id_ordem": "8417793382795",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -591,6 +635,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "INBR34T",
    "ativo_base": "INBR34",
    "vencimento": "2026-12-11",
@@ -607,7 +652,8 @@
     "preco_spot": 22.67,
     "id_ordem": "947714315185",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -616,6 +662,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "INBR34T",
    "ativo_base": "INBR34",
    "vencimento": "2026-12-11",
@@ -632,7 +679,8 @@
     "preco_spot": 22.67,
     "id_ordem": "947714315185",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -641,6 +689,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "TOKY3T",
    "ativo_base": "TOKY3",
    "vencimento": "2026-12-11",
@@ -657,7 +706,8 @@
     "preco_spot": 4.5,
     "id_ordem": "8617075991281",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -666,6 +716,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "TOKY3T",
    "ativo_base": "TOKY3",
    "vencimento": "2026-12-11",
@@ -682,7 +733,8 @@
     "preco_spot": 4.5,
     "id_ordem": "8617075991281",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -691,6 +743,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "VALE3T",
    "ativo_base": "VALE3",
    "vencimento": "2026-12-11",
@@ -707,7 +760,8 @@
     "preco_spot": 64.41,
     "id_ordem": "8010780137412",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -716,6 +770,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "VALE3T",
    "ativo_base": "VALE3",
    "vencimento": "2026-12-11",
@@ -732,7 +787,8 @@
     "preco_spot": 64.41,
     "id_ordem": "8010780137412",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -741,6 +797,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "IRBR3T",
    "ativo_base": "IRBR3",
    "vencimento": "2026-12-14",
@@ -757,7 +814,8 @@
     "preco_spot": 70.6,
     "id_ordem": "947586776571",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -766,6 +824,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "IRBR3T",
    "ativo_base": "IRBR3",
    "vencimento": "2026-12-14",
@@ -782,7 +841,8 @@
     "preco_spot": 70.6,
     "id_ordem": "947586776571",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -791,6 +851,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "VALE3T",
    "ativo_base": "VALE3",
    "vencimento": "2026-12-14",
@@ -807,7 +868,8 @@
     "preco_spot": 66.035,
     "id_ordem": "8010650093312",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -816,6 +878,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "VALE3T",
    "ativo_base": "VALE3",
    "vencimento": "2026-12-14",
@@ -832,7 +895,8 @@
     "preco_spot": 66.035,
     "id_ordem": "8010650093312",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -841,6 +905,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "VALE3T",
    "ativo_base": "VALE3",
    "vencimento": "2026-12-14",
@@ -857,7 +922,8 @@
     "preco_spot": 66.035,
     "id_ordem": "8010650095434",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -866,6 +932,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "VALE3T",
    "ativo_base": "VALE3",
    "vencimento": "2026-12-14",
@@ -882,7 +949,8 @@
     "preco_spot": 66.035,
     "id_ordem": "8010650095434",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -891,6 +959,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 1026,
+   "corretora_nome": "BTG",
    "ativo": "ALOS3T",
    "ativo_base": "ALOS3",
    "vencimento": "2026-12-16",
@@ -907,7 +976,8 @@
     "preco_spot": 28.6,
     "id_ordem": "",
     "fonte": "historico",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -916,6 +986,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 1026,
+   "corretora_nome": "BTG",
    "ativo": "ALOS3T",
    "ativo_base": "ALOS3",
    "vencimento": "2026-12-16",
@@ -932,7 +1003,8 @@
     "preco_spot": 28.6,
     "id_ordem": "",
     "fonte": "historico",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -941,6 +1013,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 1026,
+   "corretora_nome": "BTG",
    "ativo": "ANIM3T",
    "ativo_base": "ANIM3",
    "vencimento": "2026-12-16",
@@ -957,7 +1030,8 @@
     "preco_spot": 2.96,
     "id_ordem": "",
     "fonte": "historico",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -966,6 +1040,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 1026,
+   "corretora_nome": "BTG",
    "ativo": "ANIM3T",
    "ativo_base": "ANIM3",
    "vencimento": "2026-12-16",
@@ -982,7 +1057,8 @@
     "preco_spot": 2.96,
     "id_ordem": "",
     "fonte": "historico",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -991,6 +1067,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 1026,
+   "corretora_nome": "BTG",
    "ativo": "CSNA3T",
    "ativo_base": "CSNA3",
    "vencimento": "2026-12-16",
@@ -1007,7 +1084,8 @@
     "preco_spot": 6.18,
     "id_ordem": "",
     "fonte": "historico",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -1016,6 +1094,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 1026,
+   "corretora_nome": "BTG",
    "ativo": "CSNA3T",
    "ativo_base": "CSNA3",
    "vencimento": "2026-12-16",
@@ -1032,7 +1111,8 @@
     "preco_spot": 6.18,
     "id_ordem": "",
     "fonte": "historico",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -1041,6 +1121,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 1026,
+   "corretora_nome": "BTG",
    "ativo": "LIGT3T",
    "ativo_base": "LIGT3",
    "vencimento": "2026-12-16",
@@ -1057,7 +1138,8 @@
     "preco_spot": 3.621667,
     "id_ordem": "",
     "fonte": "historico",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -1066,6 +1148,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 1026,
+   "corretora_nome": "BTG",
    "ativo": "LIGT3T",
    "ativo_base": "LIGT3",
    "vencimento": "2026-12-16",
@@ -1082,7 +1165,8 @@
     "preco_spot": 3.621667,
     "id_ordem": "",
     "fonte": "historico",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -1091,6 +1175,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "AALR3T",
    "ativo_base": "AALR3",
    "vencimento": "2026-12-17",
@@ -1107,7 +1192,8 @@
     "preco_spot": 0.83,
     "id_ordem": "8617140778281",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -1116,6 +1202,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "AALR3T",
    "ativo_base": "AALR3",
    "vencimento": "2026-12-17",
@@ -1132,7 +1219,8 @@
     "preco_spot": 0.83,
     "id_ordem": "8617140778281",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -1141,6 +1229,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "AALR3T",
    "ativo_base": "AALR3",
    "vencimento": "2026-12-18",
@@ -1157,7 +1246,8 @@
     "preco_spot": 0.74,
     "id_ordem": "8617156189171",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -1166,6 +1256,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "AALR3T",
    "ativo_base": "AALR3",
    "vencimento": "2026-12-18",
@@ -1182,7 +1273,8 @@
     "preco_spot": 0.74,
     "id_ordem": "8617156189171",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -1191,6 +1283,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "BRKM5T",
    "ativo_base": "BRKM5",
    "vencimento": "2026-12-18",
@@ -1207,7 +1300,8 @@
     "preco_spot": 3.04,
     "id_ordem": "8417695644440",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -1216,6 +1310,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "BRKM5T",
    "ativo_base": "BRKM5",
    "vencimento": "2026-12-18",
@@ -1232,7 +1327,8 @@
     "preco_spot": 3.04,
     "id_ordem": "8417695644440",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -1241,6 +1337,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "TOKY3T",
    "ativo_base": "TOKY3",
    "vencimento": "2026-12-18",
@@ -1257,7 +1354,8 @@
     "preco_spot": 4.106742,
     "id_ordem": "8617156189256",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -1266,6 +1364,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "TOKY3T",
    "ativo_base": "TOKY3",
    "vencimento": "2026-12-18",
@@ -1282,7 +1381,8 @@
     "preco_spot": 4.106742,
     "id_ordem": "8617156189256",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -1291,6 +1391,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 1026,
+   "corretora_nome": "BTG",
    "ativo": "LPSB3T",
    "ativo_base": "LPSB3",
    "vencimento": "2026-12-21",
@@ -1307,7 +1408,8 @@
     "preco_spot": 1.32,
     "id_ordem": "",
     "fonte": "historico",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -1316,6 +1418,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 1026,
+   "corretora_nome": "BTG",
    "ativo": "LPSB3T",
    "ativo_base": "LPSB3",
    "vencimento": "2026-12-21",
@@ -1332,7 +1435,8 @@
     "preco_spot": 1.32,
     "id_ordem": "",
     "fonte": "historico",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -1341,6 +1445,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "VALE3T",
    "ativo_base": "VALE3",
    "vencimento": "2026-12-21",
@@ -1357,7 +1462,8 @@
     "preco_spot": 61.5,
     "id_ordem": "8010673500587",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -1366,6 +1472,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "VALE3T",
    "ativo_base": "VALE3",
    "vencimento": "2026-12-21",
@@ -1382,7 +1489,8 @@
     "preco_spot": 61.5,
     "id_ordem": "8010673500587",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -1391,6 +1499,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "EMBJ3T",
    "ativo_base": "EMBJ3",
    "vencimento": "2026-12-22",
@@ -1407,7 +1516,8 @@
     "preco_spot": 106.0,
     "id_ordem": "8617217614915",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -1416,6 +1526,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "EMBJ3T",
    "ativo_base": "EMBJ3",
    "vencimento": "2026-12-22",
@@ -1432,7 +1543,8 @@
     "preco_spot": 106.0,
     "id_ordem": "8617217614915",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -1441,6 +1553,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "GGBR4T",
    "ativo_base": "GGBR4",
    "vencimento": "2026-12-22",
@@ -1457,7 +1570,8 @@
     "preco_spot": 25.52,
     "id_ordem": "8010778683667",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -1466,6 +1580,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "GGBR4T",
    "ativo_base": "GGBR4",
    "vencimento": "2026-12-22",
@@ -1482,7 +1597,8 @@
     "preco_spot": 25.52,
     "id_ordem": "8010778683667",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -1491,6 +1607,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "VALE3T",
    "ativo_base": "VALE3",
    "vencimento": "2026-12-22",
@@ -1507,7 +1624,8 @@
     "preco_spot": 61.857059,
     "id_ordem": "8010676654723",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -1516,6 +1634,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "VALE3T",
    "ativo_base": "VALE3",
    "vencimento": "2026-12-22",
@@ -1532,7 +1651,8 @@
     "preco_spot": 61.857059,
     "id_ordem": "8010676654723",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -1541,6 +1661,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "B3SA3T",
    "ativo_base": "B3SA3",
    "vencimento": "2026-12-28",
@@ -1557,7 +1678,8 @@
     "preco_spot": 14.874467,
     "id_ordem": "928903358084",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -1566,6 +1688,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "B3SA3T",
    "ativo_base": "B3SA3",
    "vencimento": "2026-12-28",
@@ -1582,7 +1705,8 @@
     "preco_spot": 14.874467,
     "id_ordem": "928903358084",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -1591,6 +1715,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "BBAS3T",
    "ativo_base": "BBAS3",
    "vencimento": "2026-12-28",
@@ -1607,7 +1732,8 @@
     "preco_spot": 17.597409,
     "id_ordem": "928902788989",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -1616,6 +1742,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "BBAS3T",
    "ativo_base": "BBAS3",
    "vencimento": "2026-12-28",
@@ -1632,7 +1759,8 @@
     "preco_spot": 17.597409,
     "id_ordem": "928902890942",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -1641,6 +1769,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "BBAS3T",
    "ativo_base": "BBAS3",
    "vencimento": "2026-12-28",
@@ -1657,7 +1786,8 @@
     "preco_spot": 17.597409,
     "id_ordem": "928902890942",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -1666,6 +1796,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "BRKM5T",
    "ativo_base": "BRKM5",
    "vencimento": "2026-12-28",
@@ -1682,7 +1813,8 @@
     "preco_spot": 2.920688,
     "id_ordem": "8417797750234",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -1691,6 +1823,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "BRKM5T",
    "ativo_base": "BRKM5",
    "vencimento": "2026-12-28",
@@ -1707,7 +1840,8 @@
     "preco_spot": 2.920688,
     "id_ordem": "8417797750234",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -1716,6 +1850,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "BRKM5T",
    "ativo_base": "BRKM5",
    "vencimento": "2026-12-28",
@@ -1734,6 +1869,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "BRKM5T",
    "ativo_base": "BRKM5",
    "vencimento": "2026-12-28",
@@ -1752,6 +1888,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "BRKM5T",
    "ativo_base": "BRKM5",
    "vencimento": "2026-12-28",
@@ -1770,6 +1907,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "BRKM5T",
    "ativo_base": "BRKM5",
    "vencimento": "2026-12-28",
@@ -1788,6 +1926,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "CYRE3T",
    "ativo_base": "CYRE3",
    "vencimento": "2026-12-28",
@@ -1804,7 +1943,8 @@
     "preco_spot": 20.2,
     "id_ordem": "8616859563326",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -1813,6 +1953,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "CYRE3T",
    "ativo_base": "CYRE3",
    "vencimento": "2026-12-28",
@@ -1829,7 +1970,8 @@
     "preco_spot": 20.2,
     "id_ordem": "8616859563326",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -1838,6 +1980,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "LREN3T",
    "ativo_base": "LREN3",
    "vencimento": "2026-12-28",
@@ -1854,7 +1997,8 @@
     "preco_spot": 9.45,
     "id_ordem": "947624279350",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -1863,6 +2007,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "LREN3T",
    "ativo_base": "LREN3",
    "vencimento": "2026-12-28",
@@ -1879,7 +2024,8 @@
     "preco_spot": 9.45,
     "id_ordem": "947624279350",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -1888,6 +2034,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "WEGE3T",
    "ativo_base": "WEGE3",
    "vencimento": "2026-12-30",
@@ -1904,7 +2051,8 @@
     "preco_spot": 49.74,
     "id_ordem": "",
     "fonte": "historico",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -1913,6 +2061,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "WEGE3T",
    "ativo_base": "WEGE3",
    "vencimento": "2026-12-30",
@@ -1929,7 +2078,8 @@
     "preco_spot": 49.74,
     "id_ordem": "",
     "fonte": "historico",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -1938,6 +2088,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "WEGE3T",
    "ativo_base": "WEGE3",
    "vencimento": "2026-12-30",
@@ -1954,7 +2105,8 @@
     "preco_spot": 49.74,
     "id_ordem": "",
     "fonte": "historico",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -1963,6 +2115,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "WEGE3T",
    "ativo_base": "WEGE3",
    "vencimento": "2026-12-30",
@@ -1979,7 +2132,8 @@
     "preco_spot": 49.74,
     "id_ordem": "",
     "fonte": "historico",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -1988,6 +2142,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "INBR34T",
    "ativo_base": "INBR34",
    "vencimento": "2027-01-04",
@@ -2004,7 +2159,8 @@
     "preco_spot": 21.84,
     "id_ordem": "947686331131",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -2013,6 +2169,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "INBR34T",
    "ativo_base": "INBR34",
    "vencimento": "2027-01-04",
@@ -2029,7 +2186,8 @@
     "preco_spot": 21.84,
     "id_ordem": "947686331131",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -2038,6 +2196,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "BRKM5T",
    "ativo_base": "BRKM5",
    "vencimento": "2027-01-06",
@@ -2054,7 +2213,8 @@
     "preco_spot": 2.814947,
     "id_ordem": "8417845035958",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -2063,6 +2223,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "BRKM5T",
    "ativo_base": "BRKM5",
    "vencimento": "2027-01-06",
@@ -2079,7 +2240,8 @@
     "preco_spot": 2.814947,
     "id_ordem": "8417845035958",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -2088,6 +2250,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "BRKM5T",
    "ativo_base": "BRKM5",
    "vencimento": "2027-01-06",
@@ -2104,7 +2267,8 @@
     "preco_spot": 2.7,
     "id_ordem": "8417856378163",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -2113,6 +2277,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "BRKM5T",
    "ativo_base": "BRKM5",
    "vencimento": "2027-01-06",
@@ -2129,7 +2294,8 @@
     "preco_spot": 2.7,
     "id_ordem": "8417856378163",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -2138,6 +2304,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "BRKM5T",
    "ativo_base": "BRKM5",
    "vencimento": "2027-01-06",
@@ -2154,7 +2321,8 @@
     "preco_spot": 2.23,
     "id_ordem": "8417937872448",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -2163,6 +2331,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "BRKM5T",
    "ativo_base": "BRKM5",
    "vencimento": "2027-01-06",
@@ -2179,7 +2348,8 @@
     "preco_spot": 2.23,
     "id_ordem": "8417937872448",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -2188,6 +2358,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "VALE3T",
    "ativo_base": "VALE3",
    "vencimento": "2027-01-06",
@@ -2204,7 +2375,8 @@
     "preco_spot": 55.32892,
     "id_ordem": "8010860667578",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -2213,6 +2385,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "VALE3T",
    "ativo_base": "VALE3",
    "vencimento": "2027-01-06",
@@ -2229,7 +2402,8 @@
     "preco_spot": 55.32892,
     "id_ordem": "8010860667578",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -2238,6 +2412,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "VALE3T",
    "ativo_base": "VALE3",
    "vencimento": "2027-01-06",
@@ -2254,7 +2429,8 @@
     "preco_spot": 55.32892,
     "id_ordem": "8010860681677",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -2263,6 +2439,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "VALE3T",
    "ativo_base": "VALE3",
    "vencimento": "2027-01-06",
@@ -2279,7 +2456,8 @@
     "preco_spot": 55.32892,
     "id_ordem": "8010860681677",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -2288,6 +2466,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "VALE3T",
    "ativo_base": "VALE3",
    "vencimento": "2027-01-06",
@@ -2304,7 +2483,8 @@
     "preco_spot": 55.32892,
     "id_ordem": "8010860688180",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -2313,6 +2493,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "VALE3T",
    "ativo_base": "VALE3",
    "vencimento": "2027-01-06",
@@ -2329,7 +2510,8 @@
     "preco_spot": 55.32892,
     "id_ordem": "8010860688180",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -2338,6 +2520,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "VALE3T",
    "ativo_base": "VALE3",
    "vencimento": "2027-01-06",
@@ -2354,7 +2537,8 @@
     "preco_spot": 55.32892,
     "id_ordem": "8010860697104",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -2363,6 +2547,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "VALE3T",
    "ativo_base": "VALE3",
    "vencimento": "2027-01-06",
@@ -2379,7 +2564,8 @@
     "preco_spot": 55.32892,
     "id_ordem": "8010860697104",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -2388,6 +2574,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "VALE3T",
    "ativo_base": "VALE3",
    "vencimento": "2027-01-06",
@@ -2404,7 +2591,8 @@
     "preco_spot": 55.32892,
     "id_ordem": "8010860872638",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -2413,6 +2601,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "VALE3T",
    "ativo_base": "VALE3",
    "vencimento": "2027-01-06",
@@ -2429,7 +2618,8 @@
     "preco_spot": 55.32892,
     "id_ordem": "8010860872638",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -2438,6 +2628,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "UGPA3T",
    "ativo_base": "UGPA3",
    "vencimento": "2027-01-08",
@@ -2454,7 +2645,8 @@
     "preco_spot": 30.39,
     "id_ordem": "907865537273",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -2463,6 +2655,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "UGPA3T",
    "ativo_base": "UGPA3",
    "vencimento": "2027-01-08",
@@ -2479,7 +2672,8 @@
     "preco_spot": 30.39,
     "id_ordem": "907865537273",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -2488,6 +2682,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "BRAV3T",
    "ativo_base": "BRAV3",
    "vencimento": "2027-01-11",
@@ -2504,7 +2699,8 @@
     "preco_spot": 14.497715,
     "id_ordem": "8617079537790",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -2513,6 +2709,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "BRAV3T",
    "ativo_base": "BRAV3",
    "vencimento": "2027-01-11",
@@ -2529,7 +2726,8 @@
     "preco_spot": 14.497715,
     "id_ordem": "8617079537790",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -2538,6 +2736,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "BRAV3T",
    "ativo_base": "BRAV3",
    "vencimento": "2027-01-11",
@@ -2554,7 +2753,8 @@
     "preco_spot": 14.497715,
     "id_ordem": "8617080695749",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -2563,6 +2763,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "BRAV3T",
    "ativo_base": "BRAV3",
    "vencimento": "2027-01-11",
@@ -2581,6 +2782,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "BRAV3T",
    "ativo_base": "BRAV3",
    "vencimento": "2027-01-11",
@@ -2597,7 +2799,8 @@
     "preco_spot": 14.497715,
     "id_ordem": "8617080714945",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -2606,6 +2809,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "LIGT3T",
    "ativo_base": "LIGT3",
    "vencimento": "2027-01-11",
@@ -2622,7 +2826,8 @@
     "preco_spot": 3.07,
     "id_ordem": "8417911967051",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -2631,6 +2836,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "LIGT3T",
    "ativo_base": "LIGT3",
    "vencimento": "2027-01-11",
@@ -2647,7 +2853,8 @@
     "preco_spot": 3.07,
     "id_ordem": "8417911967051",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -2656,6 +2863,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "XPML11T",
    "ativo_base": "XPML11",
    "vencimento": "2027-01-11",
@@ -2672,7 +2880,8 @@
     "preco_spot": 94.05,
     "id_ordem": "8417781608758",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -2681,6 +2890,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "XPML11T",
    "ativo_base": "XPML11",
    "vencimento": "2027-01-11",
@@ -2697,7 +2907,8 @@
     "preco_spot": 94.05,
     "id_ordem": "8417781608758",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -2706,6 +2917,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "BMOB3T",
    "ativo_base": "BMOB3",
    "vencimento": "2027-01-18",
@@ -2722,7 +2934,8 @@
     "preco_spot": 24.61,
     "id_ordem": "8617154482638",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -2731,6 +2944,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "BMOB3T",
    "ativo_base": "BMOB3",
    "vencimento": "2027-01-18",
@@ -2747,7 +2961,8 @@
     "preco_spot": 24.61,
     "id_ordem": "8617154482638",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -2756,6 +2971,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "BOVA11T",
    "ativo_base": "BOVA11",
    "vencimento": "2027-01-18",
@@ -2772,7 +2988,8 @@
     "preco_spot": 202.63,
     "id_ordem": "928817786996",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -2781,6 +2998,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "BOVA11T",
    "ativo_base": "BOVA11",
    "vencimento": "2027-01-18",
@@ -2797,7 +3015,8 @@
     "preco_spot": 202.63,
     "id_ordem": "928817786996",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -2806,6 +3025,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "IRBR3T",
    "ativo_base": "IRBR3",
    "vencimento": "2027-01-18",
@@ -2822,7 +3042,8 @@
     "preco_spot": 60.16,
     "id_ordem": "947749251221",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -2831,6 +3052,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "IRBR3T",
    "ativo_base": "IRBR3",
    "vencimento": "2027-01-18",
@@ -2847,7 +3069,8 @@
     "preco_spot": 60.16,
     "id_ordem": "947749251221",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -2856,6 +3079,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "VALE3T",
    "ativo_base": "VALE3",
    "vencimento": "2027-01-18",
@@ -2872,7 +3096,8 @@
     "preco_spot": 59.0,
     "id_ordem": "8010820999432",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -2881,6 +3106,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "VALE3T",
    "ativo_base": "VALE3",
    "vencimento": "2027-01-18",
@@ -2897,7 +3123,8 @@
     "preco_spot": 59.0,
     "id_ordem": "8010820999432",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -2906,6 +3133,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "CMIG4T",
    "ativo_base": "CMIG4",
    "vencimento": "2027-01-19",
@@ -2922,7 +3150,8 @@
     "preco_spot": 10.765,
     "id_ordem": "8417791701343",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -2931,6 +3160,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "CMIG4T",
    "ativo_base": "CMIG4",
    "vencimento": "2027-01-19",
@@ -2947,7 +3177,8 @@
     "preco_spot": 10.765,
     "id_ordem": "8417791701343",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -2956,6 +3187,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "GGBR4T",
    "ativo_base": "GGBR4",
    "vencimento": "2027-01-19",
@@ -2972,7 +3204,8 @@
     "preco_spot": 25.52,
     "id_ordem": "8010778708151",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -2981,6 +3214,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "GGBR4T",
    "ativo_base": "GGBR4",
    "vencimento": "2027-01-19",
@@ -2997,7 +3231,8 @@
     "preco_spot": 25.52,
     "id_ordem": "8010778708151",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -3006,6 +3241,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "AALR3T",
    "ativo_base": "AALR3",
    "vencimento": "2027-01-25",
@@ -3022,7 +3258,8 @@
     "preco_spot": 0.65,
     "id_ordem": "8617241845289",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -3031,6 +3268,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "AALR3T",
    "ativo_base": "AALR3",
    "vencimento": "2027-01-25",
@@ -3047,7 +3285,8 @@
     "preco_spot": 0.65,
     "id_ordem": "8617241845289",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -3056,6 +3295,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "BOVA11T",
    "ativo_base": "BOVA11",
    "vencimento": "2027-01-25",
@@ -3072,7 +3312,8 @@
     "preco_spot": 172.71,
     "id_ordem": "928894992539",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -3081,6 +3322,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "BOVA11T",
    "ativo_base": "BOVA11",
    "vencimento": "2027-01-25",
@@ -3097,7 +3339,8 @@
     "preco_spot": 172.71,
     "id_ordem": "928894992539",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -3106,6 +3349,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "INBR34T",
    "ativo_base": "INBR34",
    "vencimento": "2027-01-25",
@@ -3122,7 +3366,8 @@
     "preco_spot": 23.39,
     "id_ordem": "947791909458",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -3131,6 +3376,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "ativo": "INBR34T",
    "ativo_base": "INBR34",
    "vencimento": "2027-01-25",
@@ -3147,7 +3393,8 @@
     "preco_spot": 23.39,
     "id_ordem": "947791909458",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -3156,6 +3403,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "BBAS3T",
    "ativo_base": "BBAS3",
    "vencimento": "2027-01-26",
@@ -3172,7 +3420,8 @@
     "preco_spot": 16.92,
     "id_ordem": "928974482417",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -3181,6 +3430,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "BBAS3T",
    "ativo_base": "BBAS3",
    "vencimento": "2027-01-26",
@@ -3197,7 +3447,8 @@
     "preco_spot": 16.92,
     "id_ordem": "928974482417",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -3206,6 +3457,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "VALE3T",
    "ativo_base": "VALE3",
    "vencimento": "2027-01-26",
@@ -3222,7 +3474,8 @@
     "preco_spot": 61.818333,
     "id_ordem": "8010708643941",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -3231,6 +3484,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "VALE3T",
    "ativo_base": "VALE3",
    "vencimento": "2027-01-26",
@@ -3247,7 +3501,8 @@
     "preco_spot": 61.818333,
     "id_ordem": "8010708643941",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -3256,6 +3511,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "VALE3T",
    "ativo_base": "VALE3",
    "vencimento": "2027-01-26",
@@ -3272,7 +3528,8 @@
     "preco_spot": 61.818333,
     "id_ordem": "8010708946542",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -3281,6 +3538,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "VALE3T",
    "ativo_base": "VALE3",
    "vencimento": "2027-01-26",
@@ -3297,7 +3555,8 @@
     "preco_spot": 61.818333,
     "id_ordem": "8010708946542",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -3306,6 +3565,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 1026,
+   "corretora_nome": "BTG",
    "ativo": "ALOS3T",
    "ativo_base": "ALOS3",
    "vencimento": "2027-01-27",
@@ -3322,7 +3582,8 @@
     "preco_spot": 24.13,
     "id_ordem": "8616932868044",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -3331,6 +3592,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 1026,
+   "corretora_nome": "BTG",
    "ativo": "ALOS3T",
    "ativo_base": "ALOS3",
    "vencimento": "2027-01-27",
@@ -3347,7 +3609,8 @@
     "preco_spot": 24.13,
     "id_ordem": "8616932868044",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -3356,6 +3619,7 @@
    "conta": "1639457",
    "fundo": "TOP_PREV_FIFE",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "FESA4T",
    "ativo_base": "FESA4",
    "vencimento": "2027-02-01",
@@ -3372,7 +3636,8 @@
     "preco_spot": 6.16,
     "id_ordem": "",
     "fonte": "historico",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -3381,6 +3646,7 @@
    "conta": "1965813",
    "fundo": "PLUS_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "FESA4T",
    "ativo_base": "FESA4",
    "vencimento": "2027-02-01",
@@ -3397,7 +3663,8 @@
     "preco_spot": 6.16,
     "id_ordem": "",
     "fonte": "historico",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -3406,6 +3673,7 @@
    "conta": "1639457",
    "fundo": "TOP_PREV_FIFE",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "FESA4T",
    "ativo_base": "FESA4",
    "vencimento": "2027-02-01",
@@ -3422,7 +3690,8 @@
     "preco_spot": 6.16,
     "id_ordem": "",
     "fonte": "historico",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -3431,6 +3700,7 @@
    "conta": "1965813",
    "fundo": "PLUS_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "FESA4T",
    "ativo_base": "FESA4",
    "vencimento": "2027-02-01",
@@ -3447,7 +3717,8 @@
     "preco_spot": 6.16,
     "id_ordem": "",
     "fonte": "historico",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -3456,6 +3727,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "BRKM5T",
    "ativo_base": "BRKM5",
    "vencimento": "2027-02-02",
@@ -3472,7 +3744,8 @@
     "preco_spot": 4.11,
     "id_ordem": "",
     "fonte": "historico",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -3481,6 +3754,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "BRKM5T",
    "ativo_base": "BRKM5",
    "vencimento": "2027-02-02",
@@ -3497,7 +3771,8 @@
     "preco_spot": 4.11,
     "id_ordem": "",
     "fonte": "historico",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -3506,6 +3781,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "ETER3T",
    "ativo_base": "ETER3",
    "vencimento": "2027-02-02",
@@ -3522,7 +3798,8 @@
     "preco_spot": 3.574,
     "id_ordem": "",
     "fonte": "historico",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -3531,6 +3808,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "ETER3T",
    "ativo_base": "ETER3",
    "vencimento": "2027-02-02",
@@ -3547,7 +3825,8 @@
     "preco_spot": 3.574,
     "id_ordem": "",
     "fonte": "historico",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -3556,6 +3835,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "SYNE3T",
    "ativo_base": "SYNE3",
    "vencimento": "2027-02-02",
@@ -3572,7 +3852,8 @@
     "preco_spot": 3.76,
     "id_ordem": "",
     "fonte": "historico",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -3581,6 +3862,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "SYNE3T",
    "ativo_base": "SYNE3",
    "vencimento": "2027-02-02",
@@ -3597,7 +3879,8 @@
     "preco_spot": 3.76,
     "id_ordem": "",
     "fonte": "historico",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -3606,6 +3889,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "PRIO3T",
    "ativo_base": "PRIO3",
    "vencimento": "2027-02-10",
@@ -3622,7 +3906,8 @@
     "preco_spot": 58.82,
     "id_ordem": "8215635981636",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -3631,6 +3916,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "PRIO3T",
    "ativo_base": "PRIO3",
    "vencimento": "2027-02-10",
@@ -3647,7 +3933,8 @@
     "preco_spot": 58.82,
     "id_ordem": "8215635981636",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -3656,6 +3943,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "SBSP3T",
    "ativo_base": "SBSP3",
    "vencimento": "2027-02-10",
@@ -3672,7 +3960,8 @@
     "preco_spot": 27.0,
     "id_ordem": "8617043965331",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -3681,6 +3970,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "SBSP3T",
    "ativo_base": "SBSP3",
    "vencimento": "2027-02-10",
@@ -3697,7 +3987,8 @@
     "preco_spot": 27.0,
     "id_ordem": "8617043965331",
     "fonte": "cotas",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -3706,6 +3997,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 1026,
+   "corretora_nome": "BTG",
    "ativo": "AXIA3T",
    "ativo_base": "AXIA3",
    "vencimento": "2027-02-22",
@@ -3722,7 +4014,8 @@
     "preco_spot": 45.83,
     "id_ordem": "8417878054050",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -3731,6 +4024,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 1026,
+   "corretora_nome": "BTG",
    "ativo": "AXIA3T",
    "ativo_base": "AXIA3",
    "vencimento": "2027-02-22",
@@ -3747,7 +4041,8 @@
     "preco_spot": 45.83,
     "id_ordem": "8417878054050",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -3756,6 +4051,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 1026,
+   "corretora_nome": "BTG",
    "ativo": "JHSF3T",
    "ativo_base": "JHSF3",
    "vencimento": "2027-02-22",
@@ -3772,7 +4068,8 @@
     "preco_spot": 9.75,
     "id_ordem": "8417878391868",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -3781,6 +4078,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 1026,
+   "corretora_nome": "BTG",
    "ativo": "JHSF3T",
    "ativo_base": "JHSF3",
    "vencimento": "2027-02-22",
@@ -3797,7 +4095,8 @@
     "preco_spot": 9.75,
     "id_ordem": "8417878391868",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -3806,6 +4105,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "MBRF3T",
    "ativo_base": "MBRF3",
    "vencimento": "2027-02-22",
@@ -3822,7 +4122,8 @@
     "preco_spot": 19.48,
     "id_ordem": "",
     "fonte": "historico",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -3831,6 +4132,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "MBRF3T",
    "ativo_base": "MBRF3",
    "vencimento": "2027-02-22",
@@ -3847,7 +4149,8 @@
     "preco_spot": 19.48,
     "id_ordem": "",
     "fonte": "historico",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -3856,6 +4159,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "COGN3T",
    "ativo_base": "COGN3",
    "vencimento": "2027-02-24",
@@ -3872,7 +4176,8 @@
     "preco_spot": 1.89,
     "id_ordem": "8616894236028",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -3881,6 +4186,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "COGN3T",
    "ativo_base": "COGN3",
    "vencimento": "2027-02-24",
@@ -3897,7 +4203,8 @@
     "preco_spot": 1.89,
     "id_ordem": "8616894236028",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -3906,6 +4213,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "COGN3T",
    "ativo_base": "COGN3",
    "vencimento": "2027-02-24",
@@ -3922,7 +4230,8 @@
     "preco_spot": 1.89,
     "id_ordem": "8616896010479",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -3931,6 +4240,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "COGN3T",
    "ativo_base": "COGN3",
    "vencimento": "2027-02-24",
@@ -3947,7 +4257,8 @@
     "preco_spot": 1.89,
     "id_ordem": "8616896029207",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -3956,6 +4267,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "COGN3T",
    "ativo_base": "COGN3",
    "vencimento": "2027-02-24",
@@ -3974,6 +4286,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "COGN3T",
    "ativo_base": "COGN3",
    "vencimento": "2027-02-24",
@@ -3992,6 +4305,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "POMO3T",
    "ativo_base": "POMO3",
    "vencimento": "2027-02-24",
@@ -4008,7 +4322,8 @@
     "preco_spot": 3.82,
     "id_ordem": "8822416433624",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -4017,6 +4332,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "POMO3T",
    "ativo_base": "POMO3",
    "vencimento": "2027-02-24",
@@ -4033,7 +4349,8 @@
     "preco_spot": 3.82,
     "id_ordem": "8822416433624",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -4042,6 +4359,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "SYNE3T",
    "ativo_base": "SYNE3",
    "vencimento": "2027-02-24",
@@ -4058,7 +4376,8 @@
     "preco_spot": 3.62,
     "id_ordem": "",
     "fonte": "historico",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -4067,6 +4386,7 @@
    "conta": "1639457",
    "fundo": "TOP_PREV_FIFE",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "SYNE3T",
    "ativo_base": "SYNE3",
    "vencimento": "2027-02-24",
@@ -4083,7 +4403,8 @@
     "preco_spot": 3.62,
     "id_ordem": "",
     "fonte": "historico",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -4092,6 +4413,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "SYNE3T",
    "ativo_base": "SYNE3",
    "vencimento": "2027-02-24",
@@ -4108,7 +4430,8 @@
     "preco_spot": 3.62,
     "id_ordem": "",
     "fonte": "historico",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -4117,6 +4440,7 @@
    "conta": "1639457",
    "fundo": "TOP_PREV_FIFE",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "SYNE3T",
    "ativo_base": "SYNE3",
    "vencimento": "2027-02-24",
@@ -4133,7 +4457,8 @@
     "preco_spot": 3.62,
     "id_ordem": "",
     "fonte": "historico",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -4142,6 +4467,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "CVCB3T",
    "ativo_base": "CVCB3",
    "vencimento": "2027-03-04",
@@ -4158,7 +4484,8 @@
     "preco_spot": 0.82,
     "id_ordem": "929074285851",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -4167,6 +4494,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "CVCB3T",
    "ativo_base": "CVCB3",
    "vencimento": "2027-03-04",
@@ -4183,7 +4511,8 @@
     "preco_spot": 0.82,
     "id_ordem": "929074278942",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -4192,6 +4521,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "CVCB3T",
    "ativo_base": "CVCB3",
    "vencimento": "2027-03-04",
@@ -4210,6 +4540,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "CVCB3T",
    "ativo_base": "CVCB3",
    "vencimento": "2027-03-04",
@@ -4228,6 +4559,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "EVEN3T",
    "ativo_base": "EVEN3",
    "vencimento": "2027-03-04",
@@ -4244,7 +4576,8 @@
     "preco_spot": 3.25,
     "id_ordem": "8417713989770",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -4253,6 +4586,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "EVEN3T",
    "ativo_base": "EVEN3",
    "vencimento": "2027-03-04",
@@ -4269,7 +4603,8 @@
     "preco_spot": 3.25,
     "id_ordem": "8417713989770",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -4278,6 +4613,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "MOVI3T",
    "ativo_base": "MOVI3",
    "vencimento": "2027-03-04",
@@ -4294,7 +4630,8 @@
     "preco_spot": 5.81,
     "id_ordem": "8215566654730",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -4303,6 +4640,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "MOVI3T",
    "ativo_base": "MOVI3",
    "vencimento": "2027-03-04",
@@ -4319,7 +4657,8 @@
     "preco_spot": 5.81,
     "id_ordem": "8215566654730",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -4328,6 +4667,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "MTRE3T",
    "ativo_base": "MTRE3",
    "vencimento": "2027-03-04",
@@ -4344,7 +4684,8 @@
     "preco_spot": 2.99,
     "id_ordem": "8616987533188",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -4353,6 +4694,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "MTRE3T",
    "ativo_base": "MTRE3",
    "vencimento": "2027-03-04",
@@ -4369,7 +4711,8 @@
     "preco_spot": 2.99,
     "id_ordem": "8616987533188",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -4378,6 +4721,7 @@
    "conta": "1639457",
    "fundo": "TOP_PREV_FIFE",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "CSNA3T",
    "ativo_base": "CSNA3",
    "vencimento": "2027-03-19",
@@ -4394,7 +4738,8 @@
     "preco_spot": 4.72,
     "id_ordem": "",
     "fonte": "historico",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -4403,6 +4748,7 @@
    "conta": "1639457",
    "fundo": "TOP_PREV_FIFE",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "ativo": "CSNA3T",
    "ativo_base": "CSNA3",
    "vencimento": "2027-03-19",
@@ -4419,7 +4765,8 @@
     "preco_spot": 4.72,
     "id_ordem": "",
     "fonte": "historico",
-    "corretora_entrada": 107
+    "corretora_entrada": 107,
+    "corretora_entrada_nome": "Terra"
    },
    "origem": "entrada"
   },
@@ -4428,6 +4775,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "IRBR3T",
    "ativo_base": "IRBR3",
    "vencimento": "2027-04-05",
@@ -4444,7 +4792,8 @@
     "preco_spot": 66.182333,
     "id_ordem": "",
     "fonte": "historico",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -4453,6 +4802,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "IRBR3T",
    "ativo_base": "IRBR3",
    "vencimento": "2027-04-05",
@@ -4469,7 +4819,8 @@
     "preco_spot": 66.182333,
     "id_ordem": "",
     "fonte": "historico",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -4478,6 +4829,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "MELK3T",
    "ativo_base": "MELK3",
    "vencimento": "2027-04-26",
@@ -4494,7 +4846,8 @@
     "preco_spot": 2.42,
     "id_ordem": "8616925816004",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -4503,6 +4856,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "MELK3T",
    "ativo_base": "MELK3",
    "vencimento": "2027-04-26",
@@ -4519,7 +4873,8 @@
     "preco_spot": 2.42,
     "id_ordem": "8616925816004",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -4528,6 +4883,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "MELK3T",
    "ativo_base": "MELK3",
    "vencimento": "2027-04-26",
@@ -4544,7 +4900,8 @@
     "preco_spot": 2.42,
     "id_ordem": "8616925826715",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -4553,6 +4910,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "MELK3T",
    "ativo_base": "MELK3",
    "vencimento": "2027-04-26",
@@ -4569,7 +4927,8 @@
     "preco_spot": 2.42,
     "id_ordem": "8616925826715",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -4578,6 +4937,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "COGN3T",
    "ativo_base": "COGN3",
    "vencimento": "2027-04-28",
@@ -4594,7 +4954,8 @@
     "preco_spot": 1.57,
     "id_ordem": "8616961054649",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -4603,6 +4964,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "COGN3T",
    "ativo_base": "COGN3",
    "vencimento": "2027-04-28",
@@ -4619,7 +4981,8 @@
     "preco_spot": 1.57,
     "id_ordem": "8616961054649",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -4628,6 +4991,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "COGN3T",
    "ativo_base": "COGN3",
    "vencimento": "2027-04-28",
@@ -4644,7 +5008,8 @@
     "preco_spot": 1.57,
     "id_ordem": "8616961047194",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -4653,6 +5018,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "COGN3T",
    "ativo_base": "COGN3",
    "vencimento": "2027-04-28",
@@ -4669,7 +5035,8 @@
     "preco_spot": 1.57,
     "id_ordem": "8616961047194",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -4678,6 +5045,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "EMBJ3T",
    "ativo_base": "EMBJ3",
    "vencimento": "2027-05-03",
@@ -4694,7 +5062,8 @@
     "preco_spot": 104.0,
     "id_ordem": "8616971496129",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -4703,6 +5072,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "EMBJ3T",
    "ativo_base": "EMBJ3",
    "vencimento": "2027-05-03",
@@ -4719,7 +5089,8 @@
     "preco_spot": 104.0,
     "id_ordem": "8616971496129",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -4728,6 +5099,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "AMER3T",
    "ativo_base": "AMER3",
    "vencimento": "2027-05-24",
@@ -4744,7 +5116,8 @@
     "preco_spot": 3.96,
     "id_ordem": "8617212255183",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
   },
@@ -4753,6 +5126,7 @@
    "conta": "235318",
    "fundo": "TOP_CP_RF",
    "corretora": 186,
+   "corretora_nome": "186",
    "ativo": "AMER3T",
    "ativo_base": "AMER3",
    "vencimento": "2027-05-24",
@@ -4769,9 +5143,28 @@
     "preco_spot": 3.96,
     "id_ordem": "8617212255183",
     "fonte": "cotas",
-    "corretora_entrada": 120
+    "corretora_entrada": 120,
+    "corretora_entrada_nome": "Genial"
    },
    "origem": "entrada"
+  }
+ ],
+ "corretoras": [
+  {
+   "codigo": 107,
+   "nome": "Terra"
+  },
+  {
+   "codigo": 120,
+   "nome": "Genial"
+  },
+  {
+   "codigo": 186,
+   "nome": "186"
+  },
+  {
+   "codigo": 1026,
+   "nome": "BTG"
   }
  ],
  "por_faixa": {
@@ -5224,6 +5617,7 @@
    "id_ordem": "929405234966",
    "ativo": "CVCB3T",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "preco": 0.85,
    "qtd_restante": 6550,
    "vencimento": "2027-05-26",
@@ -5235,6 +5629,7 @@
    "id_ordem": "8617276954032",
    "ativo": "VSTE3T",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "preco": 2.73,
    "qtd_restante": 4446,
    "vencimento": "2027-03-29",
@@ -5246,6 +5641,7 @@
    "id_ordem": "8617294568727",
    "ativo": "BHIA3T",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "preco": 0.77,
    "qtd_restante": 11347,
    "vencimento": "2027-05-26",
@@ -5257,6 +5653,7 @@
    "id_ordem": "8617294568727",
    "ativo": "BHIA3T",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "preco": 0.78,
    "qtd_restante": 653,
    "vencimento": "2027-05-26",
@@ -5268,6 +5665,7 @@
    "id_ordem": "8617294611759",
    "ativo": "AMER3T",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "preco": 4.5,
    "qtd_restante": 892,
    "vencimento": "2027-05-26",
@@ -5279,6 +5677,7 @@
    "id_ordem": "8417961987134",
    "ativo": "CMIG4T",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "preco": 11.73,
    "qtd_restante": 59,
    "vencimento": "2027-01-21",
@@ -5290,6 +5689,7 @@
    "id_ordem": "8617294611759",
    "ativo": "AMER3T",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "preco": 4.51,
    "qtd_restante": 1108,
    "vencimento": "2027-05-26",
@@ -5301,6 +5701,7 @@
    "id_ordem": "929405234966",
    "ativo": "CVCB3T",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "preco": 0.84,
    "qtd_restante": 5450,
    "vencimento": "2027-05-26",
@@ -5312,6 +5713,7 @@
    "id_ordem": "8417961987134",
    "ativo": "CMIG4T",
    "corretora": 107,
+   "corretora_nome": "Terra",
    "preco": 11.74,
    "qtd_restante": 141,
    "vencimento": "2027-01-21",
@@ -5323,6 +5725,7 @@
    "id_ordem": "8617276954032",
    "ativo": "VSTE3T",
    "corretora": 120,
+   "corretora_nome": "Genial",
    "preco": 2.72,
    "qtd_restante": 4554,
    "vencimento": "2027-03-29",
