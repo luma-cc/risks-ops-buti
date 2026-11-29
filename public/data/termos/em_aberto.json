@@ -1401,8 +1401,15 @@
    "preco": 107.15,
    "valor": 64075.7,
    "primeira_vez": "2026-11-26",
-   "entrada": null,
-   "origem": "anterior_a_base"
+   "entrada": {
+    "id": "T-20261125-235318-EMBJ3-20261222-120-001",
+    "data_operacao": "2026-11-25",
+    "preco_spot": 106.0,
+    "id_ordem": "8617217614915",
+    "fonte": "cotas",
+    "corretora_entrada": 120
+   },
+   "origem": "entrada"
   },
   {
    "contrato": "6003638",
@@ -1419,8 +1426,15 @@
    "preco": 107.16,
    "valor": 75226.32,
    "primeira_vez": "2026-11-26",
-   "entrada": null,
-   "origem": "anterior_a_base"
+   "entrada": {
+    "id": "T-20261125-235318-EMBJ3-20261222-120-002",
+    "data_operacao": "2026-11-25",
+    "preco_spot": 106.0,
+    "id_ordem": "8617217614915",
+    "fonte": "cotas",
+    "corretora_entrada": 120
+   },
+   "origem": "entrada"
   },
   {
    "contrato": "5998680",
@@ -2134,8 +2148,15 @@
    "preco": 2.26,
    "valor": 41256.3,
    "primeira_vez": "2026-11-26",
-   "entrada": null,
-   "origem": "anterior_a_base"
+   "entrada": {
+    "id": "T-20261125-235318-BRKM5-20270106-120-001",
+    "data_operacao": "2026-11-25",
+    "preco_spot": 2.23,
+    "id_ordem": "8417937872448",
+    "fonte": "cotas",
+    "corretora_entrada": 120
+   },
+   "origem": "entrada"
   },
   {
    "contrato": "6003348",
@@ -2152,8 +2173,15 @@
    "preco": 2.27,
    "valor": 72061.15,
    "primeira_vez": "2026-11-26",
-   "entrada": null,
-   "origem": "anterior_a_base"
+   "entrada": {
+    "id": "T-20261125-235318-BRKM5-20270106-120-002",
+    "data_operacao": "2026-11-25",
+    "preco_spot": 2.23,
+    "id_ordem": "8417937872448",
+    "fonte": "cotas",
+    "corretora_entrada": 120
+   },
+   "origem": "entrada"
   },
   {
    "contrato": "6003078",
@@ -2170,8 +2198,15 @@
    "preco": 56.33,
    "valor": 42134.84,
    "primeira_vez": null,
-   "entrada": null,
-   "origem": "anterior_a_base"
+   "entrada": {
+    "id": "T-20261124-235318-VALE3-20270106-120-003",
+    "data_operacao": "2026-11-24",
+    "preco_spot": 55.32892,
+    "id_ordem": "8010860667578",
+    "fonte": "cotas",
+    "corretora_entrada": 120
+   },
+   "origem": "entrada"
   },
   {
    "contrato": "6003079",
@@ -2188,8 +2223,15 @@
    "preco": 56.34,
    "valor": 70537.68,
    "primeira_vez": null,
-   "entrada": null,
-   "origem": "anterior_a_base"
+   "entrada": {
+    "id": "T-20261124-235318-VALE3-20270106-120-004",
+    "data_operacao": "2026-11-24",
+    "preco_spot": 55.32892,
+    "id_ordem": "8010860667578",
+    "fonte": "cotas",
+    "corretora_entrada": 120
+   },
+   "origem": "entrada"
   },
   {
    "contrato": "6003080",
@@ -2206,8 +2248,15 @@
    "preco": 56.33,
    "valor": 84269.68,
    "primeira_vez": null,
-   "entrada": null,
-   "origem": "anterior_a_base"
+   "entrada": {
+    "id": "T-20261124-235318-VALE3-20270106-120-005",
+    "data_operacao": "2026-11-24",
+    "preco_spot": 55.32892,
+    "id_ordem": "8010860681677",
+    "fonte": "cotas",
+    "corretora_entrada": 120
+   },
+   "origem": "entrada"
   },
   {
    "contrato": "6003081",
@@ -2224,8 +2273,15 @@
    "preco": 56.34,
    "valor": 141075.36,
    "primeira_vez": null,
-   "entrada": null,
-   "origem": "anterior_a_base"
+   "entrada": {
+    "id": "T-20261124-235318-VALE3-20270106-120-006",
+    "data_operacao": "2026-11-24",
+    "preco_spot": 55.32892,
+    "id_ordem": "8010860681677",
+    "fonte": "cotas",
+    "corretora_entrada": 120
+   },
+   "origem": "entrada"
   },
   {
    "contrato": "6003082",
@@ -2242,8 +2298,15 @@
    "preco": 56.33,
    "valor": 263342.75,
    "primeira_vez": null,
-   "entrada": null,
-   "origem": "anterior_a_base"
+   "entrada": {
+    "id": "T-20261124-235318-VALE3-20270106-120-008",
+    "data_operacao": "2026-11-24",
+    "preco_spot": 55.32892,
+    "id_ordem": "8010860688180",
+    "fonte": "cotas",
+    "corretora_entrada": 120
+   },
+   "origem": "entrada"
   },
   {
    "contrato": "6003083",
@@ -2260,8 +2323,15 @@
    "preco": 56.34,
    "valor": 440860.5,
    "primeira_vez": null,
-   "entrada": null,
-   "origem": "anterior_a_base"
+   "entrada": {
+    "id": "T-20261124-235318-VALE3-20270106-120-010",
+    "data_operacao": "2026-11-24",
+    "preco_spot": 55.32892,
+    "id_ordem": "8010860688180",
+    "fonte": "cotas",
+    "corretora_entrada": 120
+   },
+   "origem": "entrada"
   },
   {
    "contrato": "6003084",
@@ -2278,8 +2348,15 @@
    "preco": 56.13,
    "valor": 399645.6,
    "primeira_vez": null,
-   "entrada": null,
-   "origem": "anterior_a_base"
+   "entrada": {
+    "id": "T-20261124-235318-VALE3-20270106-120-009",
+    "data_operacao": "2026-11-24",
+    "preco_spot": 55.32892,
+    "id_ordem": "8010860697104",
+    "fonte": "cotas",
+    "corretora_entrada": 120
+   },
+   "origem": "entrada"
   },
   {
    "contrato": "6003085",
@@ -2296,8 +2373,15 @@
    "preco": 56.14,
    "valor": 161683.2,
    "primeira_vez": null,
-   "entrada": null,
-   "origem": "anterior_a_base"
+   "entrada": {
+    "id": "T-20261124-235318-VALE3-20270106-120-007",
+    "data_operacao": "2026-11-24",
+    "preco_spot": 55.32892,
+    "id_ordem": "8010860697104",
+    "fonte": "cotas",
+    "corretora_entrada": 120
+   },
+   "origem": "entrada"
   },
   {
    "contrato": "6003088",
@@ -2314,8 +2398,15 @@
    "preco": 56.13,
    "valor": 7970.46,
    "primeira_vez": null,
-   "entrada": null,
-   "origem": "anterior_a_base"
+   "entrada": {
+    "id": "T-20261124-235318-VALE3-20270106-120-002",
+    "data_operacao": "2026-11-24",
+    "preco_spot": 55.32892,
+    "id_ordem": "8010860872638",
+    "fonte": "cotas",
+    "corretora_entrada": 120
+   },
+   "origem": "entrada"
   },
   {
    "contrato": "6003089",
@@ -2332,8 +2423,15 @@
    "preco": 56.14,
    "valor": 3256.12,
    "primeira_vez": null,
-   "entrada": null,
-   "origem": "anterior_a_base"
+   "entrada": {
+    "id": "T-20261124-235318-VALE3-20270106-120-001",
+    "data_operacao": "2026-11-24",
+    "preco_spot": 55.32892,
+    "id_ordem": "8010860872638",
+    "fonte": "cotas",
+    "corretora_entrada": 120
+   },
+   "origem": "entrada"
   },
   {
    "contrato": "5997381",
@@ -2518,8 +2616,15 @@
    "preco": 3.12,
    "valor": 2424.24,
    "primeira_vez": null,
-   "entrada": null,
-   "origem": "anterior_a_base"
+   "entrada": {
+    "id": "T-20261124-235318-LIGT3-20270111-120-001",
+    "data_operacao": "2026-11-24",
+    "preco_spot": 3.07,
+    "id_ordem": "8417911967051",
+    "fonte": "cotas",
+    "corretora_entrada": 120
+   },
+   "origem": "entrada"
   },
   {
    "contrato": "6002905",
@@ -2536,8 +2641,15 @@
    "preco": 3.13,
    "valor": 6957.99,
    "primeira_vez": null,
-   "entrada": null,
-   "origem": "anterior_a_base"
+   "entrada": {
+    "id": "T-20261124-235318-LIGT3-20270111-120-002",
+    "data_operacao": "2026-11-24",
+    "preco_spot": 3.07,
+    "id_ordem": "8417911967051",
+    "fonte": "cotas",
+    "corretora_entrada": 120
+   },
+   "origem": "entrada"
   },
   {
    "contrato": "5998569",
@@ -2904,8 +3016,15 @@
    "preco": 0.66,
    "valor": 33759.0,
    "primeira_vez": "2026-11-26",
-   "entrada": null,
-   "origem": "anterior_a_base"
+   "entrada": {
+    "id": "T-20261125-235318-AALR3-20270125-120-002",
+    "data_operacao": "2026-11-25",
+    "preco_spot": 0.65,
+    "id_ordem": "8617241845289",
+    "fonte": "cotas",
+    "corretora_entrada": 120
+   },
+   "origem": "entrada"
   },
   {
    "contrato": "6003480",
@@ -2922,8 +3041,15 @@
    "preco": 0.67,
    "valor": 32729.5,
    "primeira_vez": "2026-11-26",
-   "entrada": null,
-   "origem": "anterior_a_base"
+   "entrada": {
+    "id": "T-20261125-235318-AALR3-20270125-120-001",
+    "data_operacao": "2026-11-25",
+    "preco_spot": 0.65,
+    "id_ordem": "8617241845289",
+    "fonte": "cotas",
+    "corretora_entrada": 120
+   },
+   "origem": "entrada"
   },
   {
    "contrato": "5990583",
@@ -2990,8 +3116,15 @@
    "preco": 23.92,
    "valor": 36573.68,
    "primeira_vez": "2026-11-26",
-   "entrada": null,
-   "origem": "anterior_a_base"
+   "entrada": {
+    "id": "T-20261125-235318-INBR34-20270125-120-001",
+    "data_operacao": "2026-11-25",
+    "preco_spot": 23.39,
+    "id_ordem": "947791909458",
+    "fonte": "cotas",
+    "corretora_entrada": 120
+   },
+   "origem": "entrada"
   },
   {
    "contrato": "6003689",
@@ -3008,8 +3141,15 @@
    "preco": 23.93,
    "valor": 47166.03,
    "primeira_vez": "2026-11-26",
-   "entrada": null,
-   "origem": "anterior_a_base"
+   "entrada": {
+    "id": "T-20261125-235318-INBR34-20270125-120-002",
+    "data_operacao": "2026-11-25",
+    "preco_spot": 23.39,
+    "id_ordem": "947791909458",
+    "fonte": "cotas",
+    "corretora_entrada": 120
+   },
+   "origem": "entrada"
   },
   {
    "contrato": "5991628",
@@ -3576,8 +3716,15 @@
    "preco": 47.4,
    "valor": 114186.6,
    "primeira_vez": null,
-   "entrada": null,
-   "origem": "anterior_a_base"
+   "entrada": {
+    "id": "T-20261123-235318-AXIA3-20270222-120-002",
+    "data_operacao": "2026-11-23",
+    "preco_spot": 45.83,
+    "id_ordem": "8417878054050",
+    "fonte": "cotas",
+    "corretora_entrada": 120
+   },
+   "origem": "entrada"
   },
   {
    "contrato": "6002702",
@@ -3594,8 +3741,15 @@
    "preco": 47.41,
    "valor": 28019.31,
    "primeira_vez": null,
-   "entrada": null,
-   "origem": "anterior_a_base"
+   "entrada": {
+    "id": "T-20261123-235318-AXIA3-20270222-120-001",
+    "data_operacao": "2026-11-23",
+    "preco_spot": 45.83,
+    "id_ordem": "8417878054050",
+    "fonte": "cotas",
+    "corretora_entrada": 120
+   },
+   "origem": "entrada"
   },
   {
    "contrato": "6002557",
@@ -3612,8 +3766,15 @@
    "preco": 10.08,
    "valor": 56196.0,
    "primeira_vez": null,
-   "entrada": null,
-   "origem": "anterior_a_base"
+   "entrada": {
+    "id": "T-20261123-235318-JHSF3-20270222-120-002",
+    "data_operacao": "2026-11-23",
+    "preco_spot": 9.75,
+    "id_ordem": "8417878391868",
+    "fonte": "cotas",
+    "corretora_entrada": 120
+   },
+   "origem": "entrada"
   },
   {
    "contrato": "6002558",
@@ -3630,8 +3791,15 @@
    "preco": 10.09,
    "valor": 44648.25,
    "primeira_vez": null,
-   "entrada": null,
-   "origem": "anterior_a_base"
+   "entrada": {
+    "id": "T-20261123-235318-JHSF3-20270222-120-001",
+    "data_operacao": "2026-11-23",
+    "preco_spot": 9.75,
+    "id_ordem": "8417878391868",
+    "fonte": "cotas",
+    "corretora_entrada": 120
+   },
+   "origem": "entrada"
   },
   {
    "contrato": "5961602",
@@ -4570,8 +4738,15 @@
    "preco": 4.24,
    "valor": 2404.08,
    "primeira_vez": null,
-   "entrada": null,
-   "origem": "anterior_a_base"
+   "entrada": {
+    "id": "T-20261124-235318-AMER3-20270524-120-002",
+    "data_operacao": "2026-11-24",
+    "preco_spot": 3.96,
+    "id_ordem": "8617212255183",
+    "fonte": "cotas",
+    "corretora_entrada": 120
+   },
+   "origem": "entrada"
   },
   {
    "contrato": "6003171",
@@ -4588,8 +4763,15 @@
    "preco": 4.25,
    "valor": 1840.25,
    "primeira_vez": null,
-   "entrada": null,
-   "origem": "anterior_a_base"
+   "entrada": {
+    "id": "T-20261124-235318-AMER3-20270524-120-001",
+    "data_operacao": "2026-11-24",
+    "preco_spot": 3.96,
+    "id_ordem": "8617212255183",
+    "fonte": "cotas",
+    "corretora_entrada": 120
+   },
+   "origem": "entrada"
   }
  ],
  "por_faixa": {
@@ -5151,6 +5333,6 @@
  "totais": {
   "valor": 8679212.83,
   "contratos": 192,
-  "sem_entrada": 35
+  "sem_entrada": 9
  }
 }
