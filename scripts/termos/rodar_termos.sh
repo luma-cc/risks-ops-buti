@@ -8,3 +8,4 @@ python scripts/termos/testar.py
 args=(--raiz entrada/termos --saida public/data/termos)
 [ "$PERMITIR" = "true" ] && args+=(--permitir-erros)
 python scripts/termos/motor.py "${args[@]}"
+python scripts/termos/alocacao.py --raiz entrada/termos --saida public/data/termos

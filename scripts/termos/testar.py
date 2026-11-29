@@ -1,8 +1,9 @@
 """Testes do motor de Termos (sintéticos + identidades sobre os arquivos reais). Rodar da raiz: python scripts/termos/testar.py"""
-import csv, datetime as dt, json, os, shutil, subprocess, sys, tempfile
+import csv, datetime as dt, glob, json, os, shutil, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(__file__))
 from motor import Motor
 from comum import base_mais_recente, ler_corretoras
+import alocacao as al
 
 H = ["Número do Contrato", "Conta", "Ativo", "Lado", "Dt Vencimento", "Preço", "Valor", "Qtd Atual", "Corretora Executora"]
 EH = ["id_entrada", "fonte", "data_operacao", "vencimento", "prazo", "conta", "fundo", "corretora", "ativo", "qtd", "preco_termo", "preco_spot", "id_ordem", "valor_termo", "carrego_hist", "resultado_hist",
@@ -92,6 +93,26 @@ def corretoras():
     shutil.rmtree(d)
 
 
+def alocacao():
+    L = [dict(n=1, ativo="XXXX3", lado="C", qtd=1001, tipo="vista", base="XXXX3"), dict(n=2, ativo="XXXX3", lado="C", qtd=999, tipo="vista", base="XXXX3"),
+         dict(n=3, ativo="XXXX3T", lado="V", qtd=1000, tipo="termo", base="XXXX3"), dict(n=4, ativo="XXXX3T", lado="V", qtd=1000, tipo="termo", base="XXXX3")]
+    ordem = ["A", "B", "C"]
+    r = al.alocar(L, {"A": 0.3333, "C": 0.6667}, ordem)           # B fora da seleção; maior peso = C
+    check(r["maior"] == "C" and r["qtd"][0][1] is None, "rateio: fundo de maior peso fica com o resto; fundo não marcado fica vazio")
+    check(all(r["checks"].values()), "rateio sintético: 3 checks ok depois do ajuste de espelho")
+    M, _ = al.ratear(L, {"A": 0.3333, "C": 0.6667}, ordem)
+    check(all(q["A"] == int(L[i]["qtd"] * 0.3333) for i, q in enumerate(M)), "rateio: fundos menores = INT(qtd x peso)")
+    check(all(sum(q.values()) == L[i]["qtd"] for i, q in enumerate(M)), "rateio: soma dos fundos = total da linha")
+    check(len(al.espelho(L, M, ["A", "C"])) > 0 and len(r["ajustes"]) > 0, "espelho: descasamento detectado e corrigido na linha de compra de maior quantidade")
+    r1 = al.alocar(L, {"B": 1.0}, ordem)
+    check(r1["qtd"][0] == [None, 1001, None] and all(r1["checks"].values()) and r1["ajustes"] == [], "um fundo só: recebe tudo, sem ajuste")
+    # real: se houver Alocacao.csv + PL em entrada/termos, todas as 31 combinações devem fechar nos 3 checks
+    if glob.glob("entrada/termos/alocacao/*.csv") and glob.glob("entrada/termos/pl/*.csv"):
+        d = tempfile.mkdtemp(); o = al.gerar("entrada/termos", d)
+        if o: check(len(o["combos"]) >= 1 and all(all(c["checks"].values()) for c in o["combos"].values()), "alocação real: todas as combinações passam nos 3 checks")
+        shutil.rmtree(d)
+
+
 def real():
     raiz = "entrada/termos"
     if not os.path.exists(f"{raiz}/base/entradas.csv"): return
@@ -109,5 +130,5 @@ def real():
 
 
 if __name__ == "__main__":
-    sintetico(); com_entradas_e_alocacao(); corretoras(); real()
+    sintetico(); com_entradas_e_alocacao(); corretoras(); alocacao(); real()
     print(f"OK: {ok} verificações")
