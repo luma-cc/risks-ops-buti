@@ -1,0 +1,83 @@
+{
+ "comentario": "Colunas da boleta de alocação (xlsx para o administrador): ordem = CT:DF da aba ordens do cotas.xlsm. nome_boleta = linha 5; conta = linha 6.",
+ "fundos": [
+  {
+   "fundo": "Fundamental_FIA",
+   "nome_boleta": "BUTIA FUNDAM FIA MAS",
+   "conta": "230590",
+   "termo": false
+  },
+  {
+   "fundo": "Long_Biased_FIA",
+   "nome_boleta": "BUTIA_FUND_LB_FIA",
+   "conta": "2263739",
+   "termo": false
+  },
+  {
+   "fundo": "Excellence_FIM",
+   "nome_boleta": "BUTIA EX MASTER FIM",
+   "conta": "234810",
+   "termo": true
+  },
+  {
+   "fundo": "Excellence_PREV_FIM",
+   "nome_boleta": "BUTIA EXCEL PREV FIM",
+   "conta": "428606",
+   "termo": false
+  },
+  {
+   "fundo": "VILA_FIM_CP",
+   "nome_boleta": "VILA FIM CP IE",
+   "conta": "234444",
+   "termo": false
+  },
+  {
+   "fundo": "Jabuticaba_FIM",
+   "nome_boleta": "JABUTICABA FIM CP",
+   "conta": "235319",
+   "termo": false
+  },
+  {
+   "fundo": "Alpha_8_FIA",
+   "nome_boleta": "ALPHA 8 FIA",
+   "conta": "3272184",
+   "termo": false
+  },
+  {
+   "fundo": "MAMC_FIA",
+   "nome_boleta": "MAMC FIA",
+   "conta": "2412282",
+   "termo": false
+  },
+  {
+   "fundo": "Debentures_INFRA_RF",
+   "nome_boleta": "BUTIA DEB RF",
+   "conta": "229890",
+   "termo": true
+  },
+  {
+   "fundo": "PLUS_CP_RF",
+   "nome_boleta": "BUTIA PLUS CP FI RF",
+   "conta": "1965813",
+   "termo": true
+  },
+  {
+   "fundo": "TOP_CP_RF",
+   "nome_boleta": "BUTIA TOP CP FIRF M",
+   "conta": "235318",
+   "termo": true
+  },
+  {
+   "fundo": "TOP_PREV_FIFE",
+   "nome_boleta": "BUTIA TOP PREV RF",
+   "conta": "1639457",
+   "termo": true
+  },
+  {
+   "fundo": "Campeche_FIA",
+   "nome_boleta": "CAMPECHE FIA IE",
+   "conta": "415831",
+   "termo": false
+  }
+ ]
+}
