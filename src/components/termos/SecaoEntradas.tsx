@@ -3,7 +3,7 @@ import { Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { DICA_STATUS, STATUS_PADRAO, ordenarStatus, TAM_PAGINA_ENTRADAS, filtrarEntradas, fmtData, fmtPreco, fmtQtd, nomeArquivoTermos, tabelaEntradas, type Entradas } from "@/lib/termos";
+import { rotuloStatusPlural, DICA_STATUS, STATUS_PADRAO, ordenarStatus, TAM_PAGINA_ENTRADAS, filtrarEntradas, fmtData, fmtPreco, fmtQtd, nomeArquivoTermos, tabelaEntradas, type Entradas } from "@/lib/termos";
 import { BotaoExcel } from "./BotaoExcel";
 import { Chips, Selo } from "./Chips";
 
@@ -27,18 +27,17 @@ export function SecaoEntradas({ en, dataRef, fundos }: { en: Entradas; dataRef: 
   const visiveis = linhas.slice(p * TAM_PAGINA_ENTRADAS, (p + 1) * TAM_PAGINA_ENTRADAS);
   const mudar = <T,>(f: (v: T) => void) => (v: T) => { f(v); setPag(0); };
   return (
-    <section className="space-y-4" aria-labelledby="sec-entradas">
-      <div className="flex flex-wrap items-center gap-3">
-        <h2 id="sec-entradas" className="mr-auto font-display text-lg font-semibold text-primary">Base de entradas</h2>
+    <section className="space-y-4" aria-label="Base de entradas">
+      <div className="flex flex-wrap items-center justify-end gap-3">
         <BotaoExcel montar={() => tabelaEntradas(linhas)} arquivo={nomeArquivoTermos("Entradas", dataRef)} />
       </div>
       <div className="flex flex-wrap gap-2">{resumo.map((s) => (
-        <div key={s} className="rounded-lg border bg-card px-3 py-2"><div className="flex items-center gap-1 text-xs text-muted-foreground">{s}{DICA_STATUS[s] && <Dica texto={DICA_STATUS[s]!} />}</div><div className="font-display text-lg font-semibold text-primary tabular-nums">{fmtQtd(en.por_status?.[s])}</div></div>
+        <div key={s} className="rounded-lg border bg-card px-3 py-2"><div className="flex items-center gap-1 text-xs text-muted-foreground">{rotuloStatusPlural(s)}{DICA_STATUS[s] && <Dica texto={DICA_STATUS[s]!} />}</div><div className="font-display text-lg font-semibold text-primary tabular-nums">{fmtQtd(en.por_status?.[s])}</div></div>
       ))}</div>
       <div className="flex flex-wrap items-end gap-3 text-sm">
         <label className="flex flex-col gap-1"><span className="text-xs text-muted-foreground">Ativo</span><Input className="h-9 w-32" value={ativo} onChange={(e) => mudar(setAtivo)(e.target.value)} placeholder="Buscar" /></label>
         <Chips legenda="Fundo" opcoes={opFundos} valor={fs} onChange={mudar(setFs)} />
-        <Chips legenda="Status" opcoes={opStatus} valor={status} onChange={mudar(setStatus)} />
+        <Chips legenda="Status" opcoes={opStatus} valor={status} onChange={mudar(setStatus)} rotulo={rotuloStatusPlural} />
         <span className="text-xs text-muted-foreground">{fmtQtd(linhas.length)} de {fmtQtd(lista.length)}</span>
       </div>
       <div className="max-w-full overflow-x-auto rounded-lg border">

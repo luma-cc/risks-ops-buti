@@ -6,12 +6,12 @@ export interface Faixa { id: string; rotulo: string; ate_dias: number | null }
 export interface Celula { valor: number; contratos: number }
 export interface Entrada { data_operacao: string; preco_spot: number | null }
 export interface Contrato {
-  contrato: string; fundo: string; corretora: number | string; ativo: string; vencimento: string; dias: number;
+  contrato: string; fundo: string; corretora: number | string; corretora_nome?: string | null; ativo: string; vencimento: string; dias: number;
   faixa: string; cor: "curto" | "longo"; qtd: number; preco: number; valor: number;
   entrada: Entrada | null; origem: string;
 }
 export interface Vencimento { vencimento: string; dias: number; valor: number; contratos: number; por_fundo: Record<string, number> }
-export interface ALiquidar { data_operacao: string; ativo: string; corretora: number | string; preco: number; qtd_restante: number; vencimento: string; preco_spot: number | null; liquidacao: string }
+export interface ALiquidar { data_operacao: string; ativo: string; corretora: number | string; corretora_nome?: string | null; preco: number; qtd_restante: number; vencimento: string; preco_spot: number | null; liquidacao: string }
 export interface EmAberto {
   data_ref: string; limite_cor_dias: number; faixas: Faixa[]; fundos: string[]; contratos: Contrato[];
   por_faixa: Record<string, Record<string, Celula>>; por_vencimento: Vencimento[]; a_liquidar: ALiquidar[];
@@ -47,7 +47,7 @@ export function fmtData(s: string | null | undefined): string {
 export const ehCurto = (dias: number | null | undefined, limite: number) => dias != null && dias <= limite;
 
 export interface Evento {
-  data: string; tipo: string; fundo: string; corretora: number | string; ativo: string; vencimento: string;
+  data: string; tipo: string; fundo: string; corretora: number | string; corretora_nome?: string | null; ativo: string; vencimento: string;
   qtd: number | null; valor: number | null; contratos: number | null; fonte: string; aproximada: boolean;
 }
 export interface Eventos { consolidado: Evento[]; ultimo_evento?: string | null }
@@ -57,6 +57,18 @@ export interface EntradaBase {
 }
 export interface Entradas { data_ref: string; ordem_status?: string[]; entradas: EntradaBase[]; por_status: Record<string, number> }
 export const TIPOS_EVENTO = ["Vencimento", "Antecipação total", "Antecipação parcial"] as const;
+/** Plural display label for a status (cards and filter options only; data values and row badges stay singular). */
+export const ROTULO_STATUS_PLURAL: Record<string, string> = {
+  Novo: "Novos", Aberto: "Abertos", "Aberto (antecipação parcial)": "Abertos (antecipação parcial)", Antecipado: "Antecipados", Vencido: "Vencidos",
+};
+export const rotuloStatusPlural = (s: string) => ROTULO_STATUS_PLURAL[s] ?? s;
+/** Broker display: the name, with the code as tooltip; only the code when the name is missing or equal to it. */
+export function corretoraExibida(codigo: number | string | null | undefined, nome?: string | null): { texto: string; dica?: string } {
+  const cod = codigo == null ? "" : String(codigo);
+  const n = (nome ?? "").trim();
+  return n && n !== cod ? { texto: n, dica: cod } : { texto: cod || "—" };
+}
+const textoCorretora = (codigo: number | string | null | undefined, nome?: string | null) => corretoraExibida(codigo, nome).texto;
 export const STATUS_PADRAO = ["Aberto", "Aberto (antecipação parcial)"];
 export const TAM_PAGINA_ENTRADAS = 50;
 
@@ -92,21 +104,21 @@ export const seloOrigem = (origem: string) => ORIGENS.find((o) => o.id === orige
 export const contarOrigem = (cs: Contrato[], origem: string) => cs.filter((c) => c.origem === origem).length;
 
 // Excel: pure table description; exceljs is loaded only on click (termos-excel-download.ts).
-export type TipoCol = "texto" | "data" | "brl" | "qtd" | "preco";
+export type TipoCol = "texto" | "data" | "brl" | "qtd" | "preco" | "preco4";
 export interface TabelaExcel { nome: string; colunas: { titulo: string; tipo: TipoCol }[]; linhas: (string | number | null)[][] }
 export const nomeArquivoTermos = (secao: "EmAberto" | "Eventos" | "Entradas", dataRef: string) => `Termos_${secao}_${dataRef}.xlsx`;
 export const tabelaContratos = (cs: Contrato[]): TabelaExcel => ({
   nome: "Contratos",
-  colunas: [["Fundo", "texto"], ["Ativo", "texto"], ["Vencimento", "data"], ["Dias", "qtd"], ["Qtd", "qtd"], ["Preço", "preco"], ["Valor", "brl"], ["Corretora (ADM)", "texto"], ["Data da operação", "data"], ["Preço à vista", "preco"], ["Origem", "texto"]].map(([titulo, tipo]) => ({ titulo: titulo!, tipo: tipo as TipoCol })),
-  linhas: cs.map((c) => [c.fundo, c.ativo, c.vencimento, c.dias, c.qtd, c.preco, c.valor, String(c.corretora), c.entrada?.data_operacao ?? null, c.entrada?.preco_spot ?? null, seloOrigem(c.origem)]),
+  colunas: [["Fundo", "texto"], ["Ativo", "texto"], ["Vencimento", "data"], ["Dias", "qtd"], ["Qtd", "qtd"], ["Preço", "preco"], ["Valor", "brl"], ["Corretora", "texto"], ["Data da operação", "data"], ["Preço à vista", "preco4"], ["Origem", "texto"]].map(([titulo, tipo]) => ({ titulo: titulo!, tipo: tipo as TipoCol })),
+  linhas: cs.map((c) => [c.fundo, c.ativo, c.vencimento, c.dias, c.qtd, c.preco, c.valor, textoCorretora(c.corretora, c.corretora_nome), c.entrada?.data_operacao ?? null, c.entrada?.preco_spot ?? null, seloOrigem(c.origem)]),
 });
 export const tabelaEventos = (ev: Evento[]): TabelaExcel => ({
   nome: "Eventos",
   colunas: [["Data", "data"], ["Tipo", "texto"], ["Fundo", "texto"], ["Ativo", "texto"], ["Vencimento", "data"], ["Corretora", "texto"], ["Qtd", "qtd"], ["Valor", "brl"], ["Nº de contratos", "qtd"], ["Data aproximada", "texto"], ["Fonte", "texto"]].map(([titulo, tipo]) => ({ titulo: titulo!, tipo: tipo as TipoCol })),
-  linhas: ev.map((e) => [e.data, e.tipo, e.fundo, e.ativo, e.vencimento, String(e.corretora), e.qtd, e.valor, e.contratos, e.aproximada ? "Sim" : "Não", e.fonte]),
+  linhas: ev.map((e) => [e.data, e.tipo, e.fundo, e.ativo, e.vencimento, textoCorretora(e.corretora, e.corretora_nome), e.qtd, e.valor, e.contratos, e.aproximada ? "Sim" : "Não", e.fonte]),
 });
 export const tabelaEntradas = (en: EntradaBase[]): TabelaExcel => ({
   nome: "Entradas",
-  colunas: [["Data da operação", "data"], ["Fundo", "texto"], ["Ativo", "texto"], ["Vencimento", "data"], ["Qtd", "qtd"], ["Qtd aberta", "qtd"], ["Preço termo", "preco"], ["Preço à vista", "preco"], ["Status", "texto"], ["Status inferido", "texto"], ["Data do evento", "data"]].map(([titulo, tipo]) => ({ titulo: titulo!, tipo: tipo as TipoCol })),
+  colunas: [["Data da operação", "data"], ["Fundo", "texto"], ["Ativo", "texto"], ["Vencimento", "data"], ["Qtd", "qtd"], ["Qtd aberta", "qtd"], ["Preço termo", "preco"], ["Preço à vista", "preco4"], ["Status", "texto"], ["Status inferido", "texto"], ["Data do evento", "data"]].map(([titulo, tipo]) => ({ titulo: titulo!, tipo: tipo as TipoCol })),
   linhas: en.map((e) => [e.data_operacao, e.fundo, e.ativo, e.vencimento, e.qtd, e.qtd_aberta, e.preco_termo, e.preco_spot, e.status, e.status_fonte === "inferido" ? "Sim" : "Não", e.data_evento || null]),
 });

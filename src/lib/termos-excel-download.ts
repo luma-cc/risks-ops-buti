@@ -1,7 +1,7 @@
 import { downloadBlob } from "@/lib/download";
 import type { TabelaExcel } from "@/lib/termos";
 
-const FMT = { brl: '"R$" #,##0.00', qtd: "#,##0", preco: "#,##0.00", data: "dd/mm/yyyy" } as const;
+const FMT = { brl: '"R$" #,##0.00', qtd: "#,##0", preco: "#,##0.00", preco4: "#,##0.0000", data: "dd/mm/yyyy" } as const;
 const isoParaData = (s: unknown) => {
   const m = typeof s === "string" ? /^(\d{4})-(\d{2})-(\d{2})/.exec(s) : null;
   return m ? new Date(Date.UTC(+m[1]!, +m[2]! - 1, +m[3]!)) : null;

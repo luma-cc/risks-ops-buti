@@ -1,8 +1,17 @@
 import type { LucideIcon } from "lucide-react";
 import { BarChart3, FileText, CalendarClock } from "lucide-react";
-import { ROTA_ATRIBUICAO, ROTA_TERMOS, ROTA_LAMINAS, ROTA_VISAO } from "./rotas";
+import { ROTA_ATRIBUICAO, ROTA_TERMOS, ROTA_TERMOS_EVENTOS, ROTA_TERMOS_ENTRADAS, ROTA_LAMINAS, ROTA_VISAO } from "./rotas";
 
-export interface SubitemMenu { id: string; titulo: string; to: typeof ROTA_VISAO; params: { visao: string } }
+export interface SubitemMenu { id: string; titulo: string; to: string; params?: Record<string, string> }
+/** Concrete path of a subitem ($param segments replaced). */
+export const caminhoSubitem = (s: SubitemMenu) => Object.entries(s.params ?? {}).reduce((p, [k, v]) => p.replace(`$${k}`, v), s.to);
+/** Active subitem: the longest path equal to, or a parent of, the current pathname. */
+export function subitemAtivo(pathname: string, subs: SubitemMenu[]): string | undefined {
+  const p = pathname.replace(/\/+$/, "") || "/";
+  return subs.map((s) => ({ id: s.id, h: caminhoSubitem(s) }))
+    .filter(({ h }) => p === h || p.startsWith(`${h}/`))
+    .sort((a, b) => b.h.length - a.h.length)[0]?.id;
+}
 export interface ItemMenu {
   id: string;
   titulo: string;
@@ -24,6 +33,11 @@ export const MENU_OPS: ItemMenu[] = [
     icone: CalendarClock,
     prefixo: ROTA_TERMOS,
     to: ROTA_TERMOS,
+    subitens: [
+      { id: "posicao", titulo: "Posição em aberto", to: ROTA_TERMOS },
+      { id: "eventos", titulo: "Eventos", to: ROTA_TERMOS_EVENTOS },
+      { id: "entradas", titulo: "Base de entradas", to: ROTA_TERMOS_ENTRADAS },
+    ],
   },
   {
     id: "atribuicao",

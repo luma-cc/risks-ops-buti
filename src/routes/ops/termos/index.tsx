@@ -1,24 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useQueries } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { ArrowDown, ArrowUp, Info } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import { ARQUIVOS_TERMOS, ehCurto, fmtBRL, fmtData, fmtPreco, fmtQtd, termosQuery, ORIGENS, DICA_INVESTIGAR, contarOrigem, seloOrigem, type Contrato, type EmAberto, type Entradas, type Eventos, nomeArquivoTermos, tabelaContratos } from "@/lib/termos";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { corretoraExibida, ehCurto, fmtBRL, fmtData, fmtPreco, fmtQtd, termosQuery, ORIGENS, DICA_INVESTIGAR, contarOrigem, seloOrigem, type Contrato, type EmAberto, nomeArquivoTermos, tabelaContratos } from "@/lib/termos";
 import { BotaoExcel } from "@/components/termos/BotaoExcel";
-import { SecaoEventos } from "@/components/termos/SecaoEventos";
-import { SecaoEntradas } from "@/components/termos/SecaoEntradas";
+import { Corretora } from "@/components/termos/Chips";
+import { PaginaTermos, headTermos } from "@/components/termos/PaginaTermos";
 
-export const Route = createFileRoute("/ops/termos")({
-  head: () => ({
-    meta: [
-      { title: "Termos — Butiá Ops & Risks" },
-      { name: "description", content: "Contratos a termo em aberto dos fundos Butiá." },
-      { property: "og:title", content: "Termos — Butiá Ops & Risks" },
-      { property: "og:description", content: "Contratos a termo em aberto dos fundos Butiá." },
-      { name: "robots", content: "noindex, nofollow" },
-    ],
-  }),
+export const Route = createFileRoute("/ops/termos/")({
+  head: () => headTermos("Posição em aberto", "Contratos a termo em aberto dos fundos Butiá."),
   component: Pagina,
 });
 
@@ -30,41 +21,28 @@ const th = "px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide te
 const td = "px-3 py-1.5 whitespace-nowrap";
 
 function Pagina() {
-  const qs = useQueries({ queries: ARQUIVOS_TERMOS.map((a) => termosQuery(a)) });
-  if (qs.some((q) => q.isPending)) return <Discreto>Carregando…</Discreto>;
-  const faltando = ARQUIVOS_TERMOS.filter((_, i) => qs[i]?.isError);
-  if (faltando.length) return (
-    <div role="alert" className="m-6 rounded-md border border-destructive/40 bg-destructive/5 p-4 text-sm text-destructive">
-      Não foi possível carregar os dados de Termos. Arquivo não encontrado: {faltando.map((f) => `/data/termos/${f}`).join(", ")}.
-    </div>
-  );
-  const d = qs[1]!.data as EmAberto;
   return (
-    <TooltipProvider>
-      <div className="space-y-8 px-4 py-6 sm:px-6">
-        <header>
-          <h1 className="font-display text-xl font-semibold text-primary">Termos</h1>
-          <p className="text-sm text-muted-foreground">Posição do ADM em {fmtData(d.data_ref)} (D-1)</p>
-          <div className="mt-4 grid gap-3 sm:grid-cols-3">
+    <PaginaTermos titulo="Posição em aberto">
+      {(d) => (
+        <>
+          <div className="grid gap-3 sm:grid-cols-3">
             <Indicador rotulo="Valor total em aberto" valor={fmtBRL(d.totais.valor)} />
             <Indicador rotulo="Contratos" valor={fmtQtd(d.totais.contratos)} />
             <Indicador rotulo="Sem entrada na base" valor={fmtQtd(d.totais.a_investigar ?? contarOrigem(d.contratos, "sem_entrada"))} detalhe={`e ${fmtQtd(contarOrigem(d.contratos, "anterior_a_base"))} anteriores à base`} ajuda="Contratos recentes sem entrada na base, a investigar" />
           </div>
-        </header>
-        <section className="space-y-6">
-          <div className="flex flex-wrap items-center gap-4">
-            <h2 className="font-display text-lg font-semibold text-primary">Em aberto</h2>
-            <Legenda limite={d.limite_cor_dias} />
-          </div>
-          <PorPrazo d={d} />
-          <PorVencimento d={d} />
-          <Contratos d={d} />
-          <ALiquidarBloco d={d} />
-        </section>
-        <SecaoEventos ev={qs[2]!.data as Eventos} dataRef={d.data_ref} fundos={d.fundos} />
-        <SecaoEntradas en={qs[3]!.data as Entradas} dataRef={d.data_ref} fundos={d.fundos} />
-      </div>
-    </TooltipProvider>
+          <section className="space-y-6">
+            <div className="flex flex-wrap items-center gap-4">
+              <h2 className="font-display text-lg font-semibold text-primary">Em aberto</h2>
+              <Legenda limite={d.limite_cor_dias} />
+            </div>
+            <PorPrazo d={d} />
+            <PorVencimento d={d} />
+            <Contratos d={d} />
+            <ALiquidarBloco d={d} />
+          </section>
+        </>
+      )}
+    </PaginaTermos>
   );
 }
 
@@ -149,10 +127,10 @@ type Coluna = "fundo" | "ativo" | "vencimento" | "dias" | "qtd" | "preco" | "val
 const COLUNAS: { id: Coluna; rotulo: string; num?: boolean }[] = [
   { id: "fundo", rotulo: "Fundo" }, { id: "ativo", rotulo: "Ativo" }, { id: "vencimento", rotulo: "Vencimento" },
   { id: "dias", rotulo: "Dias", num: true }, { id: "qtd", rotulo: "Qtd", num: true }, { id: "preco", rotulo: "Preço", num: true },
-  { id: "valor", rotulo: "Valor", num: true }, { id: "corretora", rotulo: "Corretora (ADM)" }, { id: "entrada", rotulo: "Entrada" },
+  { id: "valor", rotulo: "Valor", num: true }, { id: "corretora", rotulo: "Corretora" }, { id: "entrada", rotulo: "Entrada" },
 ];
 const chave = (c: Contrato, k: Coluna): string | number =>
-  k === "entrada" ? c.entrada?.data_operacao ?? "" : k === "corretora" ? String(c.corretora) : c[k];
+  k === "entrada" ? c.entrada?.data_operacao ?? "" : k === "corretora" ? corretoraExibida(c.corretora, c.corretora_nome).texto : c[k];
 
 function Contratos({ d }: { d: EmAberto }) {
   const [fundos, setFundos] = useState<string[]>([]);
@@ -163,7 +141,7 @@ function Contratos({ d }: { d: EmAberto }) {
   const [ate, setAte] = useState("");
   const [origem, setOrigem] = useState("");
   const [ordem, setOrdem] = useState<{ k: Coluna; asc: boolean }>({ k: "vencimento", asc: true });
-  const corretoras = useMemo(() => [...new Set(d.contratos.map((c) => String(c.corretora)))].sort(), [d]);
+  const corretoras = useMemo(() => [...new Map(d.contratos.map((c) => [String(c.corretora), corretoraExibida(c.corretora, c.corretora_nome).texto])).entries()].sort((a, b) => a[1].localeCompare(b[1], "pt-BR")), [d]);
   const linhas = useMemo(() => d.contratos
     .filter((c) => (!fundos.length || fundos.includes(c.fundo)) && (!corretora || String(c.corretora) === corretora)
       && (!ativo || c.ativo.toLowerCase().includes(ativo.trim().toLowerCase())) && (!faixa || c.faixa === faixa)
@@ -189,7 +167,7 @@ function Contratos({ d }: { d: EmAberto }) {
           })}</div>
         </fieldset>
         <label className="flex flex-col gap-1"><span className="text-xs text-muted-foreground">Corretora</span>
-          <select className={sel} value={corretora} onChange={(e) => setCorretora(e.target.value)}><option value="">Todas</option>{corretoras.map((c) => <option key={c}>{c}</option>)}</select></label>
+          <select className={sel} value={corretora} onChange={(e) => setCorretora(e.target.value)}><option value="">Todas</option>{corretoras.map(([cod, nome]) => <option key={cod} value={cod}>{nome}</option>)}</select></label>
         <label className="flex flex-col gap-1"><span className="text-xs text-muted-foreground">Ativo</span>
           <Input className="h-9 w-32" value={ativo} onChange={(e) => setAtivo(e.target.value)} placeholder="Buscar" /></label>
         <label className="flex flex-col gap-1"><span className="text-xs text-muted-foreground">Faixa</span>
@@ -216,7 +194,7 @@ function Contratos({ d }: { d: EmAberto }) {
               <td className={td}>{c.fundo}</td><td className={`${td} font-medium`}>{c.ativo}</td><td className={td}>{fmtData(c.vencimento)}</td>
               <td className={`${td} text-right tabular-nums`}>{fmtQtd(c.dias)}</td><td className={`${td} text-right tabular-nums`}>{fmtQtd(c.qtd)}</td>
               <td className={`${td} text-right tabular-nums`}>{fmtPreco(c.preco)}</td><td className={`${td} text-right tabular-nums`}>{fmtBRL(c.valor)}</td>
-              <td className={td}>{c.corretora}</td>
+              <td className={td}><Corretora codigo={c.corretora} nome={c.corretora_nome} /></td>
               <td className={td}><div className="flex items-center gap-1.5">
                 {c.entrada && <span className="tabular-nums">{fmtData(c.entrada.data_operacao)} · à vista {fmtPreco(c.entrada.preco_spot)}</span>}
                 {seloOrigem(c.origem) === "Anterior à base" && <span className="rounded-full border border-border bg-muted px-2 py-0.5 text-xs text-muted-foreground">Anterior à base</span>}
@@ -241,7 +219,7 @@ function ALiquidarBloco({ d }: { d: EmAberto }) {
         <thead className="bg-primary"><tr>{cols.map((c) => <th key={c} className={th}>{c}</th>)}</tr></thead>
         <tbody>{d.a_liquidar.map((a, i) => (
           <tr key={i} className="border-t">
-            <td className={td}>{fmtData(a.data_operacao)}</td><td className={`${td} font-medium`}>{a.ativo}</td><td className={td}>{a.corretora}</td>
+            <td className={td}>{fmtData(a.data_operacao)}</td><td className={`${td} font-medium`}>{a.ativo}</td><td className={td}><Corretora codigo={a.corretora} nome={a.corretora_nome} /></td>
             <td className={`${td} tabular-nums`}>{fmtPreco(a.preco)}</td><td className={`${td} tabular-nums`}>{fmtQtd(a.qtd_restante)}</td>
             <td className={td}>{fmtData(a.vencimento)}</td><td className={`${td} tabular-nums`}>{fmtPreco(a.preco_spot)}</td><td className={td}>{fmtData(a.liquidacao)}</td>
           </tr>

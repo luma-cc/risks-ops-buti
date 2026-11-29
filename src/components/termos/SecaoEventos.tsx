@@ -3,7 +3,7 @@ import { Input } from "@/components/ui/input";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { TIPOS_EVENTO, filtrarEventos, fmtBRL, fmtData, fmtQtd, nomeArquivoTermos, somarDias, tabelaEventos, type Evento, type Eventos } from "@/lib/termos";
 import { BotaoExcel } from "./BotaoExcel";
-import { Chips, Selo } from "./Chips";
+import { Chips, Corretora, Selo } from "./Chips";
 
 const th = "px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-primary-foreground whitespace-nowrap";
 const td = "px-3 py-1.5 whitespace-nowrap";
@@ -20,7 +20,7 @@ function Tabela({ linhas }: { linhas: Evento[] }) {
               {e.aproximada && <Tooltip><TooltipTrigger asChild><span tabIndex={0}><Selo>data aproximada</Selo></span></TooltipTrigger><TooltipContent>Havia dia útil sem arquivo do ADM</TooltipContent></Tooltip>}
               {e.fonte !== "snapshot_adm" && <Selo>histórico</Selo>}</div></td>
             <td className={td}><Selo forte>{e.tipo}</Selo></td><td className={td}>{e.fundo}</td><td className={`${td} font-medium`}>{e.ativo}</td>
-            <td className={td}>{fmtData(e.vencimento)}</td><td className={td}>{e.corretora}</td>
+            <td className={td}>{fmtData(e.vencimento)}</td><td className={td}><Corretora codigo={e.corretora} nome={e.corretora_nome} /></td>
             <td className={`${td} text-right tabular-nums`}>{fmtQtd(e.qtd)}</td><td className={`${td} text-right tabular-nums`}>{fmtBRL(e.valor)}</td>
             <td className={`${td} text-right tabular-nums`}>{fmtQtd(e.contratos)}</td>
           </tr>
@@ -42,9 +42,8 @@ export function SecaoEventos({ ev, dataRef, fundos }: { ev: Eventos; dataRef: st
   const linhas = useMemo(() => filtrarEventos(lista, { de, ate, tipos, fundos: fs }), [lista, de, ate, tipos, fs]);
   const opFundos = [...new Set([...fundos, ...lista.map((e) => e.fundo)])];
   return (
-    <section className="space-y-4" aria-labelledby="sec-eventos">
-      <div className="flex flex-wrap items-center gap-3">
-        <h2 id="sec-eventos" className="mr-auto font-display text-lg font-semibold text-primary">Eventos</h2>
+    <section className="space-y-4" aria-label="Eventos">
+      <div className="flex flex-wrap items-center justify-end gap-3">
         <BotaoExcel montar={() => tabelaEventos(linhas)} arquivo={nomeArquivoTermos("Eventos", dataRef)} />
       </div>
       {ultimo && (

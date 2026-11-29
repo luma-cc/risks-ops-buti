@@ -5,7 +5,7 @@ import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarMenu,
   SidebarMenuButton, SidebarMenuItem, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem, SidebarSeparator, useSidebar,
 } from "@/components/ui/sidebar";
-import { MENU_OPS, type ItemMenu } from "@/config/menuOps";
+import { MENU_OPS, subitemAtivo, type ItemMenu } from "@/config/menuOps";
 import { MENU_RISK } from "@/config/menuRisk";
 
 function Item({ m }: { m: ItemMenu }) {
@@ -18,6 +18,7 @@ function Item({ m }: { m: ItemMenu }) {
   const mes = (loc.search as { mes?: string }).mes;
   const fechar = () => isMobile && setOpenMobile(false);
   const Icone = m.icone;
+  const subAtivo = subitemAtivo(loc.pathname, subs);
 
   return (
     <SidebarMenuItem>
@@ -38,11 +39,10 @@ function Item({ m }: { m: ItemMenu }) {
       {subs.length > 0 && aberto && state !== "collapsed" && (
         <SidebarMenuSub>
           {subs.map((s) => {
-            const href = s.to.replace("$visao", s.params.visao);
             return (
               <SidebarMenuSubItem key={s.id}>
-                <SidebarMenuSubButton asChild isActive={loc.pathname === href || loc.pathname.startsWith(`${href}/`)}>
-                  <Link to={s.to} params={s.params} search={{ mes }} onClick={fechar}><span>{s.titulo}</span></Link>
+                <SidebarMenuSubButton asChild isActive={subAtivo === s.id}>
+                  <Link to={s.to as never} params={s.params as never} search={(s.params ? { mes } : {}) as never} onClick={fechar}><span>{s.titulo}</span></Link>
                 </SidebarMenuSubButton>
               </SidebarMenuSubItem>
             );

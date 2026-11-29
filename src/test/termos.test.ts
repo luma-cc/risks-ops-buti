@@ -51,3 +51,33 @@ describe("selos de origem", () => {
     expect(t.linhas.map((l) => l[i])).toEqual(["", "Anterior à base", "Investigar"]);
   });
 });
+
+import { QueryClient } from "@tanstack/react-query";
+import { createRouter } from "@tanstack/react-router";
+import { routeTree } from "@/routeTree.gen";
+import { MENU_OPS, subitemAtivo } from "@/config/menuOps";
+import { corretoraExibida, rotuloStatusPlural } from "@/lib/termos";
+describe("termos: subpáginas, menu e rótulos", () => {
+  const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+  it.each([["/ops/termos", "/ops/termos/"], ["/ops/termos/eventos", "/ops/termos/eventos"], ["/ops/termos/entradas", "/ops/termos/entradas"]])("rota %s", (url, id) => {
+    expect(router.matchRoutes(url).at(-1)?.routeId).toBe(id);
+  });
+  const subs = MENU_OPS.find((m) => m.id === "termos")!.subitens!;
+  it("item ativo do menu", () => {
+    expect(subs.map((s) => s.titulo)).toEqual(["Posição em aberto", "Eventos", "Base de entradas"]);
+    expect(subitemAtivo("/ops/termos", subs)).toBe("posicao");
+    expect(subitemAtivo("/ops/termos/eventos", subs)).toBe("eventos");
+    expect(subitemAtivo("/ops/termos/entradas/", subs)).toBe("entradas");
+    expect(subitemAtivo("/ops/atribuicao-performance", subs)).toBeUndefined();
+    expect(MENU_OPS[0]!.id).toBe("termos");
+  });
+  it("rótulos no plural", () => {
+    expect(["Novo", "Aberto", "Aberto (antecipação parcial)", "Antecipado", "Vencido"].map(rotuloStatusPlural))
+      .toEqual(["Novos", "Abertos", "Abertos (antecipação parcial)", "Antecipados", "Vencidos"]);
+    expect(rotuloStatusPlural("Outro")).toBe("Outro");
+  });
+  it("corretora com nome", () => {
+    expect(corretoraExibida(120, "Genial")).toEqual({ texto: "Genial", dica: "120" });
+    expect(corretoraExibida(186, "186")).toEqual({ texto: "186" });
+  });
+});
