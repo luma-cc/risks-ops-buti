@@ -17,6 +17,7 @@ import { Route as FundoSlugCompetenciaRouteImport } from './routes/fundo.$slug.$
 import { Route as LaminasCompetenciaSlugRouteImport } from './routes/laminas.$competencia.$slug'
 import { Route as OpsLaminasIndexRouteImport } from './routes/ops/laminas/index'
 import { Route as OpsTermosIndexRouteImport } from './routes/ops/termos/index'
+import { Route as OpsTermosAlocacaoRouteImport } from './routes/ops/termos/alocacao'
 import { Route as OpsTermosEntradasRouteImport } from './routes/ops/termos/entradas'
 import { Route as OpsTermosEventosRouteImport } from './routes/ops/termos/eventos'
 import { Route as OpsLaminasVisaoIndexRouteImport } from './routes/ops/laminas/$visao/index'
@@ -63,6 +64,11 @@ const OpsTermosIndexRoute = OpsTermosIndexRouteImport.update({
   path: '/ops/termos/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OpsTermosAlocacaoRoute = OpsTermosAlocacaoRouteImport.update({
+  id: '/ops/termos/alocacao',
+  path: '/ops/termos/alocacao',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OpsTermosEntradasRoute = OpsTermosEntradasRouteImport.update({
   id: '/ops/termos/entradas',
   path: '/ops/termos/entradas',
@@ -90,6 +96,7 @@ export interface FileRoutesByFullPath {
   '/ops/atribuicao-performance': typeof OpsAtribuicaoPerformanceRoute
   '/fundo/$slug/$competencia': typeof FundoSlugCompetenciaRoute
   '/laminas/$competencia/$slug': typeof LaminasCompetenciaSlugRoute
+  '/ops/termos/alocacao': typeof OpsTermosAlocacaoRoute
   '/ops/termos/entradas': typeof OpsTermosEntradasRoute
   '/ops/termos/eventos': typeof OpsTermosEventosRoute
   '/fundo/$slug/': typeof FundoSlugIndexRoute
@@ -104,6 +111,7 @@ export interface FileRoutesByTo {
   '/ops/atribuicao-performance': typeof OpsAtribuicaoPerformanceRoute
   '/fundo/$slug/$competencia': typeof FundoSlugCompetenciaRoute
   '/laminas/$competencia/$slug': typeof LaminasCompetenciaSlugRoute
+  '/ops/termos/alocacao': typeof OpsTermosAlocacaoRoute
   '/ops/termos/entradas': typeof OpsTermosEntradasRoute
   '/ops/termos/eventos': typeof OpsTermosEventosRoute
   '/fundo/$slug': typeof FundoSlugIndexRoute
@@ -119,6 +127,7 @@ export interface FileRoutesById {
   '/ops/atribuicao-performance': typeof OpsAtribuicaoPerformanceRoute
   '/fundo/$slug/$competencia': typeof FundoSlugCompetenciaRoute
   '/laminas/$competencia/$slug': typeof LaminasCompetenciaSlugRoute
+  '/ops/termos/alocacao': typeof OpsTermosAlocacaoRoute
   '/ops/termos/entradas': typeof OpsTermosEntradasRoute
   '/ops/termos/eventos': typeof OpsTermosEventosRoute
   '/fundo/$slug/': typeof FundoSlugIndexRoute
@@ -135,6 +144,7 @@ export interface FileRouteTypes {
     | '/ops/atribuicao-performance'
     | '/fundo/$slug/$competencia'
     | '/laminas/$competencia/$slug'
+    | '/ops/termos/alocacao'
     | '/ops/termos/entradas'
     | '/ops/termos/eventos'
     | '/fundo/$slug/'
@@ -149,6 +159,7 @@ export interface FileRouteTypes {
     | '/ops/atribuicao-performance'
     | '/fundo/$slug/$competencia'
     | '/laminas/$competencia/$slug'
+    | '/ops/termos/alocacao'
     | '/ops/termos/entradas'
     | '/ops/termos/eventos'
     | '/fundo/$slug'
@@ -163,6 +174,7 @@ export interface FileRouteTypes {
     | '/ops/atribuicao-performance'
     | '/fundo/$slug/$competencia'
     | '/laminas/$competencia/$slug'
+    | '/ops/termos/alocacao'
     | '/ops/termos/entradas'
     | '/ops/termos/eventos'
     | '/fundo/$slug/'
@@ -178,6 +190,7 @@ export interface RootRouteChildren {
   OpsAtribuicaoPerformanceRoute: typeof OpsAtribuicaoPerformanceRoute
   FundoSlugCompetenciaRoute: typeof FundoSlugCompetenciaRoute
   LaminasCompetenciaSlugRoute: typeof LaminasCompetenciaSlugRoute
+  OpsTermosAlocacaoRoute: typeof OpsTermosAlocacaoRoute
   OpsTermosEntradasRoute: typeof OpsTermosEntradasRoute
   OpsTermosEventosRoute: typeof OpsTermosEventosRoute
   FundoSlugIndexRoute: typeof FundoSlugIndexRoute
@@ -245,6 +258,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OpsTermosIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ops/termos/alocacao': {
+      id: '/ops/termos/alocacao'
+      path: '/ops/termos/alocacao'
+      fullPath: '/ops/termos/alocacao'
+      preLoaderRoute: typeof OpsTermosAlocacaoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ops/termos/entradas': {
       id: '/ops/termos/entradas'
       path: '/ops/termos/entradas'
@@ -282,6 +302,7 @@ const rootRouteChildren: RootRouteChildren = {
   OpsAtribuicaoPerformanceRoute: OpsAtribuicaoPerformanceRoute,
   FundoSlugCompetenciaRoute: FundoSlugCompetenciaRoute,
   LaminasCompetenciaSlugRoute: LaminasCompetenciaSlugRoute,
+  OpsTermosAlocacaoRoute: OpsTermosAlocacaoRoute,
   OpsTermosEntradasRoute: OpsTermosEntradasRoute,
   OpsTermosEventosRoute: OpsTermosEventosRoute,
   FundoSlugIndexRoute: FundoSlugIndexRoute,

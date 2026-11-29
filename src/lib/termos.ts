@@ -17,7 +17,7 @@ export interface EmAberto {
   por_faixa: Record<string, Record<string, Celula>>; por_vencimento: Vencimento[]; a_liquidar: ALiquidar[];
   totais: { valor: number; contratos: number; sem_entrada: number; a_investigar?: number };
 }
-export const ARQUIVOS_TERMOS = ["manifest.json", "em_aberto.json", "eventos.json", "entradas.json"] as const;
+export const ARQUIVOS_TERMOS = ["manifest.json", "em_aberto.json", "eventos.json", "entradas.json", "alocacao.json"] as const;
 
 const url = (c: string) => {
   const b = import.meta.env.BASE_URL || "/";

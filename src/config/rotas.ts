@@ -12,3 +12,4 @@ export const ROTA_ATRIBUICAO = `${PREFIXO_OPS}/atribuicao-performance` as const;
 export const ROTA_TERMOS = `${PREFIXO_OPS}/termos` as const;
 export const ROTA_TERMOS_EVENTOS = `${PREFIXO_OPS}/termos/eventos` as const;
 export const ROTA_TERMOS_ENTRADAS = `${PREFIXO_OPS}/termos/entradas` as const;
+export const ROTA_TERMOS_ALOCACAO = `${PREFIXO_OPS}/termos/alocacao` as const;
