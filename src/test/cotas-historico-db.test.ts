@@ -51,7 +51,7 @@ describe.skipIf(!url)("Histórico — regras no banco, com rollback", () => {
         expect(grant).toEqual({ leitura: true, escrita: false, anon: false });
         if (tabela !== "cotas_hist_consulta") {
           const [policy] = await tx`select qual,roles from pg_policies where schemaname='public' and tablename=${tabela}`;
-          expect(policy?.["qual"]).toBe("cotas_admin()");
+          expect(policy?.["qual"]).toMatch(/^(\( SELECT )?cotas_admin\(\)( AS cotas_admin\))?$/);
           expect(policy?.["roles"]).toEqual(["authenticated"]);
         }
       }

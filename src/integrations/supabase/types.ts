@@ -358,6 +358,45 @@ export type Database = {
         }
         Relationships: []
       }
+      termos_genial_uploads: {
+        Row: {
+          arquivo: string
+          caminho: string
+          data_devolucao: string
+          enviado_em: string
+          enviado_por: string
+          hash: string
+          id: string
+          linhas: Json
+          salvo_em: string | null
+          selic: Json
+        }
+        Insert: {
+          arquivo: string
+          caminho: string
+          data_devolucao: string
+          enviado_em?: string
+          enviado_por?: string
+          hash: string
+          id?: string
+          linhas: Json
+          salvo_em?: string | null
+          selic: Json
+        }
+        Update: {
+          arquivo?: string
+          caminho?: string
+          data_devolucao?: string
+          enviado_em?: string
+          enviado_por?: string
+          hash?: string
+          id?: string
+          linhas?: Json
+          salvo_em?: string | null
+          selic?: Json
+        }
+        Relationships: []
+      }
     }
     Views: {
       cotas_hist_consulta: {

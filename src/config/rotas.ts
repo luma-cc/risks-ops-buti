@@ -13,6 +13,7 @@ export const ROTA_TERMOS = `${PREFIXO_OPS}/termos` as const;
 export const ROTA_TERMOS_EVENTOS = `${PREFIXO_OPS}/termos/eventos` as const;
 export const ROTA_TERMOS_ENTRADAS = `${PREFIXO_OPS}/termos/entradas` as const;
 export const ROTA_TERMOS_ALOCACAO = `${PREFIXO_OPS}/termos/alocacao` as const;
+export const ROTA_TERMOS_GENIAL = `${PREFIXO_OPS}/termos/genial` as const;
 export const ROTA_COTAS = `${PREFIXO_OPS}/cotas` as const;
 export const ROTA_COTAS_USUARIOS = `${PREFIXO_OPS}/cotas/usuarios` as const;
 export const ROTA_COTAS_FUNDOS = `${PREFIXO_OPS}/cotas/fundos` as const;

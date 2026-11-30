@@ -28,6 +28,7 @@ import { Route as OpsTermosIndexRouteImport } from './routes/ops/termos/index'
 import { Route as OpsTermosAlocacaoRouteImport } from './routes/ops/termos/alocacao'
 import { Route as OpsTermosEntradasRouteImport } from './routes/ops/termos/entradas'
 import { Route as OpsTermosEventosRouteImport } from './routes/ops/termos/eventos'
+import { Route as OpsTermosGenialRouteImport } from './routes/ops/termos/genial'
 import { Route as OpsLaminasVisaoIndexRouteImport } from './routes/ops/laminas/$visao/index'
 import { Route as OpsLaminasVisaoSlugRouteImport } from './routes/ops/laminas/$visao/$slug'
 
@@ -127,6 +128,11 @@ const OpsTermosEventosRoute = OpsTermosEventosRouteImport.update({
   path: '/ops/termos/eventos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OpsTermosGenialRoute = OpsTermosGenialRouteImport.update({
+  id: '/ops/termos/genial',
+  path: '/ops/termos/genial',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OpsLaminasVisaoIndexRoute = OpsLaminasVisaoIndexRouteImport.update({
   id: '/ops/laminas/$visao/',
   path: '/ops/laminas/$visao/',
@@ -154,6 +160,7 @@ export interface FileRoutesByFullPath {
   '/ops/termos/alocacao': typeof OpsTermosAlocacaoRoute
   '/ops/termos/entradas': typeof OpsTermosEntradasRoute
   '/ops/termos/eventos': typeof OpsTermosEventosRoute
+  '/ops/termos/genial': typeof OpsTermosGenialRoute
   '/fundo/$slug/': typeof FundoSlugIndexRoute
   '/ops/cotas/': typeof OpsCotasIndexRoute
   '/ops/laminas/': typeof OpsLaminasIndexRoute
@@ -176,6 +183,7 @@ export interface FileRoutesByTo {
   '/ops/termos/alocacao': typeof OpsTermosAlocacaoRoute
   '/ops/termos/entradas': typeof OpsTermosEntradasRoute
   '/ops/termos/eventos': typeof OpsTermosEventosRoute
+  '/ops/termos/genial': typeof OpsTermosGenialRoute
   '/fundo/$slug': typeof FundoSlugIndexRoute
   '/ops/cotas': typeof OpsCotasIndexRoute
   '/ops/laminas': typeof OpsLaminasIndexRoute
@@ -200,6 +208,7 @@ export interface FileRoutesById {
   '/ops/termos/alocacao': typeof OpsTermosAlocacaoRoute
   '/ops/termos/entradas': typeof OpsTermosEntradasRoute
   '/ops/termos/eventos': typeof OpsTermosEventosRoute
+  '/ops/termos/genial': typeof OpsTermosGenialRoute
   '/fundo/$slug/': typeof FundoSlugIndexRoute
   '/ops/cotas/': typeof OpsCotasIndexRoute
   '/ops/laminas/': typeof OpsLaminasIndexRoute
@@ -225,6 +234,7 @@ export interface FileRouteTypes {
     | '/ops/termos/alocacao'
     | '/ops/termos/entradas'
     | '/ops/termos/eventos'
+    | '/ops/termos/genial'
     | '/fundo/$slug/'
     | '/ops/cotas/'
     | '/ops/laminas/'
@@ -247,6 +257,7 @@ export interface FileRouteTypes {
     | '/ops/termos/alocacao'
     | '/ops/termos/entradas'
     | '/ops/termos/eventos'
+    | '/ops/termos/genial'
     | '/fundo/$slug'
     | '/ops/cotas'
     | '/ops/laminas'
@@ -270,6 +281,7 @@ export interface FileRouteTypes {
     | '/ops/termos/alocacao'
     | '/ops/termos/entradas'
     | '/ops/termos/eventos'
+    | '/ops/termos/genial'
     | '/fundo/$slug/'
     | '/ops/cotas/'
     | '/ops/laminas/'
@@ -288,6 +300,7 @@ export interface RootRouteChildren {
   OpsTermosAlocacaoRoute: typeof OpsTermosAlocacaoRoute
   OpsTermosEntradasRoute: typeof OpsTermosEntradasRoute
   OpsTermosEventosRoute: typeof OpsTermosEventosRoute
+  OpsTermosGenialRoute: typeof OpsTermosGenialRoute
   FundoSlugIndexRoute: typeof FundoSlugIndexRoute
   OpsLaminasIndexRoute: typeof OpsLaminasIndexRoute
   OpsTermosIndexRoute: typeof OpsTermosIndexRoute
@@ -430,6 +443,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OpsTermosEventosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ops/termos/genial': {
+      id: '/ops/termos/genial'
+      path: '/ops/termos/genial'
+      fullPath: '/ops/termos/genial'
+      preLoaderRoute: typeof OpsTermosGenialRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ops/laminas/$visao/': {
       id: '/ops/laminas/$visao/'
       path: '/ops/laminas/$visao'
@@ -481,6 +501,7 @@ const rootRouteChildren: RootRouteChildren = {
   OpsTermosAlocacaoRoute: OpsTermosAlocacaoRoute,
   OpsTermosEntradasRoute: OpsTermosEntradasRoute,
   OpsTermosEventosRoute: OpsTermosEventosRoute,
+  OpsTermosGenialRoute: OpsTermosGenialRoute,
   FundoSlugIndexRoute: FundoSlugIndexRoute,
   OpsLaminasIndexRoute: OpsLaminasIndexRoute,
   OpsTermosIndexRoute: OpsTermosIndexRoute,
