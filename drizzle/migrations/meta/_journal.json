@@ -36,6 +36,20 @@
       "when": 1796046710156,
       "tag": "0004_cotas_cadastro_protegido_privilegiado",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796051251897,
+      "tag": "0005_cotas_historico_indices",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796051555048,
+      "tag": "0006_cotas_hist_conferencias_persistidas",
+      "breakpoints": true
     }
   ]
 }

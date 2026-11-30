@@ -1,8 +1,7 @@
-# Cotas — ajustes Fase 1 e Extrato
-- [x] Corrigir PL e reprocessar alertas sem novas versões.
-- [x] Atualizar cadastro ativo e calendário de feriados.
-- [x] Sincronização sem distinção de caixa, motivos de não importação e horário por dia.
-- [x] Importar extratos com histórico e precedência por CNPJ/data.
-- [x] Tela administrativa Extrato, detalhes e CSV.
-- [x] Testes e conferência autenticada com SharePoint; sem publicar.
-- [x] Consultar créditos consumidos.
+# Cotas — Histórico e Índices
+- [x] Criar histórico, carga original, índices e alimentação XML com acesso administrativo.
+- [x] Importar CSVs em lotes e conferir contagens por fundo.
+- [x] Tela Histórico/Índices, divergências, paginação, CSV e XLSX hist.
+- [x] Agrupar arquivos administrativos na sincronização.
+- [x] Testar regras, arquivo XLSX e acesso negado; conferir créditos; sem publicar.
+- [ ] Conferir filtros, paginação e downloads pela tela administrativa — aguarda sessão corporativa na prévia.

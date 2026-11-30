@@ -12,7 +12,7 @@ import { cotaFormatada, dinheiroCotas, instanteCotas, percentualCotas, SeletorVi
 import { consultarCotas } from "@/lib/cotas-serie.functions";
 import { alertasVersao, linhasDia, type VersaoCotas } from "@/lib/cotas-importacao";
 import { consultarCalendarioCotas } from "@/lib/cotas-calendario.functions";
-import { arquivoExtrato as arquivoCaixa } from "@/lib/cotas-extrato";
+import { agruparNaoImportados } from "@/lib/cotas-arquivos";
 import { dataValida, hojeSaoPaulo, isoParaBr, ultimoDiaUtil } from "@/lib/cotas";
 
 export function InicioCotas() {
@@ -26,12 +26,13 @@ export function InicioCotas() {
   const serie = useQuery({ queryKey: ["cotas", "serie", data, anterior], enabled: dataValida(data) && !!calendario.data, queryFn: () => consultar({ data: { inicio: anterior, fim: data } }) });
   const linhas = linhasDia(serie.data?.fundos ?? [], serie.data?.versoes ?? [], data, visao, serie.data?.feriados ?? []);
   const ultimaSync = serie.data?.sincronizacoes.find((s) => s.data === data);
+  const naoImportados = agruparNaoImportados(ultimaSync?.resultados);
   const headers = ["Fundo", "Visão Butiá", "Status", "Cota", "Δ cota (%)", "PL (R$)", "Δ PL (%)", "A emitir (XML)", "A resgatar (XML)", "Alertas"];
   return <div className="mx-auto max-w-screen-2xl p-4 sm:p-6">
     <CabecalhoCotas titulo="Início" subtitulo={dataValida(data) ? `Posição em ${isoParaBr(data)}` : "Selecione uma data válida"} />
     <div className="mb-5 flex flex-wrap items-end gap-4"><div className="space-y-1"><Label htmlFor="cotas-data" className="text-xs text-muted-foreground">Data da posição</Label><Input id="cotas-data" type="date" value={data} onChange={(e) => setData(e.target.value)} /></div><SeletorVisao valor={visao} alterar={setVisao} /></div>
     {a?.papel === "admin" && dataValida(data) && <AcoesCotas key={data} data={data} visao={visao} />}
-    {ultimaSync && <div className="mb-4 text-xs text-muted-foreground"><p>Última sincronização: {instanteCotas(ultimaSync.ultima_em)}</p>{Array.isArray(ultimaSync.resultados) && ultimaSync.resultados.filter((r) => r && typeof r === "object" && !Array.isArray(r) && ["Rejeitado", "Não cadastrado", "Igual"].includes(String(r["resultado"])) && !arquivoCaixa(String(r["arquivo"]))).length > 0 && <details className="mt-2"><summary>Arquivos não importados</summary><ul className="mt-2 space-y-1">{ultimaSync.resultados.map((r,i) => r && typeof r === "object" && !Array.isArray(r) && ["Rejeitado", "Não cadastrado", "Igual"].includes(String(r["resultado"])) && !arquivoCaixa(String(r["arquivo"])) ? <li key={i}>{String(r["arquivo"])} — {String(r["motivo"] ?? (r["resultado"] === "Igual" ? "Conteúdo idêntico já importado." : r["resultado"]))}</li> : null)}</ul></details>}</div>}
+    {ultimaSync && <div className="mb-4 text-xs text-muted-foreground"><p>Última sincronização: {instanteCotas(ultimaSync.ultima_em)}</p>{naoImportados.grupos.length + naoImportados.atencao.length > 0 && <details className="mt-2"><summary>Arquivos não importados</summary><ul className="mt-2 space-y-1">{naoImportados.grupos.map((g) => <li key={g.tipo}>{g.quantidade} arquivos {g.tipo} de carteira do administrador — formato não utilizado</li>)}{naoImportados.atencao.map((r, i) => <li key={`${r.arquivo}/${i}`}>{r.arquivo} — {r.motivo}</li>)}</ul></details>}</div>}
     {calendario.isError && <p role="alert" className="text-destructive">Não foi possível carregar o calendário. <Button variant="link" onClick={() => void calendario.refetch()}>Tentar novamente</Button></p>}
     {serie.isPending && <p className="py-6 text-sm text-muted-foreground">Carregando posições...</p>}
     {serie.isError && <p role="alert" className="py-4 text-sm text-destructive">Não foi possível carregar as posições. <Button variant="link" onClick={() => void serie.refetch()}>Tentar novamente</Button></p>}

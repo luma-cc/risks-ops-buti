@@ -43,3 +43,5 @@
 - New Cotas migrations must explicitly revoke default anon/authenticated privileges before granting narrowly, and keep a trigger protecting immutable fund fields — the database provisions broad default table grants independently of explicit grants.
 - Cotas cash statements use an in-memory OOXML reader and immutable CNPJ/date file batches; latest-file selection and summaries are pure helpers — preserves source history and runs without filesystem dependencies.
 - Cotas business-day helpers receive the protected holiday calendar, and all fund reads exclude empty file codes — prevents holidays from generating missing-file alerts and hides inactive registrations.
+- Cotas history preserves the initial load in cotas_hist_excel and uses transactional XML-version triggers to update only position fields; admin-only invoker views expose differences and full-history lag — preserves realized flows and secure comparisons.
+- History queries and exports use bounded server batches, while the hist workbook layout is built by a pure helper and ExcelJS loads only on export — supports long series without truncation or server filesystem work.

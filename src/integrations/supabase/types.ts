@@ -50,6 +50,102 @@ export type Database = {
         }
         Relationships: []
       }
+      cotas_hist: {
+        Row: {
+          captacao: number | null
+          cod_carteira: string
+          cota: number
+          data: string
+          origem: string
+          pl: number
+          qtd_cotas: number | null
+          resgate: number | null
+          xml_versao: number | null
+        }
+        Insert: {
+          captacao?: number | null
+          cod_carteira: string
+          cota: number
+          data: string
+          origem: string
+          pl: number
+          qtd_cotas?: number | null
+          resgate?: number | null
+          xml_versao?: number | null
+        }
+        Update: {
+          captacao?: number | null
+          cod_carteira?: string
+          cota?: number
+          data?: string
+          origem?: string
+          pl?: number
+          qtd_cotas?: number | null
+          resgate?: number | null
+          xml_versao?: number | null
+        }
+        Relationships: []
+      }
+      cotas_hist_conferencias: {
+        Row: {
+          cod_carteira: string
+          data: string
+          diferenca_cota: number
+          diferenca_pl: number
+          diferenca_qtd_cotas: number | null
+          divergente: boolean
+          xml_versao: number
+        }
+        Insert: {
+          cod_carteira: string
+          data: string
+          diferenca_cota: number
+          diferenca_pl: number
+          diferenca_qtd_cotas?: number | null
+          divergente: boolean
+          xml_versao: number
+        }
+        Update: {
+          cod_carteira?: string
+          data?: string
+          diferenca_cota?: number
+          diferenca_pl?: number
+          diferenca_qtd_cotas?: number | null
+          divergente?: boolean
+          xml_versao?: number
+        }
+        Relationships: []
+      }
+      cotas_hist_excel: {
+        Row: {
+          captacao: number | null
+          cod_carteira: string
+          cota: number
+          data: string
+          pl: number
+          qtd_cotas: number | null
+          resgate: number | null
+        }
+        Insert: {
+          captacao?: number | null
+          cod_carteira: string
+          cota: number
+          data: string
+          pl: number
+          qtd_cotas?: number | null
+          resgate?: number | null
+        }
+        Update: {
+          captacao?: number | null
+          cod_carteira?: string
+          cota?: number
+          data?: string
+          pl?: number
+          qtd_cotas?: number | null
+          resgate?: number | null
+        }
+        Relationships: []
+      }
       cotas_sincronizacoes: {
         Row: {
           data: string
@@ -232,8 +328,61 @@ export type Database = {
         }
         Relationships: []
       }
+      indices: {
+        Row: {
+          cdi: number | null
+          data: string
+          ibovespa: number | null
+          ida_ipca_infra: number | null
+          ima_b_5: number | null
+          ima_geral: number | null
+          ipca: number | null
+        }
+        Insert: {
+          cdi?: number | null
+          data: string
+          ibovespa?: number | null
+          ida_ipca_infra?: number | null
+          ima_b_5?: number | null
+          ima_geral?: number | null
+          ipca?: number | null
+        }
+        Update: {
+          cdi?: number | null
+          data?: string
+          ibovespa?: number | null
+          ida_ipca_infra?: number | null
+          ima_b_5?: number | null
+          ima_geral?: number | null
+          ipca?: number | null
+        }
+        Relationships: []
+      }
     }
     Views: {
+      cotas_hist_consulta: {
+        Row: {
+          captacao: number | null
+          cod_carteira: string | null
+          cota: number | null
+          data: string | null
+          delta_cota: number | null
+          diferenca_cota: number | null
+          diferenca_pl: number | null
+          diferenca_qtd_cotas: number | null
+          divergente: boolean | null
+          excel_cota: number | null
+          excel_pl: number | null
+          excel_qtd_cotas: number | null
+          origem: string | null
+          pl: number | null
+          qtd_cotas: number | null
+          resgate: number | null
+          visao_butia: string | null
+          xml_versao: number | null
+        }
+        Relationships: []
+      }
       cotas_serie: {
         Row: {
           alertas: Json | null
@@ -273,6 +422,15 @@ export type Database = {
     Functions: {
       cotas_admin: { Args: never; Returns: boolean }
       cotas_autorizado: { Args: never; Returns: boolean }
+      cotas_hist_fundos: {
+        Args: never
+        Returns: {
+          ativo: boolean
+          cnpj: string
+          cod_carteira: string
+          visao_butia: string
+        }[]
+      }
       cotas_meu_papel: {
         Args: never
         Returns: Database["public"]["Enums"]["cotas_papel"]
