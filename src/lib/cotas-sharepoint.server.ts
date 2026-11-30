@@ -98,6 +98,13 @@ export async function listarCarteirasDia(data: string): Promise<ResultadoListage
 }
 
 export async function lerCabecalhoCarteira(data: string, codigo: string): Promise<CabecalhoCotas> {
+  const cab = lerCabecalhoXml(await baixarXmlCarteira(data, codigo));
+  return Object.fromEntries(CAMPOS_CABECALHO.map((c) => [c, cab[c]])) as CabecalhoCotas;
+}
+
+/** Original bytes stay server-side and are persisted privately by the import service. */
+export async function baixarXmlCarteira(data: string, codigo: string): Promise<Uint8Array> {
+  if (!/^[A-Za-z0-9_-]{1,100}$/.test(codigo)) throw new ErroCotas("Código de carteira inválido.");
   const { r, driveId } = await abrir(data);
   if (!driveId) throw new ErroCotas(r.site?.ok === false ? r.site.mensagem : r.biblioteca?.ok === false ? r.biblioteca.mensagem : "SharePoint indisponível.");
   // codigo is validated to [A-Za-z0-9_-], so the file stays inside the day folder.
@@ -105,6 +112,5 @@ export async function lerCabecalhoCarteira(data: string, codigo: string): Promis
   const resp = await fetch(url, { headers: cabecalhos() });
   if (resp.status === 404) throw new ErroCotas(`O arquivo ${codigo}.xml não existe na pasta do dia.`);
   if (!resp.ok) { console.error(`SharePoint ${resp.status} ao baixar ${codigo}.xml`); throw new ErroCotas(`Não foi possível baixar o arquivo do SharePoint (código ${resp.status}).`); }
-  const cab = lerCabecalhoXml(new Uint8Array(await resp.arrayBuffer()));
-  return Object.fromEntries(CAMPOS_CABECALHO.map((c) => [c, cab[c]])) as CabecalhoCotas;
+  return new Uint8Array(await resp.arrayBuffer());
 }

@@ -10,8 +10,9 @@ import { Switch } from "@/components/ui/switch";
 import { CabecalhoCotas, SoAdmin, useAcessoCotas } from "@/components/cotas/AcessoCotas";
 import { incluirUsuarioCotas } from "@/lib/cotas.functions";
 import { PAPEIS_COTAS, DOMINIO_COTAS, type PapelCotas } from "@/lib/cotas";
+import { headCotas } from "@/lib/cotas-importacao";
 
-export const Route = createFileRoute("/ops/cotas/usuarios")({ component: () => <SoAdmin><Usuarios /></SoAdmin> });
+export const Route = createFileRoute("/ops/cotas/usuarios")({ head: () => headCotas("Usuários", "Administração de acesso ao módulo Cotas da Butiá."), component: () => <SoAdmin><Usuarios /></SoAdmin> });
 
 const ROTULO: Record<PapelCotas, string> = { admin: "Administrador", operador: "Operador", leitor: "Leitor" };
 

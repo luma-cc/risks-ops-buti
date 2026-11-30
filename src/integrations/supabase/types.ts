@@ -44,9 +44,159 @@ export type Database = {
         }
         Relationships: []
       }
+      cotas_versoes: {
+        Row: {
+          alertas: Json
+          cnpj: string
+          data: string
+          data_pasta: string
+          dtposicao: string
+          fundo_id: string
+          hash: string
+          id: string
+          importado_em: string
+          importado_por: string
+          nome: string
+          origem: string
+          patliq: number
+          quantidade: number
+          valorativos: number
+          valorcota: number
+          valorpagar: number
+          valorreceber: number
+          versao: number
+          vlcotasemitir: number
+          vlcotasresgatar: number
+          xml_path: string
+        }
+        Insert: {
+          alertas?: Json
+          cnpj: string
+          data: string
+          data_pasta: string
+          dtposicao: string
+          fundo_id: string
+          hash: string
+          id?: string
+          importado_em?: string
+          importado_por: string
+          nome: string
+          origem: string
+          patliq: number
+          quantidade: number
+          valorativos: number
+          valorcota: number
+          valorpagar: number
+          valorreceber: number
+          versao: number
+          vlcotasemitir: number
+          vlcotasresgatar: number
+          xml_path: string
+        }
+        Update: {
+          alertas?: Json
+          cnpj?: string
+          data?: string
+          data_pasta?: string
+          dtposicao?: string
+          fundo_id?: string
+          hash?: string
+          id?: string
+          importado_em?: string
+          importado_por?: string
+          nome?: string
+          origem?: string
+          patliq?: number
+          quantidade?: number
+          valorativos?: number
+          valorcota?: number
+          valorpagar?: number
+          valorreceber?: number
+          versao?: number
+          vlcotasemitir?: number
+          vlcotasresgatar?: number
+          xml_path?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cotas_versoes_fundo_id_fkey"
+            columns: ["fundo_id"]
+            isOneToOne: false
+            referencedRelation: "fundos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      fundos: {
+        Row: {
+          classificacao_cvm: string
+          cnpj: string
+          cod_arquivo: string
+          cod_carteira: string
+          esperado_diario: boolean
+          excl: boolean
+          id: string
+          visao_butia: string
+        }
+        Insert: {
+          classificacao_cvm: string
+          cnpj: string
+          cod_arquivo?: string
+          cod_carteira: string
+          esperado_diario?: boolean
+          excl?: boolean
+          id?: string
+          visao_butia: string
+        }
+        Update: {
+          classificacao_cvm?: string
+          cnpj?: string
+          cod_arquivo?: string
+          cod_carteira?: string
+          esperado_diario?: boolean
+          excl?: boolean
+          id?: string
+          visao_butia?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
-      [_ in never]: never
+      cotas_serie: {
+        Row: {
+          alertas: Json | null
+          cnpj: string | null
+          data: string | null
+          data_pasta: string | null
+          dtposicao: string | null
+          fundo_id: string | null
+          hash: string | null
+          id: string | null
+          importado_em: string | null
+          importado_por: string | null
+          nome: string | null
+          origem: string | null
+          patliq: number | null
+          quantidade: number | null
+          valorativos: number | null
+          valorcota: number | null
+          valorpagar: number | null
+          valorreceber: number | null
+          versao: number | null
+          vlcotasemitir: number | null
+          vlcotasresgatar: number | null
+          xml_path: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cotas_versoes_fundo_id_fkey"
+            columns: ["fundo_id"]
+            isOneToOne: false
+            referencedRelation: "fundos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Functions: {
       cotas_admin: { Args: never; Returns: boolean }
@@ -54,6 +204,19 @@ export type Database = {
       cotas_meu_papel: {
         Args: never
         Returns: Database["public"]["Enums"]["cotas_papel"]
+      }
+      cotas_registrar: {
+        Args: {
+          p_alertas: Json
+          p_cab: Json
+          p_data: string
+          p_fundo: string
+          p_hash: string
+          p_origem: string
+          p_pasta: string
+          p_path: string
+        }
+        Returns: Json
       }
     }
     Enums: {

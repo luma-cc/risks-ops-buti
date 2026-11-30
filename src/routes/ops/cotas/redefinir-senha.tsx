@@ -6,8 +6,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { CabecalhoCotas } from "@/components/cotas/AcessoCotas";
 import { ROTA_COTAS } from "@/config/rotas";
+import { headCotas } from "@/lib/cotas-importacao";
 
-export const Route = createFileRoute("/ops/cotas/redefinir-senha")({ component: Senha });
+export const Route = createFileRoute("/ops/cotas/redefinir-senha")({ head: () => headCotas("Definir senha", "Definição de senha para o acesso restrito ao módulo Cotas."), component: Senha });
 
 function Senha() {
   const nav = useNavigate();

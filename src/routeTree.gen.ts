@@ -18,6 +18,7 @@ import { Route as FundoSlugCompetenciaRouteImport } from './routes/fundo.$slug.$
 import { Route as LaminasCompetenciaSlugRouteImport } from './routes/laminas.$competencia.$slug'
 import { Route as OpsCotasIndexRouteImport } from './routes/ops/cotas/index'
 import { Route as OpsCotasDiagnosticoRouteImport } from './routes/ops/cotas/diagnostico'
+import { Route as OpsCotasFundosRouteImport } from './routes/ops/cotas/fundos'
 import { Route as OpsCotasRedefinirSenhaRouteImport } from './routes/ops/cotas/redefinir-senha'
 import { Route as OpsCotasUsuariosRouteImport } from './routes/ops/cotas/usuarios'
 import { Route as OpsLaminasIndexRouteImport } from './routes/ops/laminas/index'
@@ -74,6 +75,11 @@ const OpsCotasDiagnosticoRoute = OpsCotasDiagnosticoRouteImport.update({
   path: '/diagnostico',
   getParentRoute: () => OpsCotasRouteRoute,
 } as any)
+const OpsCotasFundosRoute = OpsCotasFundosRouteImport.update({
+  id: '/fundos',
+  path: '/fundos',
+  getParentRoute: () => OpsCotasRouteRoute,
+} as any)
 const OpsCotasRedefinirSenhaRoute = OpsCotasRedefinirSenhaRouteImport.update({
   id: '/redefinir-senha',
   path: '/redefinir-senha',
@@ -128,6 +134,7 @@ export interface FileRoutesByFullPath {
   '/fundo/$slug/$competencia': typeof FundoSlugCompetenciaRoute
   '/laminas/$competencia/$slug': typeof LaminasCompetenciaSlugRoute
   '/ops/cotas/diagnostico': typeof OpsCotasDiagnosticoRoute
+  '/ops/cotas/fundos': typeof OpsCotasFundosRoute
   '/ops/cotas/redefinir-senha': typeof OpsCotasRedefinirSenhaRoute
   '/ops/cotas/usuarios': typeof OpsCotasUsuariosRoute
   '/ops/termos/alocacao': typeof OpsTermosAlocacaoRoute
@@ -147,6 +154,7 @@ export interface FileRoutesByTo {
   '/fundo/$slug/$competencia': typeof FundoSlugCompetenciaRoute
   '/laminas/$competencia/$slug': typeof LaminasCompetenciaSlugRoute
   '/ops/cotas/diagnostico': typeof OpsCotasDiagnosticoRoute
+  '/ops/cotas/fundos': typeof OpsCotasFundosRoute
   '/ops/cotas/redefinir-senha': typeof OpsCotasRedefinirSenhaRoute
   '/ops/cotas/usuarios': typeof OpsCotasUsuariosRoute
   '/ops/termos/alocacao': typeof OpsTermosAlocacaoRoute
@@ -168,6 +176,7 @@ export interface FileRoutesById {
   '/fundo/$slug/$competencia': typeof FundoSlugCompetenciaRoute
   '/laminas/$competencia/$slug': typeof LaminasCompetenciaSlugRoute
   '/ops/cotas/diagnostico': typeof OpsCotasDiagnosticoRoute
+  '/ops/cotas/fundos': typeof OpsCotasFundosRoute
   '/ops/cotas/redefinir-senha': typeof OpsCotasRedefinirSenhaRoute
   '/ops/cotas/usuarios': typeof OpsCotasUsuariosRoute
   '/ops/termos/alocacao': typeof OpsTermosAlocacaoRoute
@@ -190,6 +199,7 @@ export interface FileRouteTypes {
     | '/fundo/$slug/$competencia'
     | '/laminas/$competencia/$slug'
     | '/ops/cotas/diagnostico'
+    | '/ops/cotas/fundos'
     | '/ops/cotas/redefinir-senha'
     | '/ops/cotas/usuarios'
     | '/ops/termos/alocacao'
@@ -209,6 +219,7 @@ export interface FileRouteTypes {
     | '/fundo/$slug/$competencia'
     | '/laminas/$competencia/$slug'
     | '/ops/cotas/diagnostico'
+    | '/ops/cotas/fundos'
     | '/ops/cotas/redefinir-senha'
     | '/ops/cotas/usuarios'
     | '/ops/termos/alocacao'
@@ -229,6 +240,7 @@ export interface FileRouteTypes {
     | '/fundo/$slug/$competencia'
     | '/laminas/$competencia/$slug'
     | '/ops/cotas/diagnostico'
+    | '/ops/cotas/fundos'
     | '/ops/cotas/redefinir-senha'
     | '/ops/cotas/usuarios'
     | '/ops/termos/alocacao'
@@ -324,6 +336,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OpsCotasDiagnosticoRouteImport
       parentRoute: typeof OpsCotasRouteRoute
     }
+    '/ops/cotas/fundos': {
+      id: '/ops/cotas/fundos'
+      path: '/fundos'
+      fullPath: '/ops/cotas/fundos'
+      preLoaderRoute: typeof OpsCotasFundosRouteImport
+      parentRoute: typeof OpsCotasRouteRoute
+    }
     '/ops/cotas/redefinir-senha': {
       id: '/ops/cotas/redefinir-senha'
       path: '/redefinir-senha'
@@ -392,6 +411,7 @@ declare module '@tanstack/react-router' {
 
 interface OpsCotasRouteRouteChildren {
   OpsCotasDiagnosticoRoute: typeof OpsCotasDiagnosticoRoute
+  OpsCotasFundosRoute: typeof OpsCotasFundosRoute
   OpsCotasRedefinirSenhaRoute: typeof OpsCotasRedefinirSenhaRoute
   OpsCotasUsuariosRoute: typeof OpsCotasUsuariosRoute
   OpsCotasIndexRoute: typeof OpsCotasIndexRoute
@@ -399,6 +419,7 @@ interface OpsCotasRouteRouteChildren {
 
 const OpsCotasRouteRouteChildren: OpsCotasRouteRouteChildren = {
   OpsCotasDiagnosticoRoute: OpsCotasDiagnosticoRoute,
+  OpsCotasFundosRoute: OpsCotasFundosRoute,
   OpsCotasRedefinirSenhaRoute: OpsCotasRedefinirSenhaRoute,
   OpsCotasUsuariosRoute: OpsCotasUsuariosRoute,
   OpsCotasIndexRoute: OpsCotasIndexRoute,

@@ -1,4 +1,5 @@
 // Pure, client-safe rules of the Cotas module (validation, SharePoint path, XML header).
+import { XMLParser, XMLValidator } from "fast-xml-parser";
 export const DOMINIO_COTAS = "butiainvestimentos.com.br";
 /** Document library on the tenant root site (no /sites/ path). */
 export const BIBLIOTECA_COTAS = "OPERACOES";
@@ -52,22 +53,21 @@ export const normalizarNome = (s: string) => s.normalize("NFD").replace(/[\u0300
 
 export const emailCotasValido = (s: string) => new RegExp(`^[a-z0-9._%+-]+@${DOMINIO_COTAS.replace(/\./g, "\\.")}$`).test(s.trim().toLowerCase());
 
-function decodificarEntidades(s: string) {
-  return s.replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos);/gi, (_, e: string) => {
-    const k = e.toLowerCase();
-    if (k[0] === "#") return String.fromCodePoint(k[1] === "x" ? parseInt(k.slice(2), 16) : parseInt(k.slice(1), 10));
-    return ({ amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" } as Record<string, string>)[k] ?? "";
-  });
-}
-
 /** Decodes ISO-8859-1 bytes and returns only the header fields; the rest of the file is ignored. */
 export function lerCabecalhoXml(bytes: Uint8Array): CabecalhoCotas {
   const texto = new TextDecoder("iso-8859-1").decode(bytes);
-  const bloco = /<header\b[^>]*>([\s\S]*?)<\/header>/i.exec(texto)?.[1] ?? texto;
+  if (/<!DOCTYPE|<!ENTITY/i.test(texto) || XMLValidator.validate(texto) !== true) throw new Error("XML inválido ou com declaração de entidades não permitida.");
+  const xml: unknown = new XMLParser({ parseTagValue: false, ignoreAttributes: true, trimValues: true }).parse(texto);
+  const obj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
+  if (!obj(xml)) throw new Error("XML sem fundo/header.");
+  const raiz = Object.values(xml).find((v) => obj(v) && "fundo" in v);
+  const fundo = xml["fundo"] ?? (obj(raiz) ? raiz["fundo"] : null);
+  const bloco = obj(fundo) ? fundo["header"] : null;
+  if (!obj(bloco)) throw new Error("XML deve conter exatamente um fundo/header.");
   const out = {} as CabecalhoCotas;
   for (const c of CAMPOS_CABECALHO) {
-    const m = new RegExp(`<${c}\\b[^>]*>([\\s\\S]*?)</${c}>`, "i").exec(bloco);
-    out[c] = m ? decodificarEntidades((m[1] ?? "").trim()) : null;
+    const valor = bloco[c];
+    out[c] = typeof valor === "string" ? valor : null;
   }
   return out;
 }

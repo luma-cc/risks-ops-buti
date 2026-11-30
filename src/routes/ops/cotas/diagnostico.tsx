@@ -8,8 +8,9 @@ import { Label } from "@/components/ui/label";
 import { CabecalhoCotas, SoAdmin } from "@/components/cotas/AcessoCotas";
 import { lerCabecalho, listarCarteiras } from "@/lib/cotas.functions";
 import { BIBLIOTECA_COTAS, brParaIso, hojeSaoPaulo, isoParaBr, ultimoDiaUtil } from "@/lib/cotas";
+import { headCotas } from "@/lib/cotas-importacao";
 
-export const Route = createFileRoute("/ops/cotas/diagnostico")({ component: () => <SoAdmin><Diagnostico /></SoAdmin> });
+export const Route = createFileRoute("/ops/cotas/diagnostico")({ head: () => headCotas("Diagnóstico", "Diagnóstico de leitura das carteiras no SharePoint da Butiá."), component: () => <SoAdmin><Diagnostico /></SoAdmin> });
 
 const CAMPOS_DESTAQUE = ["dtposicao", "cnpj", "patliq", "vlcotasemitir", "vlcotasresgatar"] as const;
 type PassoR = { ok: true; detalhe: string } | { ok: false; erro: { status: number; codigo: string; mensagem: string } | null; mensagem: string } | null;

@@ -1,0 +1,68 @@
+import { createServerFn } from "@tanstack/react-start";
+import { z } from "zod";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { dataValida, codigoValido } from "./cotas";
+import { diasPeriodo, semPasta, VISOES_COTAS, type ResultadoArquivo, type VersaoCotas } from "./cotas-importacao";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Database } from "@/integrations/supabase/types";
+const sData = z.string().refine(dataValida, "Data inválida.");
+async function autorizar(sb: SupabaseClient<Database>, admin = false) {
+  const { data, error } = await sb.rpc(admin ? "cotas_admin" : "cotas_autorizado");
+  if (error || !data) throw new Error(admin ? "Ação restrita a administradores de Cotas." : "Sem acesso ao módulo Cotas.");
+}
+export const consultarCotas = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
+  .inputValidator((d) => z.object({ inicio: sData, fim: sData, exportar: z.boolean().default(false) }).strict().parse(d))
+  .handler(async ({ data, context }) => {
+    await autorizar(context.supabase, data.exportar);
+    diasPeriodo(data.inicio, data.fim);
+    const { data: fundos, error } = await context.supabase.from("fundos").select("*").order("cod_carteira");
+    if (error) throw new Error("Não foi possível carregar os fundos.");
+    const versoes: VersaoCotas[] = [];
+    // Paginate all versions so neither the export nor latest-row selection truncates at the API row limit.
+    for (let offset = 0; ; offset += 500) {
+      const { data: rows, error: e } = await context.supabase.from("cotas_versoes").select("*").gte("data", data.inicio).lte("data", data.fim).order("data").order("fundo_id").order("versao").range(offset, offset + 499);
+      if (e) throw new Error("Não foi possível carregar a série diária.");
+      versoes.push(...(rows ?? [])); if (!rows || rows.length < 500) break;
+    }
+    return { fundos: fundos ?? [], versoes };
+  });
+export const editarFundoCotas = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
+  .inputValidator((d) => z.object({ id: z.string().uuid(), visao_butia: z.enum(VISOES_COTAS), esperado_diario: z.boolean() }).strict().parse(d))
+  .handler(async ({ data, context }) => {
+    await autorizar(context.supabase, true);
+    const { error } = await context.supabase.from("fundos").update({ visao_butia: data.visao_butia, esperado_diario: data.esperado_diario }).eq("id", data.id);
+    if (error) throw new Error("Não foi possível salvar o fundo."); return { ok: true };
+  });
+export const prepararSincronizacao = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
+  .inputValidator((d) => z.object({ data: sData }).strict().parse(d))
+  .handler(async ({ data, context }) => {
+    await autorizar(context.supabase, true);
+    const { listarCarteirasDia } = await import("./cotas-sharepoint.server");
+    const r = await listarCarteirasDia(data.data);
+    if (r.pasta?.ok) return { estado: "ok" as const, arquivos: r.arquivos };
+    if (r.pasta?.ok === false && semPasta(r.pasta.erro?.status)) return { estado: "sem pasta" as const, arquivos: [] };
+    const passo = [r.site, r.biblioteca, r.pasta].find((p) => p?.ok === false);
+    const erro = passo?.ok === false ? `${passo.mensagem} ${passo.erro ? `${passo.erro.codigo}: ${passo.erro.mensagem}` : ""}` : "SharePoint indisponível.";
+    throw new Error(erro);
+  });
+export const importarSharePointCotas = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
+  .inputValidator((d) => z.object({ data: sData, codigo: z.string().refine(codigoValido) }).strict().parse(d))
+  .handler(async ({ data, context }): Promise<ResultadoArquivo> => {
+    await autorizar(context.supabase, true);
+    const arquivo = `${data.codigo}.xml`;
+    const { data: fundo, error } = await context.supabase.from("fundos").select("id").eq("cod_carteira", data.codigo).maybeSingle();
+    if (error) throw new Error("Não foi possível consultar o cadastro.");
+    if (!fundo) return { arquivo, resultado: "Não cadastrado", motivo: "fundo não cadastrado" };
+    const { baixarXmlCarteira } = await import("./cotas-sharepoint.server");
+    const { importarXml } = await import("./cotas-importacao.server");
+    try { return await importarXml(context.supabase, arquivo, await baixarXmlCarteira(data.data, data.codigo), data.data, "sharepoint"); }
+    catch (e) { return { arquivo, resultado: "Rejeitado", motivo: e instanceof Error ? e.message : "Falha de rede ao baixar o arquivo. Tente novamente." }; }
+  });
+export const importarManualCotas = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
+  .inputValidator((d) => z.object({ data: sData, arquivo: z.string().max(110), base64: z.string().regex(/^[A-Za-z0-9+/]*={0,2}$/) }).strict().parse(d))
+  .handler(async ({ data, context }) => {
+    await autorizar(context.supabase, true);
+    const { importarXml } = await import("./cotas-importacao.server");
+    const bytes = Uint8Array.from(atob(data.base64), (c) => c.charCodeAt(0));
+    return importarXml(context.supabase, data.arquivo, bytes, data.data, "manual");
+  });
