@@ -21,7 +21,7 @@ export const consultarHistoricoCotas = createServerFn({ method: "POST" }).middle
       data.aba === "indices" ? sb.from("indices").select("*", { count: "exact" }).gte("data", data.inicio).lte("data", data.fim).order("data", { ascending: false }).range(faixa.inicio, faixa.fim) : Promise.resolve({ data: [], count: 0, error: null }),
       sb.from("cotas_hist_consulta").select("data", { count: "exact", head: true }).gte("data", data.inicio).lte("data", data.fim).in("cod_carteira", codigos).eq("divergente", true),
     ]);
-    if (posicoes.error || indices.error || divergencias.error) throw new Error("Não foi possível carregar o histórico. Tente novamente.");
+    if (posicoes.error || indices.error || divergencias.error) { console.error("historico", posicoes.error ?? indices.error ?? divergencias.error); throw new Error("Não foi possível carregar o histórico. Tente novamente."); }
     return { fundos: fundos ?? [], linhas: posicoes.data ?? [], indices: indices.data ?? [], total: data.aba === "indices" ? indices.count ?? 0 : posicoes.count ?? 0, divergencias: divergencias.count ?? 0 };
   });
 

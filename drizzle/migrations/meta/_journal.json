@@ -50,6 +50,13 @@
       "when": 1796051555048,
       "tag": "0006_cotas_hist_conferencias_persistidas",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796053874186,
+      "tag": "0007_cotas_hist_policies_initplan",
+      "breakpoints": true
     }
   ]
 }
