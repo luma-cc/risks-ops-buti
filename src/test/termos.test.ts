@@ -70,7 +70,7 @@ describe("termos: subpáginas, menu e rótulos", () => {
     expect(subitemAtivo("/ops/termos/entradas/", subs)).toBe("entradas");
     expect(subitemAtivo("/ops/termos/alocacao", subs)).toBe("alocacao");
     expect(subitemAtivo("/ops/atribuicao-performance", subs)).toBeUndefined();
-    expect(MENU_OPS[0]!.id).toBe("termos");
+    expect(MENU_OPS.map((m) => m.id).slice(0, 2)).toEqual(["cotas", "termos"]);
   });
   it("rótulos no plural", () => {
     expect(["Novo", "Aberto", "Aberto (antecipação parcial)", "Antecipado", "Vencido"].map(rotuloStatusPlural))

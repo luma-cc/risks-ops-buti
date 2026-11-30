@@ -12,9 +12,14 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LaminasGrupoRouteImport } from './routes/laminas.$grupo'
 import { Route as OpsAtribuicaoPerformanceRouteImport } from './routes/ops/atribuicao-performance'
+import { Route as OpsCotasRouteRouteImport } from './routes/ops/cotas/route'
 import { Route as FundoSlugIndexRouteImport } from './routes/fundo.$slug.index'
 import { Route as FundoSlugCompetenciaRouteImport } from './routes/fundo.$slug.$competencia'
 import { Route as LaminasCompetenciaSlugRouteImport } from './routes/laminas.$competencia.$slug'
+import { Route as OpsCotasIndexRouteImport } from './routes/ops/cotas/index'
+import { Route as OpsCotasDiagnosticoRouteImport } from './routes/ops/cotas/diagnostico'
+import { Route as OpsCotasRedefinirSenhaRouteImport } from './routes/ops/cotas/redefinir-senha'
+import { Route as OpsCotasUsuariosRouteImport } from './routes/ops/cotas/usuarios'
 import { Route as OpsLaminasIndexRouteImport } from './routes/ops/laminas/index'
 import { Route as OpsTermosIndexRouteImport } from './routes/ops/termos/index'
 import { Route as OpsTermosAlocacaoRouteImport } from './routes/ops/termos/alocacao'
@@ -39,6 +44,11 @@ const OpsAtribuicaoPerformanceRoute =
     path: '/ops/atribuicao-performance',
     getParentRoute: () => rootRouteImport,
   } as any)
+const OpsCotasRouteRoute = OpsCotasRouteRouteImport.update({
+  id: '/ops/cotas',
+  path: '/ops/cotas',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FundoSlugIndexRoute = FundoSlugIndexRouteImport.update({
   id: '/fundo/$slug/',
   path: '/fundo/$slug/',
@@ -53,6 +63,26 @@ const LaminasCompetenciaSlugRoute = LaminasCompetenciaSlugRouteImport.update({
   id: '/laminas/$competencia/$slug',
   path: '/laminas/$competencia/$slug',
   getParentRoute: () => rootRouteImport,
+} as any)
+const OpsCotasIndexRoute = OpsCotasIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => OpsCotasRouteRoute,
+} as any)
+const OpsCotasDiagnosticoRoute = OpsCotasDiagnosticoRouteImport.update({
+  id: '/diagnostico',
+  path: '/diagnostico',
+  getParentRoute: () => OpsCotasRouteRoute,
+} as any)
+const OpsCotasRedefinirSenhaRoute = OpsCotasRedefinirSenhaRouteImport.update({
+  id: '/redefinir-senha',
+  path: '/redefinir-senha',
+  getParentRoute: () => OpsCotasRouteRoute,
+} as any)
+const OpsCotasUsuariosRoute = OpsCotasUsuariosRouteImport.update({
+  id: '/usuarios',
+  path: '/usuarios',
+  getParentRoute: () => OpsCotasRouteRoute,
 } as any)
 const OpsLaminasIndexRoute = OpsLaminasIndexRouteImport.update({
   id: '/ops/laminas/',
@@ -92,14 +122,19 @@ const OpsLaminasVisaoSlugRoute = OpsLaminasVisaoSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ops/cotas': typeof OpsCotasRouteRouteWithChildren
   '/laminas/$grupo': typeof LaminasGrupoRoute
   '/ops/atribuicao-performance': typeof OpsAtribuicaoPerformanceRoute
   '/fundo/$slug/$competencia': typeof FundoSlugCompetenciaRoute
   '/laminas/$competencia/$slug': typeof LaminasCompetenciaSlugRoute
+  '/ops/cotas/diagnostico': typeof OpsCotasDiagnosticoRoute
+  '/ops/cotas/redefinir-senha': typeof OpsCotasRedefinirSenhaRoute
+  '/ops/cotas/usuarios': typeof OpsCotasUsuariosRoute
   '/ops/termos/alocacao': typeof OpsTermosAlocacaoRoute
   '/ops/termos/entradas': typeof OpsTermosEntradasRoute
   '/ops/termos/eventos': typeof OpsTermosEventosRoute
   '/fundo/$slug/': typeof FundoSlugIndexRoute
+  '/ops/cotas/': typeof OpsCotasIndexRoute
   '/ops/laminas/': typeof OpsLaminasIndexRoute
   '/ops/termos/': typeof OpsTermosIndexRoute
   '/ops/laminas/$visao/$slug': typeof OpsLaminasVisaoSlugRoute
@@ -111,10 +146,14 @@ export interface FileRoutesByTo {
   '/ops/atribuicao-performance': typeof OpsAtribuicaoPerformanceRoute
   '/fundo/$slug/$competencia': typeof FundoSlugCompetenciaRoute
   '/laminas/$competencia/$slug': typeof LaminasCompetenciaSlugRoute
+  '/ops/cotas/diagnostico': typeof OpsCotasDiagnosticoRoute
+  '/ops/cotas/redefinir-senha': typeof OpsCotasRedefinirSenhaRoute
+  '/ops/cotas/usuarios': typeof OpsCotasUsuariosRoute
   '/ops/termos/alocacao': typeof OpsTermosAlocacaoRoute
   '/ops/termos/entradas': typeof OpsTermosEntradasRoute
   '/ops/termos/eventos': typeof OpsTermosEventosRoute
   '/fundo/$slug': typeof FundoSlugIndexRoute
+  '/ops/cotas': typeof OpsCotasIndexRoute
   '/ops/laminas': typeof OpsLaminasIndexRoute
   '/ops/termos': typeof OpsTermosIndexRoute
   '/ops/laminas/$visao/$slug': typeof OpsLaminasVisaoSlugRoute
@@ -123,14 +162,19 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ops/cotas': typeof OpsCotasRouteRouteWithChildren
   '/laminas/$grupo': typeof LaminasGrupoRoute
   '/ops/atribuicao-performance': typeof OpsAtribuicaoPerformanceRoute
   '/fundo/$slug/$competencia': typeof FundoSlugCompetenciaRoute
   '/laminas/$competencia/$slug': typeof LaminasCompetenciaSlugRoute
+  '/ops/cotas/diagnostico': typeof OpsCotasDiagnosticoRoute
+  '/ops/cotas/redefinir-senha': typeof OpsCotasRedefinirSenhaRoute
+  '/ops/cotas/usuarios': typeof OpsCotasUsuariosRoute
   '/ops/termos/alocacao': typeof OpsTermosAlocacaoRoute
   '/ops/termos/entradas': typeof OpsTermosEntradasRoute
   '/ops/termos/eventos': typeof OpsTermosEventosRoute
   '/fundo/$slug/': typeof FundoSlugIndexRoute
+  '/ops/cotas/': typeof OpsCotasIndexRoute
   '/ops/laminas/': typeof OpsLaminasIndexRoute
   '/ops/termos/': typeof OpsTermosIndexRoute
   '/ops/laminas/$visao/$slug': typeof OpsLaminasVisaoSlugRoute
@@ -140,14 +184,19 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/ops/cotas'
     | '/laminas/$grupo'
     | '/ops/atribuicao-performance'
     | '/fundo/$slug/$competencia'
     | '/laminas/$competencia/$slug'
+    | '/ops/cotas/diagnostico'
+    | '/ops/cotas/redefinir-senha'
+    | '/ops/cotas/usuarios'
     | '/ops/termos/alocacao'
     | '/ops/termos/entradas'
     | '/ops/termos/eventos'
     | '/fundo/$slug/'
+    | '/ops/cotas/'
     | '/ops/laminas/'
     | '/ops/termos/'
     | '/ops/laminas/$visao/$slug'
@@ -159,10 +208,14 @@ export interface FileRouteTypes {
     | '/ops/atribuicao-performance'
     | '/fundo/$slug/$competencia'
     | '/laminas/$competencia/$slug'
+    | '/ops/cotas/diagnostico'
+    | '/ops/cotas/redefinir-senha'
+    | '/ops/cotas/usuarios'
     | '/ops/termos/alocacao'
     | '/ops/termos/entradas'
     | '/ops/termos/eventos'
     | '/fundo/$slug'
+    | '/ops/cotas'
     | '/ops/laminas'
     | '/ops/termos'
     | '/ops/laminas/$visao/$slug'
@@ -170,14 +223,19 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/ops/cotas'
     | '/laminas/$grupo'
     | '/ops/atribuicao-performance'
     | '/fundo/$slug/$competencia'
     | '/laminas/$competencia/$slug'
+    | '/ops/cotas/diagnostico'
+    | '/ops/cotas/redefinir-senha'
+    | '/ops/cotas/usuarios'
     | '/ops/termos/alocacao'
     | '/ops/termos/entradas'
     | '/ops/termos/eventos'
     | '/fundo/$slug/'
+    | '/ops/cotas/'
     | '/ops/laminas/'
     | '/ops/termos/'
     | '/ops/laminas/$visao/$slug'
@@ -186,6 +244,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  OpsCotasRouteRoute: typeof OpsCotasRouteRouteWithChildren
   LaminasGrupoRoute: typeof LaminasGrupoRoute
   OpsAtribuicaoPerformanceRoute: typeof OpsAtribuicaoPerformanceRoute
   FundoSlugCompetenciaRoute: typeof FundoSlugCompetenciaRoute
@@ -223,6 +282,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OpsAtribuicaoPerformanceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ops/cotas': {
+      id: '/ops/cotas'
+      path: '/ops/cotas'
+      fullPath: '/ops/cotas'
+      preLoaderRoute: typeof OpsCotasRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/fundo/$slug/': {
       id: '/fundo/$slug/'
       path: '/fundo/$slug'
@@ -243,6 +309,34 @@ declare module '@tanstack/react-router' {
       fullPath: '/laminas/$competencia/$slug'
       preLoaderRoute: typeof LaminasCompetenciaSlugRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/ops/cotas/': {
+      id: '/ops/cotas/'
+      path: '/'
+      fullPath: '/ops/cotas/'
+      preLoaderRoute: typeof OpsCotasIndexRouteImport
+      parentRoute: typeof OpsCotasRouteRoute
+    }
+    '/ops/cotas/diagnostico': {
+      id: '/ops/cotas/diagnostico'
+      path: '/diagnostico'
+      fullPath: '/ops/cotas/diagnostico'
+      preLoaderRoute: typeof OpsCotasDiagnosticoRouteImport
+      parentRoute: typeof OpsCotasRouteRoute
+    }
+    '/ops/cotas/redefinir-senha': {
+      id: '/ops/cotas/redefinir-senha'
+      path: '/redefinir-senha'
+      fullPath: '/ops/cotas/redefinir-senha'
+      preLoaderRoute: typeof OpsCotasRedefinirSenhaRouteImport
+      parentRoute: typeof OpsCotasRouteRoute
+    }
+    '/ops/cotas/usuarios': {
+      id: '/ops/cotas/usuarios'
+      path: '/usuarios'
+      fullPath: '/ops/cotas/usuarios'
+      preLoaderRoute: typeof OpsCotasUsuariosRouteImport
+      parentRoute: typeof OpsCotasRouteRoute
     }
     '/ops/laminas/': {
       id: '/ops/laminas/'
@@ -296,8 +390,27 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface OpsCotasRouteRouteChildren {
+  OpsCotasDiagnosticoRoute: typeof OpsCotasDiagnosticoRoute
+  OpsCotasRedefinirSenhaRoute: typeof OpsCotasRedefinirSenhaRoute
+  OpsCotasUsuariosRoute: typeof OpsCotasUsuariosRoute
+  OpsCotasIndexRoute: typeof OpsCotasIndexRoute
+}
+
+const OpsCotasRouteRouteChildren: OpsCotasRouteRouteChildren = {
+  OpsCotasDiagnosticoRoute: OpsCotasDiagnosticoRoute,
+  OpsCotasRedefinirSenhaRoute: OpsCotasRedefinirSenhaRoute,
+  OpsCotasUsuariosRoute: OpsCotasUsuariosRoute,
+  OpsCotasIndexRoute: OpsCotasIndexRoute,
+}
+
+const OpsCotasRouteRouteWithChildren = OpsCotasRouteRoute._addFileChildren(
+  OpsCotasRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  OpsCotasRouteRoute: OpsCotasRouteRouteWithChildren,
   LaminasGrupoRoute: LaminasGrupoRoute,
   OpsAtribuicaoPerformanceRoute: OpsAtribuicaoPerformanceRoute,
   FundoSlugCompetenciaRoute: FundoSlugCompetenciaRoute,

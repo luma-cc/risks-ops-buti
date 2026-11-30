@@ -14,16 +14,50 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      cotas_usuarios: {
+        Row: {
+          ativo: boolean
+          created_at: string
+          email: string
+          id: string
+          nome: string
+          papel: Database["public"]["Enums"]["cotas_papel"]
+          updated_at: string
+        }
+        Insert: {
+          ativo?: boolean
+          created_at?: string
+          email: string
+          id?: string
+          nome: string
+          papel?: Database["public"]["Enums"]["cotas_papel"]
+          updated_at?: string
+        }
+        Update: {
+          ativo?: boolean
+          created_at?: string
+          email?: string
+          id?: string
+          nome?: string
+          papel?: Database["public"]["Enums"]["cotas_papel"]
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      cotas_admin: { Args: never; Returns: boolean }
+      cotas_autorizado: { Args: never; Returns: boolean }
+      cotas_meu_papel: {
+        Args: never
+        Returns: Database["public"]["Enums"]["cotas_papel"]
+      }
     }
     Enums: {
-      [_ in never]: never
+      cotas_papel: "admin" | "operador" | "leitor"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +184,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      cotas_papel: ["admin", "operador", "leitor"],
+    },
   },
 } as const

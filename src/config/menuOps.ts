@@ -1,6 +1,6 @@
 import type { LucideIcon } from "lucide-react";
-import { BarChart3, FileText, CalendarClock } from "lucide-react";
-import { ROTA_ATRIBUICAO, ROTA_TERMOS, ROTA_TERMOS_EVENTOS, ROTA_TERMOS_ENTRADAS, ROTA_TERMOS_ALOCACAO, ROTA_LAMINAS, ROTA_VISAO } from "./rotas";
+import { BarChart3, FileText, CalendarClock, Coins } from "lucide-react";
+import { ROTA_ATRIBUICAO, ROTA_TERMOS, ROTA_TERMOS_EVENTOS, ROTA_TERMOS_ENTRADAS, ROTA_TERMOS_ALOCACAO, ROTA_LAMINAS, ROTA_VISAO, ROTA_COTAS, ROTA_COTAS_DIAGNOSTICO, ROTA_COTAS_USUARIOS } from "./rotas";
 
 export interface SubitemMenu { id: string; titulo: string; to: string; params?: Record<string, string> }
 /** Concrete path of a subitem ($param segments replaced). */
@@ -26,6 +26,19 @@ export interface ItemMenu {
 
 // Add an Ops module (e.g. "Termos") = add an item here.
 export const MENU_OPS: ItemMenu[] = [
+  {
+    id: "cotas",
+    titulo: "Cotas",
+    descricao: "Carteiras diárias dos fundos (acesso restrito).",
+    icone: Coins,
+    prefixo: ROTA_COTAS,
+    to: ROTA_COTAS,
+    subitens: [
+      { id: "inicio", titulo: "Início", to: ROTA_COTAS },
+      { id: "diagnostico", titulo: "Diagnóstico", to: ROTA_COTAS_DIAGNOSTICO },
+      { id: "usuarios", titulo: "Usuários", to: ROTA_COTAS_USUARIOS },
+    ],
+  },
   {
     id: "termos",
     titulo: "Termos",

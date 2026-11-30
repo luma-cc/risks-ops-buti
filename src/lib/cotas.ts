@@ -1,0 +1,72 @@
+// Pure, client-safe rules of the Cotas module (validation, SharePoint path, XML header).
+export const DOMINIO_COTAS = "butiainvestimentos.com.br";
+export const SITE_COTAS = "Butiá - OPERACOES";
+export const PASTA_COTAS = ["Reportes", "Cotas"] as const;
+export const PAPEIS_COTAS = ["admin", "operador", "leitor"] as const;
+export type PapelCotas = (typeof PAPEIS_COTAS)[number];
+export const CAMPOS_CABECALHO = [
+  "nome", "cnpj", "dtposicao", "valorcota", "quantidade", "patliq",
+  "valorativos", "valorreceber", "valorpagar", "vlcotasemitir", "vlcotasresgatar",
+] as const;
+export type CabecalhoCotas = Record<(typeof CAMPOS_CABECALHO)[number], string | null>;
+
+/** True for a real calendar date written AAAA-MM-DD. */
+export function dataValida(s: unknown): s is string {
+  if (typeof s !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+  const [a = 0, m = 0, d = 0] = s.split("-").map(Number);
+  const dt = new Date(Date.UTC(a, m - 1, d));
+  return dt.getUTCFullYear() === a && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+}
+export const codigoValido = (s: unknown): s is string => typeof s === "string" && s.length <= 100 && /^[A-Za-z0-9_-]+$/.test(s);
+
+/** Folder segments for a date: Reportes/Cotas/AAAA/MM/DD. */
+export function segmentosPasta(data: string): string[] {
+  if (!dataValida(data)) throw new Error("Data inválida");
+  const [a = "", m = "", d = ""] = data.split("-");
+  return [...PASTA_COTAS, a, m, d];
+}
+export const caminhoPasta = (data: string) => segmentosPasta(data).join("/");
+
+/** dd/mm/aaaa ⇄ AAAA-MM-DD. */
+export function brParaIso(s: string): string | null {
+  const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s.trim());
+  if (!m) return null;
+  const iso = `${m[3]}-${m[2]}-${m[1]}`;
+  return dataValida(iso) ? iso : null;
+}
+export const isoParaBr = (s: string) => s.split("-").reverse().join("/");
+
+/** Last weekday before `hojeIso` (holidays not considered). */
+export function ultimoDiaUtil(hojeIso: string): string {
+  const [a = 0, m = 1, d = 1] = hojeIso.split("-").map(Number);
+  const dt = new Date(Date.UTC(a, m - 1, d));
+  do dt.setUTCDate(dt.getUTCDate() - 1); while ([0, 6].includes(dt.getUTCDay()));
+  return dt.toISOString().slice(0, 10);
+}
+export const hojeSaoPaulo = (agora = new Date()) =>
+  new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(agora);
+
+/** Lowercase, no accents, only letters/digits → used to match folder and site names. */
+export const normalizarNome = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+export const emailCotasValido = (s: string) => new RegExp(`^[a-z0-9._%+-]+@${DOMINIO_COTAS.replace(/\./g, "\\.")}$`).test(s.trim().toLowerCase());
+
+function decodificarEntidades(s: string) {
+  return s.replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos);/gi, (_, e: string) => {
+    const k = e.toLowerCase();
+    if (k[0] === "#") return String.fromCodePoint(k[1] === "x" ? parseInt(k.slice(2), 16) : parseInt(k.slice(1), 10));
+    return ({ amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" } as Record<string, string>)[k] ?? "";
+  });
+}
+
+/** Decodes ISO-8859-1 bytes and returns only the header fields; the rest of the file is ignored. */
+export function lerCabecalhoXml(bytes: Uint8Array): CabecalhoCotas {
+  const texto = new TextDecoder("iso-8859-1").decode(bytes);
+  const bloco = /<header\b[^>]*>([\s\S]*?)<\/header>/i.exec(texto)?.[1] ?? texto;
+  const out = {} as CabecalhoCotas;
+  for (const c of CAMPOS_CABECALHO) {
+    const m = new RegExp(`<${c}\\b[^>]*>([\\s\\S]*?)</${c}>`, "i").exec(bloco);
+    out[c] = m ? decodificarEntidades((m[1] ?? "").trim()) : null;
+  }
+  return out;
+}
