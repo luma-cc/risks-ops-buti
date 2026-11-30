@@ -90,13 +90,13 @@ export function SoAdmin({ children }: { children: ReactNode }) {
 export function CabecalhoCotas({ titulo, subtitulo }: { titulo: string; subtitulo?: string }) {
   const a = useAcessoCotas();
   return (
-    <header className="mb-6 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4 border-b pb-4">
+    <header className="mb-6 grid grid-cols-1 items-start gap-3 border-b pb-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-4">
       <div className="min-w-0">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">Cotas</p>
         <h1 className="font-display text-2xl font-bold text-primary">{titulo}</h1>
         {subtitulo && <p className="mt-1 text-sm text-muted-foreground">{subtitulo}</p>}
       </div>
-      {a && <div className="text-right text-xs text-muted-foreground"><p className="truncate">{a.email} · {a.papel}</p><button onClick={a.sair} className="underline-offset-2 hover:underline">Sair</button></div>}
+      {a && <div className="min-w-0 text-xs text-muted-foreground sm:text-right"><p className="break-all">{a.email} · {a.papel}</p><Button variant="link" onClick={a.sair} className="h-auto p-0 text-xs text-muted-foreground">Sair</Button></div>}
     </header>
   );
 }
