@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { CampoData } from "./CampoData";
 import { ROTA_TERMOS_ENTRADAS } from "@/config/rotas";
 import { fmtBRL, fmtData, termosQuery } from "@/lib/termos";
 import { OBSERVACOES, periodoPadrao, validar, type Divergencia, type EntradaApp, type EventoApp, type LinhaGenial, type Selic, type TipoDiv } from "@/lib/genial";
@@ -52,7 +53,7 @@ export function PaginaGenial() {
     const ent = (entradas.data as { entradas: EntradaApp[] }).entradas;
     const ev = (eventos.data as { detalhe?: EventoApp[] }).detalhe ?? [];
     const ab = new Set((emAberto.data as { contratos: { contrato: string }[] }).contratos.map((c) => c.contrato));
-    return validar({ linhas: atual.linhas, selic: atual.selic, anterior: anterior?.linhas ?? null, entradas: ent, eventos: ev, contratosAbertos: ab, feriados: feriados.data, ini, fim: fimEf });
+    return validar({ linhas: atual.linhas, selic: atual.selic, anterior: anterior?.linhas ?? null, entradas: ent, eventos: ev, contratosAbertos: ab, feriados: feriados.data, ini, fim: fimEf, dataDevolucao: atual.data_devolucao });
   }, [atual, anterior, feriados.data, entradas?.data, eventos?.data, emAberto?.data, ini, fimEf]);
 
   const enviar = async (f: File) => {
@@ -115,8 +116,8 @@ export function PaginaGenial() {
       {atual && (
         <>
           <div className="flex flex-wrap items-end gap-3">
-            <div><Label htmlFor="genial-ini" className="text-xs text-muted-foreground">De</Label><Input id="genial-ini" type="date" value={ini} onChange={(e) => setIni(e.target.value)} /></div>
-            <div><Label htmlFor="genial-fim" className="text-xs text-muted-foreground">Até</Label><Input id="genial-fim" type="date" value={fimEf} onChange={(e) => setFim(e.target.value)} /></div>
+            <div><Label htmlFor="genial-ini" className="text-xs text-muted-foreground">De</Label><CampoData id="genial-ini" valor={ini} alterar={setIni} /></div>
+            <div><Label htmlFor="genial-fim" className="text-xs text-muted-foreground">Até</Label><CampoData id="genial-fim" valor={fimEf} alterar={setFim} /></div>
             <div><Label htmlFor="genial-tipo" className="text-xs text-muted-foreground">Tipo</Label>
               <select id="genial-tipo" className="h-9 rounded-md border bg-background px-2 text-sm" value={tipo} onChange={(e) => setTipo(e.target.value as TipoDiv | "")}>
                 <option value="">Todos</option>{tipos.map((t) => <option key={t} value={t}>{t}</option>)}
@@ -130,7 +131,8 @@ export function PaginaGenial() {
                 <Cartao rotulo="Linhas lidas" valor={v.lidas} />
                 <Cartao rotulo="Casadas (no período)" valor={n("Casado")} />
                 <Cartao rotulo="Só na Genial" valor={n("Só na Genial")} alerta={n("Só na Genial") > 0} />
-                <Cartao rotulo="Só no app" valor={n("Só no app")} alerta={n("Só no app") > 0} />
+                <Cartao rotulo="Só no app" valor={conta(["Só no app"])} alerta={conta(["Só no app"]) > 0} />
+                <Cartao rotulo="Aguardando próxima devolução" valor={conta(["Aguardando próxima devolução"])} />
                 <Cartao rotulo="Cálculo não confere" valor={conta(["Cálculo da Genial não confere"])} alerta={conta(["Cálculo da Genial não confere"]) > 0} />
                 <Cartao rotulo="Eventos sem marcação" valor={conta(["Evento sem marcação"])} alerta={conta(["Evento sem marcação"]) > 0} />
                 <Cartao rotulo="Eventos inconsistentes" valor={conta(["Evento inconsistente (quantidade)", "Evento inconsistente (antecipado e depois reapareceu)"])} />

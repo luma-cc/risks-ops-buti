@@ -1,5 +1,5 @@
+import { CampoData } from "./CampoData";
 import { useMemo, useState } from "react";
-import { Input } from "@/components/ui/input";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { TIPOS_EVENTO, filtrarEventos, fmtBRL, fmtData, fmtQtd, nomeArquivoTermos, somarDias, tabelaEventos, type Evento, type Eventos } from "@/lib/termos";
 import { BotaoExcel } from "./BotaoExcel";
@@ -53,8 +53,8 @@ export function SecaoEventos({ ev, dataRef, fundos }: { ev: Eventos; dataRef: st
         </div>
       )}
       <div className="flex flex-wrap items-end gap-3 text-sm">
-        <label className="flex flex-col gap-1"><span className="text-xs text-muted-foreground">Período de</span><Input type="date" className="h-9 w-40" value={de} onChange={(e) => setDe(e.target.value)} /></label>
-        <label className="flex flex-col gap-1"><span className="text-xs text-muted-foreground">até</span><Input type="date" className="h-9 w-40" value={ate} onChange={(e) => setAte(e.target.value)} /></label>
+        <label className="flex flex-col gap-1"><span className="text-xs text-muted-foreground">Período de</span><CampoData className="h-9 w-40" valor={de} alterar={setDe} /></label>
+        <label className="flex flex-col gap-1"><span className="text-xs text-muted-foreground">até</span><CampoData className="h-9 w-40" valor={ate} alterar={setAte} /></label>
         <Chips legenda="Tipo" opcoes={[...TIPOS_EVENTO]} valor={tipos} onChange={setTipos} />
         <Chips legenda="Fundo" opcoes={opFundos} valor={fs} onChange={setFs} />
         <span className="text-xs text-muted-foreground">{fmtQtd(linhas.length)} de {fmtQtd(lista.length)}</span>

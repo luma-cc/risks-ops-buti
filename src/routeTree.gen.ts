@@ -26,7 +26,10 @@ import { Route as OpsCotasUsuariosRouteImport } from './routes/ops/cotas/usuario
 import { Route as OpsLaminasIndexRouteImport } from './routes/ops/laminas/index'
 import { Route as OpsTermosIndexRouteImport } from './routes/ops/termos/index'
 import { Route as OpsTermosAlocacaoRouteImport } from './routes/ops/termos/alocacao'
+import { Route as OpsTermosContratosAdmRouteImport } from './routes/ops/termos/contratos-adm'
+import { Route as OpsTermosDatasSuspeitasRouteImport } from './routes/ops/termos/datas-suspeitas'
 import { Route as OpsTermosEntradasRouteImport } from './routes/ops/termos/entradas'
+import { Route as OpsTermosEnvioGenialRouteImport } from './routes/ops/termos/envio-genial'
 import { Route as OpsTermosEventosRouteImport } from './routes/ops/termos/eventos'
 import { Route as OpsTermosGenialRouteImport } from './routes/ops/termos/genial'
 import { Route as OpsLaminasVisaoIndexRouteImport } from './routes/ops/laminas/$visao/index'
@@ -118,9 +121,24 @@ const OpsTermosAlocacaoRoute = OpsTermosAlocacaoRouteImport.update({
   path: '/ops/termos/alocacao',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OpsTermosContratosAdmRoute = OpsTermosContratosAdmRouteImport.update({
+  id: '/ops/termos/contratos-adm',
+  path: '/ops/termos/contratos-adm',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OpsTermosDatasSuspeitasRoute = OpsTermosDatasSuspeitasRouteImport.update({
+  id: '/ops/termos/datas-suspeitas',
+  path: '/ops/termos/datas-suspeitas',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OpsTermosEntradasRoute = OpsTermosEntradasRouteImport.update({
   id: '/ops/termos/entradas',
   path: '/ops/termos/entradas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OpsTermosEnvioGenialRoute = OpsTermosEnvioGenialRouteImport.update({
+  id: '/ops/termos/envio-genial',
+  path: '/ops/termos/envio-genial',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OpsTermosEventosRoute = OpsTermosEventosRouteImport.update({
@@ -158,7 +176,10 @@ export interface FileRoutesByFullPath {
   '/ops/cotas/redefinir-senha': typeof OpsCotasRedefinirSenhaRoute
   '/ops/cotas/usuarios': typeof OpsCotasUsuariosRoute
   '/ops/termos/alocacao': typeof OpsTermosAlocacaoRoute
+  '/ops/termos/contratos-adm': typeof OpsTermosContratosAdmRoute
+  '/ops/termos/datas-suspeitas': typeof OpsTermosDatasSuspeitasRoute
   '/ops/termos/entradas': typeof OpsTermosEntradasRoute
+  '/ops/termos/envio-genial': typeof OpsTermosEnvioGenialRoute
   '/ops/termos/eventos': typeof OpsTermosEventosRoute
   '/ops/termos/genial': typeof OpsTermosGenialRoute
   '/fundo/$slug/': typeof FundoSlugIndexRoute
@@ -181,7 +202,10 @@ export interface FileRoutesByTo {
   '/ops/cotas/redefinir-senha': typeof OpsCotasRedefinirSenhaRoute
   '/ops/cotas/usuarios': typeof OpsCotasUsuariosRoute
   '/ops/termos/alocacao': typeof OpsTermosAlocacaoRoute
+  '/ops/termos/contratos-adm': typeof OpsTermosContratosAdmRoute
+  '/ops/termos/datas-suspeitas': typeof OpsTermosDatasSuspeitasRoute
   '/ops/termos/entradas': typeof OpsTermosEntradasRoute
+  '/ops/termos/envio-genial': typeof OpsTermosEnvioGenialRoute
   '/ops/termos/eventos': typeof OpsTermosEventosRoute
   '/ops/termos/genial': typeof OpsTermosGenialRoute
   '/fundo/$slug': typeof FundoSlugIndexRoute
@@ -206,7 +230,10 @@ export interface FileRoutesById {
   '/ops/cotas/redefinir-senha': typeof OpsCotasRedefinirSenhaRoute
   '/ops/cotas/usuarios': typeof OpsCotasUsuariosRoute
   '/ops/termos/alocacao': typeof OpsTermosAlocacaoRoute
+  '/ops/termos/contratos-adm': typeof OpsTermosContratosAdmRoute
+  '/ops/termos/datas-suspeitas': typeof OpsTermosDatasSuspeitasRoute
   '/ops/termos/entradas': typeof OpsTermosEntradasRoute
+  '/ops/termos/envio-genial': typeof OpsTermosEnvioGenialRoute
   '/ops/termos/eventos': typeof OpsTermosEventosRoute
   '/ops/termos/genial': typeof OpsTermosGenialRoute
   '/fundo/$slug/': typeof FundoSlugIndexRoute
@@ -232,7 +259,10 @@ export interface FileRouteTypes {
     | '/ops/cotas/redefinir-senha'
     | '/ops/cotas/usuarios'
     | '/ops/termos/alocacao'
+    | '/ops/termos/contratos-adm'
+    | '/ops/termos/datas-suspeitas'
     | '/ops/termos/entradas'
+    | '/ops/termos/envio-genial'
     | '/ops/termos/eventos'
     | '/ops/termos/genial'
     | '/fundo/$slug/'
@@ -255,7 +285,10 @@ export interface FileRouteTypes {
     | '/ops/cotas/redefinir-senha'
     | '/ops/cotas/usuarios'
     | '/ops/termos/alocacao'
+    | '/ops/termos/contratos-adm'
+    | '/ops/termos/datas-suspeitas'
     | '/ops/termos/entradas'
+    | '/ops/termos/envio-genial'
     | '/ops/termos/eventos'
     | '/ops/termos/genial'
     | '/fundo/$slug'
@@ -279,7 +312,10 @@ export interface FileRouteTypes {
     | '/ops/cotas/redefinir-senha'
     | '/ops/cotas/usuarios'
     | '/ops/termos/alocacao'
+    | '/ops/termos/contratos-adm'
+    | '/ops/termos/datas-suspeitas'
     | '/ops/termos/entradas'
+    | '/ops/termos/envio-genial'
     | '/ops/termos/eventos'
     | '/ops/termos/genial'
     | '/fundo/$slug/'
@@ -298,7 +334,10 @@ export interface RootRouteChildren {
   FundoSlugCompetenciaRoute: typeof FundoSlugCompetenciaRoute
   LaminasCompetenciaSlugRoute: typeof LaminasCompetenciaSlugRoute
   OpsTermosAlocacaoRoute: typeof OpsTermosAlocacaoRoute
+  OpsTermosContratosAdmRoute: typeof OpsTermosContratosAdmRoute
+  OpsTermosDatasSuspeitasRoute: typeof OpsTermosDatasSuspeitasRoute
   OpsTermosEntradasRoute: typeof OpsTermosEntradasRoute
+  OpsTermosEnvioGenialRoute: typeof OpsTermosEnvioGenialRoute
   OpsTermosEventosRoute: typeof OpsTermosEventosRoute
   OpsTermosGenialRoute: typeof OpsTermosGenialRoute
   FundoSlugIndexRoute: typeof FundoSlugIndexRoute
@@ -429,11 +468,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OpsTermosAlocacaoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ops/termos/contratos-adm': {
+      id: '/ops/termos/contratos-adm'
+      path: '/ops/termos/contratos-adm'
+      fullPath: '/ops/termos/contratos-adm'
+      preLoaderRoute: typeof OpsTermosContratosAdmRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ops/termos/datas-suspeitas': {
+      id: '/ops/termos/datas-suspeitas'
+      path: '/ops/termos/datas-suspeitas'
+      fullPath: '/ops/termos/datas-suspeitas'
+      preLoaderRoute: typeof OpsTermosDatasSuspeitasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ops/termos/entradas': {
       id: '/ops/termos/entradas'
       path: '/ops/termos/entradas'
       fullPath: '/ops/termos/entradas'
       preLoaderRoute: typeof OpsTermosEntradasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ops/termos/envio-genial': {
+      id: '/ops/termos/envio-genial'
+      path: '/ops/termos/envio-genial'
+      fullPath: '/ops/termos/envio-genial'
+      preLoaderRoute: typeof OpsTermosEnvioGenialRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ops/termos/eventos': {
@@ -499,7 +559,10 @@ const rootRouteChildren: RootRouteChildren = {
   FundoSlugCompetenciaRoute: FundoSlugCompetenciaRoute,
   LaminasCompetenciaSlugRoute: LaminasCompetenciaSlugRoute,
   OpsTermosAlocacaoRoute: OpsTermosAlocacaoRoute,
+  OpsTermosContratosAdmRoute: OpsTermosContratosAdmRoute,
+  OpsTermosDatasSuspeitasRoute: OpsTermosDatasSuspeitasRoute,
   OpsTermosEntradasRoute: OpsTermosEntradasRoute,
+  OpsTermosEnvioGenialRoute: OpsTermosEnvioGenialRoute,
   OpsTermosEventosRoute: OpsTermosEventosRoute,
   OpsTermosGenialRoute: OpsTermosGenialRoute,
   FundoSlugIndexRoute: FundoSlugIndexRoute,

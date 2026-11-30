@@ -358,6 +358,120 @@ export type Database = {
         }
         Relationships: []
       }
+      termos_correcoes_data: {
+        Row: {
+          campo: string
+          chave: string
+          corrigido_em: string
+          corrigido_por: string
+          id: string
+          origem: string
+          valor_corrigido: string
+          valor_original: string
+        }
+        Insert: {
+          campo: string
+          chave: string
+          corrigido_em?: string
+          corrigido_por?: string
+          id?: string
+          origem: string
+          valor_corrigido: string
+          valor_original: string
+        }
+        Update: {
+          campo?: string
+          chave?: string
+          corrigido_em?: string
+          corrigido_por?: string
+          id?: string
+          origem?: string
+          valor_corrigido?: string
+          valor_original?: string
+        }
+        Relationships: []
+      }
+      termos_envio_config: {
+        Row: {
+          atualizado_em: string
+          atualizado_por: string
+          destinatarios: string[]
+          id: boolean
+          ultimo_fim_manual: string | null
+        }
+        Insert: {
+          atualizado_em?: string
+          atualizado_por?: string
+          destinatarios?: string[]
+          id?: boolean
+          ultimo_fim_manual?: string | null
+        }
+        Update: {
+          atualizado_em?: string
+          atualizado_por?: string
+          destinatarios?: string[]
+          id?: boolean
+          ultimo_fim_manual?: string | null
+        }
+        Relationships: []
+      }
+      termos_envio_exclusoes: {
+        Row: {
+          chave: string
+          excluido_em: string
+          excluido_por: string
+          id: string
+          motivo: string
+        }
+        Insert: {
+          chave: string
+          excluido_em?: string
+          excluido_por?: string
+          id?: string
+          motivo: string
+        }
+        Update: {
+          chave?: string
+          excluido_em?: string
+          excluido_por?: string
+          id?: string
+          motivo?: string
+        }
+        Relationships: []
+      }
+      termos_genial_lotes: {
+        Row: {
+          chaves: string[]
+          eventos: Json
+          fim: string
+          id: string
+          inicio: string
+          marcado_em: string
+          marcado_por: string
+          tipo: string
+        }
+        Insert: {
+          chaves: string[]
+          eventos: Json
+          fim: string
+          id?: string
+          inicio: string
+          marcado_em?: string
+          marcado_por?: string
+          tipo?: string
+        }
+        Update: {
+          chaves?: string[]
+          eventos?: Json
+          fim?: string
+          id?: string
+          inicio?: string
+          marcado_em?: string
+          marcado_por?: string
+          tipo?: string
+        }
+        Relationships: []
+      }
       termos_genial_uploads: {
         Row: {
           arquivo: string
@@ -394,6 +508,36 @@ export type Database = {
           linhas?: Json
           salvo_em?: string | null
           selic?: Json
+        }
+        Relationships: []
+      }
+      termos_snapshots: {
+        Row: {
+          arquivo: string
+          data: string
+          enviado_em: string
+          enviado_por: string
+          hash: string
+          id: string
+          linhas: Json
+        }
+        Insert: {
+          arquivo: string
+          data: string
+          enviado_em?: string
+          enviado_por?: string
+          hash: string
+          id?: string
+          linhas: Json
+        }
+        Update: {
+          arquivo?: string
+          data?: string
+          enviado_em?: string
+          enviado_por?: string
+          hash?: string
+          id?: string
+          linhas?: Json
         }
         Relationships: []
       }

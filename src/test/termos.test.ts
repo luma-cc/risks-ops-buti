@@ -64,7 +64,7 @@ describe("termos: subpáginas, menu e rótulos", () => {
   });
   const subs = MENU_OPS.find((m) => m.id === "termos")!.subitens!;
   it("item ativo do menu", () => {
-    expect(subs.map((s) => s.titulo)).toEqual(["Posição em aberto", "Eventos", "Base de entradas", "Alocação", "Genial"]);
+    expect(subs.map((s) => s.titulo)).toEqual(["Posição em aberto", "Eventos", "Base de entradas", "Alocação", "Genial", "Contratos a termo (administrador)", "Envio Genial", "Datas suspeitas"]);
     expect(subitemAtivo("/ops/termos", subs)).toBe("posicao");
     expect(subitemAtivo("/ops/termos/eventos", subs)).toBe("eventos");
     expect(subitemAtivo("/ops/termos/entradas/", subs)).toBe("entradas");

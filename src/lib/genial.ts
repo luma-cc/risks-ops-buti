@@ -11,10 +11,10 @@ export interface EntradaApp { id: string; data_operacao: string; vencimento: str
 export interface EventoApp { data: string; tipo: string; contrato: string; corretora: number | string; ativo: string; vencimento: string; qtd: number; qtd_anterior: number | null; qtd_atual: number | null }
 
 export type TipoDiv =
-  | "Só na Genial" | "Só no app" | "Cálculo da Genial não confere" | "Financeiro fora da tolerância" | "Ticker diferente (app × Genial)"
+  | "Só na Genial" | "Só no app" | "Aguardando próxima devolução" | "Cálculo da Genial não confere" | "Financeiro fora da tolerância" | "Ticker diferente (app × Genial)"
   | "Evento sem marcação" | "Liquidação diferente do esperado" | "Divergência de quantidade"
   | "Evento inconsistente (quantidade)" | "Evento inconsistente (antecipado e depois reapareceu)" | "Troca de ticker" | "Saldo não explicado";
-export const OBSERVACOES: TipoDiv[] = ["Ticker diferente (app × Genial)", "Troca de ticker"];
+export const OBSERVACOES: TipoDiv[] = ["Ticker diferente (app × Genial)", "Troca de ticker", "Aguardando próxima devolução"];
 export interface Divergencia { tipo: TipoDiv; data: string; papel: string; linha?: number; contratos?: string[]; detalhe: string }
 
 export const TOL_CALC = 0.01;
@@ -200,7 +200,7 @@ export function decomporSaldo(atual: LinhaGenial[], anterior: LinhaGenial[] | nu
 }
 
 export interface Validacao { casamentos: Casamento[]; divergencias: Divergencia[]; lidas: number; saldo: Saldo }
-export function validar(p: { linhas: LinhaGenial[]; selic: Selic; anterior: LinhaGenial[] | null; entradas: EntradaApp[]; eventos: EventoApp[]; contratosAbertos: Set<string>; feriados: Set<string>; ini: string; fim: string }): Validacao {
+export function validar(p: { linhas: LinhaGenial[]; selic: Selic; anterior: LinhaGenial[] | null; entradas: EntradaApp[]; eventos: EventoApp[]; contratosAbertos: Set<string>; feriados: Set<string>; ini: string; fim: string; dataDevolucao?: string }): Validacao {
   const div: Divergencia[] = [];
   const porLinha = new Map(p.linhas.map((l) => [l.linha, l]));
   for (const r of recalcular(p.linhas, p.selic)) {
@@ -208,12 +208,19 @@ export function validar(p: { linhas: LinhaGenial[]; selic: Selic; anterior: Linh
     if (r.difs.length && dentro(l.data, p.ini, p.fim)) div.push({ tipo: "Cálculo da Genial não confere", data: l.data, papel: l.papel, linha: l.linha, detalhe: r.difs.join("; ") });
   }
   const casamentos = casar(p.linhas, p.entradas, p.ini, p.fim);
+  // Fallback: a line whose financial fails may still close at group level (operation date + ticker root).
+  const grupos = new Map<string, { fin: number; app: number }>();
+  for (const c of casamentos) if (c.estado === "Casado") {
+    const k = `${c.linha!.data}|${raiz(c.linha!.papel)}`, g = grupos.get(k) ?? { fin: 0, app: 0 };
+    g.fin += c.linha!.fin; g.app += finApp(c.entradas); grupos.set(k, g);
+  }
   for (const c of casamentos) {
     if (c.estado === "Só na Genial") div.push({ tipo: "Só na Genial", data: c.linha!.data, papel: c.linha!.papel, linha: c.linha!.linha, detalhe: `${c.linha!.qtde} em ${c.linha!.data}, prazo ${c.linha!.prazo}d, financeiro ${c.linha!.fin.toFixed(2)}` });
-    else if (c.estado === "Só no app") { const e = c.entradas[0]!; div.push({ tipo: "Só no app", data: e.data_operacao, papel: tickerBase(e.ativo), contratos: contratosDe(c.entradas), detalhe: `${e.qtd} em ${e.data_operacao}, vencimento ${e.vencimento} (${e.status})` }); }
+    else if (c.estado === "Só no app") { const e = c.entradas[0]!; div.push({ tipo: p.dataDevolucao && e.data_operacao >= p.dataDevolucao ? "Aguardando próxima devolução" : "Só no app", data: e.data_operacao, papel: tickerBase(e.ativo), contratos: contratosDe(c.entradas), detalhe: `${e.qtd} em ${e.data_operacao}, vencimento ${e.vencimento} (${e.status})` }); }
     else {
       const l = c.linha!, ct = contratosDe(c.entradas), fa = finApp(c.entradas);
-      if (!financeiroConfere(l.fin, fa)) div.push({ tipo: "Financeiro fora da tolerância", data: l.data, papel: l.papel, linha: l.linha, contratos: ct, detalhe: `Genial ${l.fin.toFixed(2)} × app ${fa.toFixed(2)} (qtd × preço à vista)` });
+      const g = grupos.get(`${l.data}|${raiz(l.papel)}`)!;
+      if (!financeiroConfere(l.fin, fa) && !financeiroConfere(g.fin, g.app)) div.push({ tipo: "Financeiro fora da tolerância", data: l.data, papel: l.papel, linha: l.linha, contratos: ct, detalhe: `Genial ${l.fin.toFixed(2)} × app ${fa.toFixed(2)} (qtd × preço à vista)` });
       const tApp = [...new Set(c.entradas.map((e) => tickerBase(e.ativo)))];
       if (tApp.some((t) => t !== tickerBase(l.papel))) div.push({ tipo: "Ticker diferente (app × Genial)", data: l.data, papel: l.papel, linha: l.linha, contratos: ct, detalhe: `${tApp.join("/")} × ${tickerBase(l.papel)}` });
     }
