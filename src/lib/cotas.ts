@@ -39,10 +39,10 @@ export function brParaIso(s: string): string | null {
 export const isoParaBr = (s: string) => s.split("-").reverse().join("/");
 
 /** Last weekday before `hojeIso` (holidays not considered). */
-export function ultimoDiaUtil(hojeIso: string): string {
+export function ultimoDiaUtil(hojeIso: string, feriados: readonly string[] = []): string {
   const [a = 0, m = 1, d = 1] = hojeIso.split("-").map(Number);
   const dt = new Date(Date.UTC(a, m - 1, d));
-  do dt.setUTCDate(dt.getUTCDate() - 1); while ([0, 6].includes(dt.getUTCDay()));
+  do dt.setUTCDate(dt.getUTCDate() - 1); while ([0, 6].includes(dt.getUTCDay()) || feriados.includes(dt.toISOString().slice(0, 10)));
   return dt.toISOString().slice(0, 10);
 }
 export const hojeSaoPaulo = (agora = new Date()) =>

@@ -8,7 +8,7 @@ export type VersaoCotas = Database["public"]["Tables"]["cotas_versoes"]["Row"];
 export type CabecalhoImportacao = Record<(typeof CAMPOS_CABECALHO)[number], string>;
 export interface AlertaCotas { codigo: string; mensagem: string; diferenca?: string; tolerancia?: string }
 export interface ResultadoArquivo { arquivo: string; resultado: "Importado" | "Igual" | "Nova versão" | "Rejeitado" | "Não cadastrado"; motivo?: string; versao?: number }
-export const ehDiaUtil = (data: string) => dataValida(data) && ![0, 6].includes(new Date(`${data}T12:00:00Z`).getUTCDay());
+export const ehDiaUtil = (data: string, feriados: readonly string[] = []) => dataValida(data) && ![0, 6].includes(new Date(`${data}T12:00:00Z`).getUTCDay()) && !feriados.includes(data);
 export function diasPeriodo(inicio: string, fim: string, limite?: number): string[] {
   if (!dataValida(inicio) || !dataValida(fim) || inicio > fim) throw new Error("Informe um período válido, com início até o fim.");
   const quantidade = Math.round((Date.parse(`${fim}T00:00:00Z`) - Date.parse(`${inicio}T00:00:00Z`)) / 86400000) + 1;
@@ -18,7 +18,7 @@ export function diasPeriodo(inicio: string, fim: string, limite?: number): strin
 export function identificarFundo(arquivo: string, fundos: FundoCotas[]) {
   if (!/^[A-Za-z0-9_-]+\.xml$/i.test(arquivo)) return undefined;
   const codigo = arquivo.slice(0, -4);
-  return fundos.find((f) => f.cod_carteira === codigo);
+  return fundos.find((f) => !!f.cod_arquivo && f.cod_carteira.toLowerCase() === codigo.toLowerCase());
 }
 export function prepararCabecalho(bytes: Uint8Array, fundo: Pick<FundoCotas, "cnpj">): CabecalhoImportacao {
   const cab = lerCabecalhoXml(bytes);
@@ -40,9 +40,9 @@ export function conferirCabecalho(cab: CabecalhoImportacao, dataPasta: string): 
   const alertas: AlertaCotas[] = [];
   const pl = new Decimal(cab.patliq);
   // These XML fields are used ONLY in the reconciliation, never as realized flows.
-  const calculado = new Decimal(cab.valorativos).plus(cab.valorreceber).minus(cab.valorpagar).plus(cab.vlcotasemitir).minus(cab.vlcotasresgatar);
+  const calculado = new Decimal(cab.valorativos).plus(cab.valorreceber).minus(cab.valorpagar).minus(cab.vlcotasemitir).minus(cab.vlcotasresgatar);
   const diferenca = pl.minus(calculado).abs();
-  if (diferenca.gt("0.05")) alertas.push({ codigo: "PL", mensagem: "PL difere de ativos + a receber − a pagar + a emitir − a resgatar (XML).", diferenca: diferenca.toFixed(2), tolerancia: "0.05" });
+  if (diferenca.gt("0.05")) alertas.push({ codigo: "PL", mensagem: "PL difere de ativos + a receber − a pagar − a emitir − a resgatar (XML).", diferenca: diferenca.toFixed(2), tolerancia: "0.05" });
   const tolerancia = Decimal.max(1, new Decimal(cab.quantidade).abs().times("0.0000002"));
   const difCota = new Decimal(cab.valorcota).times(cab.quantidade).minus(pl).abs();
   if (difCota.gt(tolerancia)) alertas.push({ codigo: "COTA_PL", mensagem: "Cota × quantidade difere do PL além da tolerância.", diferenca: difCota.toFixed(7), tolerancia: tolerancia.toString() });
@@ -67,17 +67,18 @@ export function ultimaVersao<T extends Pick<VersaoCotas, "data" | "fundo_id" | "
 export function alertasVersao(v?: Pick<VersaoCotas, "alertas">): AlertaCotas[] {
   return Array.isArray(v?.alertas) ? v.alertas.filter((a): a is { codigo: string; mensagem: string } => !!a && typeof a === "object" && !Array.isArray(a) && typeof a["codigo"] === "string" && typeof a["mensagem"] === "string") : [];
 }
-export function statusFundo(fundo: Pick<FundoCotas, "esperado_diario">, data: string, versao?: Pick<VersaoCotas, "alertas">) {
+export function statusFundo(fundo: Pick<FundoCotas, "esperado_diario">, data: string, versao?: Pick<VersaoCotas, "alertas">, feriados: readonly string[] = []) {
+  if (!ehDiaUtil(data, feriados)) return "Sem expediente";
   if (versao) return alertasVersao(versao).length ? "Com alerta" : "Recebido";
   return fundo.esperado_diario && ehDiaUtil(data) ? "Pendente" : "—";
 }
 export const variacao = (atual?: number, anterior?: number) => atual === undefined || anterior === undefined || anterior === 0 ? null : (atual / anterior - 1) * 100;
-export function linhasDia(fundos: FundoCotas[], versoes: VersaoCotas[], data: string, visao: string) {
+export function linhasDia(fundos: FundoCotas[], versoes: VersaoCotas[], data: string, visao: string, feriados: readonly string[] = []) {
   const atuais = ultimaVersao(versoes);
-  return fundos.filter((f) => visao === "Todas" || f.visao_butia === visao).map((fundo) => {
+  return fundos.filter((f) => !!f.cod_arquivo && (visao === "Todas" || f.visao_butia === visao)).map((fundo) => {
     const atual = atuais.find((v) => v.fundo_id === fundo.id && v.data === data);
-    const anterior = atuais.find((v) => v.fundo_id === fundo.id && v.data === ultimoDiaUtil(data));
-    return { fundo, atual, status: statusFundo(fundo, data, atual), variacaoCota: variacao(atual?.valorcota, anterior?.valorcota), variacaoPl: variacao(atual?.patliq, anterior?.patliq) };
+    const anterior = atuais.find((v) => v.fundo_id === fundo.id && v.data === ultimoDiaUtil(data, feriados));
+    return { fundo, atual, status: statusFundo(fundo, data, atual, feriados), variacaoCota: variacao(atual?.valorcota, anterior?.valorcota), variacaoPl: variacao(atual?.patliq, anterior?.patliq) };
   });
 }
 export async function processarArquivosIsolados<T>(arquivos: T[], processar: (arquivo: T) => Promise<ResultadoArquivo>, nome: (arquivo: T) => string) {
@@ -89,15 +90,15 @@ export async function processarArquivosIsolados<T>(arquivos: T[], processar: (ar
   return resultados;
 }
 export const semPasta = (status?: number) => status === 404;
-export function csvSerie(fundos: FundoCotas[], versoes: VersaoCotas[], inicio: string, fim: string, visao: string) {
+export function csvSerie(fundos: FundoCotas[], versoes: VersaoCotas[], inicio: string, fim: string, visao: string, feriados: readonly string[] = []) {
   diasPeriodo(inicio, fim);
   const recentes = ultimaVersao(versoes);
   const escape = (v: unknown) => { const s = v == null ? "" : String(v); return /[;"\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
   const cab = ["data", "cod_carteira", "visao_butia", "valorcota", "quantidade", "patliq", "valorativos", "valorreceber", "valorpagar", "vlcotasemitir", "vlcotasresgatar", "status", "versao", "importado_em"];
   const linhas: unknown[][] = [cab];
-  for (const data of diasPeriodo(inicio, fim)) for (const fundo of fundos.filter((f) => visao === "Todas" || f.visao_butia === visao)) {
+  for (const data of diasPeriodo(inicio, fim)) for (const fundo of fundos.filter((f) => !!f.cod_arquivo && (visao === "Todas" || f.visao_butia === visao))) {
     const v = recentes.find((r) => r.data === data && r.fundo_id === fundo.id);
-    const status = statusFundo(fundo, data, v);
+    const status = statusFundo(fundo, data, v, feriados);
     if (!v && status === "—") continue;
     linhas.push([data, fundo.cod_carteira, fundo.visao_butia, v?.valorcota, v?.quantidade, v?.patliq, v?.valorativos, v?.valorreceber, v?.valorpagar, v?.vlcotasemitir, v?.vlcotasresgatar, status, v?.versao, v?.importado_em]);
   }

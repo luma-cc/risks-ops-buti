@@ -14,6 +14,63 @@ export type Database = {
   }
   public: {
     Tables: {
+      cotas_extratos: {
+        Row: {
+          arquivo: string
+          cnpj: string
+          data: string
+          hash: string
+          id: string
+          importado_em: string
+          linhas: Json
+          pasta: string
+          referencia: string
+        }
+        Insert: {
+          arquivo: string
+          cnpj: string
+          data: string
+          hash: string
+          id?: string
+          importado_em?: string
+          linhas: Json
+          pasta: string
+          referencia: string
+        }
+        Update: {
+          arquivo?: string
+          cnpj?: string
+          data?: string
+          hash?: string
+          id?: string
+          importado_em?: string
+          linhas?: Json
+          pasta?: string
+          referencia?: string
+        }
+        Relationships: []
+      }
+      cotas_sincronizacoes: {
+        Row: {
+          data: string
+          estado: string
+          resultados: Json
+          ultima_em: string
+        }
+        Insert: {
+          data: string
+          estado: string
+          resultados?: Json
+          ultima_em?: string
+        }
+        Update: {
+          data?: string
+          estado?: string
+          resultados?: Json
+          ultima_em?: string
+        }
+        Relationships: []
+      }
       cotas_usuarios: {
         Row: {
           ativo: boolean
@@ -126,6 +183,21 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      feriados: {
+        Row: {
+          data: string
+          feriado: string
+        }
+        Insert: {
+          data: string
+          feriado: string
+        }
+        Update: {
+          data?: string
+          feriado?: string
+        }
+        Relationships: []
       }
       fundos: {
         Row: {

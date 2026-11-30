@@ -22,6 +22,13 @@
       "when": 1796041489576,
       "tag": "0002_cotas_restringir_privilegios",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796046611921,
+      "tag": "0003_cotas_calendario_sincronizacao_extrato",
+      "breakpoints": true
     }
   ]
 }
