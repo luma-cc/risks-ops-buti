@@ -1,7 +1,9 @@
-// Server-only SharePoint access through the Lovable connector gateway. Never logs file content.
-import { CAMPOS_CABECALHO, SITE_COTAS, lerCabecalhoXml, normalizarNome, segmentosPasta, type CabecalhoCotas } from "./cotas";
+// Server-only, read-only SharePoint access through the Lovable connector gateway. Never logs file content.
+// Path: tenant root site → document library BIBLIOTECA_COTAS → Reportes/Cotas/AAAA/MM/DD.
+import { BIBLIOTECA_COTAS, CAMPOS_CABECALHO, lerCabecalhoXml, normalizarNome, segmentosPasta, type CabecalhoCotas } from "./cotas";
 
 const GATEWAY = "https://connector-gateway.lovable.dev/microsoft_sharepoint";
+const GRAPH = "https://graph.microsoft.com/v1.0";
 
 export class ErroCotas extends Error {}
 
@@ -11,86 +13,98 @@ function cabecalhos() {
   return { Authorization: `Bearer ${a}`, "X-Connection-Api-Key": b };
 }
 
-async function graph<T>(caminho: string): Promise<{ ok: true; dados: T } | { ok: false; status: number }> {
+export interface ErroMs { status: number; codigo: string; mensagem: string }
+type Resp<T> = { ok: true; dados: T } | { ok: false; erro: ErroMs };
+
+async function graph<T>(caminho: string): Promise<Resp<T>> {
   const r = await fetch(`${GATEWAY}${caminho}`, { headers: cabecalhos() });
   if (r.ok) return { ok: true, dados: (await r.json()) as T };
   const corpo = await r.text();
   console.error(`SharePoint ${r.status} em ${caminho.split("?")[0]}: ${corpo.slice(0, 300)}`);
-  if (r.status === 401) throw new ErroCotas("A conexão com o SharePoint expirou. Peça para reconectar a conexão do SharePoint no Lovable.");
-  if (r.status === 403) throw new ErroCotas("A conexão do SharePoint não tem permissão para ler este site ou pasta.");
-  if (r.status === 404) return { ok: false, status: 404 };
-  throw new ErroCotas(`O SharePoint não respondeu como esperado (código ${r.status}). Tente de novo em instantes.`);
+  let codigo = `HTTP ${r.status}`, mensagem = corpo.slice(0, 300);
+  try {
+    const j = JSON.parse(corpo) as { error?: { code?: string; message?: string } | string; message?: string };
+    if (typeof j.error === "object" && j.error) { codigo = j.error.code ?? codigo; mensagem = j.error.message ?? mensagem; }
+    else if (typeof j.error === "string") { codigo = j.error; mensagem = j.message ?? mensagem; }
+  } catch { /* corpo não-JSON */ }
+  return { ok: false, erro: { status: r.status, codigo, mensagem } };
 }
 
-interface Item { id: string; name: string; size?: number; lastModifiedDateTime?: string; folder?: unknown; file?: unknown; "@microsoft.graph.downloadUrl"?: string }
+interface Item { id: string; name: string; size?: number; lastModifiedDateTime?: string; folder?: unknown; file?: unknown }
 
-async function acharSite(): Promise<{ id: string } | { candidatos: string[] }> {
-  const alvo = normalizarNome(SITE_COTAS);
-  const tokens = alvo.split(" ");
-  const termos = [SITE_COTAS, "OPERACOES", "Operações", "Butiá"];
-  const vistos = new Map<string, string>();
-  for (const t of termos) {
-    const r = await graph<{ value: { id: string; displayName?: string; name?: string }[] }>(`/sites?search=${encodeURIComponent(t)}&$select=id,displayName,name`);
-    if (!r.ok) continue;
-    for (const s of r.dados.value) {
-      const nome = s.displayName ?? s.name ?? "";
-      vistos.set(s.id, nome);
-      if (normalizarNome(nome) === alvo) return { id: s.id };
-    }
+/** Lists every child (follows pagination). */
+async function listarTudo(caminho: string): Promise<Resp<Item[]>> {
+  const itens: Item[] = [];
+  let prox: string | undefined = `${caminho}?$select=id,name,size,lastModifiedDateTime,folder,file&$top=999`;
+  while (prox) {
+    const r: Resp<{ value: Item[]; "@odata.nextLink"?: string }> = await graph(prox);
+    if (!r.ok) return r;
+    itens.push(...r.dados.value);
+    const n: string | undefined = r.dados["@odata.nextLink"];
+    prox = n?.startsWith(GRAPH) ? n.slice(GRAPH.length) : undefined;
   }
-  for (const [id, nome] of vistos) if (tokens.every((k) => normalizarNome(nome).includes(k))) return { id };
-  return { candidatos: [...new Set(vistos.values())].sort() };
+  return { ok: true, dados: itens };
 }
 
-const listar = async (base: string) => {
-  const r = await graph<{ value: Item[] }>(`${base}/children?$select=id,name,size,lastModifiedDateTime,folder,file&$top=999`);
-  return r.ok ? r.dados.value : [];
-};
+export type Passo =
+  | { ok: true; detalhe: string }
+  | { ok: false; erro: ErroMs | null; mensagem: string };
 
-export type ResultadoListagem =
-  | { ok: true; caminho: string; arquivos: { codigo: string; tamanho: number; modificado: string }[] }
-  | { ok: false; motivo: string; chegouAte: string[]; nomesEncontrados: string[] };
+export interface ResultadoListagem {
+  site: Passo | null;
+  biblioteca: Passo | null;
+  /** Library names the connected account sees on the root site (shown on any error). */
+  bibliotecasVisiveis: string[];
+  pasta: Passo | null;
+  arquivos: { codigo: string; tamanho: number; modificado: string }[];
+}
 
 const fmtSP = (iso?: string) => iso ? new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "medium" }).format(new Date(iso)) : "—";
+const caminhoDrive = (driveId: string, data: string) => `/drives/${encodeURIComponent(driveId)}/root:/${segmentosPasta(data).map(encodeURIComponent).join("/")}:`;
 
-/** Walks site → Reportes/Cotas/AAAA/MM/DD and lists .xml files. */
-async function abrirPasta(data: string) {
-  const site = await acharSite();
-  if (!("id" in site)) return { erro: { ok: false as const, motivo: `Site "${SITE_COTAS}" não encontrado.`, chegouAte: [], nomesEncontrados: site.candidatos } };
-  let base = `/sites/${site.id}/drive/root`;
-  const chegou = [SITE_COTAS];
-  for (const seg of segmentosPasta(data)) {
-    const filhos = await listar(base);
-    const achado = filhos.find((f) => f.folder && normalizarNome(f.name) === normalizarNome(seg));
-    if (!achado) return { erro: { ok: false as const, motivo: `A pasta "${seg}" não existe em ${chegou.join(" / ")}.`, chegouAte: chegou, nomesEncontrados: filhos.map((f) => f.name).sort() } };
-    base = `/sites/${site.id}/drive/items/${achado.id}`;
-    chegou.push(achado.name);
-  }
-  return { base, chegou };
+async function abrir(data: string): Promise<{ r: ResultadoListagem; driveId?: string }> {
+  const r: ResultadoListagem = { site: null, biblioteca: null, pasta: null, bibliotecasVisiveis: [], arquivos: [] };
+  const site = await graph<{ id: string; webUrl?: string; displayName?: string }>(`/sites/root?$select=id,webUrl,displayName`);
+  if (!site.ok) { r.site = { ok: false, erro: site.erro, mensagem: "Não foi possível abrir o site raiz do SharePoint." }; return { r }; }
+  r.site = { ok: true, detalhe: site.dados.webUrl ?? site.dados.displayName ?? "site raiz" };
+
+  const drives = await graph<{ value: { id: string; name: string; webUrl?: string }[] }>(`/sites/root/drives?$select=id,name,webUrl`);
+  if (!drives.ok) { r.biblioteca = { ok: false, erro: drives.erro, mensagem: "Não foi possível listar as bibliotecas do site raiz." }; return { r }; }
+  const nomes = drives.dados.value.map((d) => d.name).sort((a, b) => a.localeCompare(b, "pt-BR"));
+  r.bibliotecasVisiveis = nomes;
+  const alvo = normalizarNome(BIBLIOTECA_COTAS);
+  const drive = drives.dados.value.find((d) => normalizarNome(d.name) === alvo)
+    ?? drives.dados.value.find((d) => d.webUrl && normalizarNome(decodeURIComponent(d.webUrl.split("/").pop() ?? "")) === alvo);
+  if (!drive) { r.biblioteca = { ok: false, erro: null, mensagem: `A biblioteca "${BIBLIOTECA_COTAS}" não aparece para esta conta.` }; return { r }; }
+  r.biblioteca = { ok: true, detalhe: drive.webUrl ?? drive.name };
+  return { r, driveId: drive.id };
 }
 
 export async function listarCarteirasDia(data: string): Promise<ResultadoListagem> {
-  const p = await abrirPasta(data);
-  if ("erro" in p && p.erro) return p.erro;
-  const { base, chegou } = p as { base: string; chegou: string[] };
-  const arquivos = (await listar(base))
+  const { r, driveId } = await abrir(data);
+  if (!driveId) return r;
+  const filhos = await listarTudo(`${caminhoDrive(driveId, data)}/children`);
+  const caminho = segmentosPasta(data).join("/");
+  if (!filhos.ok) {
+    r.pasta = { ok: false, erro: filhos.erro, mensagem: filhos.erro.status === 404 ? `A pasta ${caminho} não existe na biblioteca ${BIBLIOTECA_COTAS}.` : `Não foi possível abrir a pasta ${caminho}.` };
+    return r;
+  }
+  r.arquivos = filhos.dados
     .filter((f) => f.file && /\.xml$/i.test(f.name))
     .map((f) => ({ codigo: f.name.replace(/\.xml$/i, ""), tamanho: f.size ?? 0, modificado: fmtSP(f.lastModifiedDateTime) }))
     .sort((a, b) => a.codigo.localeCompare(b.codigo));
-  return { ok: true, caminho: chegou.join(" / "), arquivos };
+  r.pasta = { ok: true, detalhe: `${BIBLIOTECA_COTAS}/${caminho} · ${filhos.dados.length} item(ns), ${r.arquivos.length} .xml` };
+  return r;
 }
 
 export async function lerCabecalhoCarteira(data: string, codigo: string): Promise<CabecalhoCotas> {
-  const p = await abrirPasta(data);
-  if ("erro" in p && p.erro) throw new ErroCotas(p.erro.motivo);
-  const { base } = p as { base: string };
-  const item = (await listar(base)).find((f) => f.file && f.name.toLowerCase() === `${codigo.toLowerCase()}.xml`);
-  if (!item) throw new ErroCotas(`O arquivo ${codigo}.xml não existe na pasta do dia.`);
-  const det = await graph<Item>(`${base.replace(/\/items\/[^/]+$/, "")}/items/${item.id}`);
-  const url = det.ok ? det.dados["@microsoft.graph.downloadUrl"] : undefined;
-  if (!url) throw new ErroCotas("Não foi possível baixar o arquivo do SharePoint.");
-  const r = await fetch(url);
-  if (!r.ok) throw new ErroCotas("Não foi possível baixar o arquivo do SharePoint.");
-  const cab = lerCabecalhoXml(new Uint8Array(await r.arrayBuffer()));
+  const { r, driveId } = await abrir(data);
+  if (!driveId) throw new ErroCotas(r.site?.ok === false ? r.site.mensagem : r.biblioteca?.ok === false ? r.biblioteca.mensagem : "SharePoint indisponível.");
+  // codigo is validated to [A-Za-z0-9_-], so the file stays inside the day folder.
+  const url = `${GATEWAY}${caminhoDrive(driveId, data).slice(0, -1)}/${encodeURIComponent(`${codigo}.xml`)}:/content`;
+  const resp = await fetch(url, { headers: cabecalhos() });
+  if (resp.status === 404) throw new ErroCotas(`O arquivo ${codigo}.xml não existe na pasta do dia.`);
+  if (!resp.ok) { console.error(`SharePoint ${resp.status} ao baixar ${codigo}.xml`); throw new ErroCotas(`Não foi possível baixar o arquivo do SharePoint (código ${resp.status}).`); }
+  const cab = lerCabecalhoXml(new Uint8Array(await resp.arrayBuffer()));
   return Object.fromEntries(CAMPOS_CABECALHO.map((c) => [c, cab[c]])) as CabecalhoCotas;
 }

@@ -7,9 +7,29 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { CabecalhoCotas, SoAdmin } from "@/components/cotas/AcessoCotas";
 import { lerCabecalho, listarCarteiras } from "@/lib/cotas.functions";
-import { brParaIso, CAMPOS_CABECALHO, hojeSaoPaulo, isoParaBr, ultimoDiaUtil } from "@/lib/cotas";
+import { BIBLIOTECA_COTAS, brParaIso, hojeSaoPaulo, isoParaBr, ultimoDiaUtil } from "@/lib/cotas";
 
 export const Route = createFileRoute("/ops/cotas/diagnostico")({ component: () => <SoAdmin><Diagnostico /></SoAdmin> });
+
+const CAMPOS_DESTAQUE = ["dtposicao", "cnpj", "patliq", "vlcotasemitir", "vlcotasresgatar"] as const;
+type PassoR = { ok: true; detalhe: string } | { ok: false; erro: { status: number; codigo: string; mensagem: string } | null; mensagem: string } | null;
+
+function PassoView({ n, titulo, p }: { n: number; titulo: string; p: PassoR }) {
+  const cor = !p ? "border-muted text-muted-foreground" : p.ok ? "border-emerald-300 bg-emerald-50" : "border-red-300 bg-red-50";
+  return (
+    <li className={`rounded-lg border p-3 text-sm ${cor}`}>
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-3">
+        <span className="min-w-0 font-medium">{n}. {titulo}</span>
+        <span className={`shrink-0 font-semibold ${!p ? "" : p.ok ? "text-emerald-700" : "text-red-700"}`}>{!p ? "não verificado" : p.ok ? "OK" : "Erro"}</span>
+      </div>
+      {p?.ok && <p className="mt-1 break-words text-muted-foreground">{p.detalhe}</p>}
+      {p && !p.ok && <>
+        <p className="mt-1">{p.mensagem}</p>
+        {p.erro && <p className="mt-1 break-words font-mono text-xs">Microsoft: {p.erro.codigo} (HTTP {p.erro.status}) — {p.erro.mensagem}</p>}
+      </>}
+    </li>
+  );
+}
 
 const erroTexto = (e: unknown) => (e instanceof Error ? e.message : "Erro inesperado.");
 const kb = (n: number) => `${(n / 1024).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} KB`;
@@ -33,16 +53,21 @@ function Diagnostico() {
         {!iso && <p className="text-sm text-destructive">Data inválida. Use dd/mm/aaaa.</p>}
       </form>
       {mLista.isError && <p className="text-sm text-destructive">{erroTexto(mLista.error)}</p>}
-      {r && !r.ok && (
-        <div className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm">
-          <p className="font-medium">{r.motivo}</p>
-          {r.chegouAte.length > 0 && <p className="mt-1">Chegou até: {r.chegouAte.join(" / ")}</p>}
-          {r.nomesEncontrados.length > 0 && <><p className="mt-2">Nomes encontrados nesse nível:</p><ul className="mt-1 list-inside list-disc text-muted-foreground">{r.nomesEncontrados.map((n) => <li key={n}>{n}</li>)}</ul></>}
+      {r && (
+        <ol className="mb-6 space-y-2">
+          <PassoView n={1} titulo="Site raiz" p={r.site} />
+          <PassoView n={2} titulo={`Biblioteca ${BIBLIOTECA_COTAS}`} p={r.biblioteca} />
+          <PassoView n={3} titulo="Pasta Reportes/Cotas/AAAA/MM/DD" p={r.pasta} />
+        </ol>
+      )}
+      {r && !r.pasta?.ok && r.bibliotecasVisiveis.length > 0 && (
+        <div className="mb-6 rounded-lg border bg-card p-4 text-sm">
+          <p className="font-medium">Bibliotecas que a conta enxerga no site raiz:</p>
+          <ul className="mt-1 list-inside list-disc text-muted-foreground">{r.bibliotecasVisiveis.map((n) => <li key={n}>{n}</li>)}</ul>
         </div>
       )}
-      {r?.ok && dataLida && (
+      {r?.pasta?.ok && dataLida && (
         <>
-          <p className="mb-2 text-sm text-muted-foreground">{r.caminho} · {r.arquivos.length} arquivo(s) .xml</p>
           <div className="overflow-x-auto rounded-lg border bg-card">
             <table className="w-full text-sm">
               <thead className="bg-primary text-primary-foreground"><tr><th className="w-8" /><th className="px-3 py-2 text-left">Carteira</th><th className="px-3 py-2 text-right">Tamanho</th><th className="px-3 py-2 text-left">Modificado (Brasília)</th></tr></thead>
@@ -59,7 +84,7 @@ function Diagnostico() {
           {mCab.data && !mCab.data.ok && <p className="mt-2 text-sm text-destructive">{mCab.data.erro}</p>}
           {mCab.data?.ok && (
             <dl className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 gap-y-1 rounded-lg border bg-card p-4 text-sm">
-              {CAMPOS_CABECALHO.map((c) => <div key={c} className="contents"><dt className="font-mono text-muted-foreground">{c}</dt><dd className="break-words">{mCab.data.ok ? mCab.data.cabecalho[c] ?? "—" : ""}</dd></div>)}
+              {CAMPOS_DESTAQUE.map((c) => <div key={c} className="contents"><dt className="font-mono text-muted-foreground">{c}</dt><dd className="break-words">{mCab.data.ok ? mCab.data.cabecalho[c] ?? "—" : ""}</dd></div>)}
             </dl>
           )}
         </>

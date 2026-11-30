@@ -1,6 +1,7 @@
 // Pure, client-safe rules of the Cotas module (validation, SharePoint path, XML header).
 export const DOMINIO_COTAS = "butiainvestimentos.com.br";
-export const SITE_COTAS = "Butiá - OPERACOES";
+/** Document library on the tenant root site (no /sites/ path). */
+export const BIBLIOTECA_COTAS = "OPERACOES";
 export const PASTA_COTAS = ["Reportes", "Cotas"] as const;
 export const PAPEIS_COTAS = ["admin", "operador", "leitor"] as const;
 export type PapelCotas = (typeof PAPEIS_COTAS)[number];

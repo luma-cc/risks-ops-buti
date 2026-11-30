@@ -26,7 +26,9 @@ export const listarCarteiras = createServerFn({ method: "POST" })
     await exigirAdmin(context);
     const { listarCarteirasDia } = await import("./cotas-sharepoint.server");
     try { return await listarCarteirasDia(data.data); }
-    catch (e) { return { ok: false as const, motivo: await mensagem(e), chegouAte: [] as string[], nomesEncontrados: [] as string[] }; }
+    catch (e) {
+      return { site: { ok: false as const, erro: null, mensagem: await mensagem(e) }, biblioteca: null, pasta: null, bibliotecasVisiveis: [] as string[], arquivos: [] as { codigo: string; tamanho: number; modificado: string }[] };
+    }
   });
 
 export const lerCabecalho = createServerFn({ method: "POST" })
