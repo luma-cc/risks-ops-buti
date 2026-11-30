@@ -11,16 +11,19 @@ import { csvSerie, diasPeriodo, processarArquivosIsolados, type ResultadoArquivo
 import { downloadBlob } from "@/lib/download";
 import { isoParaBr } from "@/lib/cotas";
 import { SeloCotas } from "./ControlesCotas";
+import { importarExtratoCotas, registrarSincronizacaoCotas } from "@/lib/cotas-extrato.functions";
+import { arquivoExtrato } from "@/lib/cotas-extrato";
 
 export function AcoesCotas({ data, visao }: { data: string; visao: string }) {
   const qc = useQueryClient(), input = useRef<HTMLInputElement>(null);
   const preparar = useServerFn(prepararSincronizacao), importarSP = useServerFn(importarSharePointCotas), importarManual = useServerFn(importarManualCotas), consultar = useServerFn(consultarCotas);
+  const importarExtrato = useServerFn(importarExtratoCotas), registrar = useServerFn(registrarSincronizacaoCotas);
   const [inicio, setInicio] = useState(data), [fim, setFim] = useState(data);
   const [ocupado, setOcupado] = useState(false), [msg, setMsg] = useState<string | null>(null);
   const [progresso, setProgresso] = useState(0), [etapa, setEtapa] = useState("");
   const [resultados, setResultados] = useState<(ResultadoArquivo & { dia: string })[]>([]);
   const [dias, setDias] = useState<{ data: string; estado: string }[]>([]);
-  const finalizar = async () => { setOcupado(false); await qc.invalidateQueries({ queryKey: ["cotas", "serie"] }); };
+  const finalizar = async () => { setOcupado(false); await qc.invalidateQueries({ queryKey: ["cotas"] }); };
   async function sincronizar(de: string, ate: string) {
     let datas: string[];
     try { datas = diasPeriodo(de, ate, 31); } catch (e) { setMsg(e instanceof Error ? e.message : "Período inválido."); return; }
@@ -28,19 +31,34 @@ export function AcoesCotas({ data, visao }: { data: string; visao: string }) {
     try {
       for (const [i, dia] of datas.entries()) {
         setEtapa(`Sincronizando ${isoParaBr(dia)} (${i + 1}/${datas.length})`);
+        const feitos: ResultadoArquivo[] = [];
         try {
           const r = await preparar({ data: { data: dia } });
           setDias((v) => [...v, { data: dia, estado: r.estado }]);
           if (r.estado === "ok") {
-            await processarArquivosIsolados(r.arquivos, async (arquivo) => {
-              setEtapa(`${isoParaBr(dia)} · ${arquivo.codigo}.xml`);
+            await processarArquivosIsolados(r.itens, async (item) => {
+              const nome = item.nome;
+              setEtapa(`${isoParaBr(dia)} · ${nome}`);
+              if (item.arquivo && arquivoExtrato(nome)) {
+                try { const ex = await importarExtrato({ data: { data: dia, arquivo: nome } }); setDias((v) => [...v, { data: `${dia}/${nome}`, estado: `${ex.linhas} linhas de extrato · ${ex.novos} blocos novos` }]); }
+                catch (e) { setMsg(`Extrato ${nome}: ${e instanceof Error ? e.message : "Falha ao importar. Tente novamente."}`); feitos.push({ arquivo: nome, resultado: "Rejeitado", motivo: "Falha na leitura do extrato; tente novamente." }); }
+                return { arquivo: nome, resultado: "Importado" as const };
+              }
               let resultado: ResultadoArquivo;
-              try { resultado = await importarSP({ data: { data: dia, codigo: arquivo.codigo } }); }
-              catch { resultado = { arquivo: `${arquivo.codigo}.xml`, resultado: "Rejeitado", motivo: "Falha de rede. Tente novamente este arquivo." }; }
+              if (!item.arquivo || !/^[A-Za-z0-9_-]+\.xml$/i.test(nome)) resultado = { arquivo: nome, resultado: "Rejeitado", motivo: item.arquivo ? "Formato de arquivo não utilizado pelo módulo Cotas." : "Pasta; não é um arquivo de carteira." };
+              else try { resultado = { ...await importarSP({ data: { data: dia, codigo: nome.slice(0,-4) } }), arquivo: nome }; }
+              catch { resultado = { arquivo: nome, resultado: "Rejeitado", motivo: "Falha de rede. Tente novamente este arquivo." }; }
+              if (resultado.resultado === "Igual") resultado.motivo = "Conteúdo idêntico já importado.";
+              feitos.push(resultado);
               setResultados((v) => [...v, { ...resultado, dia }]); return resultado;
-            }, (a) => `${a.codigo}.xml`);
+            }, (a) => a.nome);
           }
-        } catch { setDias((v) => [...v, { data: dia, estado: "Falha ao consultar o SharePoint. Confira o Diagnóstico e tente novamente." }]); }
+          await registrar({ data: { data: dia, estado: r.estado, resultados: feitos } });
+        } catch (e) {
+          const estado = e instanceof Error ? e.message : "Falha ao consultar o SharePoint. Confira o Diagnóstico e tente novamente.";
+          setDias((v) => [...v, { data: dia, estado }]);
+          try { await registrar({ data: { data: dia, estado, resultados: feitos } }); } catch { setMsg("Não foi possível guardar o horário desta sincronização. Tente novamente."); }
+        }
         setProgresso(((i + 1) / datas.length) * 100);
         await qc.invalidateQueries({ queryKey: ["cotas", "serie"] });
       }
@@ -68,7 +86,7 @@ export function AcoesCotas({ data, visao }: { data: string; visao: string }) {
     try {
       diasPeriodo(inicio, fim); setOcupado(true); setMsg(null); setEtapa("Gerando CSV...");
       const r = await consultar({ data: { inicio, fim, exportar: true } });
-      downloadBlob(new Blob([csvSerie(r.fundos, r.versoes, inicio, fim, visao)], { type: "text/csv;charset=utf-8" }), `Cotas_${visao.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s/g, "_")}_${inicio}_${fim}.csv`);
+      downloadBlob(new Blob([csvSerie(r.fundos, r.versoes, inicio, fim, visao, r.feriados)], { type: "text/csv;charset=utf-8" }), `Cotas_${visao.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s/g, "_")}_${inicio}_${fim}.csv`);
       setEtapa("CSV exportado.");
     } catch (e) { setMsg(e instanceof Error ? e.message : "Não foi possível exportar. Tente novamente."); }
     finally { setOcupado(false); }
@@ -83,7 +101,7 @@ export function AcoesCotas({ data, visao }: { data: string; visao: string }) {
     </div>
     {msg && <p role="alert" className="text-sm text-destructive">{msg}</p>}
     {etapa && <div role="status" className="space-y-2 text-sm text-muted-foreground"><p>{etapa}</p>{ocupado && <Progress aria-label="Progresso da importação" value={progresso} className="h-2" />}</div>}
-    {dias.length > 0 && <div className="flex flex-wrap gap-3 text-xs text-muted-foreground">{dias.map((d) => <span key={d.data}>{isoParaBr(d.data)} · {d.estado}</span>)}</div>}
+    {dias.length > 0 && <div className="flex flex-wrap gap-3 text-xs text-muted-foreground">{dias.map((d) => <span key={d.data}>{isoParaBr(d.data.slice(0,10))} · {d.estado}</span>)}</div>}
     {resultados.length > 0 && <div className="max-h-80 overflow-auto rounded-md border"><table className="w-full text-sm"><thead className="sticky top-0 bg-muted text-left"><tr>{["Data", "Arquivo", "Resultado", "Detalhe"].map((h) => <th key={h} className="px-3 py-2">{h}</th>)}</tr></thead><tbody>{resultados.map((r, i) => <tr key={`${r.dia}/${r.arquivo}/${i}`} className="border-t"><td className="whitespace-nowrap px-3 py-2">{isoParaBr(r.dia)}</td><td className="px-3 py-2">{r.arquivo}</td><td className="px-3 py-2"><SeloCotas status={r.resultado} /></td><td className="px-3 py-2 text-muted-foreground">{r.motivo ?? (r.versao ? `Versão ${r.versao}` : "—")}</td></tr>)}</tbody></table></div>}
   </section>;
 }

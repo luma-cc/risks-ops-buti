@@ -1,0 +1,2 @@
+CREATE OR REPLACE FUNCTION public.cotas_proteger_cadastro() RETURNS trigger LANGUAGE plpgsql SET search_path=public AS $$ BEGIN
+IF current_user NOT IN ('postgres','service_role','supabase_admin') AND ROW(NEW.id,NEW.cod_carteira,NEW.cod_arquivo,NEW.cnpj,NEW.classificacao_cvm,NEW.excl) IS DISTINCT FROM ROW(OLD.id,OLD.cod_carteira,OLD.cod_arquivo,OLD.cnpj,OLD.classificacao_cvm,OLD.excl) THEN RAISE EXCEPTION 'Somente visão Butiá e esperado diário podem ser alterados'; END IF; RETURN NEW; END; $$;

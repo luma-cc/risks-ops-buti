@@ -57,13 +57,14 @@ export interface ResultadoListagem {
   bibliotecasVisiveis: string[];
   pasta: Passo | null;
   arquivos: { codigo: string; tamanho: number; modificado: string }[];
+  itens: { nome: string; modificado: string; arquivo: boolean }[];
 }
 
 const fmtSP = (iso?: string) => iso ? new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "medium" }).format(new Date(iso)) : "—";
 const caminhoDrive = (driveId: string, data: string) => `/drives/${encodeURIComponent(driveId)}/root:/${segmentosPasta(data).map(encodeURIComponent).join("/")}:`;
 
 async function abrir(data: string): Promise<{ r: ResultadoListagem; driveId?: string }> {
-  const r: ResultadoListagem = { site: null, biblioteca: null, pasta: null, bibliotecasVisiveis: [], arquivos: [] };
+  const r: ResultadoListagem = { site: null, biblioteca: null, pasta: null, bibliotecasVisiveis: [], arquivos: [], itens: [] };
   const site = await graph<{ id: string; webUrl?: string; displayName?: string }>(`/sites/root?$select=id,webUrl,displayName`);
   if (!site.ok) { r.site = { ok: false, erro: site.erro, mensagem: "Não foi possível abrir o site raiz do SharePoint." }; return { r }; }
   r.site = { ok: true, detalhe: site.dados.webUrl ?? site.dados.displayName ?? "site raiz" };
@@ -89,6 +90,7 @@ export async function listarCarteirasDia(data: string): Promise<ResultadoListage
     r.pasta = { ok: false, erro: filhos.erro, mensagem: filhos.erro.status === 404 ? `A pasta ${caminho} não existe na biblioteca ${BIBLIOTECA_COTAS}.` : `Não foi possível abrir a pasta ${caminho}.` };
     return r;
   }
+  r.itens = filhos.dados.map((f) => ({ nome: f.name, modificado: f.lastModifiedDateTime ?? "", arquivo: !!f.file }));
   r.arquivos = filhos.dados
     .filter((f) => f.file && /\.xml$/i.test(f.name))
     .map((f) => ({ codigo: f.name.replace(/\.xml$/i, ""), tamanho: f.size ?? 0, modificado: fmtSP(f.lastModifiedDateTime) }))
@@ -105,12 +107,19 @@ export async function lerCabecalhoCarteira(data: string, codigo: string): Promis
 /** Original bytes stay server-side and are persisted privately by the import service. */
 export async function baixarXmlCarteira(data: string, codigo: string): Promise<Uint8Array> {
   if (!/^[A-Za-z0-9_-]{1,100}$/.test(codigo)) throw new ErroCotas("Código de carteira inválido.");
+  const listagem = await listarCarteirasDia(data);
+  const nome = listagem.itens.find((f) => f.arquivo && f.nome.toLowerCase() === `${codigo}.xml`.toLowerCase())?.nome;
+  if (!nome) throw new ErroCotas(`O arquivo ${codigo}.xml não existe na pasta do dia.`);
+  return baixarArquivoCarteira(data, nome);
+}
+
+export async function baixarArquivoCarteira(data: string, arquivo: string): Promise<Uint8Array> {
+  if (!/^[^/\\\x00-\x1f]{1,240}\.(xml|xlsx)$/i.test(arquivo) || arquivo.includes("..")) throw new ErroCotas("Nome de arquivo inválido.");
   const { r, driveId } = await abrir(data);
   if (!driveId) throw new ErroCotas(r.site?.ok === false ? r.site.mensagem : r.biblioteca?.ok === false ? r.biblioteca.mensagem : "SharePoint indisponível.");
   // codigo is validated to [A-Za-z0-9_-], so the file stays inside the day folder.
-  const url = `${GATEWAY}${caminhoDrive(driveId, data).slice(0, -1)}/${encodeURIComponent(`${codigo}.xml`)}:/content`;
+  const url = `${GATEWAY}${caminhoDrive(driveId, data).slice(0, -1)}/${encodeURIComponent(arquivo)}:/content`;
   const resp = await fetch(url, { headers: cabecalhos() });
-  if (resp.status === 404) throw new ErroCotas(`O arquivo ${codigo}.xml não existe na pasta do dia.`);
-  if (!resp.ok) { console.error(`SharePoint ${resp.status} ao baixar ${codigo}.xml`); throw new ErroCotas(`Não foi possível baixar o arquivo do SharePoint (código ${resp.status}).`); }
+  if (!resp.ok) { const corpo = await resp.text(); console.error(`SharePoint ${resp.status} ao baixar arquivo: ${corpo.slice(0,300)}`); throw new ErroCotas(`Não foi possível baixar ${arquivo} do SharePoint (${resp.status}): ${corpo.slice(0,300)}`); }
   return new Uint8Array(await resp.arrayBuffer());
 }

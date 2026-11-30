@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { dataValida, codigoValido } from "./cotas";
-import { diasPeriodo, semPasta, VISOES_COTAS, type ResultadoArquivo, type VersaoCotas } from "./cotas-importacao";
+import { diasPeriodo, semPasta, ehDiaUtil, VISOES_COTAS, type ResultadoArquivo, type VersaoCotas } from "./cotas-importacao";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 const sData = z.string().refine(dataValida, "Data inválida.");
@@ -15,7 +15,7 @@ export const consultarCotas = createServerFn({ method: "POST" }).middleware([req
   .handler(async ({ data, context }) => {
     await autorizar(context.supabase, data.exportar);
     diasPeriodo(data.inicio, data.fim);
-    const { data: fundos, error } = await context.supabase.from("fundos").select("*").order("cod_carteira");
+    const { data: fundos, error } = await context.supabase.from("fundos").select("*").neq("cod_arquivo", "").order("cod_carteira");
     if (error) throw new Error("Não foi possível carregar os fundos.");
     const versoes: VersaoCotas[] = [];
     // Paginate all versions so neither the export nor latest-row selection truncates at the API row limit.
@@ -24,7 +24,10 @@ export const consultarCotas = createServerFn({ method: "POST" }).middleware([req
       if (e) throw new Error("Não foi possível carregar a série diária.");
       versoes.push(...(rows ?? [])); if (!rows || rows.length < 500) break;
     }
-    return { fundos: fundos ?? [], versoes };
+    const { data: feriados, error: eF } = await context.supabase.from("feriados").select("data");
+    const { data: sincronizacoes, error: eS } = await context.supabase.from("cotas_sincronizacoes").select("*").gte("data", data.inicio).lte("data", data.fim);
+    if (eF || eS) throw new Error("Não foi possível carregar o calendário ou a última sincronização.");
+    return { fundos: fundos ?? [], versoes, feriados: (feriados ?? []).map((f) => f.data), sincronizacoes: sincronizacoes ?? [] };
   });
 export const editarFundoCotas = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
   .inputValidator((d) => z.object({ id: z.string().uuid(), visao_butia: z.enum(VISOES_COTAS), esperado_diario: z.boolean() }).strict().parse(d))
@@ -37,10 +40,13 @@ export const prepararSincronizacao = createServerFn({ method: "POST" }).middlewa
   .inputValidator((d) => z.object({ data: sData }).strict().parse(d))
   .handler(async ({ data, context }) => {
     await autorizar(context.supabase, true);
+    const { data: feriados, error: eF } = await context.supabase.from("feriados").select("data");
+    if (eF) throw new Error("Não foi possível carregar os feriados.");
+    if (!ehDiaUtil(data.data, (feriados ?? []).map((f) => f.data))) return { estado: "Sem expediente" as const, arquivos: [], itens: [] };
     const { listarCarteirasDia } = await import("./cotas-sharepoint.server");
     const r = await listarCarteirasDia(data.data);
-    if (r.pasta?.ok) return { estado: "ok" as const, arquivos: r.arquivos };
-    if (r.pasta?.ok === false && semPasta(r.pasta.erro?.status)) return { estado: "sem pasta" as const, arquivos: [] };
+    if (r.pasta?.ok) return { estado: "ok" as const, arquivos: r.arquivos, itens: r.itens };
+    if (r.pasta?.ok === false && semPasta(r.pasta.erro?.status)) return { estado: "sem pasta" as const, arquivos: [], itens: [] };
     const passo = [r.site, r.biblioteca, r.pasta].find((p) => p?.ok === false);
     const erro = passo?.ok === false ? `${passo.mensagem} ${passo.erro ? `${passo.erro.codigo}: ${passo.erro.mensagem}` : ""}` : "SharePoint indisponível.";
     throw new Error(erro);
@@ -50,7 +56,8 @@ export const importarSharePointCotas = createServerFn({ method: "POST" }).middle
   .handler(async ({ data, context }): Promise<ResultadoArquivo> => {
     await autorizar(context.supabase, true);
     const arquivo = `${data.codigo}.xml`;
-    const { data: fundo, error } = await context.supabase.from("fundos").select("id").eq("cod_carteira", data.codigo).maybeSingle();
+    const { data: fundos, error } = await context.supabase.from("fundos").select("id,cod_carteira,cod_arquivo").neq("cod_arquivo", "");
+    const fundo = fundos?.find((f) => f.cod_carteira.toLowerCase() === data.codigo.toLowerCase());
     if (error) throw new Error("Não foi possível consultar o cadastro.");
     if (!fundo) return { arquivo, resultado: "Não cadastrado", motivo: "fundo não cadastrado" };
     const { baixarXmlCarteira } = await import("./cotas-sharepoint.server");

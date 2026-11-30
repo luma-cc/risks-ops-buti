@@ -29,6 +29,13 @@
       "when": 1796046611921,
       "tag": "0003_cotas_calendario_sincronizacao_extrato",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796046710156,
+      "tag": "0004_cotas_cadastro_protegido_privilegiado",
+      "breakpoints": true
     }
   ]
 }
