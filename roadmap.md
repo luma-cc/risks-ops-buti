@@ -6,4 +6,4 @@
 - [x] Cadastro editável por administradores.
 - [x] Testes unitários, segurança e conferência autenticada com dados reais (26/11/2026).
 - [x] Usar XMLs do SharePoint nos testes, conforme confirmação.
-- [ ] Consultar e informar créditos consumidos; não publicar.
+- [x] Consultar e informar créditos consumidos; nenhuma publicação realizada.

@@ -22,3 +22,20 @@ describe("Cabeçalhos reais ANBIMA de 26/11/2026", () => {
     expect(Object.keys(lerCabecalhoXml(bytes))).toHaveLength(11);
   });
 });
+
+describe("Permissões de Cotas", () => {
+  const sql = readFileSync("drizzle/migrations/0002_cotas_restringir_privilegios.sql", "utf8");
+  it("retira consultas anônimas de fundos e histórico", () => {
+    expect(sql).toContain("REVOKE ALL ON public.fundos FROM anon, authenticated;");
+    expect(sql).toContain("REVOKE ALL ON public.cotas_versoes FROM anon, authenticated;");
+    expect(sql).not.toMatch(/GRANT\s+SELECT[^;]+TO\s+anon/i);
+  });
+  it("concede edição somente à visão e recebimento esperado", () => {
+    expect(sql).toContain("GRANT UPDATE (visao_butia,esperado_diario) ON public.fundos TO authenticated;");
+    expect(sql).not.toMatch(/GRANT\s+UPDATE\s+ON\s+public\.fundos/i);
+  });
+  it("não concede alterações do histórico a usuários", () => {
+    expect(sql).toContain("GRANT SELECT ON public.cotas_versoes TO authenticated;");
+    expect(sql).not.toMatch(/GRANT\s+(?:ALL|UPDATE|DELETE|INSERT)[^;]+public\.cotas_versoes[^;]+authenticated/i);
+  });
+});
