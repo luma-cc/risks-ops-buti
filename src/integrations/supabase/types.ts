@@ -442,6 +442,7 @@ export type Database = {
       termos_genial_lotes: {
         Row: {
           chaves: string[]
+          corrige_lote_id: string | null
           eventos: Json
           fim: string
           id: string
@@ -452,6 +453,7 @@ export type Database = {
         }
         Insert: {
           chaves: string[]
+          corrige_lote_id?: string | null
           eventos: Json
           fim: string
           id?: string
@@ -462,6 +464,7 @@ export type Database = {
         }
         Update: {
           chaves?: string[]
+          corrige_lote_id?: string | null
           eventos?: Json
           fim?: string
           id?: string
@@ -470,7 +473,15 @@ export type Database = {
           marcado_por?: string
           tipo?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "termos_genial_lotes_corrige_lote_id_fkey"
+            columns: ["corrige_lote_id"]
+            isOneToOne: false
+            referencedRelation: "termos_genial_lotes"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       termos_genial_uploads: {
         Row: {

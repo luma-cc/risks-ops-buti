@@ -11,6 +11,15 @@ export function brParaISO(s: string): string | null {
   const t = new Date(Date.UTC(y, mo - 1, d));
   return t.getUTCFullYear() === y && t.getUTCMonth() === mo - 1 && t.getUTCDate() === d ? `${m[3]}-${m[2]}-${m[1]}` : null;
 }
+export type FormatoData = "dd/mm/aaaa" | "aaaa-mm-dd";
+/** Admin CSV due date: "dd/mm/aaaa" or ISO "aaaa-mm-dd" (4 digits first); anything else is null. */
+export function lerVencimento(s: string): { iso: string; formato: FormatoData } | null {
+  const t = s.trim(), br = brParaISO(t);
+  if (br) return { iso: br, formato: "dd/mm/aaaa" };
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(t);
+  const iso = m ? brParaISO(`${m[3]}/${m[2]}/${m[1]}`) : null;
+  return iso ? { iso, formato: "aaaa-mm-dd" } : null;
+}
 export const isoParaBR = (s: string | null | undefined) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s ?? ""); return m ? `${m[3]}/${m[2]}/${m[1]}` : ""; };
 /** Swaps day and month; null when the result is not a valid date (day > 12). */
 export function trocarDiaMes(iso: string): string | null {
@@ -41,26 +50,31 @@ function separar(linha: string, sep: string): string[] {
   }
   out.push(cur); return out.map((x) => x.trim());
 }
-/** Reads the administrator CSV (UTF-8, optional BOM). Dt Vencimento is always dd/mm/aaaa. */
-export function lerCsvSnapshot(texto: string): { linhas: LinhaSnapshot[]; erros: string[] } {
+/** Reads the administrator CSV (UTF-8, optional BOM). Dt Vencimento is dd/mm/aaaa or aaaa-mm-dd. */
+export function lerCsvSnapshot(texto: string): { linhas: LinhaSnapshot[]; erros: string[]; formatos: FormatoData[] } {
   const ls = texto.replace(/^\uFEFF/, "").split(/\r?\n/).filter((l) => l.trim());
-  if (!ls.length) return { linhas: [], erros: ["Arquivo vazio."] };
+  if (!ls.length) return { linhas: [], erros: ["Arquivo vazio."], formatos: [] };
   const sep = (ls[0]!.match(/;/g)?.length ?? 0) >= (ls[0]!.match(/,/g)?.length ?? 0) ? ";" : ",";
   const cab = separar(ls[0]!, sep);
   const idx = COLUNAS_SNAPSHOT.map((c) => cab.findIndex((h) => h.toLowerCase() === c.toLowerCase()));
   const falta = COLUNAS_SNAPSHOT.filter((_, i) => idx[i]! < 0);
-  if (falta.length) return { linhas: [], erros: [`Colunas ausentes: ${falta.join(", ")}.`] };
-  const linhas: LinhaSnapshot[] = [], erros: string[] = [];
+  if (falta.length) return { linhas: [], erros: [`Colunas ausentes: ${falta.join(", ")}.`], formatos: [] };
+  const linhas: LinhaSnapshot[] = [], erros: string[] = [], formatos = new Set<FormatoData>();
   ls.slice(1).forEach((l, i) => {
     const r = separar(l, sep), v = (k: number) => r[idx[k]!] ?? "";
-    const venc = brParaISO(v(4)), qtd = numero(v(7));
+    const lv = lerVencimento(v(4)), venc = lv?.iso, qtd = numero(v(7));
     if (!v(0)) { erros.push(`Linha ${i + 2}: sem número do contrato.`); return; }
-    if (!venc) { erros.push(`Linha ${i + 2}: Dt Vencimento "${v(4)}" não está em dd/mm/aaaa.`); return; }
+    if (!venc) { erros.push(`Linha ${i + 2}: Dt Vencimento "${v(4)}" não está em dd/mm/aaaa nem aaaa-mm-dd.`); return; }
     if (!Number.isFinite(qtd)) { erros.push(`Linha ${i + 2}: Qtd Atual inválida.`); return; }
+    formatos.add(lv!.formato);
     linhas.push({ contrato: v(0), conta: v(1), ativo: v(2).toUpperCase(), lado: v(3), vencimento: venc, preco: numero(v(5)) || 0, valor: numero(v(6)) || 0, qtd, corretora: v(8) });
   });
-  return { linhas, erros };
+  return { linhas, erros, formatos: [...formatos] };
 }
+export const MOTIVO_VENC_SNAPSHOT = "Vencimento anterior ao snapshot";
+/** Lines imported despite a due date before the snapshot date (flagged in Datas suspeitas, never refused). */
+export const vencimentosAnteriores = (linhas: LinhaSnapshot[], data: string) => (data ? linhas.filter((l) => l.vencimento < data) : []);
+export const chaveLinhaSnapshot = (data: string, contrato: string) => `${data}|${contrato}`;
 
 // ---------- snapshots & events ----------
 export interface Snapshot { id: string; data: string; hash: string; arquivo: string; enviado_em: string; enviado_por: string; linhas: LinhaSnapshot[] }
@@ -119,13 +133,13 @@ export function compararComTermos(novos: EventoSnap[], antigos: EventoTermos[]):
 }
 
 // ---------- suspicious dates ----------
-export interface CorrecaoData { origem: "entrada" | "contrato" | "evento"; chave: string; campo: string; valor_original: string; valor_corrigido: string; corrigido_em: string; corrigido_por: string }
+export interface CorrecaoData { origem: "entrada" | "contrato" | "evento" | "snapshot"; chave: string; campo: string; valor_original: string; valor_corrigido: string; corrigido_em: string; corrigido_por: string }
 export interface DataSuspeita { origem: CorrecaoData["origem"]; chave: string; campo: "vencimento"; descricao: string; referencia: string; vencimento: string; motivo: string; sugestao: string | null; corrigida?: CorrecaoData | undefined }
 export const PRAZO_MAX_DIAS = 731;
 export function auditarDatas(p: {
   entradas: { id: string; data_operacao: string; vencimento: string; prazo?: number | null; ativo: string; fundo?: string }[];
   contratos: { contrato: string; vencimento: string; ativo: string; fundo?: string; entrada?: { data_operacao: string } | null }[];
-  eventos: EventoTermos[]; dataRef: string; feriados: Set<string>; correcoes: CorrecaoData[];
+  eventos: EventoTermos[]; dataRef: string; feriados: Set<string>; correcoes: CorrecaoData[]; snapshots?: Snapshot[];
 }): DataSuspeita[] {
   const corr = ultimaCorrecao(p.correcoes), out: DataSuspeita[] = [];
   const add = (s: Omit<DataSuspeita, "sugestao" | "corrigida">) => { const t = trocarDiaMes(s.vencimento); out.push({ ...s, sugestao: t && t !== s.vencimento ? t : null, corrigida: corr.get(`${s.origem}|${s.chave}|vencimento`) }); };
@@ -141,6 +155,8 @@ export function auditarDatas(p: {
   }
   for (const e of p.eventos) if (e.data > e.vencimento && !ehVencimento(e.data, e.vencimento, p.feriados))
     add({ origem: "evento", chave: chaveEvento(e), campo: "vencimento", descricao: `${e.tipo} · ${e.ativo}`, referencia: e.data, vencimento: e.vencimento, motivo: "Vencimento anterior à data do evento" });
+  for (const s of vigentes(p.snapshots ?? [])) for (const l of vencimentosAnteriores(s.linhas, s.data))
+    add({ origem: "snapshot", chave: chaveLinhaSnapshot(s.data, l.contrato), campo: "vencimento", descricao: `${l.ativo} · contrato ${l.contrato}`, referencia: s.data, vencimento: l.vencimento, motivo: MOTIVO_VENC_SNAPSHOT });
   return out;
 }
 export function ultimaCorrecao(cs: CorrecaoData[]) {
@@ -151,7 +167,7 @@ export function ultimaCorrecao(cs: CorrecaoData[]) {
 
 // ---------- weekly batch to Genial ----------
 export type RotuloEnvio = "Vencimento" | "Antecipação" | "Antecipação Parcial";
-export interface EventoEnvio { chave: string; contrato: string; corretora: string; ativo: string; vencimento: string; qtd: number; valor: number | null; evento: RotuloEnvio; data: string; data_operacao: string | null; preco: number | null }
+export interface EventoEnvio { chave: string; contrato: string; corretora: string; corretora_cod: string; ativo: string; vencimento: string; qtd: number; valor: number | null; evento: RotuloEnvio; data: string; data_operacao: string | null; preco: number | null }
 export interface Bloqueio { evento: EventoEnvio; motivo: string }
 export const rotuloEnvio = (tipo: string, data: string, venc: string, feriados: Set<string>): RotuloEnvio =>
   tipo === "Vencimento" || ehVencimento(data, venc, feriados) ? "Vencimento" : /parcial/i.test(tipo) ? "Antecipação Parcial" : "Antecipação";
@@ -164,20 +180,25 @@ export function unificarEventos(p: { termos: EventoTermos[]; snap: EventoSnap[];
   for (const e of p.termos) {
     const k = chaveEvento(e); vistos.add(k);
     const op = e.contrato ? p.operacao(e.contrato) : null, vc = venc(k, e.vencimento);
-    out.push({ chave: k, contrato: e.contrato, corretora: e.corretora_nome && String(e.corretora_nome) !== String(e.corretora) ? String(e.corretora_nome) : String(e.corretora), ativo: e.ativo, vencimento: vc, qtd: e.qtd, valor: e.valor ?? null, evento: rotuloEnvio(e.tipo, e.data, vc, p.feriados), data: e.data, data_operacao: op?.data ?? null, preco: e.preco ?? op?.preco ?? null });
+    out.push({ chave: k, contrato: e.contrato, corretora_cod: String(e.corretora), corretora: e.corretora_nome && String(e.corretora_nome) !== String(e.corretora) ? String(e.corretora_nome) : String(e.corretora), ativo: e.ativo, vencimento: vc, qtd: e.qtd, valor: e.valor ?? null, evento: rotuloEnvio(e.tipo, e.data, vc, p.feriados), data: e.data, data_operacao: op?.data ?? null, preco: e.preco ?? op?.preco ?? null });
   }
   for (const e of p.snap) {
     const k = chaveEvento(e);
     if (e.inconsistente) inconsistentes.add(k);
     if (vistos.has(k)) continue;
     const op = p.operacao(e.contrato), vc = venc(k, e.vencimento);
-    out.push({ chave: k, contrato: e.contrato, corretora: e.corretora, ativo: e.ativo, vencimento: vc, qtd: e.qtd, valor: e.valor, evento: rotuloEnvio(e.tipo, e.data, vc, p.feriados), data: e.data, data_operacao: op?.data ?? null, preco: e.preco || op?.preco || null });
+    out.push({ chave: k, contrato: e.contrato, corretora_cod: String(e.corretora), corretora: e.corretora, ativo: e.ativo, vencimento: vc, qtd: e.qtd, valor: e.valor, evento: rotuloEnvio(e.tipo, e.data, vc, p.feriados), data: e.data, data_operacao: op?.data ?? null, preco: e.preco || op?.preco || null });
   }
   return { eventos: out.sort((a, b) => a.data.localeCompare(b.data) || a.ativo.localeCompare(b.ativo)), inconsistentes };
 }
-export function montarEnvio(eventos: EventoEnvio[], p: { ini: string; fim: string; enviados: Set<string>; excluidos: Set<string>; inconsistentes: Set<string>; suspeitas: Set<string>; feriados: Set<string> }): { linhas: EventoEnvio[]; bloqueados: Bloqueio[] } {
+/** Genial executing broker code (default send) and the carrying broker never sent. */
+export const CORRETORA_GENIAL = "120";
+export const CORRETORAS_FORA_ENVIO = new Set(["186"]);
+export const corretorasDisponiveis = (es: EventoEnvio[]) => [...new Map(es.filter((e) => !CORRETORAS_FORA_ENVIO.has(e.corretora_cod)).map((e) => [e.corretora_cod, e.corretora])).entries()].sort((a, b) => a[0].localeCompare(b[0], "pt-BR", { numeric: true }));
+export function montarEnvio(eventos: EventoEnvio[], p: { ini: string; fim: string; corretoras?: Set<string>; enviados: Set<string>; excluidos: Set<string>; inconsistentes: Set<string>; suspeitas: Set<string>; feriados: Set<string> }): { linhas: EventoEnvio[]; bloqueados: Bloqueio[] } {
   const linhas: EventoEnvio[] = [], bloqueados: Bloqueio[] = [];
   for (const e of eventos) {
+    if (CORRETORAS_FORA_ENVIO.has(e.corretora_cod) || !(p.corretoras ?? new Set([CORRETORA_GENIAL])).has(e.corretora_cod)) continue;
     if (e.data < p.ini || e.data > p.fim || p.enviados.has(e.chave) || p.excluidos.has(e.chave)) continue;
     const suspeita = p.suspeitas.has(e.chave) || (e.data > e.vencimento && !ehVencimento(e.data, e.vencimento, p.feriados)) || (e.data_operacao != null && e.vencimento < e.data_operacao);
     if (p.inconsistentes.has(e.chave)) bloqueados.push({ evento: e, motivo: "Evento inconsistente (antecipado e depois reapareceu)" });
@@ -186,7 +207,7 @@ export function montarEnvio(eventos: EventoEnvio[], p: { ini: string; fim: strin
   }
   return { linhas, bloqueados };
 }
-export interface Lote { id: string; tipo: "Normal" | "Correção"; inicio: string; fim: string; chaves: string[]; eventos: EventoEnvio[]; marcado_em: string; marcado_por: string }
+export interface Lote { id: string; tipo: "Normal" | "Correção"; corrige_lote_id?: string | null; inicio: string; fim: string; chaves: string[]; eventos: EventoEnvio[]; marcado_em: string; marcado_por: string }
 /** Default period: day after the end of the last batch (or the manually informed last send) until today. */
 export function periodoEnvio(lotes: Pick<Lote, "fim">[], hoje: string, ultimoFimManual: string | null): { ini: string; fim: string } | null {
   const ult = [...lotes.map((l) => l.fim), ultimoFimManual ?? ""].filter(Boolean).sort().at(-1);
@@ -196,7 +217,7 @@ export const enviadosDe = (lotes: Pick<Lote, "chaves">[]) => new Set(lotes.flatM
 const MESES = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
 export const dataCurta = (iso: string) => { const [y, m, d] = iso.split("-"); return `${d} ${MESES[Number(m) - 1]} ${y!.slice(2)}`; };
 export const assuntoEnvio = (ini: string, fim: string) => `Termos Vencidos/Antecipados | ${dataCurta(ini)} à ${dataCurta(fim)} | Butiá Investimentos`;
-export const corpoEnvio = (ini: string, fim: string) => `Prezados,\n\nSegue a relação dos termos vencidos e antecipados entre ${isoParaBR(ini)} e ${isoParaBR(fim)}.\n\n(Cole aqui a tabela copiada do app.)\n\nAtenciosamente,\nButiá Investimentos`;
+export const corpoEnvio = (_ini?: string, _fim?: string) => "Prezados, bom dia.\n\nSeguem em anexo termos vencidos/antecipados na última semana.\n\nAtenciosamente,\nEquipe Operações Butiá";
 export const linkEmail = (dest: string[], ini: string, fim: string) => `mailto:${dest.map(encodeURIComponent).join(",")}?subject=${encodeURIComponent(assuntoEnvio(ini, fim))}&body=${encodeURIComponent(corpoEnvio(ini, fim))}`;
 export const COLUNAS_ENVIO = ["Corretora Executora", "Ativo", "Dt Vencimento", "Qtd Atual", "Valor", "evento", "dt evento", "dt operação", "preço"];
 const brl2 = (v: number | null) => (v == null ? "" : v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));

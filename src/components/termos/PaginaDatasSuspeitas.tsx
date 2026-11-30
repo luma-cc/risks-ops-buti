@@ -7,13 +7,13 @@ import { auditarDatas, type DataSuspeita } from "@/lib/termos-adm";
 import { CHAVE_ADM, useDadosAdm } from "./dadosAdm";
 import { CabecalhoTermos, Selo, Th } from "./Cabecalho";
 
-const ORIGEM = { entrada: "Entrada", contrato: "Contrato", evento: "Evento" } as const;
+const ORIGEM = { entrada: "Entrada", contrato: "Contrato", evento: "Evento", snapshot: "Snapshot do administrador" } as const;
 
 export function PaginaDatasSuspeitas() {
   const qc = useQueryClient();
   const d = useDadosAdm();
   const [msg, setMsg] = useState<string | null>(null);
-  const lista = useMemo(() => !d.pronto || !d.emAberto ? [] : auditarDatas({ entradas: d.entradas, contratos: d.emAberto.contratos, eventos: d.eventos, dataRef: d.emAberto.data_ref, feriados: d.feriados, correcoes: d.correcoes }), [d.pronto, d.entradas, d.emAberto, d.eventos, d.feriados, d.correcoes]);
+  const lista = useMemo(() => !d.pronto || !d.emAberto ? [] : auditarDatas({ entradas: d.entradas, contratos: d.emAberto.contratos, eventos: d.eventos, dataRef: d.emAberto.data_ref, feriados: d.feriados, correcoes: d.correcoes, snapshots: d.snapshots }), [d.pronto, d.entradas, d.emAberto, d.eventos, d.feriados, d.correcoes, d.snapshots]);
 
   const corrigir = async (s: DataSuspeita) => {
     if (!s.sugestao || !window.confirm(`Trocar dia e mês do vencimento de ${fmtData(s.vencimento)} para ${fmtData(s.sugestao)}? O valor original fica guardado.`)) return;
@@ -24,7 +24,7 @@ export function PaginaDatasSuspeitas() {
 
   return (
     <div className="space-y-6 px-4 py-6 sm:px-6">
-      <CabecalhoTermos titulo="Datas suspeitas" sub="Entradas, contratos e eventos com vencimento anterior à operação ou ao evento, ou com prazo incoerente. Nada é corrigido sem confirmação." />
+      <CabecalhoTermos titulo="Datas suspeitas" sub="Entradas, contratos e eventos com vencimento anterior à operação ou ao evento, ou com prazo incoerente, e linhas do snapshot com vencimento anterior à data do snapshot. Nada é corrigido sem confirmação." />
       {msg && <p role="status" className="text-sm">{msg}</p>}
       {!d.pronto ? <p className="text-sm text-muted-foreground">{d.erro ? "Não foi possível carregar os dados." : "Carregando…"}</p> : (
         <div className="overflow-x-auto rounded-md border"><table className="w-full text-sm"><Th c={["Origem", "Item", "Data de referência", "Vencimento", "Motivo", "Ação"]} />
