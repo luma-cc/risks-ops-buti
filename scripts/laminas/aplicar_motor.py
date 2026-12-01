@@ -95,6 +95,8 @@ def corrigir_grafia(txt, titulo=""):
         txt = txt.replace(a, b)
     if str(titulo).strip().upper() == "RISCO" and txt.startswith("a Butiá"):
         txt = "A" + txt[1:]
+    if "BLICO ALVO" in str(titulo).strip().upper():   # padronização pedida pelo marketing: "O fundo" (minúsculo) no público-alvo
+        txt = re.sub(r"\bFUNDO\b", "fundo", txt)
     return txt
 
 
