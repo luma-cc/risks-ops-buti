@@ -110,6 +110,18 @@
    "ok": true
   },
   {
+   "slug": "long-biased-fia",
+   "tag": "Long_Biased_FIA",
+   "fundo_lamina": -0.011165109241,
+   "fundo_atribuicao": -0.011165109240537818,
+   "dif_fundo": -4.621823757045007e-13,
+   "benchmark": "Ibovespa",
+   "bench_lamina": -0.003259681234,
+   "bench_atribuicao": -0.0032596812341643133,
+   "dif_bench": 1.6431344132539216e-13,
+   "ok": true
+  },
+  {
    "slug": "vila-fim-cp",
    "tag": "Vila_FIM_CP",
    "fundo_lamina": 0.008155090957,
