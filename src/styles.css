@@ -201,6 +201,15 @@
 .mkt-tab .mkt-forte td { color: var(--mkt-texto); font-weight: 500; }
 .mkt-tab .mkt-forte td:first-child { font-weight: 600; }
 .mkt-mensal { margin-top: 10px; }
+/* Year and month columns share one fixed width so the annual table lines up with the months below. */
+.mkt { --mkt-col-ano: 35px; --mkt-col-rot: 60px; --mkt-col-mes: 41px; }
+.mkt-mensal { table-layout: fixed; }
+.mkt-tab col.mkt-col-ano { width: var(--mkt-col-ano); }
+.mkt-tab col.mkt-col-rot { width: var(--mkt-col-rot); }
+.mkt-tab col.mkt-col-mes { width: var(--mkt-col-mes); }
+.mkt-anual { width: auto; table-layout: fixed; }
+.mkt-anual col.mkt-col-rotulo { width: calc(var(--mkt-col-ano) + var(--mkt-col-rot)); }
+.mkt-mensal th, .mkt-mensal td { overflow: hidden; }
 .mkt-tab td.mkt-rot { text-align: left; }
 .mkt-mensal tr:not(:first-child) td:first-child { text-align: right; }
 .mkt-mensal .mkt-forte td:first-child { font-weight: 500; }

@@ -1,7 +1,7 @@
 import { Area, Bar, CartesianGrid, Cell, ComposedChart, Customized, Line, LineChart, Pie, PieChart, ResponsiveContainer, XAxis, YAxis } from "recharts";
 import { Fragment, useEffect, useRef, type ReactNode } from "react";
 import { avisoLegal, CONTATOS, NOMES_CURTOS } from "@/config/textosFixos";
-import { COR, PALETA, blocosMarketing, corSetor, pct, premiosExibidos, reais, separarTextos, valoresPerfil, valorPerfil, variantePagina1, layoutNatural, tituloPerformance, formatoEixoPerformance, amostrarIndices, tituloComposicao, pctComposicao, type LaminaMkt, type LinhaPerfil } from "@/lib/mkt";
+import { COR, PALETA, blocosMarketing, corSetor, pct, pctDoCdi, benchmarkEhCdi, premiosExibidos, reais, separarTextos, valoresPerfil, valorPerfil, variantePagina1, layoutNatural, tituloPerformance, formatoEixoPerformance, amostrarIndices, tituloComposicao, pctComposicao, type LaminaMkt, type LinhaPerfil } from "@/lib/mkt";
 import { ajustarPaginaMarketing } from "@/lib/mkt-layout";
 import { RotulosConcentracao } from "@/components/lamina/RotulosConcentracao";
 import { GraficoCascata } from "./GraficoCascata";
@@ -63,13 +63,18 @@ function TabelaAnual({ l }: { l: LaminaMkt }) {
   const r = l.rentabilidade_anual;
   if (!r?.anos?.length) return null;
   const parciais = l.rentabilidade_meta?.anos_parciais ?? {};
+  const ehCdi = benchmarkEhCdi(l.fundo.benchmark);
+  const fundo = ehCdi ? r.linhas[0] : undefined;
+  const cdi = ehCdi ? r.linhas.find((ln) => ln.rotulo.trim().toUpperCase() === "CDI") : undefined;
   return (
     <table className="mkt-tab mkt-anual">
+      <colgroup><col className="mkt-col-rotulo" />{r.anos.map((a) => <col key={a} className="mkt-col-mes" />)}</colgroup>
       <thead><tr><th />{r.anos.map((a) => <th key={a}>{a}{parciais[String(a)] ? "*" : ""}</th>)}</tr></thead>
       <tbody>
         {r.linhas.map((ln, i) => (
           <tr key={ln.rotulo} className={i === 0 ? "mkt-forte" : ""}><td>{ln.rotulo}</td>{r.anos.map((a) => <td key={a}>{pct(ln.valores?.[String(a)])}</td>)}</tr>
         ))}
+        {cdi && fundo && <tr className="mkt-pct-cdi"><td>% do CDI</td>{r.anos.map((a) => <td key={a}>{pct(pctDoCdi(fundo.valores?.[String(a)], cdi.valores?.[String(a)]))}</td>)}</tr>}
       </tbody>
     </table>
   );
@@ -80,9 +85,15 @@ function TabelaMensal({ l }: { l: LaminaMkt }) {
   if (!anos.length) return null;
   return (
     <table className="mkt-tab mkt-mensal">
+      <colgroup><col className="mkt-col-ano" /><col className="mkt-col-rot" />{MESES.map((m) => <col key={m} className="mkt-col-mes" />)}<col /><col /></colgroup>
       <thead><tr><th /><th />{MESES.map((m) => <th key={m}>{m}</th>)}<th className="mkt-dest">ANO</th><th className="mkt-dest">ACUM.</th></tr></thead>
       {anos.map((a) => {
-        const linhas = Object.entries(a.linhas ?? {});
+        const base = Object.entries(a.linhas ?? {});
+        const fundo = base[0]?.[1];
+        const cdi = benchmarkEhCdi(l.fundo.benchmark) ? base.find(([rot]) => rot.trim().toUpperCase() === "CDI")?.[1] : undefined;
+        const linhas = cdi && fundo
+          ? [...base, ["% do CDI", { meses: MESES.map((_, m) => pctDoCdi(fundo.meses?.[m], cdi.meses?.[m])), ano: pctDoCdi(fundo.ano, cdi.ano), acumulado: pctDoCdi(fundo.acumulado, cdi.acumulado) }] as const]
+          : base;
         return (
           <tbody key={a.ano} className="mkt-bloco">
             {linhas.map(([rot, v], i) => (

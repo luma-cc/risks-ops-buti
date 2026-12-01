@@ -40,3 +40,12 @@ describe("lâmina marketing", () => {
     ]);
   });
 });
+
+import { pctDoCdi as _pctDoCdi, benchmarkEhCdi as _benchCdi } from "@/lib/mkt";
+describe("% do CDI", () => {
+  it("divides unrounded fund return by CDI return", () => { expect(_pctDoCdi(0.0518590000000001, 0.038826057296957206)).toBeCloseTo(1.33567, 4); });
+  it("returns null when CDI is zero, negative or missing", () => {
+    expect(_pctDoCdi(0.01, 0)).toBeNull(); expect(_pctDoCdi(0.01, -0.002)).toBeNull(); expect(_pctDoCdi(0.01, null)).toBeNull();
+  });
+  it("only applies to CDI benchmark", () => { expect(_benchCdi("CDI")).toBe(true); expect(_benchCdi("Ibovespa")).toBe(false); expect(_benchCdi("IMA-B5")).toBe(false); });
+});

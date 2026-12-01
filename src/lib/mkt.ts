@@ -200,3 +200,11 @@ export function pctComposicao(v: V) {
   if (v == null || v === 0 || Math.abs(v) >= 0.0001) return pct(v);
   return pct(v, Math.min(4, Math.ceil(-Math.log10(Math.abs(v) * 100)) + 1));
 }
+
+/** Benchmark CDI (exact name in fundo.benchmark): only these sheets get the "% do CDI" row. */
+export const benchmarkEhCdi = (benchmark: string | null | undefined) => (benchmark ?? "").trim().toUpperCase() === "CDI";
+/** Fund return ÷ CDI return on the same period, unrounded; null (shown "—") when CDI is zero, negative or missing. */
+export function pctDoCdi(fundo: V, cdi: V): number | null {
+  if (fundo == null || cdi == null || !Number.isFinite(fundo) || !Number.isFinite(cdi) || cdi <= 0) return null;
+  return fundo / cdi;
+}
