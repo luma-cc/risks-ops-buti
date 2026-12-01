@@ -15,7 +15,7 @@
 - PDF/ZIP export runs fully in the browser (src/lib/pdf): each marketing page is rendered off-screen in a fixed 794x1123 box, so the visible sheet never changes and nothing is clipped.
 - All funds use the marketing sheet model in src/components/lamina-mkt (fixed 794px A4 pages, brand colors scoped under `.mkt` in styles.css); the legacy model was removed and FUNDOS_MODELO_MKT is no longer read by the app — one model to maintain.
 - Fixed regulatory/contact copy lives only in src/config/textosFixos.ts; the sheet ignores `avisos[]` from JSON.
-- Marketing A4 pages distribute normal-flow blocks in flex columns; shared browser measurement fits font/spacing after assets load and before PDF capture, preventing hidden or overlapping text.
+- Marketing A4 pages distribute normal-flow blocks in flex columns; shared browser measurement fits spacing only (never font-size; typography lives solely in src/styles/lamina-tokens.css) after assets load and before PDF capture, preventing hidden or overlapping text.
 - Marketing block availability comes from the fund JSON and includes headings/grid tracks; profile columns and performance series follow the JSON exactly, so optional content never creates empty sections or invented data.
 - Dense marketing profiles select a stacked first page through a pure JSON column/row-count helper; only that variant fits its internal table and graph columns, sharing measurement with PDF capture to preserve other layouts.
 - Concentration value labels use a shared pure geometry-based placement through Recharts Customized in both sheet models; empty bars and duplicated values are suppressed and accumulated labels move upward to avoid text collisions.

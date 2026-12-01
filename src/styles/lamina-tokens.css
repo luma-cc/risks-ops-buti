@@ -1,0 +1,35 @@
+/*
+ * Lâmina de marketing (páginas 1 e 2): tokens únicos de tipografia.
+ * Regra: ajustes de espaço mexem em largura de coluna, gap ou padding — nunca em font-size.
+ * Tamanhos de fonte só mudam aqui.
+ */
+.mkt {
+  /* Corpo das tabelas (Rentabilidades = referência; Perfil risco × retorno usa o mesmo) */
+  --lam-tab-corpo-tamanho: 5.625pt; --lam-tab-corpo-peso: 400; --lam-tab-corpo-entrelinha: 1.35;
+  /* Cabeçalho de tabela */
+  --lam-tab-cab-tamanho: 5.625pt; --lam-tab-cab-peso: 400; --lam-tab-cab-entrelinha: 1.35;
+  /* Título do relatório (faixa "Relatório mensal | mês") */
+  --lam-relatorio-tamanho: 6.75pt; --lam-relatorio-peso: 600;
+  /* Título de seção (caixa alta azul com espaçamento) */
+  --lam-secao-tamanho: 6.75pt; --lam-secao-peso: 600;
+  /* Notas de rodapé */
+  --lam-nota-tamanho: 4.875pt;
+  --lam-nota-metod-tamanho: 4.5pt; --lam-nota-metod-entrelinha: 1.5;
+  /* Página 2: títulos de bloco e corpo */
+  --lam-p2-titulo-tamanho: 6.75pt; --lam-p2-titulo-peso: 600;
+  --lam-p2-corpo-tamanho: 6.525pt; --lam-p2-corpo-entrelinha: 9.7875pt;
+  /* Valor de destaque (patrimônio) */
+  --lam-destaque-tamanho: 6.75pt; --lam-destaque-peso: 700;
+  /* Demais textos das páginas 1 e 2 */
+  --lam-ano-tamanho: 9.75pt;
+  --lam-capa-nome-tamanho: 16.5pt; --lam-capa-nome-entrelinha: 1.1;
+  --lam-cab-nome-tamanho: 11.25pt;
+  --lam-faixa-tamanho: 15pt;
+  --lam-identificacao-tamanho: 5.25pt;
+  --lam-legenda-tamanho: 5.25pt;
+  --lam-legenda-grande-tamanho: 7.5pt; --lam-legenda-grande-entrelinha: 1.3; --lam-legenda-item-entrelinha: 1.15;
+  --lam-morningstar-tamanho: 7.5pt; --lam-morningstar-nota-tamanho: 6pt;
+  --lam-legal-tamanho: 5.1pt;
+  --lam-premio-tamanho: 5.625pt; --lam-premio-entrelinha: 1.2; --lam-premio-small-tamanho: 4.875pt;
+  --lam-contato-rotulo-tamanho: 4.875pt; --lam-contato-valor-tamanho: 6pt;
+}
