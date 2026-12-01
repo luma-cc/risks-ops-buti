@@ -1,0 +1,78 @@
+import { ehLongBiasedExMaster, type FundoCotas } from "./cotas-importacao";
+
+export type FundoSupport = Omit<FundoCotas, "id" | "atualizado_em">;
+export type FiltroStatusFundo = "ativos" | "inativos" | "todos";
+
+function valorCelula(valor: unknown): unknown {
+  if (!valor || typeof valor !== "object") return valor;
+  if ("result" in valor) return (valor as { result?: unknown }).result;
+  if ("text" in valor) return (valor as { text?: unknown }).text;
+  if ("richText" in valor && Array.isArray((valor as { richText?: unknown }).richText)) return (valor as { richText: { text: string }[] }).richText.map((t) => t.text).join("");
+  return valor;
+}
+const cabecalho = (valor: unknown) => String(valorCelula(valor) ?? "").trim().toLowerCase().replace(/\s+/g, " ");
+const texto = (valor: unknown) => String(valorCelula(valor) ?? "").trim();
+const cnpj = (valor: unknown) => {
+  const digitos = texto(valor).replace(/\D/g, "");
+  return digitos ? digitos.padStart(14, "0") : "";
+};
+function taxa(valor: unknown, linha: number): number | null {
+  if (valor === null || valor === undefined || texto(valor) === "") return null;
+  const bruto = valorCelula(valor), s = texto(bruto);
+  const n = typeof bruto === "number" ? bruto : Number(s.includes(",") ? s.replace(/\./g, "").replace(",", ".") : s);
+  if (!Number.isFinite(n)) throw new Error(`Taxa adm inválida na linha ${linha} da support.`);
+  return n;
+}
+
+/** Lê o cadastro da support pelo cabeçalho da linha 2; administrador só usa os dois cabeçalhos exatos. */
+export function lerCadastroSupport(linhas: readonly unknown[][]): { fundos: FundoSupport[]; ignorados: number } {
+  const cabecalhos = (linhas[1] ?? []).map(cabecalho);
+  const coluna = (nome: string) => cabecalhos.indexOf(nome);
+  const obrigatorios = ["cod arquivo", "cod carteira", "cnpj da classe", "razão social | fundo", "nome ext", "cod quantum", "classificação cvm", "excl.", "benchmark", "feeder", "adm"];
+  const faltantes = obrigatorios.filter((nome) => coluna(nome) < 0);
+  if (faltantes.length) throw new Error(`Support sem cabeçalhos na linha 2: ${faltantes.join(", ")}.`);
+  const cAdm = coluna("administrador"), cCnpjAdm = coluna("cnpj administrador");
+  const fundos: FundoSupport[] = [];
+  let ignorados = 0;
+  for (const [i, linha] of linhas.slice(2).entries()) {
+    const get = (nome: string) => { const c = coluna(nome); return c >= 0 ? linha[c] : undefined; };
+    const codCarteira = texto(get("cod carteira"));
+    if (!codCarteira) { if (fundos.length) break; else continue; }
+    if (ehLongBiasedExMaster(codCarteira)) { ignorados++; continue; }
+    const codArquivo = texto(get("cod arquivo"));
+    const classificacao = texto(get("classificação cvm"));
+    if (!classificacao) throw new Error(`Classificação CVM ausente na linha ${i + 3} da support.`);
+    const exclusivo = texto(get("excl.")).toLowerCase() === "sim";
+    fundos.push({
+      cod_carteira: codCarteira,
+      cod_arquivo: codArquivo,
+      cnpj: cnpj(get("cnpj da classe")),
+      classificacao_cvm: classificacao,
+      excl: exclusivo,
+      visao_butia: exclusivo ? "MFO" : classificacao,
+      esperado_diario: codArquivo !== "",
+      nome: texto(get("razão social | fundo")),
+      apelido: texto(get("nome ext")),
+      cod_quantum: texto(get("cod quantum")) || null,
+      administrador: cAdm >= 0 ? texto(linha[cAdm]) : "",
+      cnpj_administrador: cCnpjAdm >= 0 ? cnpj(linha[cCnpjAdm]) : "",
+      taxa_adm: taxa(get("adm"), i + 3),
+      benchmark: texto(get("benchmark")),
+      feeder: texto(get("feeder")).toLowerCase() === "sim",
+    });
+  }
+  return { fundos, ignorados };
+}
+
+export const visaoDoFundo = (f: Pick<FundoCotas, "excl" | "classificacao_cvm">) => f.excl ? "MFO" : f.classificacao_cvm;
+export function filtrarFundosCotas(fundos: readonly FundoCotas[], filtros: { busca: string; visao: string; administrador: string; status: FiltroStatusFundo }): FundoCotas[] {
+  const busca = filtros.busca.trim().toLowerCase();
+  return fundos.filter((f) => {
+    if (ehLongBiasedExMaster(f.cod_carteira)) return false;
+    if (filtros.status === "ativos" && !f.cod_arquivo) return false;
+    if (filtros.status === "inativos" && f.cod_arquivo) return false;
+    if (filtros.visao !== "Todas" && visaoDoFundo(f) !== filtros.visao) return false;
+    if (filtros.administrador !== "Todos" && f.administrador !== filtros.administrador) return false;
+    return !busca || `${f.nome} ${f.apelido} ${f.cod_carteira} ${f.cod_quantum ?? ""} ${f.cod_arquivo} ${f.cnpj}`.toLowerCase().includes(busca);
+  });
+}

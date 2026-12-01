@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { diferencasHist, faixaHist, lerCargaHist, mesclarXmlHist, montarHistExcel, ORDEM_HIST, type FundoHist, type LinhaHist } from "@/lib/cotas-historico";
 import { agruparNaoImportados } from "@/lib/cotas-arquivos";
+import { ignorarLongBiasedExMaster } from "@/lib/cotas-importacao";
 import { MENU_OPS, subitemAtivo } from "@/config/menuOps";
 import { ROTA_COTAS_HISTORICO } from "@/config/rotas";
 
@@ -12,6 +13,7 @@ describe("Carga e atualização do Histórico", () => {
     expect(lerCargaHist(csv)[0]).toEqual({ data: "2021-04-01", cod_carteira: "PLUS_CP_RF", captacao: "5000000", resgate: "0", pl: "5000000", qtd_cotas: null, cota: "1" });
   });
   it("deduplica a chave data + código", () => { expect(lerCargaHist(csv + "\n2021-04-01;PLUS_CP_RF;5000000;0;5000000;;1")).toHaveLength(1); });
+  it("ignora FIAx em carga Excel/CSV futura sem redirecionar valores", () => { expect(lerCargaHist(csv + "\n2021-04-01;Long_Biased_FIAx;9;0;9;;1")).toHaveLength(1); expect(ignorarLongBiasedExMaster("Long_Biased_FIAx.xml")?.motivo).toContain("Long_Biased_FIA"); });
   it("não aceita duplicatas divergentes", () => { expect(() => lerCargaHist(csv + "\n2021-04-01;PLUS_CP_RF;5000001;0;5000000;;1")).toThrow("Duplicidade"); });
   it("XML substitui os três campos sem apagar captação/resgate", () => {
     expect(mesclarXmlHist(hist, { cota: 2, qtd_cotas: 600, pl: 1200, versao: 1 })).toEqual({ ...hist, cota: 2, qtd_cotas: 600, pl: 1200, origem: "XML", xml_versao: 1 });
@@ -40,18 +42,18 @@ describe("Layout hist e paginação", () => {
     expect(modelo.linhas[2]?.slice(0, 13)).toEqual(["Date", "CDI", "Ibovespa", "IDA-IPCA Infra", "IMA Geral", "IMA-B 5", "IPCA", null, "Captação", "Resgate", "PL", "Qdd Cotas", "Cota"]);
     expect(modelo.linhas[3]?.slice(0, 13)).toEqual(["2026-11-26", 100, 200, null, 300, 400, 500, null, 500, 200, 1000, null, 1]);
   });
-  it("a ordem dos 21 fundos corresponde à planilha solicitada", () => {
-    expect(ORDEM_HIST).toEqual(["PLUS_CP_RF", "TOP_CP_RF", "TOP_CP_CIC", "TOP_PREV_FIFE", "TOP_PREV_ICATU", "Debentures_INFRA_RF", "Excellence_FIM", "Excellence_CIC", "Excellence_PREV_FIM", "Excellence_PREV_CIC", "Fundamental_FIA", "Fundamental_CIC", "Long_Biased_FIAx", "Long_Biased_FIA", "Multicap_FIA", "Multicap_CIC", "Alpha_8_FIA", "Campeche_FIA", "Jabuticaba_FIM", "MAMC_FIA", "Vila_FIM_CP"]);
+  it("a ordem dos 20 fundos não contém o ex-master", () => {
+    expect(ORDEM_HIST).toEqual(["PLUS_CP_RF", "TOP_CP_RF", "TOP_CP_CIC", "TOP_PREV_FIFE", "TOP_PREV_ICATU", "Debentures_INFRA_RF", "Excellence_FIM", "Excellence_CIC", "Excellence_PREV_FIM", "Excellence_PREV_CIC", "Fundamental_FIA", "Fundamental_CIC", "Long_Biased_FIA", "Multicap_FIA", "Multicap_CIC", "Alpha_8_FIA", "Campeche_FIA", "Jabuticaba_FIM", "MAMC_FIA", "Vila_FIM_CP"]);
   });
   it("preserva CNPJ Vila com 14 dígitos e zero inicial", () => {
     const m = montarHistExcel([{ ...fundo, cod_carteira: "Vila_FIM_CP", cnpj: "07865739000105" }], [], []);
-    expect(m.linhas[0]?.[108]).toBe("07865739000105");
+    expect(m.linhas[0]?.[103]).toBe("07865739000105");
     expect(m.cnpjsAusentes).not.toContain("Vila_FIM_CP");
   });
   it("fundos encerrados são exportados e CNPJ ausente fica em branco", () => {
     const m = montarHistExcel([], [{ ...hist, cod_carteira: "Multicap_FIA" }], []);
-    expect(m.linhas[0]?.[78]).toBeNull();
-    expect(m.linhas[3]?.slice(78, 83)).toEqual([500, 200, 1000, null, 1]);
+    expect(m.linhas[0]?.[73]).toBeNull();
+    expect(m.linhas[3]?.slice(73, 78)).toEqual([500, 200, 1000, null, 1]);
     expect(m.cnpjsAusentes).toContain("Multicap_FIA");
   });
   it("inclui datas só de índices em ordem crescente", () => {

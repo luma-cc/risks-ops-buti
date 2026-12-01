@@ -422,34 +422,61 @@ export type Database = {
       }
       fundos: {
         Row: {
+          administrador: string
+          apelido: string
+          atualizado_em: string
+          benchmark: string
           classificacao_cvm: string
           cnpj: string
+          cnpj_administrador: string
           cod_arquivo: string
           cod_carteira: string
+          cod_quantum: string | null
           esperado_diario: boolean
           excl: boolean
+          feeder: boolean
           id: string
+          nome: string
+          taxa_adm: number | null
           visao_butia: string
         }
         ComputedFields: never
         Insert: {
+          administrador?: string
+          apelido?: string
+          atualizado_em?: string
+          benchmark?: string
           classificacao_cvm: string
           cnpj: string
+          cnpj_administrador?: string
           cod_arquivo?: string
           cod_carteira: string
+          cod_quantum?: string | null
           esperado_diario?: boolean
           excl?: boolean
+          feeder?: boolean
           id?: string
+          nome?: string
+          taxa_adm?: number | null
           visao_butia: string
         }
         Update: {
+          administrador?: string
+          apelido?: string
+          atualizado_em?: string
+          benchmark?: string
           classificacao_cvm?: string
           cnpj?: string
+          cnpj_administrador?: string
           cod_arquivo?: string
           cod_carteira?: string
+          cod_quantum?: string | null
           esperado_diario?: boolean
           excl?: boolean
+          feeder?: boolean
           id?: string
+          nome?: string
+          taxa_adm?: number | null
           visao_butia?: string
         }
         Relationships: []

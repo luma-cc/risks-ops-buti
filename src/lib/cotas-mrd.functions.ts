@@ -21,14 +21,14 @@ export const importarMrdCotas = createServerFn({ method: "POST" }).middleware([r
     const { processarMrd } = await import("./cotas-mrd.server");
     const item = escolherMrd((await listarCarteirasDia(data.data)).itens);
     if (!item || item.nome !== data.arquivo) throw new Error("mrd.xlsx não encontrado (ou não é o mais recente) na pasta escolhida.");
-    const [ap, fu] = await Promise.all([sb.from("cotas_apelidos").select("apelido,tipo,alvo"), sb.from("fundos").select("cod_carteira,cod_arquivo").neq("cod_arquivo", "")]);
+    const [ap, fu] = await Promise.all([sb.from("cotas_apelidos").select("apelido,tipo,alvo"), sb.from("fundos").select("cod_carteira,cod_arquivo,cod_quantum,apelido").neq("cod_arquivo", "")]);
     if (ap.error || fu.error) throw new Error("Não foi possível carregar apelidos ou cadastro.");
     const bytes = await baixarArquivoCarteira(data.data, item.nome), hash = await hashConteudo(bytes);
     const r = await processarMrd(bytes, (ap.data ?? []) as Apelido[], fu.data ?? []);
-    const resumo = { erros: r.erros, nao_mapeados: r.naoMapeados, linhas_indices: r.linhasIndices, linhas_selic: r.selic.length, modificado: item.modificado };
+    const resumo = { erros: r.erros, avisos: r.avisos, nao_mapeados: r.naoMapeados, linhas_indices: r.linhasIndices, linhas_selic: r.selic.length, modificado: item.modificado };
     const { data: g, error } = await sb.rpc("cotas_mrd_registrar", { p_pasta: data.data, p_arquivo: `${caminhoPasta(data.data)}/${item.nome}`, p_referencia: referenciaArquivo(item.nome, item.modificado), p_hash: hash, p_indices: r.indices as unknown as Json, p_cotas: r.cotas as unknown as Json, p_selic: r.selic as unknown as Json, p_resumo: resumo as unknown as Json });
     if (error) { console.error("mrd", error.message); throw new Error("Não foi possível gravar os dados do mrd. Tente novamente."); }
-    return { arquivo: item.nome, erros: r.erros, naoMapeados: r.naoMapeados.length, gravado: g as Record<string, number> };
+    return { arquivo: item.nome, erros: r.erros, avisos: r.avisos, naoMapeados: r.naoMapeados.length, gravado: g as Record<string, number> };
   });
 
 export const consultarPainelIndices = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])

@@ -1,5 +1,5 @@
 import Decimal from "decimal.js";
-import { brParaIso, dataValida } from "./cotas";
+import { brParaIso, dataValida, ultimoDiaUtil } from "./cotas";
 
 export interface LinhaExtrato { nome: string; conta: string; estrutura: string; cnpj: string; codigoCvm: string; data: string; lancamento: string; financeiro: string; saldo: string; tipo: "Aplicação" | "Resgate" | "Outros" }
 export interface BlocoExtrato { cnpj: string; data: string; arquivo: string; pasta: string; referencia: string; linhas: LinhaExtrato[] }
@@ -17,6 +17,20 @@ export function referenciaArquivo(arquivo: string, modificado: string): string {
   }
   if (!Number.isFinite(Date.parse(modificado))) throw new Error("Arquivo sem data de referência válida.");
   return new Date(modificado).toISOString();
+}
+export function dataLocalExtrato(referencia: string): string {
+  if (!Number.isFinite(Date.parse(referencia))) throw new Error("Data de exportação inválida.");
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(referencia));
+}
+/** Competência padrão: último dia útil anterior à data local de exportação, nunca D0. */
+export function dataCobExtrato(referencia: string, feriados: readonly string[] = []): string {
+  return ultimoDiaUtil(dataLocalExtrato(referencia), feriados);
+}
+export function dataHoraExtrato(referencia: string): string {
+  if (!Number.isFinite(Date.parse(referencia))) return "—";
+  const partes = new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date(referencia));
+  const parte = (tipo: string) => partes.find((p) => p.type === tipo)?.value ?? "";
+  return `${parte("day")}/${parte("month")} ${parte("hour")}:${parte("minute")}`;
 }
 export function dataExtrato(s: string): string {
   const t = s.trim();

@@ -23,3 +23,12 @@
 - [x] Leitura na sincronização, abas indices/selic, apelidos, revisões, cotas de referência, alertas, painel em Histórico > Índices
 - [x] Pasta 30/11 carregada (27/11 não tem mrd.xlsx)
 - [ ] Admin confirmar os 15 apelidos de fundos sugeridos (cotas de referência só gravam depois) e conferir o painel com login de administrador
+
+## Cotas — cadastro único e Extrato D-1 (01/12/2026)
+- [x] Inspecionar tabelas, leituras e regras atuais; resumir o estado antes das alterações
+- [x] Corrigir Long_Biased_FIAx para Long_Biased_FIA no histórico e bloquear cargas futuras com aviso
+- [x] Criar cadastro único de fundos a partir da support, carga inicial e tela Fundos somente leitura
+- [x] Manter taxa adm separada; ler administrador/CNPJ administrador só pelos cabeçalhos exatos futuros e mostrar filtro apenas com valores
+- [x] Extrato: separar exportação de competência, guardar D0/D-1/D-2, seletor com D-1 e correção retroativa sem duplicar
+- [x] Testar regras, rodar segurança nas tabelas novas/alteradas e informar contagens; sem publicar
+- [ ] Conferir Fundos e Extrato com sessão administrativa — conta da usuária ainda sem usuário no app; teste temporário não passa no domínio corporativo

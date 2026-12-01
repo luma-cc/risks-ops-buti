@@ -20,7 +20,7 @@ it("gera um XLSX hist com dados numéricos, datas, CNPJ textual e posições nul
   if (!hist) throw new Error("Aba hist ausente.");
   expect(wb.worksheets).toHaveLength(1);
   expect(hist.getCell("I1").value).toBe("40897658000162");
-  expect(hist.getCell(1, 109).value).toBe("07865739000105");
+  expect(hist.getCell(1, 104).value).toBe("07865739000105");
   expect(hist.getCell("I2").value).toBe("PLUS_CP_RF");
   expect(hist.getCell("I4").value).toBe(500);
   expect(hist.getCell("J4").value).toBe(200);

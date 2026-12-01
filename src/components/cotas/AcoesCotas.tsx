@@ -48,7 +48,7 @@ export function AcoesCotas({ data, visao }: { data: string; visao: string }) {
                 try {
                   const m = await importarMrd({ data: { data: dia, arquivo: nome } });
                   const g = m.gravado;
-                  setDias((v) => [...v, { data: `${dia}/${nome}`, estado: `mrd: ${g["indices"] ?? 0} índices · ${g["revisoes"] ?? 0} revisões · ${g["cotas"] ?? 0} cotas ref. · ${g["selic"] ?? 0} selic · ${m.naoMapeados} não mapeados${m.erros.length ? ` · ${m.erros.join(" ")}` : ""}` }]);
+                  setDias((v) => [...v, { data: `${dia}/${nome}`, estado: `mrd: ${g["indices"] ?? 0} índices · ${g["revisoes"] ?? 0} revisões · ${g["cotas"] ?? 0} cotas ref. · ${g["selic"] ?? 0} selic · ${m.naoMapeados} não mapeados${m.avisos.length ? ` · ${m.avisos.join(" ")}` : ""}${m.erros.length ? ` · ${m.erros.join(" ")}` : ""}` }]);
                   if (m.erros.length) setMsg(`mrd.xlsx: ${m.erros.join(" ")}`);
                 } catch (e) { setMsg(`mrd.xlsx: ${e instanceof Error ? e.message : "Falha ao ler. Tente novamente."}`); feitos.push({ arquivo: nome, resultado: "Rejeitado", motivo: "Falha na leitura do mrd; tente novamente." }); }
                 return { arquivo: nome, resultado: "Importado" as const };

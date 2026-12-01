@@ -8,6 +8,12 @@ export type VersaoCotas = Database["public"]["Tables"]["cotas_versoes"]["Row"];
 export type CabecalhoImportacao = Record<(typeof CAMPOS_CABECALHO)[number], string>;
 export interface AlertaCotas { codigo: string; mensagem: string; diferenca?: string; tolerancia?: string }
 export interface ResultadoArquivo { arquivo: string; resultado: "Importado" | "Igual" | "Nova versão" | "Rejeitado" | "Não cadastrado"; motivo?: string; versao?: number }
+export const CODIGO_LONG_BIASED_EX_MASTER = "Long_Biased_FIAx";
+export const ehLongBiasedExMaster = (codigo: string) => codigo.trim().toLowerCase() === CODIGO_LONG_BIASED_EX_MASTER.toLowerCase();
+export function ignorarLongBiasedExMaster(arquivo: string): ResultadoArquivo | null {
+  const codigo = arquivo.replace(/\.xml$/i, "");
+  return ehLongBiasedExMaster(codigo) ? { arquivo, resultado: "Não cadastrado", motivo: "Long_Biased_FIAx ignorado: ex-master incorporado em 29/10/2026; o fundo correto é Long_Biased_FIA." } : null;
+}
 export const ehDiaUtil = (data: string, feriados: readonly string[] = []) => dataValida(data) && ![0, 6].includes(new Date(`${data}T12:00:00Z`).getUTCDay()) && !feriados.includes(data);
 export function diasPeriodo(inicio: string, fim: string, limite?: number): string[] {
   if (!dataValida(inicio) || !dataValida(fim) || inicio > fim) throw new Error("Informe um período válido, com início até o fim.");

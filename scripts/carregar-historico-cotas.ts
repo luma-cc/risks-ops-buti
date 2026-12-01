@@ -5,7 +5,10 @@ import { lerCargaHist } from "../src/lib/cotas-historico";
 const [arquivoHist, arquivoIndices] = process.argv.slice(2);
 const url = process.env["SUPABASE_DB_URL"];
 if (!arquivoHist || !arquivoIndices || !url) throw new Error("Informe os dois CSVs e a conexão de dados gerenciada.");
-const cargas = [lerCargaHist(await readFile(arquivoHist, "utf8")), lerCargaHist(await readFile(arquivoIndices, "utf8"), true)];
+const textoHist = await readFile(arquivoHist, "utf8");
+const ignoradas = textoHist.split(/\r?\n/).slice(1).filter((linha) => linha.split(";")[1]?.toLowerCase() === "long_biased_fiax").length;
+if (ignoradas) console.warn(`${ignoradas} linhas Long_Biased_FIAx ignoradas: ex-master incorporado; o fundo correto é Long_Biased_FIA.`);
+const cargas = [lerCargaHist(textoHist), lerCargaHist(await readFile(arquivoIndices, "utf8"), true)];
 const sql = postgres(url, { max: 1, onnotice: () => {} });
 try {
   for (const [i, rows] of cargas.entries()) {

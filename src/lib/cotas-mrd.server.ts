@@ -6,7 +6,7 @@ export interface ResultadoMrd extends Mapeamento { selic: LinhaSelic[]; erros: s
 export async function processarMrd(bytes: Uint8Array, apelidos: readonly Apelido[], fundos: readonly FundoCadastro[]): Promise<ResultadoMrd> {
   const abas = await lerAbasXlsx(bytes, ["indices", "selic"]);
   const erros: string[] = [];
-  const r: ResultadoMrd = { indices: [], cotas: [], naoMapeados: [], selic: [], erros, linhasIndices: 0 };
+  const r: ResultadoMrd = { indices: [], cotas: [], naoMapeados: [], avisos: [], selic: [], erros, linhasIndices: 0 };
   const gi = abas.get("indices");
   if (!gi) erros.push('Aba "indices" não encontrada.');
   else { const li = lerAbaIndices(gi); if (li.ok) { Object.assign(r, mapearIndices(li.linhas, apelidos, fundos)); r.linhasIndices = li.linhas.length; } else erros.push(li.erro); }

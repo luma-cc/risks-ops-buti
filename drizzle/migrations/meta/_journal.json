@@ -120,6 +120,27 @@
       "when": 1796137259227,
       "tag": "0016_cotas_mrd_registrar_sem_sql_dinamico",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1796143612772,
+      "tag": "0017_cotas_fundos_support_e_long_biased",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1796143730538,
+      "tag": "0018_cotas_fundos_administrador_e_taxa",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1796143892118,
+      "tag": "0019_cotas_registrar_consolidacao_long_biased",
+      "breakpoints": true
     }
   ]
 }

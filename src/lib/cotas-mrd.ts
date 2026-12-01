@@ -82,12 +82,17 @@ export function lerAbaSelic(g: Grade): Leitura<LinhaSelic> {
 export const fatorSelicDiario = (taxa: number) => Math.pow(1 + taxa, 1 / 252);
 
 export interface Apelido { apelido: string; tipo: "indice" | "fundo"; alvo: string }
-export interface FundoCadastro { cod_carteira: string; cod_arquivo: string }
+export interface FundoCadastro { cod_carteira: string; cod_arquivo: string; cod_quantum?: string | null; apelido?: string | null }
 export interface Mapeamento {
   indices: { data: string; serie: SerieMrd; valor: number }[];
   cotas: { data: string; cod_carteira: string; cota: number }[];
   naoMapeados: { nome: string; linhas: number; sugestao: string | null }[];
+  avisos: string[];
 }
+const ehExMasterLongBiased = (nome: string) => {
+  const n = chaveApelido(nome);
+  return n === "LONG BIASED FIAX" || n.includes("LONG BIASED MASTER");
+};
 const SINONIMOS: Record<string, string> = { ACOES: "FIA", MULTIMERCADO: "FIM", PREVIDENCIA: "PREV", PREVIDENCIARIO: "PREV", DEBENTURES: "DEB", INFRAESTRUTURA: "INFRA", EXTERIOR: "IE" };
 const IGNORAR = new Set(["BUTIA", "FI", "FIF", "RESP", "LIMITADA", "DE", "EM", "NO", "INVESTIMENTO", "SEG", "CREDITO", "PRIVADO"]);
 const tokens = (s: string) => new Set(textoNormal(s).split(/[^A-Z0-9]+/).filter((t) => t && !IGNORAR.has(t)).map((t) => SINONIMOS[t] ?? t));
@@ -109,15 +114,24 @@ export function sugerirFundo(nome: string, fundos: readonly FundoCadastro[]): st
 export function mapearIndices(linhas: readonly LinhaIndiceMrd[], apelidos: readonly Apelido[], fundos: readonly FundoCadastro[]): Mapeamento {
   const porChave = new Map(apelidos.map((a) => [a.apelido, a]));
   const cods = new Set(fundos.map((f) => f.cod_carteira));
-  const out: Mapeamento = { indices: [], cotas: [], naoMapeados: [] };
+  const out: Mapeamento = { indices: [], cotas: [], naoMapeados: [], avisos: [] };
   const sem = new Map<string, number>();
+  const quantum = new Map(fundos.filter((f) => f.cod_quantum).map((f) => [chaveApelido(f.cod_quantum!), f.cod_carteira]));
+  const apelidosSemQuantum = new Map(fundos.filter((f) => !f.cod_quantum && f.apelido).map((f) => [chaveApelido(f.apelido!), f.cod_carteira]));
+  const avisos = new Set<string>();
   for (const l of linhas) {
-    const a = porChave.get(chaveApelido(l.nome));
-    if (a?.tipo === "indice" && (SERIES_MRD as readonly string[]).includes(a.alvo)) out.indices.push({ data: l.data, serie: a.alvo as SerieMrd, valor: l.valor });
-    else if (a?.tipo === "fundo" && cods.has(a.alvo)) out.cotas.push({ data: l.data, cod_carteira: a.alvo, cota: l.valor });
+    const chave = chaveApelido(l.nome), a = porChave.get(chave);
+    if (ehExMasterLongBiased(l.nome)) {
+      sem.set(l.nome, (sem.get(l.nome) ?? 0) + 1);
+      avisos.add(`${l.nome}: ex-master Long_Biased_FIAx ignorado; o fundo correto é Long_Biased_FIA.`);
+    } else if (a?.tipo === "indice" && (SERIES_MRD as readonly string[]).includes(a.alvo)) out.indices.push({ data: l.data, serie: a.alvo as SerieMrd, valor: l.valor });
+    else if (a?.tipo === "fundo" && cods.has(a.alvo) && !ehExMasterLongBiased(a.alvo)) out.cotas.push({ data: l.data, cod_carteira: a.alvo, cota: l.valor });
+    else if (quantum.has(chave)) out.cotas.push({ data: l.data, cod_carteira: quantum.get(chave)!, cota: l.valor });
+    else if (apelidosSemQuantum.has(chave)) out.cotas.push({ data: l.data, cod_carteira: apelidosSemQuantum.get(chave)!, cota: l.valor });
     else sem.set(l.nome, (sem.get(l.nome) ?? 0) + 1);
   }
-  out.naoMapeados = [...sem].map(([nome, n]) => ({ nome, linhas: n, sugestao: sugerirFundo(nome, fundos) })).sort((x, y) => x.nome.localeCompare(y.nome));
+  out.naoMapeados = [...sem].map(([nome, n]) => ({ nome, linhas: n, sugestao: ehExMasterLongBiased(nome) ? null : sugerirFundo(nome, fundos) })).sort((x, y) => x.nome.localeCompare(y.nome));
+  out.avisos = [...avisos];
   return out;
 }
 

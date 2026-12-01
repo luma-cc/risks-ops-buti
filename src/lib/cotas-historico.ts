@@ -1,5 +1,6 @@
 import Decimal from "decimal.js";
 import { dataValida } from "./cotas";
+import { ehLongBiasedExMaster } from "./cotas-importacao";
 import type { Database } from "@/integrations/supabase/types";
 
 export type LinhaHist = Database["public"]["Tables"]["cotas_hist"]["Row"];
@@ -9,7 +10,7 @@ export type FundoHist = Database["public"]["Functions"]["cotas_hist_fundos"]["Re
 export const TAM_PAGINA_HIST = 100;
 export const CAMPOS_INDICES = ["cdi", "ibovespa", "ida_ipca_infra", "ima_geral", "ima_b_5", "ipca"] as const;
 export const NOMES_INDICES = ["CDI", "Ibovespa", "IDA-IPCA Infra", "IMA Geral", "IMA-B 5", "IPCA"] as const;
-export const ORDEM_HIST = ["PLUS_CP_RF", "TOP_CP_RF", "TOP_CP_CIC", "TOP_PREV_FIFE", "TOP_PREV_ICATU", "Debentures_INFRA_RF", "Excellence_FIM", "Excellence_CIC", "Excellence_PREV_FIM", "Excellence_PREV_CIC", "Fundamental_FIA", "Fundamental_CIC", "Long_Biased_FIAx", "Long_Biased_FIA", "Multicap_FIA", "Multicap_CIC", "Alpha_8_FIA", "Campeche_FIA", "Jabuticaba_FIM", "MAMC_FIA", "Vila_FIM_CP"] as const;
+export const ORDEM_HIST = ["PLUS_CP_RF", "TOP_CP_RF", "TOP_CP_CIC", "TOP_PREV_FIFE", "TOP_PREV_ICATU", "Debentures_INFRA_RF", "Excellence_FIM", "Excellence_CIC", "Excellence_PREV_FIM", "Excellence_PREV_CIC", "Fundamental_FIA", "Fundamental_CIC", "Long_Biased_FIA", "Multicap_FIA", "Multicap_CIC", "Alpha_8_FIA", "Campeche_FIA", "Jabuticaba_FIM", "MAMC_FIA", "Vila_FIM_CP"] as const;
 export function faixaHist(pagina: number, tamanho = TAM_PAGINA_HIST) {
   if (!Number.isInteger(pagina) || pagina < 0) throw new Error("Página inválida.");
   return { inicio: pagina * tamanho, fim: (pagina + 1) * tamanho - 1 };
@@ -37,6 +38,7 @@ export function lerCargaHist(texto: string, indices = false): Record<string, str
     campos.forEach((campo, i) => { row[campo] = valores[i] || null; });
     if (!row["data"] || !dataValida(row["data"])) throw new Error("Data CSV inválida.");
     if (!indices && (!row["cod_carteira"] || !/^[A-Za-z0-9_]+$/.test(row["cod_carteira"]) || row["pl"] === null || row["cota"] === null)) throw new Error("Posição CSV inválida.");
+    if (row["cod_carteira"] && ehLongBiasedExMaster(row["cod_carteira"])) continue;
     for (const campo of campos.filter((c) => !["data", "cod_carteira"].includes(c))) {
       const v = row[campo];
       if (v !== null && v !== undefined && (!/^-?\d+(?:\.\d+)?$/.test(v) || !new Decimal(v).isFinite())) throw new Error(`Número CSV inválido: ${campo}.`);

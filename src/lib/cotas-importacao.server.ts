@@ -1,8 +1,10 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database, Json } from "@/integrations/supabase/types";
-import { conferirCabecalho, dataCabecalho, decidirVersao, hashConteudo, identificarFundo, prepararCabecalho, type ResultadoArquivo } from "./cotas-importacao";
+import { conferirCabecalho, dataCabecalho, decidirVersao, hashConteudo, identificarFundo, ignorarLongBiasedExMaster, prepararCabecalho, type ResultadoArquivo } from "./cotas-importacao";
 
 export async function importarXml(sb: SupabaseClient<Database>, arquivo: string, bytes: Uint8Array, dataPasta: string, origem: "manual" | "sharepoint"): Promise<ResultadoArquivo> {
+  const ignorado = ignorarLongBiasedExMaster(arquivo);
+  if (ignorado) return ignorado;
   const { data: fundos, error } = await sb.from("fundos").select("*");
   if (error) throw new Error("Não foi possível consultar o cadastro de fundos.");
   const fundo = identificarFundo(arquivo, fundos ?? []);

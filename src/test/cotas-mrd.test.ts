@@ -34,6 +34,17 @@ describe("mrd.xlsx", () => {
     expect(sugerirFundo("BUTIÁ TOP FIF CIC RENDA FIXA", FUNDOS)).toBe("TOP_CP_CIC");
     expect(sugerirFundo("BUTIÁ EXCELLENCE PREVIDÊNCIA FIF MULTIMERCADO", FUNDOS)).toBe("Excellence_PREV_FIM");
   });
+  it("liga pelo cod Quantum e usa apelido apenas quando Quantum estiver vazio", () => {
+    const cadastro = [{ cod_carteira: "Long_Biased_FIA", cod_arquivo: "BUTIA_FUND_LB_FIA", cod_quantum: "BUTIÁ FUNDAMENTAL LONG BIASED FIF AÇÕES", apelido: "Long Biased" }, { cod_carteira: "Multicap_CIC", cod_arquivo: "MULTICAP", cod_quantum: null, apelido: "Butiá Multi-Cap CIC" }];
+    const m = mapearIndices([{ nome: "BUTIÁ FUNDAMENTAL LONG BIASED FIF AÇÕES", data: "2026-11-30", valor: 2 }, { nome: "Butiá Multi-Cap CIC", data: "2026-11-30", valor: 3 }], [], cadastro);
+    expect(m.cotas).toEqual([{ data: "2026-11-30", cod_carteira: "Long_Biased_FIA", cota: 2 }, { data: "2026-11-30", cod_carteira: "Multicap_CIC", cota: 3 }]);
+  });
+  it("ignora o ex-master Long Biased sem sugerir redirecionamento", () => {
+    const m = mapearIndices([{ nome: "BUTIÁ FUNDAMENTAL LONG BIASED MASTER FIF AÇÕES", data: "2026-11-30", valor: 9 }], [{ apelido: "BUTIA FUNDAMENTAL LONG BIASED MASTER FIF ACOES", tipo: "fundo", alvo: "Long_Biased_FIA" }], [{ cod_carteira: "Long_Biased_FIA", cod_arquivo: "BUTIA_FUND_LB_FIA" }]);
+    expect(m.cotas).toEqual([]);
+    expect(m.naoMapeados).toEqual([{ nome: "BUTIÁ FUNDAMENTAL LONG BIASED MASTER FIF AÇÕES", linhas: 1, sugestao: null }]);
+    expect(m.avisos[0]).toContain("Long_Biased_FIAx ignorado");
+  });
   it("picks the most recent mrd regardless of case", () => {
     expect(escolherMrd([{ nome: "mrd.xlsx", modificado: "2026-12-01T10:00:00Z", arquivo: true }, { nome: "MRD.XLSX", modificado: "2026-12-01T12:00:00Z", arquivo: true }, { nome: "x.xml", modificado: "2026-12-02", arquivo: true }])?.nome).toBe("MRD.XLSX");
     expect(escolherMrd([{ nome: "a.xml", modificado: "", arquivo: true }])).toBeNull();

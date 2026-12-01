@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { dataValida, codigoValido } from "./cotas";
-import { diasPeriodo, semPasta, ehDiaUtil, VISOES_COTAS, type ResultadoArquivo, type VersaoCotas } from "./cotas-importacao";
+import { diasPeriodo, semPasta, ehDiaUtil, ignorarLongBiasedExMaster, type ResultadoArquivo, type VersaoCotas } from "./cotas-importacao";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 const sData = z.string().refine(dataValida, "Data inválida.");
@@ -29,12 +29,14 @@ export const consultarCotas = createServerFn({ method: "POST" }).middleware([req
     if (eF || eS) throw new Error("Não foi possível carregar o calendário ou a última sincronização.");
     return { fundos: fundos ?? [], versoes, feriados: (feriados ?? []).map((f) => f.data), sincronizacoes: sincronizacoes ?? [] };
   });
-export const editarFundoCotas = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
-  .inputValidator((d) => z.object({ id: z.string().uuid(), visao_butia: z.enum(VISOES_COTAS), esperado_diario: z.boolean() }).strict().parse(d))
-  .handler(async ({ data, context }) => {
-    await autorizar(context.supabase, true);
-    const { error } = await context.supabase.from("fundos").update({ visao_butia: data.visao_butia, esperado_diario: data.esperado_diario }).eq("id", data.id);
-    if (error) throw new Error("Não foi possível salvar o fundo."); return { ok: true };
+export const listarFundosCotas = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
+  .inputValidator((d) => z.object({}).strict().parse(d ?? {}))
+  .handler(async ({ context }) => {
+    await autorizar(context.supabase);
+    const { data: fundos, error } = await context.supabase.from("fundos").select("*").neq("cod_carteira", "Long_Biased_FIAx").order("cod_carteira");
+    if (error) throw new Error("Não foi possível carregar o cadastro de fundos.");
+    const ultimaCarga = (fundos ?? []).reduce<string | null>((ultima, f) => !ultima || f.atualizado_em > ultima ? f.atualizado_em : ultima, null);
+    return { fundos: fundos ?? [], ultimaCarga };
   });
 export const prepararSincronizacao = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
   .inputValidator((d) => z.object({ data: sData }).strict().parse(d))
@@ -56,6 +58,8 @@ export const importarSharePointCotas = createServerFn({ method: "POST" }).middle
   .handler(async ({ data, context }): Promise<ResultadoArquivo> => {
     await autorizar(context.supabase, true);
     const arquivo = `${data.codigo}.xml`;
+    const ignorado = ignorarLongBiasedExMaster(arquivo);
+    if (ignorado) return ignorado;
     const { data: fundos, error } = await context.supabase.from("fundos").select("id,cod_carteira,cod_arquivo").neq("cod_arquivo", "");
     const fundo = fundos?.find((f) => f.cod_carteira.toLowerCase() === data.codigo.toLowerCase());
     if (error) throw new Error("Não foi possível consultar o cadastro.");
