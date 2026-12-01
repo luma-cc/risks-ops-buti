@@ -1121,6 +1121,147 @@
     }
    }
   },
+  "Long_Biased_FIAx": {
+   "mes": {
+    "retorno": 0.043060196746685264,
+    "categorias": {
+     "Aluguel": 0.0001613497967715309,
+     "Bens de Consumo": 0.007694134972687808,
+     "Caixa": 0.0029448191476438494,
+     "Consumo Discricionário": 0.002346847306187022,
+     "Cuidados de Saúde": 0.0034768238849614175,
+     "Custos e Provisões Op.": -0.0003201880730663993,
+     "Despesas ADM.": -0.00024041350775302984,
+     "Energia": -0.011022911035764688,
+     "Financeiro": 0.016277455318848274,
+     "Imobiliário": 0.00683305872333168,
+     "Indústria": 0.009378281564962463,
+     "Materiais": -0.0006569969494930471,
+     "Taxas e provisões (fora do Lote45)": 7.185836463788794e-09,
+     "Utilidades Públicas": 0.017147848048519817,
+     "Índice": -0.010959919636987276
+    },
+    "completa": true,
+    "meses": 1,
+    "meses_esperados": 1,
+    "benchmark": {
+     "nome": "Ibovespa",
+     "retorno": 0.03690654826510276
+    }
+   },
+   "ano": {
+    "retorno": 0.11889571767767126,
+    "categorias": {
+     "Aluguel": 0.0005110198690952829,
+     "Bens de Consumo": 0.010855681768663729,
+     "Bolsa tático": -0.0001296875793617971,
+     "Caixa": 0.011108295023060788,
+     "Consumo Discricionário": 0.0008921440045255788,
+     "Cuidados de Saúde": 0.0035340721322599487,
+     "Custos e Provisões Op.": -0.001614440985246442,
+     "Despesas ADM.": -0.0010450275458705426,
+     "Energia": -0.011569876802928182,
+     "Financeiro": 0.04526645435497174,
+     "Imobiliário": 0.020989897609263907,
+     "Indústria": 0.005743367379668457,
+     "Materiais": 0.009484110992211393,
+     "Taxas e provisões (fora do Lote45)": -5.0316329075498734e-08,
+     "Utilidades Públicas": 0.03791674674657956,
+     "Índice": -0.013046988972892765
+    },
+    "completa": true,
+    "meses": 4,
+    "meses_esperados": 4,
+    "benchmark": {
+     "nome": "Ibovespa",
+     "retorno": 0.12290615330128607
+    }
+   },
+   "12m": {
+    "retorno": 0.09126870404093057,
+    "categorias": {
+     "Aluguel": 0.000762301665546275,
+     "Bens de Consumo": 0.00800415178864185,
+     "Bolsa tático": -0.004121195309427762,
+     "Caixa": 0.019207729507468085,
+     "Consumo Discricionário": -0.005986843227914292,
+     "Cuidados de Saúde": 0.0030790613149484797,
+     "Custos e Provisões Op.": -0.00266870672462593,
+     "Despesas ADM.": -0.0019151312483779016,
+     "Energia": -0.010523230613909178,
+     "Financeiro": 0.0298233681142119,
+     "Imobiliário": 0.012879884650529196,
+     "Indústria": -0.0021261779198228133,
+     "Materiais": 0.010967767584424646,
+     "Taxas e provisões (fora do Lote45)": -6.712612596843443e-05,
+     "Utilidades Públicas": 0.023892927902457846,
+     "Índice": 0.010059922682748202
+    },
+    "completa": false,
+    "meses": 7,
+    "meses_esperados": 12,
+    "benchmark": {
+     "nome": "Ibovespa",
+     "retorno": 0.024659518949229575
+    }
+   },
+   "24m": {
+    "retorno": 0.09126870404093057,
+    "categorias": {
+     "Aluguel": 0.000762301665546275,
+     "Bens de Consumo": 0.00800415178864185,
+     "Bolsa tático": -0.004121195309427762,
+     "Caixa": 0.019207729507468085,
+     "Consumo Discricionário": -0.005986843227914292,
+     "Cuidados de Saúde": 0.0030790613149484797,
+     "Custos e Provisões Op.": -0.00266870672462593,
+     "Despesas ADM.": -0.0019151312483779016,
+     "Energia": -0.010523230613909178,
+     "Financeiro": 0.0298233681142119,
+     "Imobiliário": 0.012879884650529196,
+     "Indústria": -0.0021261779198228133,
+     "Materiais": 0.010967767584424646,
+     "Taxas e provisões (fora do Lote45)": -6.712612596843443e-05,
+     "Utilidades Públicas": 0.023892927902457846,
+     "Índice": 0.010059922682748202
+    },
+    "completa": false,
+    "meses": 7,
+    "meses_esperados": 24,
+    "benchmark": {
+     "nome": "Ibovespa",
+     "retorno": 0.024659518949229575
+    }
+   },
+   "inicio": {
+    "retorno": 0.09126870404093057,
+    "categorias": {
+     "Aluguel": 0.000762301665546275,
+     "Bens de Consumo": 0.00800415178864185,
+     "Bolsa tático": -0.004121195309427762,
+     "Caixa": 0.019207729507468085,
+     "Consumo Discricionário": -0.005986843227914292,
+     "Cuidados de Saúde": 0.0030790613149484797,
+     "Custos e Provisões Op.": -0.00266870672462593,
+     "Despesas ADM.": -0.0019151312483779016,
+     "Energia": -0.010523230613909178,
+     "Financeiro": 0.0298233681142119,
+     "Imobiliário": 0.012879884650529196,
+     "Indústria": -0.0021261779198228133,
+     "Materiais": 0.010967767584424646,
+     "Taxas e provisões (fora do Lote45)": -6.712612596843443e-05,
+     "Utilidades Públicas": 0.023892927902457846,
+     "Índice": 0.010059922682748202
+    },
+    "completa": true,
+    "meses": 7,
+    "desde": "2024-10",
+    "benchmark": {
+     "nome": "Ibovespa",
+     "retorno": 0.024659518949229575
+    }
+   }
+  },
   "PLUS_CP_RF": {
    "mes": {
     "retorno": 0.010683245189588408,

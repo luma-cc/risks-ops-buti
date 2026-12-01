@@ -11,6 +11,7 @@
     "Fundamental_CIC",
     "Fundamental_FIA",
     "Jabuticaba_FIM",
+    "Long_Biased_FIAx",
     "PLUS_CP_RF",
     "TOP_CP_CIC",
     "TOP_CP_RF",
@@ -18,7 +19,7 @@
     "TOP_PREV_ICATU",
     "Vila_FIM_CP"
    ],
-   "avisos": 1,
+   "avisos": 0,
    "erros": 0
   },
   {
@@ -32,6 +33,7 @@
     "Fundamental_CIC",
     "Fundamental_FIA",
     "Jabuticaba_FIM",
+    "Long_Biased_FIAx",
     "PLUS_CP_RF",
     "TOP_CP_CIC",
     "TOP_CP_RF",
@@ -39,7 +41,7 @@
     "TOP_PREV_ICATU",
     "Vila_FIM_CP"
    ],
-   "avisos": 1,
+   "avisos": 0,
    "erros": 0
   },
   {
@@ -53,6 +55,7 @@
     "Fundamental_CIC",
     "Fundamental_FIA",
     "Jabuticaba_FIM",
+    "Long_Biased_FIAx",
     "PLUS_CP_RF",
     "TOP_CP_CIC",
     "TOP_CP_RF",
@@ -60,7 +63,7 @@
     "TOP_PREV_ICATU",
     "Vila_FIM_CP"
    ],
-   "avisos": 1,
+   "avisos": 0,
    "erros": 0
   },
   {
@@ -74,6 +77,7 @@
     "Fundamental_CIC",
     "Fundamental_FIA",
     "Jabuticaba_FIM",
+    "Long_Biased_FIAx",
     "PLUS_CP_RF",
     "TOP_CP_CIC",
     "TOP_CP_RF",
@@ -81,7 +85,7 @@
     "TOP_PREV_ICATU",
     "Vila_FIM_CP"
    ],
-   "avisos": 1,
+   "avisos": 0,
    "erros": 0
   },
   {
@@ -95,6 +99,7 @@
     "Fundamental_CIC",
     "Fundamental_FIA",
     "Jabuticaba_FIM",
+    "Long_Biased_FIAx",
     "PLUS_CP_RF",
     "TOP_CP_CIC",
     "TOP_CP_RF",
@@ -102,7 +107,7 @@
     "TOP_PREV_ICATU",
     "Vila_FIM_CP"
    ],
-   "avisos": 1,
+   "avisos": 0,
    "erros": 0
   },
   {
@@ -116,6 +121,7 @@
     "Fundamental_CIC",
     "Fundamental_FIA",
     "Jabuticaba_FIM",
+    "Long_Biased_FIAx",
     "PLUS_CP_RF",
     "TOP_CP_CIC",
     "TOP_CP_RF",
@@ -123,7 +129,7 @@
     "TOP_PREV_ICATU",
     "Vila_FIM_CP"
    ],
-   "avisos": 1,
+   "avisos": 0,
    "erros": 0
   },
   {
@@ -137,6 +143,7 @@
     "Fundamental_CIC",
     "Fundamental_FIA",
     "Jabuticaba_FIM",
+    "Long_Biased_FIAx",
     "PLUS_CP_RF",
     "TOP_CP_CIC",
     "TOP_CP_RF",
@@ -144,7 +151,7 @@
     "TOP_PREV_ICATU",
     "Vila_FIM_CP"
    ],
-   "avisos": 2,
+   "avisos": 1,
    "erros": 0
   },
   {
@@ -158,6 +165,7 @@
     "Fundamental_CIC",
     "Fundamental_FIA",
     "Jabuticaba_FIM",
+    "Long_Biased_FIAx",
     "PLUS_CP_RF",
     "TOP_CP_CIC",
     "TOP_CP_RF",
@@ -165,7 +173,7 @@
     "TOP_PREV_ICATU",
     "Vila_FIM_CP"
    ],
-   "avisos": 1,
+   "avisos": 0,
    "erros": 0
   },
   {
@@ -179,6 +187,7 @@
     "Fundamental_CIC",
     "Fundamental_FIA",
     "Jabuticaba_FIM",
+    "Long_Biased_FIAx",
     "PLUS_CP_RF",
     "TOP_CP_CIC",
     "TOP_CP_RF",
@@ -186,7 +195,7 @@
     "TOP_PREV_ICATU",
     "Vila_FIM_CP"
    ],
-   "avisos": 1,
+   "avisos": 0,
    "erros": 0
   },
   {
@@ -200,6 +209,7 @@
     "Fundamental_CIC",
     "Fundamental_FIA",
     "Jabuticaba_FIM",
+    "Long_Biased_FIAx",
     "PLUS_CP_RF",
     "TOP_CP_CIC",
     "TOP_CP_RF",
@@ -207,7 +217,7 @@
     "TOP_PREV_ICATU",
     "Vila_FIM_CP"
    ],
-   "avisos": 1,
+   "avisos": 0,
    "erros": 0
   },
   {
@@ -221,6 +231,7 @@
     "Fundamental_CIC",
     "Fundamental_FIA",
     "Jabuticaba_FIM",
+    "Long_Biased_FIAx",
     "PLUS_CP_RF",
     "TOP_CP_CIC",
     "TOP_CP_RF",
@@ -228,7 +239,7 @@
     "TOP_PREV_ICATU",
     "Vila_FIM_CP"
    ],
-   "avisos": 1,
+   "avisos": 0,
    "erros": 0
   },
   {
@@ -242,6 +253,7 @@
     "Fundamental_CIC",
     "Fundamental_FIA",
     "Jabuticaba_FIM",
+    "Long_Biased_FIAx",
     "PLUS_CP_RF",
     "TOP_CP_CIC",
     "TOP_CP_RF",
@@ -263,6 +275,7 @@
     "Fundamental_CIC",
     "Fundamental_FIA",
     "Jabuticaba_FIM",
+    "Long_Biased_FIAx",
     "PLUS_CP_RF",
     "TOP_CP_CIC",
     "TOP_CP_RF",
@@ -284,6 +297,7 @@
     "Fundamental_CIC",
     "Fundamental_FIA",
     "Jabuticaba_FIM",
+    "Long_Biased_FIAx",
     "PLUS_CP_RF",
     "TOP_CP_CIC",
     "TOP_CP_RF",
@@ -305,6 +319,7 @@
     "Fundamental_CIC",
     "Fundamental_FIA",
     "Jabuticaba_FIM",
+    "Long_Biased_FIAx",
     "PLUS_CP_RF",
     "TOP_CP_CIC",
     "TOP_CP_RF",
@@ -326,6 +341,7 @@
     "Fundamental_CIC",
     "Fundamental_FIA",
     "Jabuticaba_FIM",
+    "Long_Biased_FIAx",
     "PLUS_CP_RF",
     "TOP_CP_CIC",
     "TOP_CP_RF",
@@ -347,6 +363,7 @@
     "Fundamental_CIC",
     "Fundamental_FIA",
     "Jabuticaba_FIM",
+    "Long_Biased_FIAx",
     "PLUS_CP_RF",
     "TOP_CP_CIC",
     "TOP_CP_RF",
@@ -368,6 +385,7 @@
     "Fundamental_CIC",
     "Fundamental_FIA",
     "Jabuticaba_FIM",
+    "Long_Biased_FIAx",
     "PLUS_CP_RF",
     "TOP_CP_CIC",
     "TOP_CP_RF",
@@ -389,6 +407,7 @@
     "Fundamental_CIC",
     "Fundamental_FIA",
     "Jabuticaba_FIM",
+    "Long_Biased_FIAx",
     "PLUS_CP_RF",
     "TOP_CP_CIC",
     "TOP_CP_RF",
@@ -410,6 +429,7 @@
     "Fundamental_CIC",
     "Fundamental_FIA",
     "Jabuticaba_FIM",
+    "Long_Biased_FIAx",
     "PLUS_CP_RF",
     "TOP_CP_CIC",
     "TOP_CP_RF",
@@ -431,6 +451,7 @@
     "Fundamental_CIC",
     "Fundamental_FIA",
     "Jabuticaba_FIM",
+    "Long_Biased_FIAx",
     "PLUS_CP_RF",
     "TOP_CP_CIC",
     "TOP_CP_RF",
@@ -452,6 +473,7 @@
     "Fundamental_CIC",
     "Fundamental_FIA",
     "Jabuticaba_FIM",
+    "Long_Biased_FIAx",
     "PLUS_CP_RF",
     "TOP_CP_CIC",
     "TOP_CP_RF",
@@ -473,6 +495,7 @@
     "Fundamental_CIC",
     "Fundamental_FIA",
     "Jabuticaba_FIM",
+    "Long_Biased_FIAx",
     "PLUS_CP_RF",
     "TOP_CP_CIC",
     "TOP_CP_RF",
@@ -494,6 +517,7 @@
     "Fundamental_CIC",
     "Fundamental_FIA",
     "Jabuticaba_FIM",
+    "Long_Biased_FIAx",
     "PLUS_CP_RF",
     "TOP_CP_CIC",
     "TOP_CP_RF",
@@ -515,6 +539,7 @@
     "Fundamental_CIC",
     "Fundamental_FIA",
     "Jabuticaba_FIM",
+    "Long_Biased_FIAx",
     "PLUS_CP_RF",
     "TOP_CP_CIC",
     "TOP_CP_RF",
