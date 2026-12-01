@@ -407,10 +407,11 @@ export type Database = {
           atualizado_em: string
           atualizado_por: string
           corretora: string
-          percentual_divisao: number
+          custo_b3: number
+          percentual_divisao: number | null
           rebate: number | null
           rebate_unidade: string | null
-          vale_vencimento: boolean
+          vale_vencimento: boolean | null
           vencimento_confirmado: boolean
         }
         ComputedFields: never
@@ -418,20 +419,22 @@ export type Database = {
           atualizado_em?: string
           atualizado_por?: string
           corretora: string
-          percentual_divisao?: number
+          custo_b3?: number
+          percentual_divisao?: number | null
           rebate?: number | null
           rebate_unidade?: string | null
-          vale_vencimento?: boolean
+          vale_vencimento?: boolean | null
           vencimento_confirmado?: boolean
         }
         Update: {
           atualizado_em?: string
           atualizado_por?: string
           corretora?: string
-          percentual_divisao?: number
+          custo_b3?: number
+          percentual_divisao?: number | null
           rebate?: number | null
           rebate_unidade?: string | null
-          vale_vencimento?: boolean
+          vale_vencimento?: boolean | null
           vencimento_confirmado?: boolean
         }
         Relationships: []
