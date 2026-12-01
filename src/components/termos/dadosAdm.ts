@@ -10,7 +10,7 @@ const ler = <T,>(nome: string, fn: () => PromiseLike<{ data: unknown; error: unk
   queryKey: [...CHAVE_ADM, nome],
   queryFn: async () => { const { data, error } = await fn(); if (error) throw error; return data as T; },
 });
-export interface EntradaJson { id: string; data_operacao: string; vencimento: string; prazo: number | null; fundo: string; ativo: string; preco_termo: number | null; contratos: string[] }
+export interface EntradaJson { id: string; data_operacao: string; vencimento: string; prazo: number | null; fundo: string; ativo: string; preco_termo: number | null; preco_spot?: number | null; contratos: string[] }
 
 /** Admin-only data for phase 3B pages plus the Termos JSON files. */
 export function useDadosAdm() {

@@ -17,8 +17,8 @@ describe.skipIf(!url)("Termos: controles reais no banco", () => {
       await tx`insert into public.termos_processamentos(hash,snapshots,eventos,trocas,conferencia) values('teste-transacional-termos','[]','[]','[]','[]')`;
       const registros = await tx`select hash from public.termos_processamentos where hash='teste-transacional-termos'`; expect(registros).toHaveLength(1);
       await tx`insert into public.termos_corretagem_parametros(corretora) values('teste-termos')`;
-      const [p] = await tx`select percentual_divisao,vale_vencimento,rebate from public.termos_corretagem_parametros where corretora='teste-termos'`;
-      expect(Number(p?.["percentual_divisao"])).toBe(50); expect(p?.["vale_vencimento"]).toBe(true); expect(p?.["rebate"]).toBeNull();
+      const [p] = await tx`select percentual_divisao,vale_vencimento,rebate,custo_b3 from public.termos_corretagem_parametros where corretora='teste-termos'`;
+      expect(p?.["percentual_divisao"]).toBeNull(); expect(p?.["vale_vencimento"]).toBeNull(); expect(Number(p?.["custo_b3"])).toBe(0.0908); expect(p?.["rebate"]).toBeNull();
       const [edicao] = await tx`select has_table_privilege('authenticated','public.termos_corretagem_parametros','UPDATE') as ok`; expect(edicao?.["ok"]).toBe(true);
       for (const tabela of ["termos_processamentos", "termos_corretagem_parametros"]) {
         const [g] = await tx`select has_table_privilege('anon',${`public.${tabela}`},'SELECT') as anon,has_table_privilege('authenticated',${`public.${tabela}`},'DELETE') as apagar`;

@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { gerarEventosSnapshots, conferirHistorico, eventosVigentes, alteracoesLotes } from "@/lib/termos-eventos";
-import { calcularCorretagem, parametroPadrao, resumirCorretagem, type BaseCorretagem } from "@/lib/termos-corretagem";
+import { calcularCorretagem, diferencaSelic, idaDaPlanilha, parametroPadrao, resumirCorretagem, type BaseCorretagem } from "@/lib/termos-corretagem";
+import type { LinhaGenial } from "@/lib/genial";
 import { unificarEventos, type LinhaSnapshot, type Snapshot, type EventoTermos, type Lote } from "@/lib/termos-adm";
 const fer = new Set<string>();
 const linha = (p: Partial<LinhaSnapshot>): LinhaSnapshot => ({ contrato: "1", conta: "a", ativo: "INBR32T", lado: "Venda", vencimento: "2026-11-09", qtd: 10737, valor: 388464.66, preco: 36.18, corretora: "120", ...p });
@@ -77,22 +78,29 @@ describe("Conferência e substituição", () => {
   });
 });
 
-describe("Corretagem literal, sem estimativa", () => {
-  const base: BaseCorretagem = { contrato: "1", corretora: "120", ativo: "X", data_operacao: "2026-11-03", data_liquidacao: "2026-11-05", tipo: "Antecipação total", qtd: 1, valor: 1000, juros_embutidos: 20 };
-  const indices = [{ data: "2026-11-03", cdi: 100 }, { data: "2026-11-04", cdi: 101 }, { data: "2026-11-05", cdi: 102 }];
-  it("calculates Valor × CDI ratio minus embedded interest, with default 50% split", () => {
-    expect(calcularCorretagem(base, parametroPadrao("120"), indices, fer)).toMatchObject({ carrego: 1020, resultado: 1000, valor_pagar: 500, lacunas: [] });
+describe("Corretagem (resultado 100%)", () => {
+  const sem = new Set<string>();
+  const base: BaseCorretagem = { contrato: "1", corretora: "120", ativo: "ABCD3T", data_operacao: "2026-11-02", data_liquidacao: "2026-11-06", tipo: "Antecipação total", qtd: 100, preco_spot: 10, preco_termo: 10.2, ida_planilha: null };
+  const p = { ...parametroPadrao("120"), custo_b3: 0.1 };
+  const indices = [{ data: "2026-11-04", cdi: 100 }, { data: "2026-11-05", cdi: 101 }, { data: "2026-11-06", cdi: 102 }];
+  it("valor crédito − IDA estimado × (CDI liquidação ÷ CDI D+2)", () => {
+    const r = calcularCorretagem(base, p, indices, sem)!;
+    expect(r).toMatchObject({ d2: "2026-11-04", fin_pregao: 1000, ida_estimado: true, lacunas: [] });
+    expect(r.valor_credito).toBeCloseTo(1020); expect(r.taxa).toBeCloseTo(2); expect(r.ida).toBeCloseTo(1001); expect(r.taxa_carrego).toBeCloseTo(1.02); expect(r.resultado).toBeCloseTo(1020 - 1001 * 1.02);
   });
-  it("excludes carrying broker 186", () => expect(calcularCorretagem({ ...base, corretora: "186" }, parametroPadrao("186"), indices, fer)).toBeNull());
-  it("blocks calculation on a missing intermediate CDI day", () => expect(calcularCorretagem(base, parametroPadrao("120"), indices.filter((i) => i.data !== "2026-11-04"), fer)).toMatchObject({ valor_pagar: null, lacunas: ["CDI ausente em 2026-11-04"] }));
-  it("does not require holidays or weekends inside the series", () => expect(calcularCorretagem(base, parametroPadrao("120"), indices.filter((i) => i.data !== "2026-11-04"), new Set(["2026-11-04"]))) .toMatchObject({ valor_pagar: 500 }));
-  it("requires confirmation for maturity application and leaves rebate blank", () => {
-    expect(parametroPadrao("120")).toMatchObject({ vale_vencimento: true, vencimento_confirmado: false, rebate: null });
-    expect(calcularCorretagem({ ...base, tipo: "Vencimento" }, parametroPadrao("120"), indices, fer)).toMatchObject({ valor_pagar: null, lacunas: ["Aplicação no vencimento a confirmar"] });
+  it("uses the broker sheet IDA and shows its difference to FIN × (1 + custo B3)", () => {
+    const r = calcularCorretagem({ ...base, ida_planilha: 1002 }, p, indices, sem)!;
+    expect(r.ida_estimado).toBe(false); expect(r.dif_ida).toBeCloseTo(1); expect(r.resultado).toBeCloseTo(1020 - 1002 * 1.02);
   });
-  it("groups concrete calculated and pending amounts without summing nulls as zero results", () => {
-    const a = calcularCorretagem(base, parametroPadrao("120"), indices, fer), b = calcularCorretagem({ ...base, valor: null }, parametroPadrao("120"), indices, fer);
-    if (!a || !b) throw new Error("Missing brokerage result");
-    expect(resumirCorretagem([a,b], "mes")).toEqual([{ grupo: "2026-11 · 120", calculados: 1, pendentes: 1, valor_pagar: 500 }]);
+  it("defaults: custo B3 0,0908%; division, maturity and rebate empty", () => expect(parametroPadrao("1026")).toEqual({ corretora: "1026", custo_b3: 0.0908, percentual_divisao: null, vale_vencimento: null, rebate: null }));
+  it("ignores division and rebate parameters", () => expect(calcularCorretagem(base, { ...p, percentual_divisao: 50, rebate: 10 }, indices, sem)!.resultado).toBeCloseTo(1020 - 1001 * 1.02));
+  it("excludes carrying broker 186", () => expect(calcularCorretagem({ ...base, corretora: "186" }, p, indices, sem)).toBeNull());
+  it("blocks on a missing CDI day, never estimating", () => expect(calcularCorretagem(base, p, indices.filter((i) => i.data !== "2026-11-05"), sem)).toMatchObject({ resultado: null, lacunas: ["CDI ausente em 2026-11-05"] }));
+  it("skips holidays inside the series", () => expect(calcularCorretagem(base, p, indices.filter((i) => i.data !== "2026-11-05"), new Set(["2026-11-05"]))!.resultado).not.toBeNull());
+  it("prorates sheet IDA by quantity on the same date and ticker", () => expect(idaDaPlanilha([{ data: "2026-11-02", papel: "ABCD3", qtde: 200, ida: 2002 } as LinhaGenial], "2026-11-02", "ABCD3T", 100)).toBeCloseTo(1001));
+  it("compares carry rate with the Genial selic column", () => expect(diferencaSelic(calcularCorretagem(base, p, indices, sem)!, [["2026-11-04", 1], ["2026-11-06", 1.01]])).toBeCloseTo(0.01));
+  it("groups results by month, counting pending apart", () => {
+    const a = calcularCorretagem(base, p, indices, sem)!, b = calcularCorretagem({ ...base, preco_termo: null }, p, indices, sem)!;
+    expect(resumirCorretagem([a, b], "mes")).toMatchObject([{ grupo: "2026-11 · 120", calculados: 1, pendentes: 1, estimados: 1 }]);
   });
 });
