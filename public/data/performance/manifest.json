@@ -549,6 +549,28 @@
    ],
    "avisos": 3,
    "erros": 0
+  },
+  {
+   "mes": "2026-11",
+   "fundos": [
+    "Debentures_INFRA_RF",
+    "Excellence_CIC",
+    "Excellence_FIM",
+    "Excellence_PREV_CIC",
+    "Excellence_PREV_FIM",
+    "Fundamental_CIC",
+    "Fundamental_FIA",
+    "Jabuticaba_FIM",
+    "Long_Biased_FIA",
+    "PLUS_CP_RF",
+    "TOP_CP_CIC",
+    "TOP_CP_RF",
+    "TOP_PREV_FIFE",
+    "TOP_PREV_ICATU",
+    "Vila_FIM_CP"
+   ],
+   "avisos": 5,
+   "erros": 0
   }
  ]
 }

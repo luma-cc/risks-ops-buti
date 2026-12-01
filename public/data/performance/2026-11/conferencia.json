@@ -1,0 +1,150 @@
+{
+ "mes": "2026-11",
+ "itens": [
+  {
+   "slug": "plus-cp-rf",
+   "tag": "PLUS_CP_RF",
+   "fundo_lamina": 0.009034746962468532,
+   "fundo_atribuicao": 0.00903474696246831,
+   "dif_fundo": 2.220446049250313e-16,
+   "benchmark": "CDI",
+   "bench_lamina": 0.009693962456030158,
+   "bench_atribuicao": 0.009693962456029936,
+   "dif_bench": 2.220446049250313e-16,
+   "ok": true
+  },
+  {
+   "slug": "top-cp-cic",
+   "tag": "TOP_CP_CIC",
+   "fundo_lamina": 0.009251922581649641,
+   "fundo_atribuicao": 0.009251922581650307,
+   "dif_fundo": -6.661338147750939e-16,
+   "benchmark": "CDI",
+   "bench_lamina": 0.009693962456030158,
+   "bench_atribuicao": 0.009693962456029936,
+   "dif_bench": 2.220446049250313e-16,
+   "ok": true
+  },
+  {
+   "slug": "top-prev-fife",
+   "tag": "TOP_PREV_FIFE",
+   "fundo_lamina": 0.009367701641994852,
+   "fundo_atribuicao": 0.009367701641995518,
+   "dif_fundo": -6.661338147750939e-16,
+   "benchmark": "CDI",
+   "bench_lamina": 0.009693962456030158,
+   "bench_atribuicao": 0.009693962456029936,
+   "dif_bench": 2.220446049250313e-16,
+   "ok": true
+  },
+  {
+   "slug": "top-prev-icatu",
+   "tag": "TOP_PREV_ICATU",
+   "fundo_lamina": 0.007726341018451821,
+   "fundo_atribuicao": 0.007726341018452487,
+   "dif_fundo": -6.661338147750939e-16,
+   "benchmark": "CDI",
+   "bench_lamina": 0.009693962456030158,
+   "bench_atribuicao": 0.009693962456029936,
+   "dif_bench": 2.220446049250313e-16,
+   "ok": true
+  },
+  {
+   "slug": "debentures-infra-rf",
+   "tag": "Debentures_INFRA_RF",
+   "fundo_lamina": 0.014604081699510107,
+   "fundo_atribuicao": 0.014604081699510107,
+   "dif_fundo": 0.0,
+   "benchmark": "IMA-B 5",
+   "bench_lamina": 0.018832992612961785,
+   "bench_atribuicao": 0.018832992612961785,
+   "dif_bench": 0.0,
+   "ok": true
+  },
+  {
+   "slug": "excellence-cic",
+   "tag": "Excellence_CIC",
+   "fundo_lamina": 0.0022438237138229233,
+   "fundo_atribuicao": 0.0022438237138233674,
+   "dif_fundo": -4.440892098500626e-16,
+   "benchmark": "CDI",
+   "bench_lamina": 0.009693962456030158,
+   "bench_atribuicao": 0.009693962456029936,
+   "dif_bench": 2.220446049250313e-16,
+   "ok": true
+  },
+  {
+   "slug": "excellence-prev-cic",
+   "tag": "Excellence_PREV_CIC",
+   "fundo_lamina": 0.01200759663238582,
+   "fundo_atribuicao": 0.012007596632385376,
+   "dif_fundo": 4.440892098500626e-16,
+   "benchmark": "CDI",
+   "bench_lamina": 0.009693962456030158,
+   "bench_atribuicao": 0.009693962456029936,
+   "dif_bench": 2.220446049250313e-16,
+   "ok": true
+  },
+  {
+   "slug": "excellence-prev-fim",
+   "tag": "Excellence_PREV_FIM",
+   "fundo_lamina": 0.012496692433438206,
+   "fundo_atribuicao": 0.012496692433438428,
+   "dif_fundo": -2.220446049250313e-16,
+   "benchmark": "CDI",
+   "bench_lamina": 0.009693962456030158,
+   "bench_atribuicao": 0.009693962456029936,
+   "dif_bench": 2.220446049250313e-16,
+   "ok": true
+  },
+  {
+   "slug": "fundamental-cic",
+   "tag": "Fundamental_CIC",
+   "fundo_lamina": 0.11348163347753193,
+   "fundo_atribuicao": 0.11348163347753126,
+   "dif_fundo": 6.661338147750939e-16,
+   "benchmark": "Ibovespa",
+   "bench_lamina": 0.062091044760120395,
+   "bench_atribuicao": 0.06209104476011995,
+   "dif_bench": 4.440892098500626e-16,
+   "ok": true
+  },
+  {
+   "slug": "long-biased-fia",
+   "tag": "Long_Biased_FIA",
+   "fundo_lamina": 0.06425709222048437,
+   "fundo_atribuicao": 0.06425709222048392,
+   "dif_fundo": 4.440892098500626e-16,
+   "benchmark": "Ibovespa",
+   "bench_lamina": 0.062091044760120395,
+   "bench_atribuicao": 0.06209104476011995,
+   "dif_bench": 4.440892098500626e-16,
+   "ok": true
+  },
+  {
+   "slug": "vila-fim-cp",
+   "tag": "Vila_FIM_CP",
+   "fundo_lamina": 0.012048215372887583,
+   "fundo_atribuicao": 0.012048215372887139,
+   "dif_fundo": 4.440892098500626e-16,
+   "benchmark": "CDI",
+   "bench_lamina": 0.009693962456030158,
+   "bench_atribuicao": 0.009693962456029936,
+   "dif_bench": 2.220446049250313e-16,
+   "ok": true
+  },
+  {
+   "slug": "jabuticaba-fim",
+   "tag": "Jabuticaba_FIM",
+   "fundo_lamina": 0.007512251321211805,
+   "fundo_atribuicao": 0.007512251321212027,
+   "dif_fundo": -2.220446049250313e-16,
+   "benchmark": "CDI",
+   "bench_lamina": 0.009693962456030158,
+   "bench_atribuicao": 0.009693962456029936,
+   "dif_bench": 2.220446049250313e-16,
+   "ok": true
+  }
+ ],
+ "divergencias": 0
+}

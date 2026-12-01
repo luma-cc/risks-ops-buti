@@ -1,24 +1,834 @@
 {
-"versao_schema":"1.0",
-"fundo":{"slug":"excellence-prev-cic","aba":"Excellence PREV CIC","cnpj":"28.819.628/0001-32","benchmark":"CDI","nome_oficial":"BUTIA EXCELLENCE PREVIDÊNCIA FUNDO DE INVESTIMENTO FINANCEIRO EM COTAS DE FUNDOS DE INVESTIMENTO MULTIMERCADO","nivel_risco_1_a_5":4,"morningstar_estrelas":null,"premios":[],"classe":"Multimercado","mfo_exclusivo":false,"ordem":8,"estrutura":"fic_ou_unico","classificacao_anbima":"Previdência - multimercados livre","nome_interno":"Excellence_PREV_CIC","grupo_anbima":"previdencia"},
-"competencia":"2026-11-30",
-"competencia_texto":"30 de Novembro de 2026",
-"patrimonio":[{"rotulo":"Patrimônio","valor":123339658.1624},{"rotulo":"Patrimônio Médio","valor":117828317.7522168}],
-"graficos":[],
-"secoes_texto":[{"lado":"esquerda","titulo":"CARACTERÍSTICAS PRINCIPAIS","texto":"INÍCIO DO FUNDO: 29/01/2018\nCÓDIGO ANBIMA: 460192\nCNPJ: 28.819.628/0001-32"},{"lado":"esquerda","titulo":"OBJETIVO DO FUNDO","texto":"O fundo busca combinar a análise fundamentalista com a análise quantitativa de dados econômicos e financeiros para encontrar estratégias que possuam a melhor relação risco-retorno, em um portfólio otimizado. A tomada de risco ocorre mediante operações principalmente nos mercados de juros, câmbio, ações e crédito privado utilizando-se dos instrumentos disponíveis tanto nos mercados à vista quanto nos mercados de derivativos."},{"lado":"esquerda","titulo":"CLASSIFICAÇÃO ANBIMA","texto":"Previdência Multimercado"},{"lado":"esquerda","titulo":"ADMINISTRADOR","texto":"BTG Pactual Serviços Financeiros S/A DTVM"},{"lado":"esquerda","titulo":"GESTOR","texto":"Butiá Gestão de Investimentos Ltda"},{"lado":"esquerda","titulo":"CONTROLADORIA E ESCRITURAÇÃO","texto":"BTG Pactual Serviços Financeiros S/A DTVM"},{"lado":"esquerda","titulo":"CUSTÓDIA E TESOURARIA","texto":"Banco BTG Pactual S/A"},{"lado":"esquerda","titulo":"RISCO","texto":"A Butiá Gestão de Investimentos Ltda classifica os fundos sob sua gestão numa escala de 1 a 5 de acordo com o risco envolvido na estratégia de investimento de cada um deles. Nessa escala, a classificação do fundo é:\nO fundo poderá aplicar seus recursos em fundos de investimento que realizem operações no mercado de derivativos."},{"lado":"direita","titulo":"PÚBLICO ALVO","texto":"O FUNDO é destinado a receber aplicações da BTG PACTUAL VIDA E PREVIDÊNCIA S/A, inscrita no CNPJ/MF sob o n.º 19.449.767/0001-20, considerada investidor profissional nos termos da Instrução CVM n.º 539 (“ICVM 539”), doravante designada “INSTITUIDORA”, que direcionará para este FUNDO os recursos financeiros oriundos das Reservas Técnicas dos Planos Geradores de Benefício Livre – PGBL e dos Vidas Geradores de Benefício Livre – VGBL por ela instituídos."},{"lado":"direita","titulo":"TAXA DE ADMINISTRAÇÃO","texto":"1,6% a.a. sobre o patrimônio líquido do Fundo, apropriada diariamente no valor da cota."},{"lado":"direita","titulo":"TAXA DE PERFORMANCE","texto":"Não há."},{"lado":"direita","titulo":"APLICAÇÕES","texto":"Cota de D+0 da efetiva disponibilidade dos recursos."},{"lado":"direita","titulo":"RESGATES","texto":"Cotização em D+0 e pagamento em D+3 dias úteis após a cotização."},{"lado":"direita","titulo":"TAXA DE SAÍDA","texto":"Não há."},{"lado":"direita","titulo":"MOVIMENTAÇÕES","texto":"Inicial: R$1.000,00\nMovimentação Mínima: não há\nSaldo Mínimo: não há"}],
-"notas":["(ii) Data de abertura do fundo: 29/01/2018. Para avaliação da performance de um fundo de investimento, é recomendável a análise de no mínimo 12 (doze) meses."],
-"avisos":["Rentabilidade obtida no passado não representa garantia de resultados futuros. O investimento em Fundo não é garantido pelo Fundo Garantidor de Crédito - FGC. Leia a lâmina de informações essenciais, se houver, e o regulamento antes de investir. A rentabilidade divulgada não é líquida de impostos. Para maiores informações, favor acessar o site www.butiainvestimentos.com.br"],
-"numericos_soltos_a_confirmar":[],
-"campos_manuais_pendentes":[],
-"validacao":{"ok":true,"erros":[],"avisos":["motor: cota com variação diária de +2.16% em 05/10/2026 - confira a série; a lâmina foi gerada normalmente"]},
-"perfil_risco_retorno_excel":null,
-"rentabilidade_anual_excel":null,
-"rentabilidade_mensal_excel":null,
-"perfil_risco_retorno":{"colunas":["Fundo","CDI"],"linhas":[{"id":"meses_acima","rotulo":"Meses acima do benchmark","por_benchmark":{"CDI":46}},{"id":"meses_abaixo","rotulo":"Meses abaixo do benchmark","por_benchmark":{"CDI":61}},{"id":"maior_mensal","rotulo":"Maior retorno mensal","fundo":0.03386347278112378,"por_benchmark":{"CDI":0.012757340022909736}},{"id":"menor_mensal","rotulo":"Menor retorno mensal","fundo":-0.045785558294547224,"por_benchmark":{"CDI":0.0005289500217176002}},{"id":"retorno_6","rotulo":"Retorno últimos 6 m","fundo":0.03412740951921078,"por_benchmark":{"CDI":0.06734959642074512}},{"id":"retorno_12","rotulo":"Retorno últimos 12 m","fundo":0.10616373506891175,"por_benchmark":{"CDI":0.14154538712259912}},{"id":"retorno_24","rotulo":"Retorno últimos 24 m","fundo":0.2403427503239668,"por_benchmark":{"CDI":0.301172376664955}},{"id":"retorno_36","rotulo":"Retorno últimos 36 m","fundo":0.32515954362289934,"por_benchmark":{"CDI":0.44221080131710155}},{"id":"retorno_48","rotulo":"Retorno últimos 48 m","fundo":0.4654926184701049,"por_benchmark":{"CDI":0.6340504318480746}},{"id":"retorno_inicio","rotulo":"Retorno desde o início","fundo":0.7904488999999999,"por_benchmark":{"CDI":1.185382107293874}},{"id":"patrimonio","rotulo":"Patrimônio","fundo":123339658.1624},{"id":"pl_medio_12m","rotulo":"Patrimônio médio 12 meses","fundo":117828317.7522168},{"id":"vol_anual","rotulo":"Volatilidade anualizada","fundo":0.07908567490775147,"nota_ref":"*","por_benchmark":{"CDI":0.00011026825998412607}}],"extras":[{"id":"var_21du_95","rotulo":"VaR (21du - 95%)","fundo":0.037552119904180996,"nota_ref":"*","por_benchmark":{"CDI":5.235849507991555e-05}}],"metodologia":{"vol_var":"EWMA lambda=0,97, em desvio da média móvel exponencial, sobre retornos diários da cota; VaR paramétrico 95% (z=1,645); VaR 21du = VaR 1du x raiz(21)","retornos":"fim do mês-calendário da competência menos N meses","primeiro_mes":"parcial, conta na contagem de meses","benchmark":"vol. e VaR do benchmark calculados com a mesma metodologia do fundo, sobre as mesmas datas"}},
-"nota_metodologica":"Volatilidade e VaR calculados sobre a série histórica de cotas do fundo e dos benchmarks, com volatilidade estimada por EWMA (λ = 0,97), calculada em desvio da média móvel exponencial dos retornos diários e anualizada por √252. VaR paramétrico (distribuição normal), 95% de confiança, horizonte de 21 dias úteis.",
-"nota_metodologica_marca":"*",
-"rentabilidade_anual":{"anos":[2018,2019,2020,2021,2022,2023,2024],"linhas":[{"rotulo":"Fundo","valores":{"2018":0.017746599999999946,"2019":0.08532457882934708,"2020":0.05201725461879203,"2021":-0.05698808537963629,"2022":0.1274635083872786,"2023":0.1122120532184041,"2024":0.04755798756614249}},{"rotulo":"CDI","valores":{"2018":0.05862003358418777,"2019":0.059678620048612796,"2020":0.027676994315493086,"2021":0.04395150132914338,"2022":0.12373003545303485,"2023":0.13047439358482293,"2024":0.10873972815424149}}]},
-"rentabilidade_mensal":[{"ano":2018,"exibir_na_lamina":false,"linhas":{"Fundo":{"meses":[-0.0001470999999999556,0.004817908714371821,0.010591636000713,0.0006454178777897113,-0.04064917494818965,-0.0061357284319188965,0.0218878524354591,-0.0008410021108395949,-0.001972685120589457,0.022223631503335728,0.00722505658821615,0.001389503297339889],"ano":0.017746599999999946,"acumulado":0.017746599999999946},"CDI":{"meses":[0.0005289500217176002,0.004658604907841202,0.00532493226637798,0.005175128417312713,0.005175128417312713,0.005175128417312935,0.00542223003971154,0.005669392406959517,0.004681107347350721,0.005430104988159989,0.004935583788282072,0.004935583788282072],"ano":0.05862003358418777,"acumulado":0.05862003358418777}}},{"ano":2019,"exibir_na_lamina":false,"linhas":{"Fundo":{"meses":[0.02314908249263614,-0.004243131105010733,-0.0005704569278016658,0.003368533680415453,0.004289338378210772,0.011210657551074643,0.001796574301856646,0.0006839336193975587,0.010444987963532437,0.013697147101595197,-0.002778611918813789,0.021563354782193178],"ano":0.08532457882934708,"acumulado":0.10458539999999994},"CDI":{"meses":[0.005430479987243331,0.004935583788282072,0.004688227046066418,0.005183001430342893,0.005430479987243109,0.00468822704606664,0.005678019473980278,0.00503589879902977,0.004656434971701762,0.004811643531675847,0.0038038297119624698,0.0037660015594751517],"ano":0.059678620048612796,"acumulado":0.12179701634430828}}},{"ano":2020,"exibir_na_lamina":false,"linhas":{"Fundo":{"meses":[-0.0012195526031758552,-0.0020902102474142925,-0.045785558294547224,-0.011213054799716793,0.013618730047454175,0.017514516916877554,0.0328102405488786,0.0022569691253526702,-0.013314382606305575,0.003270652827349174,0.023853642566651123,0.03386347278112378],"ano":0.05201725461879203,"acumulado":0.1620429000000001},"CDI":{"meses":[0.003766236288896385,0.002946816296238497,0.003402859829747751,0.0028492620001479008,0.0023869630059243363,0.002152368667039939,0.0019433903500789551,0.0016086669758630379,0.0015697102274148111,0.0015697102274154773,0.0014949062791567158,0.0016445197629517683],"ano":0.027676994315493086,"acumulado":0.15284498598880658}}},{"ano":2021,"exibir_na_lamina":false,"linhas":{"Fundo":{"meses":[-0.008511820002514714,-0.015686040676237356,0.004363716781307536,0.014178932754851825,0.007167206511272894,-0.0028128229866584142,-0.014994765058569448,-0.014844307982878946,-0.013650531437276792,-0.03376711301175139,0.00627460892505427,0.01493815317835634],"ano":-0.05698808537963629,"acumulado":0.09582029999999997},"CDI":{"meses":[0.0014949062791564938,0.0013453151428044485,0.001981719653571634,0.0020779462200812837,0.002674248103344379,0.003048984554259171,0.003556163746277541,0.004241377295210791,0.0043821867949409565,0.004803930938686918,0.005867546838883353,0.007635557359201739],"ano":0.04395150132914338,"acumulado":0.20351425392278988}}},{"ano":2022,"exibir_na_lamina":false,"linhas":{"Fundo":{"meses":[0.022050056929954653,-0.0002462536938054871,0.01773597280861039,0.012692019289791467,0.006826599553443113,-0.004037324814012866,0.0019900329843063336,0.029297211716676985,0.016108044755442474,0.01196100915350784,-0.004467085667639092,0.011261656134954112],"ano":0.1274635083872786,"acumulado":0.23549740000000008},"CDI":{"meses":[0.007322755953916182,0.0074957662692651805,0.009234482259188104,0.00834325163831795,0.010310223643963834,0.010135477621973754,0.010348528288470327,0.01167593403239442,0.010719830392053709,0.01020676620256289,0.010206766202563333,0.011233155156776142],"ano":0.12373003545303485,"acumulado":0.3524251152288893}}},{"ano":2023,"exibir_na_lamina":false,"linhas":{"Fundo":{"meses":[0.00830005793618005,0.003332284167933519,0.004940062163208969,0.003983351669510471,0.018906235466341403,0.01566163155537037,0.013009333912418208,0.004824264344694074,-0.003231548975491716,-0.0044514415112213435,0.02496047309993621,0.017034466603434995],"ano":0.1122120532184041,"acumulado":0.37413509999999994},"CDI":{"meses":[0.011233155156776364,0.009181419020249049,0.011746740629072105,0.009181419020249493,0.011233155156776586,0.010719830392053487,0.010719830392053487,0.011392757195864744,0.009746842830638647,0.009975719105091096,0.009177725718554575,0.00896317956777759],"ano":0.13047439358482293,"acumulado":0.5288819620072631}}},{"ano":2024,"exibir_na_lamina":false,"linhas":{"Fundo":{"meses":[0.0013411345070801772,0.006372994335665405,0.00609028175614168,-0.01635337155857608,0.0060733477748862175,0.008414034376660773,0.00814538571634782,0.012618025555104717,0.0035541377363823567,0.005847893684821193,0.007542163055538786,-0.002788478151263707],"ano":0.04755798756614249,"acumulado":0.43948619999999994},"CDI":{"meses":[0.009666955541782762,0.008020033080282207,0.008334805459355277,0.008874229365012143,0.008333382115758736,0.007883287579384612,0.009071128899151182,0.008675026326099733,0.008342432879406614,0.009279469338662638,0.00791191190063767,0.009278491050275672],"ano":0.10873972815424149,"acumulado":0.6951321709358562}}},{"ano":2025,"exibir_na_lamina":true,"linhas":{"Fundo":{"meses":[0.017500202502809703,-0.0022540798230327175,0.006246031137776997,0.01270775362838239,0.01283992794475064,0.021095971078126663,0.003385815881895793,0.01107040392776848,0.014117158837141597,0.012500011044419557,0.008909772819212236,0.00717893260462632],"ano":0.1325089465949727,"acumulado":0.630231},"CDI":{"meses":[0.010096473176575582,0.009853321565689077,0.009605091742936889,0.01055878216843098,0.011370255134213858,0.010961809915335463,0.012757340022909736,0.011641575009650795,0.012199303775378256,0.01275734002290907,0.010527039246001957,0.012199303775378256],"ano":0.14313275115510837,"acumulado":0.9377611021334367}}},{"ano":2026,"exibir_na_lamina":true,"linhas":{"Fundo":{"meses":[0.02612648146182961,0.015484541343042002,-0.016070336471547764,0.027389888999040934,0.008242919083963685,-0.01434159927271128,0.008298997117837992,0.00809510581195716,0.005564320827716296,0.014292354784382733,0.01200759663238582,null],"ano":0.09827926226405936,"acumulado":0.7904488999999999},"CDI":{"meses":[0.011641575009650573,0.00996988308513358,0.012129663772555865,0.010909381458253486,0.010734258154149634,0.011203753938157979,0.012152186695819855,0.010940102007106711,0.010825591880046614,0.01071983039205393,0.009693962456030158,null],"ano":0.12778716885575392,"acumulado":1.185382107293874}}}],
-"rentabilidade_meta":{"anos_parciais":{"2018":"29/01/2018"},"inicio_serie":"2018-01-29"},
-"motor":{"versao":"3.9","corte":"2026-11-30","hist_sha256":"550a8d2987c132d9","gerado_em":"2026-12-01T21:06:10"}
+ "versao_schema": "1.0",
+ "fundo": {
+  "slug": "excellence-prev-cic",
+  "aba": "Excellence PREV CIC",
+  "cnpj": "28.819.628/0001-32",
+  "benchmark": "CDI",
+  "nome_oficial": "BUTIA EXCELLENCE PREVIDÊNCIA FUNDO DE INVESTIMENTO FINANCEIRO EM COTAS DE FUNDOS DE INVESTIMENTO MULTIMERCADO",
+  "nivel_risco_1_a_5": 4,
+  "morningstar_estrelas": null,
+  "premios": [],
+  "classe": "Multimercado",
+  "mfo_exclusivo": false,
+  "ordem": 8,
+  "estrutura": "fic_ou_unico",
+  "classificacao_anbima": "Previdência - multimercados livre",
+  "nome_interno": "Excellence_PREV_CIC",
+  "grupo_anbima": "previdencia"
+ },
+ "competencia": "2026-11-30",
+ "competencia_texto": "30 de Novembro de 2026",
+ "patrimonio": [
+  {
+   "rotulo": "Patrimônio",
+   "valor": 123339658.1624
+  },
+  {
+   "rotulo": "Patrimônio Médio",
+   "valor": 117828317.7522168
+  }
+ ],
+ "graficos": [],
+ "secoes_texto": [
+  {
+   "lado": "esquerda",
+   "titulo": "CARACTERÍSTICAS PRINCIPAIS",
+   "texto": "INÍCIO DO FUNDO: 29/01/2018\nCÓDIGO ANBIMA: 460192\nCNPJ: 28.819.628/0001-32"
+  },
+  {
+   "lado": "esquerda",
+   "titulo": "OBJETIVO DO FUNDO",
+   "texto": "O fundo busca combinar a análise fundamentalista com a análise quantitativa de dados econômicos e financeiros para encontrar estratégias que possuam a melhor relação risco-retorno, em um portfólio otimizado. A tomada de risco ocorre mediante operações principalmente nos mercados de juros, câmbio, ações e crédito privado utilizando-se dos instrumentos disponíveis tanto nos mercados à vista quanto nos mercados de derivativos."
+  },
+  {
+   "lado": "esquerda",
+   "titulo": "CLASSIFICAÇÃO ANBIMA",
+   "texto": "Previdência Multimercado"
+  },
+  {
+   "lado": "esquerda",
+   "titulo": "ADMINISTRADOR",
+   "texto": "BTG Pactual Serviços Financeiros S/A DTVM"
+  },
+  {
+   "lado": "esquerda",
+   "titulo": "GESTOR",
+   "texto": "Butiá Gestão de Investimentos Ltda"
+  },
+  {
+   "lado": "esquerda",
+   "titulo": "CONTROLADORIA E ESCRITURAÇÃO",
+   "texto": "BTG Pactual Serviços Financeiros S/A DTVM"
+  },
+  {
+   "lado": "esquerda",
+   "titulo": "CUSTÓDIA E TESOURARIA",
+   "texto": "Banco BTG Pactual S/A"
+  },
+  {
+   "lado": "esquerda",
+   "titulo": "RISCO",
+   "texto": "A Butiá Gestão de Investimentos Ltda classifica os fundos sob sua gestão numa escala de 1 a 5 de acordo com o risco envolvido na estratégia de investimento de cada um deles. Nessa escala, a classificação do fundo é:\nO fundo poderá aplicar seus recursos em fundos de investimento que realizem operações no mercado de derivativos."
+  },
+  {
+   "lado": "direita",
+   "titulo": "PÚBLICO ALVO",
+   "texto": "O FUNDO é destinado a receber aplicações da BTG PACTUAL VIDA E PREVIDÊNCIA S/A, inscrita no CNPJ/MF sob o n.º 19.449.767/0001-20, considerada investidor profissional nos termos da Instrução CVM n.º 539 (“ICVM 539”), doravante designada “INSTITUIDORA”, que direcionará para este FUNDO os recursos financeiros oriundos das Reservas Técnicas dos Planos Geradores de Benefício Livre – PGBL e dos Vidas Geradores de Benefício Livre – VGBL por ela instituídos."
+  },
+  {
+   "lado": "direita",
+   "titulo": "TAXA DE ADMINISTRAÇÃO",
+   "texto": "1,6% a.a. sobre o patrimônio líquido do Fundo, apropriada diariamente no valor da cota."
+  },
+  {
+   "lado": "direita",
+   "titulo": "TAXA DE PERFORMANCE",
+   "texto": "Não há."
+  },
+  {
+   "lado": "direita",
+   "titulo": "APLICAÇÕES",
+   "texto": "Cota de D+0 da efetiva disponibilidade dos recursos."
+  },
+  {
+   "lado": "direita",
+   "titulo": "RESGATES",
+   "texto": "Cotização em D+0 e pagamento em D+3 dias úteis após a cotização."
+  },
+  {
+   "lado": "direita",
+   "titulo": "TAXA DE SAÍDA",
+   "texto": "Não há."
+  },
+  {
+   "lado": "direita",
+   "titulo": "MOVIMENTAÇÕES",
+   "texto": "Inicial: R$1.000,00\nMovimentação Mínima: não há\nSaldo Mínimo: não há"
+  }
+ ],
+ "notas": [
+  "(ii) Data de abertura do fundo: 29/01/2018. Para avaliação da performance de um fundo de investimento, é recomendável a análise de no mínimo 12 (doze) meses."
+ ],
+ "avisos": [
+  "Rentabilidade obtida no passado não representa garantia de resultados futuros. O investimento em Fundo não é garantido pelo Fundo Garantidor de Crédito - FGC. Leia a lâmina de informações essenciais, se houver, e o regulamento antes de investir. A rentabilidade divulgada não é líquida de impostos. Para maiores informações, favor acessar o site www.butiainvestimentos.com.br"
+ ],
+ "numericos_soltos_a_confirmar": [],
+ "campos_manuais_pendentes": [],
+ "validacao": {
+  "ok": true,
+  "erros": [],
+  "avisos": [
+   "motor: cota com variação diária de +2.16% em 05/10/2026 - confira a série; a lâmina foi gerada normalmente"
+  ]
+ },
+ "perfil_risco_retorno_excel": null,
+ "rentabilidade_anual_excel": null,
+ "rentabilidade_mensal_excel": null,
+ "perfil_risco_retorno": {
+  "colunas": [
+   "Fundo",
+   "CDI"
+  ],
+  "linhas": [
+   {
+    "id": "meses_acima",
+    "rotulo": "Meses acima do benchmark",
+    "por_benchmark": {
+     "CDI": 46
+    }
+   },
+   {
+    "id": "meses_abaixo",
+    "rotulo": "Meses abaixo do benchmark",
+    "por_benchmark": {
+     "CDI": 61
+    }
+   },
+   {
+    "id": "maior_mensal",
+    "rotulo": "Maior retorno mensal",
+    "fundo": 0.03386347278112378,
+    "por_benchmark": {
+     "CDI": 0.012757340022909736
+    }
+   },
+   {
+    "id": "menor_mensal",
+    "rotulo": "Menor retorno mensal",
+    "fundo": -0.045785558294547224,
+    "por_benchmark": {
+     "CDI": 0.0005289500217176002
+    }
+   },
+   {
+    "id": "retorno_6",
+    "rotulo": "Retorno últimos 6 m",
+    "fundo": 0.03412740951921078,
+    "por_benchmark": {
+     "CDI": 0.06734959642074512
+    }
+   },
+   {
+    "id": "retorno_12",
+    "rotulo": "Retorno últimos 12 m",
+    "fundo": 0.10616373506891175,
+    "por_benchmark": {
+     "CDI": 0.14154538712259912
+    }
+   },
+   {
+    "id": "retorno_24",
+    "rotulo": "Retorno últimos 24 m",
+    "fundo": 0.2403427503239668,
+    "por_benchmark": {
+     "CDI": 0.301172376664955
+    }
+   },
+   {
+    "id": "retorno_36",
+    "rotulo": "Retorno últimos 36 m",
+    "fundo": 0.32515954362289934,
+    "por_benchmark": {
+     "CDI": 0.44221080131710155
+    }
+   },
+   {
+    "id": "retorno_48",
+    "rotulo": "Retorno últimos 48 m",
+    "fundo": 0.4654926184701049,
+    "por_benchmark": {
+     "CDI": 0.6340504318480746
+    }
+   },
+   {
+    "id": "retorno_inicio",
+    "rotulo": "Retorno desde o início",
+    "fundo": 0.7904488999999999,
+    "por_benchmark": {
+     "CDI": 1.185382107293874
+    }
+   },
+   {
+    "id": "patrimonio",
+    "rotulo": "Patrimônio",
+    "fundo": 123339658.1624
+   },
+   {
+    "id": "pl_medio_12m",
+    "rotulo": "Patrimônio médio 12 meses",
+    "fundo": 117828317.7522168
+   },
+   {
+    "id": "vol_anual",
+    "rotulo": "Volatilidade anualizada",
+    "fundo": 0.07908567490775147,
+    "nota_ref": "*",
+    "por_benchmark": {
+     "CDI": 0.00011026825998412607
+    }
+   }
+  ],
+  "extras": [
+   {
+    "id": "var_21du_95",
+    "rotulo": "VaR (21du - 95%)",
+    "fundo": 0.037552119904180996,
+    "nota_ref": "*",
+    "por_benchmark": {
+     "CDI": 5.235849507991555e-05
+    }
+   }
+  ],
+  "metodologia": {
+   "vol_var": "EWMA lambda=0,97, em desvio da média móvel exponencial, sobre retornos diários da cota; VaR paramétrico 95% (z=1,645); VaR 21du = VaR 1du x raiz(21)",
+   "retornos": "fim do mês-calendário da competência menos N meses",
+   "primeiro_mes": "parcial, conta na contagem de meses",
+   "benchmark": "vol. e VaR do benchmark calculados com a mesma metodologia do fundo, sobre as mesmas datas"
+  }
+ },
+ "nota_metodologica": "Volatilidade e VaR calculados sobre a série histórica de cotas do fundo e dos benchmarks, com volatilidade estimada por EWMA (λ = 0,97), calculada em desvio da média móvel exponencial dos retornos diários e anualizada por √252. VaR paramétrico (distribuição normal), 95% de confiança, horizonte de 21 dias úteis.",
+ "nota_metodologica_marca": "*",
+ "rentabilidade_anual": {
+  "anos": [
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024
+  ],
+  "linhas": [
+   {
+    "rotulo": "Fundo",
+    "valores": {
+     "2018": 0.017746599999999946,
+     "2019": 0.08532457882934708,
+     "2020": 0.05201725461879203,
+     "2021": -0.05698808537963629,
+     "2022": 0.1274635083872786,
+     "2023": 0.1122120532184041,
+     "2024": 0.04755798756614249
+    }
+   },
+   {
+    "rotulo": "CDI",
+    "valores": {
+     "2018": 0.05862003358418777,
+     "2019": 0.059678620048612796,
+     "2020": 0.027676994315493086,
+     "2021": 0.04395150132914338,
+     "2022": 0.12373003545303485,
+     "2023": 0.13047439358482293,
+     "2024": 0.10873972815424149
+    }
+   }
+  ]
+ },
+ "rentabilidade_mensal": [
+  {
+   "ano": 2018,
+   "exibir_na_lamina": false,
+   "linhas": {
+    "Fundo": {
+     "meses": [
+      -0.0001470999999999556,
+      0.004817908714371821,
+      0.010591636000713,
+      0.0006454178777897113,
+      -0.04064917494818965,
+      -0.0061357284319188965,
+      0.0218878524354591,
+      -0.0008410021108395949,
+      -0.001972685120589457,
+      0.022223631503335728,
+      0.00722505658821615,
+      0.001389503297339889
+     ],
+     "ano": 0.017746599999999946,
+     "acumulado": 0.017746599999999946
+    },
+    "CDI": {
+     "meses": [
+      0.0005289500217176002,
+      0.004658604907841202,
+      0.00532493226637798,
+      0.005175128417312713,
+      0.005175128417312713,
+      0.005175128417312935,
+      0.00542223003971154,
+      0.005669392406959517,
+      0.004681107347350721,
+      0.005430104988159989,
+      0.004935583788282072,
+      0.004935583788282072
+     ],
+     "ano": 0.05862003358418777,
+     "acumulado": 0.05862003358418777
+    }
+   }
+  },
+  {
+   "ano": 2019,
+   "exibir_na_lamina": false,
+   "linhas": {
+    "Fundo": {
+     "meses": [
+      0.02314908249263614,
+      -0.004243131105010733,
+      -0.0005704569278016658,
+      0.003368533680415453,
+      0.004289338378210772,
+      0.011210657551074643,
+      0.001796574301856646,
+      0.0006839336193975587,
+      0.010444987963532437,
+      0.013697147101595197,
+      -0.002778611918813789,
+      0.021563354782193178
+     ],
+     "ano": 0.08532457882934708,
+     "acumulado": 0.10458539999999994
+    },
+    "CDI": {
+     "meses": [
+      0.005430479987243331,
+      0.004935583788282072,
+      0.004688227046066418,
+      0.005183001430342893,
+      0.005430479987243109,
+      0.00468822704606664,
+      0.005678019473980278,
+      0.00503589879902977,
+      0.004656434971701762,
+      0.004811643531675847,
+      0.0038038297119624698,
+      0.0037660015594751517
+     ],
+     "ano": 0.059678620048612796,
+     "acumulado": 0.12179701634430828
+    }
+   }
+  },
+  {
+   "ano": 2020,
+   "exibir_na_lamina": false,
+   "linhas": {
+    "Fundo": {
+     "meses": [
+      -0.0012195526031758552,
+      -0.0020902102474142925,
+      -0.045785558294547224,
+      -0.011213054799716793,
+      0.013618730047454175,
+      0.017514516916877554,
+      0.0328102405488786,
+      0.0022569691253526702,
+      -0.013314382606305575,
+      0.003270652827349174,
+      0.023853642566651123,
+      0.03386347278112378
+     ],
+     "ano": 0.05201725461879203,
+     "acumulado": 0.1620429000000001
+    },
+    "CDI": {
+     "meses": [
+      0.003766236288896385,
+      0.002946816296238497,
+      0.003402859829747751,
+      0.0028492620001479008,
+      0.0023869630059243363,
+      0.002152368667039939,
+      0.0019433903500789551,
+      0.0016086669758630379,
+      0.0015697102274148111,
+      0.0015697102274154773,
+      0.0014949062791567158,
+      0.0016445197629517683
+     ],
+     "ano": 0.027676994315493086,
+     "acumulado": 0.15284498598880658
+    }
+   }
+  },
+  {
+   "ano": 2021,
+   "exibir_na_lamina": false,
+   "linhas": {
+    "Fundo": {
+     "meses": [
+      -0.008511820002514714,
+      -0.015686040676237356,
+      0.004363716781307536,
+      0.014178932754851825,
+      0.007167206511272894,
+      -0.0028128229866584142,
+      -0.014994765058569448,
+      -0.014844307982878946,
+      -0.013650531437276792,
+      -0.03376711301175139,
+      0.00627460892505427,
+      0.01493815317835634
+     ],
+     "ano": -0.05698808537963629,
+     "acumulado": 0.09582029999999997
+    },
+    "CDI": {
+     "meses": [
+      0.0014949062791564938,
+      0.0013453151428044485,
+      0.001981719653571634,
+      0.0020779462200812837,
+      0.002674248103344379,
+      0.003048984554259171,
+      0.003556163746277541,
+      0.004241377295210791,
+      0.0043821867949409565,
+      0.004803930938686918,
+      0.005867546838883353,
+      0.007635557359201739
+     ],
+     "ano": 0.04395150132914338,
+     "acumulado": 0.20351425392278988
+    }
+   }
+  },
+  {
+   "ano": 2022,
+   "exibir_na_lamina": false,
+   "linhas": {
+    "Fundo": {
+     "meses": [
+      0.022050056929954653,
+      -0.0002462536938054871,
+      0.01773597280861039,
+      0.012692019289791467,
+      0.006826599553443113,
+      -0.004037324814012866,
+      0.0019900329843063336,
+      0.029297211716676985,
+      0.016108044755442474,
+      0.01196100915350784,
+      -0.004467085667639092,
+      0.011261656134954112
+     ],
+     "ano": 0.1274635083872786,
+     "acumulado": 0.23549740000000008
+    },
+    "CDI": {
+     "meses": [
+      0.007322755953916182,
+      0.0074957662692651805,
+      0.009234482259188104,
+      0.00834325163831795,
+      0.010310223643963834,
+      0.010135477621973754,
+      0.010348528288470327,
+      0.01167593403239442,
+      0.010719830392053709,
+      0.01020676620256289,
+      0.010206766202563333,
+      0.011233155156776142
+     ],
+     "ano": 0.12373003545303485,
+     "acumulado": 0.3524251152288893
+    }
+   }
+  },
+  {
+   "ano": 2023,
+   "exibir_na_lamina": false,
+   "linhas": {
+    "Fundo": {
+     "meses": [
+      0.00830005793618005,
+      0.003332284167933519,
+      0.004940062163208969,
+      0.003983351669510471,
+      0.018906235466341403,
+      0.01566163155537037,
+      0.013009333912418208,
+      0.004824264344694074,
+      -0.003231548975491716,
+      -0.0044514415112213435,
+      0.02496047309993621,
+      0.017034466603434995
+     ],
+     "ano": 0.1122120532184041,
+     "acumulado": 0.37413509999999994
+    },
+    "CDI": {
+     "meses": [
+      0.011233155156776364,
+      0.009181419020249049,
+      0.011746740629072105,
+      0.009181419020249493,
+      0.011233155156776586,
+      0.010719830392053487,
+      0.010719830392053487,
+      0.011392757195864744,
+      0.009746842830638647,
+      0.009975719105091096,
+      0.009177725718554575,
+      0.00896317956777759
+     ],
+     "ano": 0.13047439358482293,
+     "acumulado": 0.5288819620072631
+    }
+   }
+  },
+  {
+   "ano": 2024,
+   "exibir_na_lamina": false,
+   "linhas": {
+    "Fundo": {
+     "meses": [
+      0.0013411345070801772,
+      0.006372994335665405,
+      0.00609028175614168,
+      -0.01635337155857608,
+      0.0060733477748862175,
+      0.008414034376660773,
+      0.00814538571634782,
+      0.012618025555104717,
+      0.0035541377363823567,
+      0.005847893684821193,
+      0.007542163055538786,
+      -0.002788478151263707
+     ],
+     "ano": 0.04755798756614249,
+     "acumulado": 0.43948619999999994
+    },
+    "CDI": {
+     "meses": [
+      0.009666955541782762,
+      0.008020033080282207,
+      0.008334805459355277,
+      0.008874229365012143,
+      0.008333382115758736,
+      0.007883287579384612,
+      0.009071128899151182,
+      0.008675026326099733,
+      0.008342432879406614,
+      0.009279469338662638,
+      0.00791191190063767,
+      0.009278491050275672
+     ],
+     "ano": 0.10873972815424149,
+     "acumulado": 0.6951321709358562
+    }
+   }
+  },
+  {
+   "ano": 2025,
+   "exibir_na_lamina": true,
+   "linhas": {
+    "Fundo": {
+     "meses": [
+      0.017500202502809703,
+      -0.0022540798230327175,
+      0.006246031137776997,
+      0.01270775362838239,
+      0.01283992794475064,
+      0.021095971078126663,
+      0.003385815881895793,
+      0.01107040392776848,
+      0.014117158837141597,
+      0.012500011044419557,
+      0.008909772819212236,
+      0.00717893260462632
+     ],
+     "ano": 0.1325089465949727,
+     "acumulado": 0.630231
+    },
+    "CDI": {
+     "meses": [
+      0.010096473176575582,
+      0.009853321565689077,
+      0.009605091742936889,
+      0.01055878216843098,
+      0.011370255134213858,
+      0.010961809915335463,
+      0.012757340022909736,
+      0.011641575009650795,
+      0.012199303775378256,
+      0.01275734002290907,
+      0.010527039246001957,
+      0.012199303775378256
+     ],
+     "ano": 0.14313275115510837,
+     "acumulado": 0.9377611021334367
+    }
+   }
+  },
+  {
+   "ano": 2026,
+   "exibir_na_lamina": true,
+   "linhas": {
+    "Fundo": {
+     "meses": [
+      0.02612648146182961,
+      0.015484541343042002,
+      -0.016070336471547764,
+      0.027389888999040934,
+      0.008242919083963685,
+      -0.01434159927271128,
+      0.008298997117837992,
+      0.00809510581195716,
+      0.005564320827716296,
+      0.014292354784382733,
+      0.01200759663238582,
+      null
+     ],
+     "ano": 0.09827926226405936,
+     "acumulado": 0.7904488999999999
+    },
+    "CDI": {
+     "meses": [
+      0.011641575009650573,
+      0.00996988308513358,
+      0.012129663772555865,
+      0.010909381458253486,
+      0.010734258154149634,
+      0.011203753938157979,
+      0.012152186695819855,
+      0.010940102007106711,
+      0.010825591880046614,
+      0.01071983039205393,
+      0.009693962456030158,
+      null
+     ],
+     "ano": 0.12778716885575392,
+     "acumulado": 1.185382107293874
+    }
+   }
+  }
+ ],
+ "rentabilidade_meta": {
+  "anos_parciais": {
+   "2018": "29/01/2018"
+  },
+  "inicio_serie": "2018-01-29"
+ },
+ "motor": {
+  "versao": "3.9",
+  "corte": "2026-11-30",
+  "hist_sha256": "550a8d2987c132d9",
+  "gerado_em": "2026-12-01T21:06:10",
+  "cascata_fonte": "atribuição de performance"
+ },
+ "cascata": {
+  "mensal": {
+   "itens": [
+    {
+     "categoria": "Dir. PRÉ",
+     "valor": 0.01224401736175669
+    },
+    {
+     "categoria": "Caixa",
+     "valor": 0.007858704101448996
+    },
+    {
+     "categoria": "Bolsa EM.",
+     "valor": 0.002409028737484357
+    },
+    {
+     "categoria": "Dólar",
+     "valor": 0.0014733731239462084
+    },
+    {
+     "categoria": "Juros Ex",
+     "valor": 0.00032952504321669753
+    },
+    {
+     "categoria": "Commodities",
+     "valor": 0.00018482218269519953
+    },
+    {
+     "categoria": "Crédito",
+     "valor": 5.932706605883715e-05
+    },
+    {
+     "categoria": "Bolsa Brasil",
+     "valor": 2.249597391067346e-06
+    },
+    {
+     "categoria": "Corporativo",
+     "valor": -0.00022957857596514011
+    },
+    {
+     "categoria": "Alternativo",
+     "valor": -0.0019731040141710956
+    },
+    {
+     "categoria": "Bolsa Ext.",
+     "valor": -0.007803270584302385
+    },
+    {
+     "categoria": "Taxas e provisões",
+     "valor": -0.03491405274537333
+    },
+    {
+     "categoria": "Diferença master → CIC",
+     "valor": -0.0004861655633047653
+    },
+    {
+     "categoria": "Despesas ADM.",
+     "valor": 0.03285272090150413
+    }
+   ],
+   "total": 0.012007596632385376,
+   "benchmark": {
+    "nome": "CDI",
+    "valor": 0.009693962456030158
+   },
+   "aviso": null,
+   "erro": null
+  },
+  "12m": {
+   "itens": [
+    {
+     "categoria": "Caixa",
+     "valor": 0.12110537059964346
+    },
+    {
+     "categoria": "Bolsa Brasil",
+     "valor": 0.015364624221387653
+    },
+    {
+     "categoria": "Dir. PRÉ",
+     "valor": 0.009072660520005191
+    },
+    {
+     "categoria": "Bolsa EM.",
+     "valor": 0.006851631217469985
+    },
+    {
+     "categoria": "Bolsa Ext.",
+     "valor": 0.0064299745555627
+    },
+    {
+     "categoria": "Juros Ex",
+     "valor": 0.0018581483209807615
+    },
+    {
+     "categoria": "Crédito",
+     "valor": 0.0013512133973063152
+    },
+    {
+     "categoria": "Aluguel",
+     "valor": 0.0001080636510203088
+    },
+    {
+     "categoria": "Custos e Provisões Op.",
+     "valor": -4.795879059063294e-05
+    },
+    {
+     "categoria": "Corporativo",
+     "valor": -0.0017455380486235995
+    },
+    {
+     "categoria": "Carry",
+     "valor": -0.003169349301838396
+    },
+    {
+     "categoria": "Alternativo",
+     "valor": -0.004605614640905907
+    },
+    {
+     "categoria": "Dólar",
+     "valor": -0.0047212343238490495
+    },
+    {
+     "categoria": "Dir. NTNB",
+     "valor": -0.0049924432822926095
+    },
+    {
+     "categoria": "Commodities",
+     "valor": -0.013966846364195953
+    },
+    {
+     "categoria": "Taxas e provisões",
+     "valor": -0.04059943563361835
+    },
+    {
+     "categoria": "Diferença master → CIC",
+     "valor": -0.006633678107836756
+    },
+    {
+     "categoria": "Despesas ADM.",
+     "valor": 0.024504147079285776
+    }
+   ],
+   "total": 0.10616373506890886,
+   "benchmark": {
+    "nome": "CDI",
+    "valor": 0.1415453871225989
+   },
+   "aviso": null,
+   "erro": null
+  }
+ }
 }
