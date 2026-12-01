@@ -73,7 +73,7 @@ def montar_graficos(res_tag):
     acum, t = [], 0.0
     for p in part:
         t += p; acum.append(t)
-    comp = [{"nome": k, "participacao": v} for k, v in res_tag["composicao"].items() if abs(v) > 1e-9]
+    comp = sorted([{"nome": k, "participacao": v} for k, v in res_tag["composicao"].items() if abs(v) > 1e-9], key=lambda c: -c["participacao"])
     return {"concentracao_faixa_risco": {"faixas": nomes, "participacao": part, "participacao_acumulada": acum},
             "composicao": {"itens": comp}}
 
