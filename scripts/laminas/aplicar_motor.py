@@ -280,6 +280,7 @@ def main():
             d.update(n)
             if isinstance(d.get("notas"), list):
                 d["notas"] = [_sobrescritos(x) if isinstance(x, str) else x for x in d["notas"]]
+                d["notas"] = [re.sub(r"\s*;\s*e\s*²\s*Rating Morningstar[^.]*\.", ".", x) if isinstance(x, str) else x for x in d["notas"]]
                 ini = c_inicio.get(slug)
                 if ini is not None and hasattr(ini, "strftime"):
                     # data de abertura da nota (i) = coluna W da support (mesma fonte da página 2)
