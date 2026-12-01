@@ -51,9 +51,11 @@ describe("atribuição — tabela", () => {
     expect(pctAtrib(0.01072)).toBe("1,07%");
     expect(pctAtrib(undefined)).toBe("—");
   });
-  it("Long Biased está no cadastro mas não no JSON de outubro (fica em atualização)", () => {
-    expect(FUNDOS_PERFORMANCE.some((f) => f.tag === "Long_Biased_FIAx")).toBe(true);
-    expect(out.fundos["Long_Biased_FIAx"]).toBeUndefined();
+  it("Long Biased é fundo único: lê Long_Biased_FIA e nunca o ex-master Long_Biased_FIAx", () => {
+    const lb = FUNDOS_PERFORMANCE.find((f) => f.nome === "Long Biased");
+    expect(lb?.blocos.map((b) => b.tag)).toEqual(["Long_Biased_FIA"]);
+    expect(JSON.stringify(FUNDOS_PERFORMANCE)).not.toContain("Long_Biased_FIAx");
+    expect(out.fundos["Long_Biased_FIA"]).toBeDefined();
   });
   it("em 2026-10 todas as janelas completas fecham com o Total", () => {
     for (const f of Object.values(out.fundos)) for (const j of Object.values(f)) expect(confereSoma(j)).toBe(true);
@@ -67,7 +69,7 @@ describe("cadastro — blocos por aba", () => {
     ["Top Prev", [["TOP_PREV_FIFE", "MASTER"], ["TOP_PREV_ICATU", "ICATU"]]],
     ["Debêntures INFRA", [["Debentures_INFRA_RF", null]]],
     ["Fundamental", [["Fundamental_FIA", "MASTER"], ["Fundamental_CIC", "CIC"]]],
-    ["Long Biased", [["Long_Biased_FIAx", null]]],
+    ["Long Biased", [["Long_Biased_FIA", null]]],
     ["Excellence", [["Excellence_FIM", "MASTER"], ["Excellence_CIC", "CIC"]]],
     ["Excellence Prev", [["Excellence_PREV_FIM", "MASTER"], ["Excellence_PREV_CIC", "CIC"]]],
     ["Vila", [["Vila_FIM_CP", null]]],

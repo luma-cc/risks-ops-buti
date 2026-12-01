@@ -30,6 +30,10 @@ def norm(s):
     return re.sub(r"[^A-Z0-9]", "", s)
 
 # ----------------------------------------------------------------------------- base
+def fundo_unico(single):
+    """"single" = Sim é fundo único, mesmo com "feeder" marcado (ex.: Long Biased após a incorporação de 29/10/2026)."""
+    return str(single).strip().casefold() == "sim"
+
 OBRIGATORIOS = ("cod performance Lote45", "cod carteira", "Benchmark", "feeder", "excl.", "single")
 # de-paras lidos por marcador. Enquanto o marcador não existir na support, usa a posição antiga SE as âncoras (títulos) ainda estiverem lá:
 # nome -> (col. inicial, col. final, 1ª linha, última linha, (linha, coluna, texto esperado do título))
@@ -77,7 +81,7 @@ class Base:
         for r in cad:
             tag = r[col("cod carteira")]
             if tag == "DESTINO": continue
-            if str(r[col("single")]).strip().casefold() != "não" or str(r[col("excl.")]).strip().casefold() != "não": continue
+            if fundo_unico(r[col("single")]) or str(r[col("single")]).strip().casefold() != "não" or str(r[col("excl.")]).strip().casefold() != "não": continue
             grupos.setdefault(tag.rsplit("_", 1)[0], []).append((tag, str(r[col("feeder")]).strip().casefold() == "sim"))
         for pref, itens in grupos.items():
             masters = [t for t, fd in itens if not fd]; feeders = [t for t, fd in itens if fd]
@@ -85,7 +89,7 @@ class Base:
                 for t in feeders: self.masters[t] = masters[0]
         if "master" in hd:                                   # coluna opcional "master" sobrepõe a regra automática
             for r in cad:
-                if r[hd["master"]]: self.masters[r[col("cod carteira")]] = str(r[hd["master"]]).strip()
+                if r[hd["master"]] and not fundo_unico(r[col("single")]): self.masters[r[col("cod carteira")]] = str(r[hd["master"]]).strip()
         self.bench = {}                        # tag -> primeiro benchmark da support (separador ';')
         for r in cad:
             if r[col("Benchmark")] and str(r[col("Benchmark")]).strip(): self.bench[r[col("cod carteira")]] = str(r[col("Benchmark")]).split(";")[0].strip()
