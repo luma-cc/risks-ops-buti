@@ -16,6 +16,15 @@ const cnpj = (valor: unknown) => {
   const digitos = texto(valor).replace(/\D/g, "");
   return digitos ? digitos.padStart(14, "0") : "";
 };
+/** CNPJ do administrador é texto como está na support; número puro vira máscara 00.000.000/0000-00 com zeros à esquerda. */
+export function cnpjAdministrador(valor: unknown): string {
+  const bruto = valorCelula(valor);
+  if (typeof bruto === "number") {
+    const d = String(Math.round(bruto)).padStart(14, "0");
+    return `${d.slice(0, 2)}.${d.slice(2, 5)}.${d.slice(5, 8)}/${d.slice(8, 12)}-${d.slice(12)}`;
+  }
+  return texto(bruto);
+}
 function taxa(valor: unknown, linha: number): number | null {
   if (valor === null || valor === undefined || texto(valor) === "") return null;
   const bruto = valorCelula(valor), s = texto(bruto);
@@ -55,7 +64,7 @@ export function lerCadastroSupport(linhas: readonly unknown[][]): { fundos: Fund
       apelido: texto(get("nome ext")),
       cod_quantum: texto(get("cod quantum")) || null,
       administrador: cAdm >= 0 ? texto(linha[cAdm]) : "",
-      cnpj_administrador: cCnpjAdm >= 0 ? cnpj(linha[cCnpjAdm]) : "",
+      cnpj_administrador: cCnpjAdm >= 0 ? cnpjAdministrador(linha[cCnpjAdm]) : "",
       taxa_adm: taxa(get("adm"), i + 3),
       benchmark: texto(get("benchmark")),
       feeder: texto(get("feeder")).toLowerCase() === "sim",

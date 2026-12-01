@@ -14,7 +14,7 @@ describe("Cadastro único de fundos pela support", () => {
   });
   it("preenche administrador somente pelos cabeçalhos exatos, nunca por adm ou Cond", () => {
     const r = lerCadastroSupport(grade([...cab, "administrador", "cnpj administrador"], [...linha, "Administradora Exemplo", 7865739000105]));
-    expect(r.fundos[0]).toMatchObject({ administrador: "Administradora Exemplo", cnpj_administrador: "07865739000105", taxa_adm: 0.0006 });
+    expect(r.fundos[0]).toMatchObject({ administrador: "Administradora Exemplo", cnpj_administrador: "07.865.739/0001-05", taxa_adm: 0.0006 });
   });
   it("encerra no fim do cadastro sem misturar outras tabelas da support", () => {
     const r = lerCadastroSupport([...grade(cab, linha), [], ["distribuidor", "code", "", "", "", "", "", "", "", "", "e-mail xml"]]);
@@ -35,5 +35,13 @@ describe("Cadastro único de fundos pela support", () => {
     expect(filtrarFundosCotas(fundos, { busca: "", visao: "Todas", administrador: "Todos", status: "ativos" }).map((f) => f.cod_carteira)).toEqual(["Long_Biased_FIA", "Alpha_8_FIA"]);
     expect(filtrarFundosCotas(fundos, { busca: "", visao: "MFO", administrador: "Todos", status: "todos" }).map((f) => f.cod_carteira)).toEqual(["Alpha_8_FIA"]);
     expect(filtrarFundosCotas(fundos, { busca: "", visao: "Todas", administrador: "Todos", status: "inativos" }).map((f) => f.cod_carteira)).toEqual(["Multicap_CIC"]);
+  });
+});
+
+import { cnpjAdministrador } from "@/lib/cotas-fundos";
+describe("cnpj administrador", () => {
+  it("mantém pontuação e zeros à esquerda", () => {
+    expect(cnpjAdministrador("00.066.670/0001-00")).toBe("00.066.670/0001-00");
+    expect(cnpjAdministrador(66670000100)).toBe("00.066.670/0001-00");
   });
 });
