@@ -55,7 +55,8 @@
   "campos_manuais_pendentes": [],
   "erros": [],
   "avisos": [
-   "motor: cota com variação diária de +0.32% em 05/05/2026 - confira a série; a lâmina foi gerada normalmente"
+   "motor: cota com variação diária de +0.32% em 05/05/2026 - confira a série; a lâmina foi gerada normalmente",
+   "motor: faixas soma 98.4% (esperado 100%)"
   ],
   "nome_interno": "TOP_PREV_FIFE",
   "classificacao_anbima": "Previdência - rf duração livre - crédito livre",
@@ -77,7 +78,8 @@
   "avisos": [
    "motor: cota com variação diária de +0.32% em 05/05/2026 - confira a série; a lâmina foi gerada normalmente",
    "motor: cota com variação diária de -0.46% em 18/06/2026 (desfeita no dia seguinte: provável erro na hist) - confira a série; a lâmina foi gerada normalmente",
-   "motor: cota com variação diária de +0.57% em 19/06/2026 - confira a série; a lâmina foi gerada normalmente"
+   "motor: cota com variação diária de +0.57% em 19/06/2026 - confira a série; a lâmina foi gerada normalmente",
+   "motor: faixas soma 98.4% (esperado 100%)"
   ],
   "nome_interno": "TOP_PREV_ICATU",
   "classificacao_anbima": "Previdência - rf duração livre - crédito livre",
