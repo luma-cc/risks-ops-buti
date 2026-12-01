@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CabecalhoCotas } from "./AcessoCotas";
+import { PainelIndices } from "./PainelIndices";
 import { SeletorVisao, percentualCotas } from "./ControlesCotas";
 import { consultarHistoricoCotas, exportarLoteHistorico } from "@/lib/cotas-historico.functions";
 import { CAMPOS_INDICES, NOMES_INDICES, TAM_PAGINA_HIST, type LinhaHist, type LinhaIndice, type ConsultaHist } from "@/lib/cotas-historico";
@@ -77,6 +78,7 @@ export function HistoricoCotas() {
       <Tabs value={aba} onValueChange={mudarAba}><TabsList><TabsTrigger value="fundos" disabled={ocupado}>Fundos</TabsTrigger><TabsTrigger value="indices" disabled={ocupado}>Índices</TabsTrigger><TabsTrigger value="divergencias" disabled={ocupado}>Divergências</TabsTrigger></TabsList></Tabs>
       <Button variant="ghost" disabled={ocupado} className="h-auto gap-2 text-sm text-warning-foreground" onClick={() => mudarAba("divergencias")}><AlertTriangle className="h-4 w-4" />Divergências Excel x XML: {q.data?.divergencias.toLocaleString("pt-BR") ?? "—"}</Button>
     </div>
+    {aba === "indices" && <PainelIndices />}
     {q.isPending && valido && <p className="py-6 text-sm text-muted-foreground">Carregando histórico...</p>}
     {q.isError && <p role="alert" className="py-4 text-sm text-destructive">Não foi possível carregar o histórico. <Button variant="link" onClick={() => void q.refetch()}>Tentar novamente</Button></p>}
     {q.data && valido && <>

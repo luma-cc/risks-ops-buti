@@ -13,11 +13,13 @@ import { isoParaBr } from "@/lib/cotas";
 import { SeloCotas } from "./ControlesCotas";
 import { importarExtratoCotas, registrarSincronizacaoCotas } from "@/lib/cotas-extrato.functions";
 import { arquivoExtrato } from "@/lib/cotas-extrato";
+import { importarMrdCotas } from "@/lib/cotas-mrd.functions";
+import { arquivoMrd, escolherMrd } from "@/lib/cotas-mrd";
 
 export function AcoesCotas({ data, visao }: { data: string; visao: string }) {
   const qc = useQueryClient(), input = useRef<HTMLInputElement>(null);
   const preparar = useServerFn(prepararSincronizacao), importarSP = useServerFn(importarSharePointCotas), importarManual = useServerFn(importarManualCotas), consultar = useServerFn(consultarCotas);
-  const importarExtrato = useServerFn(importarExtratoCotas), registrar = useServerFn(registrarSincronizacaoCotas);
+  const importarExtrato = useServerFn(importarExtratoCotas), registrar = useServerFn(registrarSincronizacaoCotas), importarMrd = useServerFn(importarMrdCotas);
   const [inicio, setInicio] = useState(data), [fim, setFim] = useState(data);
   const [ocupado, setOcupado] = useState(false), [msg, setMsg] = useState<string | null>(null);
   const [progresso, setProgresso] = useState(0), [etapa, setEtapa] = useState("");
@@ -36,9 +38,21 @@ export function AcoesCotas({ data, visao }: { data: string; visao: string }) {
           const r = await preparar({ data: { data: dia } });
           setDias((v) => [...v, { data: dia, estado: r.estado }]);
           if (r.estado === "ok") {
+            const mrd = escolherMrd(r.itens);
+            if (!mrd) setDias((v) => [...v, { data: `${dia}/mrd`, estado: "mrd.xlsx ausente nesta pasta" }]);
             await processarArquivosIsolados(r.itens, async (item) => {
               const nome = item.nome;
               setEtapa(`${isoParaBr(dia)} · ${nome}`);
+              if (item.arquivo && arquivoMrd(nome)) {
+                if (item.nome !== mrd?.nome) { setDias((v) => [...v, { data: `${dia}/${nome}`, estado: "mrd ignorado: existe um mais recente na pasta" }]); return { arquivo: nome, resultado: "Importado" as const }; }
+                try {
+                  const m = await importarMrd({ data: { data: dia, arquivo: nome } });
+                  const g = m.gravado;
+                  setDias((v) => [...v, { data: `${dia}/${nome}`, estado: `mrd: ${g["indices"] ?? 0} índices · ${g["revisoes"] ?? 0} revisões · ${g["cotas"] ?? 0} cotas ref. · ${g["selic"] ?? 0} selic · ${m.naoMapeados} não mapeados${m.erros.length ? ` · ${m.erros.join(" ")}` : ""}` }]);
+                  if (m.erros.length) setMsg(`mrd.xlsx: ${m.erros.join(" ")}`);
+                } catch (e) { setMsg(`mrd.xlsx: ${e instanceof Error ? e.message : "Falha ao ler. Tente novamente."}`); feitos.push({ arquivo: nome, resultado: "Rejeitado", motivo: "Falha na leitura do mrd; tente novamente." }); }
+                return { arquivo: nome, resultado: "Importado" as const };
+              }
               if (item.arquivo && arquivoExtrato(nome)) {
                 try { const ex = await importarExtrato({ data: { data: dia, arquivo: nome } }); setDias((v) => [...v, { data: `${dia}/${nome}`, estado: `${ex.linhas} linhas de extrato · ${ex.novos} blocos novos` }]); }
                 catch (e) { setMsg(`Extrato ${nome}: ${e instanceof Error ? e.message : "Falha ao importar. Tente novamente."}`); feitos.push({ arquivo: nome, resultado: "Rejeitado", motivo: "Falha na leitura do extrato; tente novamente." }); }

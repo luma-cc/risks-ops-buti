@@ -18,3 +18,8 @@
 ## Termos — limpeza do legado (01/12/2026)
 - [x] Data de corte, marcas pre-app / validado pelo adm, Aceito (legado), Estoque x Entradas, destaque em Posição em aberto
 - [ ] Conferir as telas com a conta de administrador (não verificadas aqui)
+
+## Cotas — mrd.xlsx (01/12/2026)
+- [x] Leitura na sincronização, abas indices/selic, apelidos, revisões, cotas de referência, alertas, painel em Histórico > Índices
+- [x] Pasta 30/11 carregada (27/11 não tem mrd.xlsx)
+- [ ] Admin confirmar os 15 apelidos de fundos sugeridos (cotas de referência só gravam depois) e conferir o painel com login de administrador

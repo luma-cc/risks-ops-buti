@@ -14,6 +14,56 @@ export type Database = {
   }
   public: {
     Tables: {
+      cotas_alerta_limites: {
+        Row: {
+          atualizado_em: string
+          atualizado_por: string
+          limite: number
+          serie: string
+        }
+        ComputedFields: never
+        Insert: {
+          atualizado_em?: string
+          atualizado_por?: string
+          limite: number
+          serie: string
+        }
+        Update: {
+          atualizado_em?: string
+          atualizado_por?: string
+          limite?: number
+          serie?: string
+        }
+        Relationships: []
+      }
+      cotas_apelidos: {
+        Row: {
+          alvo: string
+          apelido: string
+          confirmado_em: string
+          confirmado_por: string
+          nome: string
+          tipo: string
+        }
+        ComputedFields: never
+        Insert: {
+          alvo: string
+          apelido: string
+          confirmado_em?: string
+          confirmado_por?: string
+          nome: string
+          tipo: string
+        }
+        Update: {
+          alvo?: string
+          apelido?: string
+          confirmado_em?: string
+          confirmado_por?: string
+          nome?: string
+          tipo?: string
+        }
+        Relationships: []
+      }
       cotas_extratos: {
         Row: {
           arquivo: string
@@ -149,6 +199,73 @@ export type Database = {
           resgate?: number | null
         }
         Relationships: []
+      }
+      cotas_mrd_leituras: {
+        Row: {
+          arquivo: string
+          hash: string
+          id: string
+          lido_em: string
+          lido_por: string
+          pasta: string
+          referencia: string
+          resumo: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          arquivo: string
+          hash: string
+          id?: string
+          lido_em?: string
+          lido_por?: string
+          pasta: string
+          referencia: string
+          resumo?: NonNullable<Json>
+        }
+        Update: {
+          arquivo?: string
+          hash?: string
+          id?: string
+          lido_em?: string
+          lido_por?: string
+          pasta?: string
+          referencia?: string
+          resumo?: NonNullable<Json>
+        }
+        Relationships: []
+      }
+      cotas_referencia: {
+        Row: {
+          arquivo: string
+          cod_carteira: string
+          cota: number
+          data: string
+          referencia: string
+        }
+        ComputedFields: never
+        Insert: {
+          arquivo: string
+          cod_carteira: string
+          cota: number
+          data: string
+          referencia: string
+        }
+        Update: {
+          arquivo?: string
+          cod_carteira?: string
+          cota?: number
+          data?: string
+          referencia?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cotas_referencia_cod_carteira_fkey"
+            columns: ["cod_carteira"]
+            isOneToOne: false
+            referencedRelation: "fundos"
+            referencedColumns: ["cod_carteira"]
+          },
+        ]
       }
       cotas_sincronizacoes: {
         Row: {
@@ -365,6 +482,84 @@ export type Database = {
           ima_b_5?: number | null
           ima_geral?: number | null
           ipca?: number | null
+        }
+        Relationships: []
+      }
+      indices_origem: {
+        Row: {
+          arquivo: string
+          data: string
+          referencia: string
+          serie: string
+        }
+        ComputedFields: never
+        Insert: {
+          arquivo: string
+          data: string
+          referencia: string
+          serie: string
+        }
+        Update: {
+          arquivo?: string
+          data?: string
+          referencia?: string
+          serie?: string
+        }
+        Relationships: []
+      }
+      indices_revisoes: {
+        Row: {
+          arquivo: string
+          data: string
+          id: string
+          pasta: string
+          revisado_em: string
+          serie: string
+          valor_antigo: number
+          valor_novo: number
+        }
+        ComputedFields: never
+        Insert: {
+          arquivo: string
+          data: string
+          id?: string
+          pasta: string
+          revisado_em?: string
+          serie: string
+          valor_antigo: number
+          valor_novo: number
+        }
+        Update: {
+          arquivo?: string
+          data?: string
+          id?: string
+          pasta?: string
+          revisado_em?: string
+          serie?: string
+          valor_antigo?: number
+          valor_novo?: number
+        }
+        Relationships: []
+      }
+      selic: {
+        Row: {
+          arquivo: string
+          data: string
+          referencia: string
+          taxa: number
+        }
+        ComputedFields: never
+        Insert: {
+          arquivo: string
+          data: string
+          referencia: string
+          taxa: number
+        }
+        Update: {
+          arquivo?: string
+          data?: string
+          referencia?: string
+          taxa?: number
         }
         Relationships: []
       }
@@ -776,6 +971,19 @@ export type Database = {
       cotas_meu_papel: {
         Args: Record<PropertyKey, never>
         Returns: Database["public"]["Enums"]["cotas_papel"]
+      }
+      cotas_mrd_registrar: {
+        Args: {
+          p_arquivo: string
+          p_cotas: Json
+          p_hash: string
+          p_indices: Json
+          p_pasta: string
+          p_referencia: string
+          p_resumo: Json
+          p_selic: Json
+        }
+        Returns: Json
       }
       cotas_registrar: {
         Args: {
