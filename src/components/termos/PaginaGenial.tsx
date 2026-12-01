@@ -11,6 +11,8 @@ import { fmtBRL, fmtData, termosQuery } from "@/lib/termos";
 import { OBSERVACOES, periodoPadrao, validar, type Divergencia, type EntradaApp, type EventoApp, type LinhaGenial, type Selic, type TipoDiv } from "@/lib/genial";
 import { eventosVigentes } from "@/lib/termos-eventos";
 import { useDadosAdm } from "./dadosAdm";
+import { aceiteDe, chaveDivergencia, chaveSaldo, filtrarAceite, marcaLegado, type FiltroAceite } from "@/lib/termos-legado";
+import { AceiteLegado, SeletorAceite, SeloLegado } from "./Legado";
 
 interface Upload { id: string; arquivo: string; hash: string; data_devolucao: string; enviado_em: string; enviado_por: string; linhas: LinhaGenial[]; selic: Selic }
 
@@ -45,6 +47,7 @@ export function PaginaGenial() {
   const [tipo, setTipo] = useState<"" | TipoDiv>("");
   const [msg, setMsg] = useState<string | null>(null);
   const [enviando, setEnviando] = useState(false);
+  const [situacao, setSituacao] = useState<FiltroAceite>("pendentes");
 
   const lista = uploads.data ?? [];
   const atual = lista.find((u) => u.id === sel) ?? lista[0];
@@ -87,8 +90,15 @@ export function PaginaGenial() {
     finally { setEnviando(false); }
   };
 
-  const divs = (v?.divergencias ?? []).filter((d) => !tipo || d.tipo === tipo);
-  const conta = (ts: TipoDiv[]) => (v?.divergencias ?? []).filter((d) => ts.includes(d.tipo)).length;
+  const noSnap = useMemo(() => new Set(dadosAdm.snapshots.flatMap((s) => s.linhas.map((l) => l.contrato))), [dadosAdm.snapshots]);
+  const marca = (d: Divergencia) => marcaLegado(d.data, dadosAdm.corte, d.data <= dadosAdm.corte && (d.contratos ?? []).some((c) => noSnap.has(c)));
+  const aceiteD = (d: Divergencia) => aceiteDe(dadosAdm.aceites, "genial", chaveDivergencia(d), d.data);
+  const fora = (d: Divergencia) => !!aceiteD(d) || marca(d) === "pre-app";
+  const pendentes = (v?.divergencias ?? []).filter((d) => !fora(d));
+  const divs = filtrarAceite(v?.divergencias ?? [], situacao, fora).filter((d) => !tipo || d.tipo === tipo);
+  const aceitosN = (v?.divergencias ?? []).filter(fora).length;
+  const conta = (ts: TipoDiv[]) => pendentes.filter((d) => ts.includes(d.tipo)).length;
+  const aceiteSaldo = atual ? aceiteDe(dadosAdm.aceites, "genial", chaveSaldo(atual.id)) : null;
   const tipos = [...new Set((v?.divergencias ?? []).map((d) => d.tipo))];
   const n = (e: string) => v?.casamentos.filter((c) => c.estado === e).length ?? 0;
 
@@ -126,6 +136,7 @@ export function PaginaGenial() {
               <select id="genial-tipo" className="h-9 rounded-md border bg-background px-2 text-sm" value={tipo} onChange={(e) => setTipo(e.target.value as TipoDiv | "")}>
                 <option value="">Todos</option>{tipos.map((t) => <option key={t} value={t}>{t}</option>)}
               </select></div>
+            <SeletorAceite valor={situacao} alterar={setSituacao} aceitos={aceitosN} />
             <Button variant="outline" disabled={!divs.length} onClick={() => csv(divs)}>Exportar CSV</Button>
           </div>
 
@@ -142,14 +153,15 @@ export function PaginaGenial() {
                 <Cartao rotulo="Eventos inconsistentes" valor={conta(["Evento inconsistente (quantidade)", "Evento inconsistente (antecipado e depois reapareceu)"])} />
                 <Cartao rotulo="Divergências de quantidade" valor={conta(["Divergência de quantidade"])} />
                 <Cartao rotulo="Saldo (acumulado corretagem)" valor={fmtBRL(v.saldo.saldo)} />
-                <Cartao rotulo="Diferença não explicada" valor={v.saldo.naoExplicada == null ? "—" : fmtBRL(v.saldo.naoExplicada)} alerta={v.saldo.naoExplicada != null && Math.abs(v.saldo.naoExplicada) > 0.01} />
+                <Cartao rotulo="Diferença não explicada" valor={v.saldo.naoExplicada == null ? "—" : fmtBRL(v.saldo.naoExplicada)} alerta={!aceiteSaldo && v.saldo.naoExplicada != null && Math.abs(v.saldo.naoExplicada) > 0.01} />
               </div>
+              {atual && v.saldo.naoExplicada != null && Math.abs(v.saldo.naoExplicada) > 0.01 && <div className="text-sm">Diferença não explicada do saldo: <AceiteLegado lista="genial" chave={chaveSaldo(atual.id)} aceite={aceiteSaldo} /></div>}
               <p className="text-sm text-muted-foreground">
                 {anterior ? <>Em relação à devolução de {fmtData(anterior.data_devolucao)}: saldo anterior {fmtBRL(v.saldo.anterior)} + novos encerramentos {fmtBRL(v.saldo.novosQ)} − novos pagamentos {fmtBRL(v.saldo.novosS)} = {fmtBRL((v.saldo.anterior ?? 0) + v.saldo.novosQ - v.saldo.novosS)}.{v.saldo.alteradas.length > 0 && <> Linhas já encerradas que mudaram de valor a pagar: {v.saldo.alteradas.map((a) => `linha ${a.linha} ${a.papel} (${fmtBRL(a.antes)} → ${fmtBRL(a.agora)})`).join("; ")}.</>}</> : "Primeira devolução enviada: sem decomposição do saldo."}
               </p>
               <div className="overflow-x-auto rounded-md border">
                 <table className="w-full text-sm">
-                  <thead className="bg-primary text-primary-foreground"><tr>{["Tipo", "Data", "Papel", "Linha Genial", "Contratos", "Detalhe"].map((h) => <th key={h} className="px-3 py-2 text-left font-medium">{h}</th>)}</tr></thead>
+                  <thead className="bg-primary text-primary-foreground"><tr>{["Tipo", "Data", "Papel", "Linha Genial", "Contratos", "Detalhe", "Situação"].map((h) => <th key={h} className="px-3 py-2 text-left font-medium">{h}</th>)}</tr></thead>
                   <tbody>
                     {divs.map((d, i) => (
                       <tr key={i} className="border-t align-top">
@@ -159,9 +171,10 @@ export function PaginaGenial() {
                         <td className="px-3 py-2 tabular-nums">{d.linha ?? "—"}</td>
                         <td className="px-3 py-2">{d.contratos?.length ? <Link to={ROTA_TERMOS_ENTRADAS} className="text-primary underline-offset-2 hover:underline">{d.contratos.join(", ")}</Link> : "—"}</td>
                         <td className="px-3 py-2">{d.detalhe}</td>
+                        <td className="px-3 py-2"><SeloLegado m={marca(d)} />{marca(d) !== "pre-app" && <AceiteLegado lista="genial" chave={chaveDivergencia(d)} aceite={aceiteD(d)} />}</td>
                       </tr>
                     ))}
-                    {!divs.length && <tr><td colSpan={6} className="px-3 py-6 text-center text-muted-foreground">Nenhuma divergência no período.</td></tr>}
+                    {!divs.length && <tr><td colSpan={7} className="px-3 py-6 text-center text-muted-foreground">Nenhuma divergência no período.</td></tr>}
                   </tbody>
                 </table>
               </div>

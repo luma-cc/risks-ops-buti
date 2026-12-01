@@ -99,6 +99,13 @@
       "when": 1796122987923,
       "tag": "0013_termos_corretagem_custo_b3",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1796125175473,
+      "tag": "0014_termos_legado_aceites",
+      "breakpoints": true
     }
   ]
 }

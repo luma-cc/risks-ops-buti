@@ -1,3 +1,5 @@
+import { SeloLegado } from "./Legado";
+import type { MarcaLegado } from "@/lib/termos-legado";
 import { CampoData } from "./CampoData";
 import { useMemo, useState } from "react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -24,7 +26,7 @@ function Tabela({ linhas }: { linhas: Evento[] }) {
             <td className={td}>{fmtData(e.vencimento)}</td><td className={td}><Corretora codigo={e.corretora} nome={e.corretora_nome} /></td>
             <td className={`${td} text-right tabular-nums`}>{fmtQtd(e.qtd)}</td><td className={`${td} text-right tabular-nums`}>{fmtBRL(e.valor)}</td>
             <td className={`${td} text-right tabular-nums`}>{fmtQtd(e.contratos)}</td>
-            {linhas.some((l) => l.estado) && <><td className={td} title={e.contrato_original ? `Contrato original: ${e.contrato_original}` : undefined}>{e.contrato || "—"}</td><td className={td}>{fmtData(e.data_anterior)}</td><td className={td}>{fmtData(e.data_snapshot)}</td><td className={td}><Selo>{e.estado}</Selo></td></>}
+            {linhas.some((l) => l.estado) && <><td className={td} title={e.contrato_original ? `Contrato original: ${e.contrato_original}` : undefined}>{e.contrato || "—"}</td><td className={td}>{fmtData(e.data_anterior)}</td><td className={td}>{fmtData(e.data_snapshot)}</td><td className={td}><Selo>{e.estado}</Selo>{e.legado && <SeloLegado m={e.legado as MarcaLegado} />}</td></>}
           </tr>
         ))}</tbody>
       </table>

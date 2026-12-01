@@ -7,6 +7,7 @@ import { corretoraExibida, ehCurto, fmtBRL, fmtData, fmtPreco, fmtQtd, termosQue
 import { BotaoExcel } from "@/components/termos/BotaoExcel";
 import { Corretora } from "@/components/termos/Chips";
 import { PaginaTermos, headTermos } from "@/components/termos/PaginaTermos";
+import { impedimentosCorretagem } from "@/lib/termos-legado";
 
 export const Route = createFileRoute("/ops/termos/")({
   head: () => headTermos("Posição em aberto", "Contratos a termo em aberto dos fundos Butiá."),
@@ -25,10 +26,11 @@ function Pagina() {
     <PaginaTermos titulo="Posição em aberto">
       {(d) => (
         <>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-4">
             <Indicador rotulo="Valor total em aberto" valor={fmtBRL(d.totais.valor)} />
             <Indicador rotulo="Contratos" valor={fmtQtd(d.totais.contratos)} />
             <Indicador rotulo="Sem entrada na base" valor={fmtQtd(d.totais.a_investigar ?? contarOrigem(d.contratos, "sem_entrada"))} detalhe={`e ${fmtQtd(contarOrigem(d.contratos, "anterior_a_base"))} anteriores à base`} ajuda="Contratos recentes sem entrada na base, a investigar" />
+            <Indicador rotulo="Impedem a corretagem" valor={fmtQtd(d.contratos.filter((c) => impedimentosCorretagem(c, d.data_ref).length).length)} ajuda="Vencimento anterior ao snapshot ou sem entrada completa (preço à vista, preço a termo, data da operação, corretora)" />
           </div>
           <section className="space-y-6">
             <div className="flex flex-wrap items-center gap-4">
@@ -140,17 +142,19 @@ function Contratos({ d }: { d: EmAberto }) {
   const [de, setDe] = useState("");
   const [ate, setAte] = useState("");
   const [origem, setOrigem] = useState("");
+  const [soImpedidos, setSoImpedidos] = useState(false);
+  const imp = useMemo(() => new Map(d.contratos.map((c) => [c.contrato, impedimentosCorretagem(c, d.data_ref)])), [d]);
   const [ordem, setOrdem] = useState<{ k: Coluna; asc: boolean }>({ k: "vencimento", asc: true });
   const corretoras = useMemo(() => [...new Map(d.contratos.map((c) => [String(c.corretora), corretoraExibida(c.corretora, c.corretora_nome).texto])).entries()].sort((a, b) => a[1].localeCompare(b[1], "pt-BR")), [d]);
   const linhas = useMemo(() => d.contratos
     .filter((c) => (!fundos.length || fundos.includes(c.fundo)) && (!corretora || String(c.corretora) === corretora)
       && (!ativo || c.ativo.toLowerCase().includes(ativo.trim().toLowerCase())) && (!faixa || c.faixa === faixa)
-      && (!de || c.vencimento >= de) && (!ate || c.vencimento <= ate) && (!origem || c.origem === origem))
+      && (!de || c.vencimento >= de) && (!ate || c.vencimento <= ate) && (!origem || c.origem === origem) && (!soImpedidos || !!imp.get(c.contrato)?.length))
     .sort((a, b) => {
       const x = chave(a, ordem.k), y = chave(b, ordem.k);
       const r = typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y), "pt-BR");
       return ordem.asc ? r : -r;
-    }), [d, fundos, corretora, ativo, faixa, de, ate, origem, ordem]);
+    }), [d, fundos, corretora, ativo, faixa, de, ate, origem, ordem, soImpedidos, imp]);
   const sel = "h-9 rounded-md border bg-background px-2 text-sm";
   return (
     <div className="space-y-3">
@@ -178,6 +182,7 @@ function Contratos({ d }: { d: EmAberto }) {
           <Input type="date" className="h-9 w-40" value={de} onChange={(e) => setDe(e.target.value)} /></label>
         <label className="flex flex-col gap-1"><span className="text-xs text-muted-foreground">até</span>
           <Input type="date" className="h-9 w-40" value={ate} onChange={(e) => setAte(e.target.value)} /></label>
+        <label className="flex items-center gap-1.5 text-xs"><input type="checkbox" checked={soImpedidos} onChange={(e) => setSoImpedidos(e.target.checked)} />Só os que impedem a corretagem</label>
         <span className="text-xs text-muted-foreground">{fmtQtd(linhas.length)} de {fmtQtd(d.contratos.length)}</span>
       </div>
       <div className="max-w-full overflow-x-auto rounded-lg border">
@@ -190,7 +195,7 @@ function Contratos({ d }: { d: EmAberto }) {
             </th>
           ))}</tr></thead>
           <tbody>{linhas.map((c) => (
-            <tr key={c.contrato} className={`border-t ${corLinha(c.cor === "curto")}`}>
+            <tr key={c.contrato} className={`border-t ${imp.get(c.contrato)?.length ? "bg-amber-100 outline outline-1 -outline-offset-1 outline-amber-400" : corLinha(c.cor === "curto")}`}>
               <td className={td}>{c.fundo}</td><td className={`${td} font-medium`}>{c.ativo}</td><td className={td}>{fmtData(c.vencimento)}</td>
               <td className={`${td} text-right tabular-nums`}>{fmtQtd(c.dias)}</td><td className={`${td} text-right tabular-nums`}>{fmtQtd(c.qtd)}</td>
               <td className={`${td} text-right tabular-nums`}>{fmtPreco(c.preco)}</td><td className={`${td} text-right tabular-nums`}>{fmtBRL(c.valor)}</td>
@@ -200,6 +205,7 @@ function Contratos({ d }: { d: EmAberto }) {
                 {seloOrigem(c.origem) === "Anterior à base" && <span className="rounded-full border border-border bg-muted px-2 py-0.5 text-xs text-muted-foreground">Anterior à base</span>}
                 {seloOrigem(c.origem) === "Investigar" && <Tooltip><TooltipTrigger aria-label={DICA_INVESTIGAR} className="rounded-full border border-amber-300 bg-amber-100 px-2 py-0.5 text-xs text-amber-800">Investigar</TooltipTrigger><TooltipContent>{DICA_INVESTIGAR}</TooltipContent></Tooltip>}
                 {!c.entrada && !seloOrigem(c.origem) && "—"}
+                {imp.get(c.contrato)?.map((m) => <span key={m} className="rounded-full border border-red-300 bg-red-50 px-2 py-0.5 text-xs font-medium text-red-800">{m}</span>)}
               </div></td>
             </tr>
           ))}</tbody>

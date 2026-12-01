@@ -368,6 +368,37 @@ export type Database = {
         }
         Relationships: []
       }
+      termos_aceites: {
+        Row: {
+          aceito_em: string
+          aceito_por: string
+          ate: string | null
+          chave: string
+          id: string
+          lista: string
+          observacao: string
+        }
+        ComputedFields: never
+        Insert: {
+          aceito_em?: string
+          aceito_por?: string
+          ate?: string | null
+          chave: string
+          id?: string
+          lista: string
+          observacao: string
+        }
+        Update: {
+          aceito_em?: string
+          aceito_por?: string
+          ate?: string | null
+          chave?: string
+          id?: string
+          lista?: string
+          observacao?: string
+        }
+        Relationships: []
+      }
       termos_correcoes_data: {
         Row: {
           campo: string
@@ -574,6 +605,28 @@ export type Database = {
           linhas?: NonNullable<Json>
           salvo_em?: string | null
           selic?: NonNullable<Json>
+        }
+        Relationships: []
+      }
+      termos_legado_config: {
+        Row: {
+          atualizado_em: string
+          atualizado_por: string
+          data_corte: string
+          id: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          atualizado_em?: string
+          atualizado_por?: string
+          data_corte?: string
+          id?: boolean
+        }
+        Update: {
+          atualizado_em?: string
+          atualizado_por?: string
+          data_corte?: string
+          id?: boolean
         }
         Relationships: []
       }

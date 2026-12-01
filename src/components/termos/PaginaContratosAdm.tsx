@@ -1,4 +1,6 @@
 import { useMemo, useState } from "react";
+import { aceiteDe } from "@/lib/termos-legado";
+import { AceiteLegado, EditorCorte } from "./Legado";
 import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -58,6 +60,7 @@ export function PaginaContratosAdm() {
   return (
     <div className="space-y-6 px-4 py-6 sm:px-6">
       <CabecalhoTermos titulo="Contratos a termo (administrador)" sub="Snapshot diário, eventos e renumerações por número de contrato. Originais e versões substituídas preservados." />
+      {d.pronto && <EditorCorte corte={d.corte} por={d.corteInfo?.atualizado_por} em={d.corteInfo?.atualizado_em} />}
       <section className="space-y-3 rounded-md border p-4">
         <Label htmlFor="snap-arquivos">Enviar snapshot(s) (.csv, Contratos_a_Termo_AAAA-MM-DD.csv)</Label>
         <Input id="snap-arquivos" type="file" accept=".csv" multiple onChange={(e) => { if (e.target.files?.length) void ler(e.target.files); e.target.value = ""; }} />
@@ -98,8 +101,8 @@ export function PaginaContratosAdm() {
             </tr>))}{!comp.length && <tr><td colSpan={11} className="px-3 py-6 text-center text-muted-foreground">São necessários ao menos dois snapshots.</td></tr>}</tbody></table></div>
           <p className="text-xs text-muted-foreground">* comparado com o último snapshot carregado antes, porque falta o dia útil anterior.</p>
         </section>
-        <section className="space-y-2"><h2 className="font-semibold">Trocas de ticker ({der.trocas.length})</h2>
-          <div className="overflow-x-auto rounded-md border"><table className="w-full text-sm"><Th c={["Data", "Contratos antigos", "Contratos novos", "Vencimento", "Tipo"]} /><tbody>{der.trocas.map((t, i) => <tr key={`${t.data}|${t.contrato}|${i}`} className="border-t align-top"><td className="px-3 py-2">{fmtData(t.data)}</td><td className="px-3 py-2">{t.antigos?.map((l) => `${l.contrato} · ${l.ativo} · ${fmtQtd(l.qtd)} · ${fmtBRL(l.valor)}`).join("; ") ?? `${t.contrato} · ${t.de}`}</td><td className="px-3 py-2">{t.novos?.map((l) => `${l.contrato} · ${l.ativo} · ${fmtQtd(l.qtd)} · ${fmtBRL(l.valor)}`).join("; ") ?? `${t.contrato} · ${t.para}`}</td><td className="px-3 py-2">{fmtData(t.antigos?.[0]?.vencimento)}</td><td className="px-3 py-2">Troca de ticker (renumeração)</td></tr>)}{!der.trocas.length && <tr><td colSpan={5} className="p-4 text-muted-foreground">Nenhuma.</td></tr>}</tbody></table></div></section>
+        <section className="space-y-2"><h2 className="font-semibold">Trocas de ticker ({der.trocas.filter((t) => !aceiteDe(d.aceites, "trocas", `${t.data}|${t.contrato}`)).length} pendentes de {der.trocas.length})</h2>
+          <div className="overflow-x-auto rounded-md border"><table className="w-full text-sm"><Th c={["Data", "Contratos antigos", "Contratos novos", "Vencimento", "Tipo", "Legado"]} /><tbody>{der.trocas.map((t, i) => <tr key={`${t.data}|${t.contrato}|${i}`} className="border-t align-top"><td className="px-3 py-2">{fmtData(t.data)}</td><td className="px-3 py-2">{t.antigos?.map((l) => `${l.contrato} · ${l.ativo} · ${fmtQtd(l.qtd)} · ${fmtBRL(l.valor)}`).join("; ") ?? `${t.contrato} · ${t.de}`}</td><td className="px-3 py-2">{t.novos?.map((l) => `${l.contrato} · ${l.ativo} · ${fmtQtd(l.qtd)} · ${fmtBRL(l.valor)}`).join("; ") ?? `${t.contrato} · ${t.para}`}</td><td className="px-3 py-2">{fmtData(t.antigos?.[0]?.vencimento)}</td><td className="px-3 py-2">Troca de ticker (renumeração)</td><td className="px-3 py-2"><AceiteLegado lista="trocas" chave={`${t.data}|${t.contrato}`} aceite={aceiteDe(d.aceites, "trocas", `${t.data}|${t.contrato}`)} /></td></tr>)}{!der.trocas.length && <tr><td colSpan={6} className="p-4 text-muted-foreground">Nenhuma.</td></tr>}</tbody></table></div></section>
       </>)}
     </div>
   );

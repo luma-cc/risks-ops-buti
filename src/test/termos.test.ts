@@ -59,7 +59,7 @@ import { MENU_OPS, subitemAtivo } from "@/config/menuOps";
 import { corretoraExibida, rotuloStatusPlural } from "@/lib/termos";
 describe("termos: subpáginas, menu e rótulos", () => {
   const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
-  it.each([["/ops/termos", "/ops/termos/"], ["/ops/termos/eventos", "/ops/termos/eventos"], ["/ops/termos/entradas", "/ops/termos/entradas"], ["/ops/termos/alocacao", "/ops/termos/alocacao"], ["/ops/termos/conferencia-historico", "/ops/termos/conferencia-historico"], ["/ops/termos/corretagem", "/ops/termos/corretagem"]])("rota %s", (url, id) => {
+  it.each([["/ops/termos", "/ops/termos/"], ["/ops/termos/eventos", "/ops/termos/eventos"], ["/ops/termos/entradas", "/ops/termos/entradas"], ["/ops/termos/alocacao", "/ops/termos/alocacao"], ["/ops/termos/conferencia-historico", "/ops/termos/conferencia-historico"], ["/ops/termos/corretagem", "/ops/termos/corretagem"], ["/ops/termos/estoque-entradas", "/ops/termos/estoque-entradas"]])("rota %s", (url, id) => {
     expect(router.matchRoutes(url).at(-1)?.routeId).toBe(id);
   });
   const subs = MENU_OPS.find((m) => m.id === "termos")?.subitens ?? [];
@@ -71,6 +71,7 @@ describe("termos: subpáginas, menu e rótulos", () => {
     expect(subitemAtivo("/ops/termos/genial", subs)).toBe("genial");
     expect(subitemAtivo("/ops/termos/conferencia-historico", subs)).toBe("conferencia-historico");
     expect(subitemAtivo("/ops/termos/corretagem", subs)).toBe("corretagem");
+    expect(subitemAtivo("/ops/termos/estoque-entradas", subs)).toBe("estoque-entradas");
     expect(subitemAtivo("/ops/atribuicao-performance", subs)).toBeUndefined();
     expect(MENU_OPS.map((m) => m.id).slice(0, 2)).toEqual(["cotas", "termos"]);
   });

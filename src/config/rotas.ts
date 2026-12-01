@@ -19,6 +19,7 @@ export const ROTA_TERMOS_DATAS = `${PREFIXO_OPS}/termos/datas-suspeitas` as cons
 export const ROTA_TERMOS_ENVIO = `${PREFIXO_OPS}/termos/envio-genial` as const;
 export const ROTA_TERMOS_CONFERENCIA = `${PREFIXO_OPS}/termos/conferencia-historico` as const;
 export const ROTA_TERMOS_CORRETAGEM = `${PREFIXO_OPS}/termos/corretagem` as const;
+export const ROTA_TERMOS_ESTOQUE = `${PREFIXO_OPS}/termos/estoque-entradas` as const;
 export const ROTA_COTAS = `${PREFIXO_OPS}/cotas` as const;
 export const ROTA_COTAS_USUARIOS = `${PREFIXO_OPS}/cotas/usuarios` as const;
 export const ROTA_COTAS_FUNDOS = `${PREFIXO_OPS}/cotas/fundos` as const;

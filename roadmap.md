@@ -14,3 +14,7 @@
 - [x] Testar regras e proteção das telas; informar contagens e créditos, sem publicar.
 - [ ] Validar telas e gravações com sessão administrativa — sem sessão autorizada disponível nesta prévia.
 - [ ] Divisão, vale para vencimento e rebate: guardados vazios; uso futuro na conferência da reversão Genial.
+
+## Termos — limpeza do legado (01/12/2026)
+- [x] Data de corte, marcas pre-app / validado pelo adm, Aceito (legado), Estoque x Entradas, destaque em Posição em aberto
+- [ ] Conferir as telas com a conta de administrador (não verificadas aqui)

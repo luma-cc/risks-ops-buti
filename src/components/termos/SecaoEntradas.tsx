@@ -6,12 +6,14 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { rotuloStatusPlural, DICA_STATUS, STATUS_PADRAO, ordenarStatus, TAM_PAGINA_ENTRADAS, filtrarEntradas, fmtData, fmtPreco, fmtQtd, nomeArquivoTermos, tabelaEntradas, type Entradas } from "@/lib/termos";
 import { BotaoExcel } from "./BotaoExcel";
 import { Chips, Selo } from "./Chips";
+import { SeloLegado } from "./Legado";
+import type { MarcaLegado } from "@/lib/termos-legado";
 
 const th = "px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-primary-foreground whitespace-nowrap";
 const td = "px-3 py-1.5 whitespace-nowrap";
 const INFERIDO = "Status inferido: sem registro do ADM para esta entrada";
 
-export function SecaoEntradas({ en, dataRef, fundos }: { en: Entradas; dataRef: string; fundos: string[] }) {
+export function SecaoEntradas({ en, dataRef, fundos, marcas }: { en: Entradas; dataRef: string; fundos: string[]; marcas?: Map<string, MarcaLegado> | undefined }) {
   const [ativo, setAtivo] = useState("");
   const [fs, setFs] = useState<string[]>([]);
   const [status, setStatus] = useState<string[]>(STATUS_PADRAO);
@@ -51,7 +53,7 @@ export function SecaoEntradas({ en, dataRef, fundos }: { en: Entradas; dataRef: 
               <td className={`${td} text-right tabular-nums`}>{fmtQtd(e.qtd)}</td><td className={`${td} text-right tabular-nums`}>{fmtQtd(e.qtd_aberta)}</td>
               <td className={`${td} text-right tabular-nums`}>{fmtPreco(e.preco_termo)}</td><td className={`${td} text-right tabular-nums`}>{fmtPreco(e.preco_spot)}</td>
               <td className={td}><div className="flex items-center gap-1.5"><Selo forte={e.status.startsWith("Aberto")}>{e.status}</Selo>{DICA_STATUS[e.status] && <Dica texto={DICA_STATUS[e.status]!} />}
-                {e.status_fonte === "inferido" && <Tooltip><TooltipTrigger aria-label={INFERIDO}><Info className="h-3.5 w-3.5 text-muted-foreground" /></TooltipTrigger><TooltipContent>{INFERIDO}</TooltipContent></Tooltip>}</div></td>
+                {marcas && <SeloLegado m={marcas.get(e.id) ?? null} />}{e.status_fonte === "inferido" && <Tooltip><TooltipTrigger aria-label={INFERIDO}><Info className="h-3.5 w-3.5 text-muted-foreground" /></TooltipTrigger><TooltipContent>{INFERIDO}</TooltipContent></Tooltip>}</div></td>
               <td className={td}>{fmtData(e.data_evento)}</td>
             </tr>
           ))}</tbody>

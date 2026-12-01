@@ -32,6 +32,7 @@ import { Route as OpsTermosCorretagemRouteImport } from './routes/ops/termos/cor
 import { Route as OpsTermosDatasSuspeitasRouteImport } from './routes/ops/termos/datas-suspeitas'
 import { Route as OpsTermosEntradasRouteImport } from './routes/ops/termos/entradas'
 import { Route as OpsTermosEnvioGenialRouteImport } from './routes/ops/termos/envio-genial'
+import { Route as OpsTermosEstoqueEntradasRouteImport } from './routes/ops/termos/estoque-entradas'
 import { Route as OpsTermosEventosRouteImport } from './routes/ops/termos/eventos'
 import { Route as OpsTermosGenialRouteImport } from './routes/ops/termos/genial'
 import { Route as OpsLaminasVisaoIndexRouteImport } from './routes/ops/laminas/$visao/index'
@@ -154,6 +155,12 @@ const OpsTermosEnvioGenialRoute = OpsTermosEnvioGenialRouteImport.update({
   path: '/ops/termos/envio-genial',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OpsTermosEstoqueEntradasRoute =
+  OpsTermosEstoqueEntradasRouteImport.update({
+    id: '/ops/termos/estoque-entradas',
+    path: '/ops/termos/estoque-entradas',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const OpsTermosEventosRoute = OpsTermosEventosRouteImport.update({
   id: '/ops/termos/eventos',
   path: '/ops/termos/eventos',
@@ -195,6 +202,7 @@ export interface FileRoutesByFullPath {
   '/ops/termos/datas-suspeitas': typeof OpsTermosDatasSuspeitasRoute
   '/ops/termos/entradas': typeof OpsTermosEntradasRoute
   '/ops/termos/envio-genial': typeof OpsTermosEnvioGenialRoute
+  '/ops/termos/estoque-entradas': typeof OpsTermosEstoqueEntradasRoute
   '/ops/termos/eventos': typeof OpsTermosEventosRoute
   '/ops/termos/genial': typeof OpsTermosGenialRoute
   '/fundo/$slug/': typeof FundoSlugIndexRoute
@@ -223,6 +231,7 @@ export interface FileRoutesByTo {
   '/ops/termos/datas-suspeitas': typeof OpsTermosDatasSuspeitasRoute
   '/ops/termos/entradas': typeof OpsTermosEntradasRoute
   '/ops/termos/envio-genial': typeof OpsTermosEnvioGenialRoute
+  '/ops/termos/estoque-entradas': typeof OpsTermosEstoqueEntradasRoute
   '/ops/termos/eventos': typeof OpsTermosEventosRoute
   '/ops/termos/genial': typeof OpsTermosGenialRoute
   '/fundo/$slug': typeof FundoSlugIndexRoute
@@ -253,6 +262,7 @@ export interface FileRoutesById {
   '/ops/termos/datas-suspeitas': typeof OpsTermosDatasSuspeitasRoute
   '/ops/termos/entradas': typeof OpsTermosEntradasRoute
   '/ops/termos/envio-genial': typeof OpsTermosEnvioGenialRoute
+  '/ops/termos/estoque-entradas': typeof OpsTermosEstoqueEntradasRoute
   '/ops/termos/eventos': typeof OpsTermosEventosRoute
   '/ops/termos/genial': typeof OpsTermosGenialRoute
   '/fundo/$slug/': typeof FundoSlugIndexRoute
@@ -284,6 +294,7 @@ export interface FileRouteTypes {
     | '/ops/termos/datas-suspeitas'
     | '/ops/termos/entradas'
     | '/ops/termos/envio-genial'
+    | '/ops/termos/estoque-entradas'
     | '/ops/termos/eventos'
     | '/ops/termos/genial'
     | '/fundo/$slug/'
@@ -312,6 +323,7 @@ export interface FileRouteTypes {
     | '/ops/termos/datas-suspeitas'
     | '/ops/termos/entradas'
     | '/ops/termos/envio-genial'
+    | '/ops/termos/estoque-entradas'
     | '/ops/termos/eventos'
     | '/ops/termos/genial'
     | '/fundo/$slug'
@@ -341,6 +353,7 @@ export interface FileRouteTypes {
     | '/ops/termos/datas-suspeitas'
     | '/ops/termos/entradas'
     | '/ops/termos/envio-genial'
+    | '/ops/termos/estoque-entradas'
     | '/ops/termos/eventos'
     | '/ops/termos/genial'
     | '/fundo/$slug/'
@@ -365,6 +378,7 @@ export interface RootRouteChildren {
   OpsTermosDatasSuspeitasRoute: typeof OpsTermosDatasSuspeitasRoute
   OpsTermosEntradasRoute: typeof OpsTermosEntradasRoute
   OpsTermosEnvioGenialRoute: typeof OpsTermosEnvioGenialRoute
+  OpsTermosEstoqueEntradasRoute: typeof OpsTermosEstoqueEntradasRoute
   OpsTermosEventosRoute: typeof OpsTermosEventosRoute
   OpsTermosGenialRoute: typeof OpsTermosGenialRoute
   FundoSlugIndexRoute: typeof FundoSlugIndexRoute
@@ -537,6 +551,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OpsTermosEnvioGenialRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ops/termos/estoque-entradas': {
+      id: '/ops/termos/estoque-entradas'
+      path: '/ops/termos/estoque-entradas'
+      fullPath: '/ops/termos/estoque-entradas'
+      preLoaderRoute: typeof OpsTermosEstoqueEntradasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ops/termos/eventos': {
       id: '/ops/termos/eventos'
       path: '/ops/termos/eventos'
@@ -606,6 +627,7 @@ const rootRouteChildren: RootRouteChildren = {
   OpsTermosDatasSuspeitasRoute: OpsTermosDatasSuspeitasRoute,
   OpsTermosEntradasRoute: OpsTermosEntradasRoute,
   OpsTermosEnvioGenialRoute: OpsTermosEnvioGenialRoute,
+  OpsTermosEstoqueEntradasRoute: OpsTermosEstoqueEntradasRoute,
   OpsTermosEventosRoute: OpsTermosEventosRoute,
   OpsTermosGenialRoute: OpsTermosGenialRoute,
   FundoSlugIndexRoute: FundoSlugIndexRoute,

@@ -49,7 +49,7 @@ export const ehCurto = (dias: number | null | undefined, limite: number) => dias
 export interface Evento {
   data: string; tipo: string; fundo: string; corretora: number | string; corretora_nome?: string | null; ativo: string; vencimento: string;
   qtd: number | null; valor: number | null; contratos: number | null; fonte: string; aproximada: boolean;
-  data_anterior?: string; data_snapshot?: string; estado?: string; contrato?: string; contrato_original?: string | undefined;
+  data_anterior?: string; data_snapshot?: string; estado?: string; contrato?: string; contrato_original?: string | undefined; legado?: string | null;
 }
 export interface Eventos { consolidado: Evento[]; ultimo_evento?: string | null }
 export interface EntradaBase {
