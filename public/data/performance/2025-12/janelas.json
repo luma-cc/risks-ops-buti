@@ -3,6 +3,7 @@
  "janelas": [
   "mes",
   "ano",
+  "6m",
   "12m",
   "24m",
   "inicio"
@@ -71,6 +72,38 @@
     "benchmark": {
      "nome": "IMA-B 5",
      "retorno": 0.11650275320373016
+    }
+   },
+   "6m": {
+    "retorno": 0.04303566330980191,
+    "categorias": {
+     "Caixa": 0.00458301874460388,
+     "Concessão Ferroviária": 0.0013257970273679277,
+     "Concessão Rodoviária": 0.0034613639200365394,
+     "Corporativo": -0.000427858448948144,
+     "Despesas ADM.": -0.007203274768568281,
+     "Distribuição de Energia": 0.005124920314153799,
+     "Energia": 0.004193051385081011,
+     "Energia Integrada": 0.0023562134624685238,
+     "Geração": 0.00604482128856961,
+     "Hedge": 0.0027342028807977514,
+     "Mineração e Siderurgia": -0.001104061744303064,
+     "Papel e Celulose": 0.0002887273781051436,
+     "Saneamento": 0.0035866847791657325,
+     "Sucroenergético": 0.0009890240353615343,
+     "Taxas e provisões (fora do Lote45)": 0.0004878434264115275,
+     "Telecom": 0.007821124227176658,
+     "Transmissão": 0.00521666029336898,
+     "Transporte e Logística": 0.0009564665426308186,
+     "Varejo": 0.0002765819669811395,
+     "Óleo, gás e combustíveis": 0.0023243565993396865
+    },
+    "completa": true,
+    "meses": 6,
+    "meses_esperados": 6,
+    "benchmark": {
+     "nome": "IMA-B 5",
+     "retorno": 0.052898430332164015
     }
    },
    "12m": {
@@ -228,6 +261,35 @@
      "retorno": 0.14313275115510615
     }
    },
+   "6m": {
+    "retorno": 0.05870804564983789,
+    "categorias": {
+     "Alternativo": -0.0023434595875519333,
+     "Aluguel": 1.8514228881469414e-05,
+     "Bolsa Brasil": 0.0019480046370412248,
+     "Bolsa EM.": 0.001884110790214702,
+     "Bolsa Ext.": 0.0023477268342929876,
+     "Caixa": 0.07040424365229309,
+     "Carry": -0.0062108057861313985,
+     "Commodities": 0.012204810754383956,
+     "Crédito": 0.0006464388279244888,
+     "Custos e Provisões Op.": 6.824841497255931e-06,
+     "Despesas ADM.": -0.0009339548661323525,
+     "Diferença master → CIC (taxas do CIC)": -0.00826772483615457,
+     "Dir. NTNB": -0.006547411884209112,
+     "Dir. PRÉ": -0.0030484940129909357,
+     "Dólar": -0.0036346894871385834,
+     "Juros Ex": -3.6405740386268293e-05,
+     "Taxas e provisões (fora do Lote45)": 0.00027031728400450465
+    },
+    "completa": true,
+    "meses": 6,
+    "meses_esperados": 6,
+    "benchmark": {
+     "nome": "CDI",
+     "retorno": 0.0742799619625345
+    }
+   },
    "12m": {
     "retorno": 0.14007725288521433,
     "categorias": {
@@ -373,6 +435,34 @@
     "benchmark": {
      "nome": "CDI",
      "retorno": 0.14313275115510615
+    }
+   },
+   "6m": {
+    "retorno": 0.06724601993728618,
+    "categorias": {
+     "Alternativo": -0.002352907437157467,
+     "Aluguel": 1.858891883681105e-05,
+     "Bolsa Brasil": 0.001955871624712246,
+     "Bolsa EM.": 0.0018917147176485787,
+     "Bolsa Ext.": 0.002357213915413091,
+     "Caixa": 0.07068826683552484,
+     "Carry": -0.006235868523571728,
+     "Commodities": 0.012254054355744087,
+     "Crédito": 0.0006490466430954465,
+     "Custos e Provisões Op.": 6.852371374317781e-06,
+     "Despesas ADM.": -0.0009377224694689293,
+     "Dir. NTNB": -0.006573818865383024,
+     "Dir. PRÉ": -0.0030607726026283997,
+     "Dólar": -0.0036493546144387786,
+     "Juros Ex": -3.65528735889777e-05,
+     "Taxas e provisões (fora do Lote45)": 0.0002714079411738477
+    },
+    "completa": true,
+    "meses": 6,
+    "meses_esperados": 6,
+    "benchmark": {
+     "nome": "CDI",
+     "retorno": 0.0742799619625345
     }
    },
    "12m": {
@@ -521,6 +611,36 @@
     "benchmark": {
      "nome": "CDI",
      "retorno": 0.14313275115510615
+    }
+   },
+   "6m": {
+    "retorno": 0.05850151707873952,
+    "categorias": {
+     "Alternativo": -0.0021236998424323215,
+     "Aluguel": 6.816780933377418e-06,
+     "Bolsa Brasil": 0.0018257329625460978,
+     "Bolsa EM.": 0.001838466374886505,
+     "Bolsa Ext.": 0.0021945629002921223,
+     "Caixa": 0.06996988153582076,
+     "Carry": -0.006340804996706315,
+     "Commodities": 0.010178214657101009,
+     "Corporativo": 0.0002670248199210189,
+     "Crédito": 0.0005719237277174566,
+     "Custos e Provisões Op.": -3.73619386156865e-05,
+     "Despesas ADM.": -0.005614754160562146,
+     "Diferença master → CIC (taxas do CIC)": -0.003303843325255987,
+     "Dir. NTNB": -0.00671274759891169,
+     "Dir. PRÉ": -0.0012917084317465204,
+     "Dólar": -0.003328662301110991,
+     "Juros Ex": -3.333815885008486e-05,
+     "Taxas e provisões (fora do Lote45)": 0.0004358140737143261
+    },
+    "completa": true,
+    "meses": 6,
+    "meses_esperados": 6,
+    "benchmark": {
+     "nome": "CDI",
+     "retorno": 0.0742799619625345
     }
    },
    "12m": {
@@ -677,6 +797,35 @@
      "retorno": 0.14313275115510615
     }
    },
+   "6m": {
+    "retorno": 0.06190488970597863,
+    "categorias": {
+     "Alternativo": -0.0021271148459219777,
+     "Aluguel": 6.827753140509154e-06,
+     "Bolsa Brasil": 0.0018286795640363885,
+     "Bolsa EM.": 0.0018414269216730456,
+     "Bolsa Ext.": 0.002198104433880878,
+     "Caixa": 0.07008250867936544,
+     "Carry": -0.006351013056796853,
+     "Commodities": 0.010194600350247891,
+     "Corporativo": 0.0002674546017679265,
+     "Crédito": 0.0005728443147061426,
+     "Custos e Provisões Op.": -3.742206943710076e-05,
+     "Despesas ADM.": -0.005623791824709029,
+     "Dir. NTNB": -0.006723544073402627,
+     "Dir. PRÉ": -0.001293770424644659,
+     "Dólar": -0.0033340243493378083,
+     "Juros Ex": -3.3392050438043514e-05,
+     "Taxas e provisões (fora do Lote45)": 0.0004365157818483149
+    },
+    "completa": true,
+    "meses": 6,
+    "meses_esperados": 6,
+    "benchmark": {
+     "nome": "CDI",
+     "retorno": 0.0742799619625345
+    }
+   },
    "12m": {
     "retorno": 0.1399151273171526,
     "categorias": {
@@ -828,6 +977,35 @@
      "retorno": 0.33954785115818087
     }
    },
+   "6m": {
+    "retorno": 0.15597952456890796,
+    "categorias": {
+     "Aluguel": 0.0004327624016016517,
+     "Bens de Consumo": -0.005280987852617605,
+     "Bolsa tático": -0.0032827803679575736,
+     "Caixa": 0.006342026731781838,
+     "Consumo Discricionário": 0.0028226347539414068,
+     "Cuidados de Saúde": 2.2054126411321165e-06,
+     "Custos e Provisões Op.": -0.005556299090527973,
+     "Despesas ADM.": -0.00047400358726460887,
+     "Diferença master → CIC (taxas do CIC)": -0.011129817140576096,
+     "Energia": -0.00646693527677854,
+     "Financeiro": 0.03833439817238071,
+     "Imobiliário": 0.02074463137297372,
+     "Indústria": 0.01728604879128754,
+     "Materiais": 0.03368787842035643,
+     "Taxas e provisões (fora do Lote45)": 0.0015965140012681818,
+     "Utilidades Públicas": 0.0668608434152048,
+     "Índice": 6.04044111936208e-05
+    },
+    "completa": true,
+    "meses": 6,
+    "meses_esperados": 6,
+    "benchmark": {
+     "nome": "Ibovespa",
+     "retorno": 0.16038914087109868
+    }
+   },
    "12m": {
     "retorno": 0.40875776557658905,
     "categorias": {
@@ -972,6 +1150,34 @@
      "retorno": 0.33954785115818087
     }
    },
+   "6m": {
+    "retorno": 0.16794214575541377,
+    "categorias": {
+     "Aluguel": 0.0004350339247339448,
+     "Bens de Consumo": -0.005312284791063843,
+     "Bolsa tático": -0.003299952151656996,
+     "Caixa": 0.006375184620777595,
+     "Consumo Discricionário": 0.00283197351280743,
+     "Cuidados de Saúde": 2.0381854835690386e-06,
+     "Custos e Provisões Op.": -0.00558539549652622,
+     "Despesas ADM.": -0.0004764930362506522,
+     "Energia": -0.006500966530905097,
+     "Financeiro": 0.0385271702561081,
+     "Imobiliário": 0.020849108738514942,
+     "Indústria": 0.01736621709809929,
+     "Materiais": 0.03386126154511842,
+     "Taxas e provisões (fora do Lote45)": 0.0016050333685405603,
+     "Utilidades Públicas": 0.06720349603464801,
+     "Índice": 6.072047698443065e-05
+    },
+    "completa": true,
+    "meses": 6,
+    "meses_esperados": 6,
+    "benchmark": {
+     "nome": "Ibovespa",
+     "retorno": 0.16038914087109868
+    }
+   },
    "12m": {
     "retorno": 0.4378734255392369,
     "categorias": {
@@ -1106,6 +1312,31 @@
     "benchmark": {
      "nome": "CDI",
      "retorno": 0.14313275115510615
+    }
+   },
+   "6m": {
+    "retorno": 0.06204868859805224,
+    "categorias": {
+     "Alternativo": -0.0010144814713129247,
+     "Aluguel": -7.222334346304744e-06,
+     "Bolsa Brasil": 0.03666236575990029,
+     "Caixa": 0.04564679429235278,
+     "Commodities": 0.00976562887529181,
+     "Corporativo": 0.0002446039970235589,
+     "Crédito": 0.0003216639674068576,
+     "Custos e Provisões Op.": 0.001605354761503152,
+     "Despesas ADM.": -0.009491472293664652,
+     "FIDC": 0.00026587641363816697,
+     "Multimercado": -0.004927614368782137,
+     "Taxas e provisões (fora do Lote45)": 0.00011369178966563564,
+     "Índice": -0.01713650079062339
+    },
+    "completa": true,
+    "meses": 6,
+    "meses_esperados": 6,
+    "benchmark": {
+     "nome": "CDI",
+     "retorno": 0.0742799619625345
     }
    },
    "12m": {
@@ -1248,6 +1479,35 @@
      "retorno": 0.33954785115818087
     }
    },
+   "6m": {
+    "retorno": 0.1084305394347771,
+    "categorias": {
+     "Aluguel": 0.0014413024691749179,
+     "Bens de Consumo": -0.003711122651878294,
+     "Bolsa Brasil": -0.0063366841022690495,
+     "Bolsa tático": -0.0030742483448811158,
+     "Caixa": 0.010632155751158844,
+     "Consumo Discricionário": 0.0008337028689749922,
+     "Cuidados de Saúde": 0.00046846424195577164,
+     "Custos e Provisões Op.": -0.005540486499097763,
+     "Despesas ADM.": -0.0016410901523361324,
+     "Energia": -0.004223322236043076,
+     "Financeiro": 0.03245358390456379,
+     "Imobiliário": 0.016102487972483107,
+     "Indústria": 0.014679667665676351,
+     "Materiais": 0.02744441683022827,
+     "Taxas e provisões (fora do Lote45)": -0.012144978403576392,
+     "Utilidades Públicas": 0.05084192682611439,
+     "Índice": -0.009795236705470396
+    },
+    "completa": true,
+    "meses": 6,
+    "meses_esperados": 6,
+    "benchmark": {
+     "nome": "Ibovespa",
+     "retorno": 0.16038914087109868
+    }
+   },
    "12m": {
     "retorno": 0.27672893732487625,
     "categorias": {
@@ -1379,6 +1639,27 @@
      "retorno": 0.14313275115510615
     }
    },
+   "6m": {
+    "retorno": 0.07680489496219023,
+    "categorias": {
+     "Arbitragem": 0.00015858654762528478,
+     "Caixa": 0.010003853106207558,
+     "Corporativo": 0.026740149276107197,
+     "Crédito": 0.006495728735838067,
+     "Despesas ADM.": -0.005500314812295902,
+     "FIDC": 0.020116164902861614,
+     "Financeiro": 0.010519353526039964,
+     "Taxas e provisões (fora do Lote45)": 3.248764656004909e-05,
+     "Termo": 0.008238886033246063
+    },
+    "completa": true,
+    "meses": 6,
+    "meses_esperados": 6,
+    "benchmark": {
+     "nome": "CDI",
+     "retorno": 0.0742799619625345
+    }
+   },
    "12m": {
     "retorno": 0.1517635565279607,
     "categorias": {
@@ -1484,6 +1765,27 @@
     "benchmark": {
      "nome": "CDI",
      "retorno": 0.14313275115510615
+    }
+   },
+   "6m": {
+    "retorno": 0.07425086059985153,
+    "categorias": {
+     "Caixa": 0.0301861845786663,
+     "Corporativo": 0.02154971907848687,
+     "Despesas ADM.": -0.0014427678864808763,
+     "Diferença master → CIC (taxas do CIC)": -0.002887404956024693,
+     "FIDC": 0.007392688261224377,
+     "Financeiro": 0.018520257910447542,
+     "Hedge": 0.00017414630611962696,
+     "Taxas e provisões (fora do Lote45)": -1.3094507224900145e-05,
+     "Termo": 0.0007711318146384686
+    },
+    "completa": true,
+    "meses": 6,
+    "meses_esperados": 6,
+    "benchmark": {
+     "nome": "CDI",
+     "retorno": 0.0742799619625345
     }
    },
    "12m": {
@@ -1593,6 +1895,26 @@
      "retorno": 0.14313275115510615
     }
    },
+   "6m": {
+    "retorno": 0.07724622051134644,
+    "categorias": {
+     "Caixa": 0.030228428011083885,
+     "Corporativo": 0.021579881632749973,
+     "Despesas ADM.": -0.001444786800276219,
+     "FIDC": 0.007403033692909358,
+     "Financeiro": 0.018546175596603817,
+     "Hedge": 0.0001743900476268185,
+     "Taxas e provisões (fora do Lote45)": -1.3112831463693958e-05,
+     "Termo": 0.0007722111621129382
+    },
+    "completa": true,
+    "meses": 6,
+    "meses_esperados": 6,
+    "benchmark": {
+     "nome": "CDI",
+     "retorno": 0.0742799619625345
+    }
+   },
    "12m": {
     "retorno": 0.1575655995901617,
     "categorias": {
@@ -1695,6 +2017,26 @@
     "benchmark": {
      "nome": "CDI",
      "retorno": 0.14313275115510615
+    }
+   },
+   "6m": {
+    "retorno": 0.0745516132693449,
+    "categorias": {
+     "Caixa": 0.02252915325864618,
+     "Corporativo": 0.02109951621642998,
+     "Crédito": 0.006980242995723013,
+     "Despesas ADM.": -0.0034490721593968808,
+     "FIDC": 0.008086796678792224,
+     "Financeiro": 0.01822830184722821,
+     "Taxas e provisões (fora do Lote45)": -3.8915542682831245e-05,
+     "Termo": 0.0011155899746027784
+    },
+    "completa": true,
+    "meses": 6,
+    "meses_esperados": 6,
+    "benchmark": {
+     "nome": "CDI",
+     "retorno": 0.0742799619625345
     }
    },
    "12m": {
@@ -1801,6 +2143,27 @@
     "benchmark": {
      "nome": "CDI",
      "retorno": 0.14313275115510615
+    }
+   },
+   "6m": {
+    "retorno": 0.07148032225391932,
+    "categorias": {
+     "Caixa": 0.02249682217997738,
+     "Corporativo": 0.02106924903634177,
+     "Crédito": 0.00697021728074991,
+     "Despesas ADM.": -0.00344409920515766,
+     "Diferença master → CIC (taxas do CIC)": -0.0029642798019334387,
+     "FIDC": 0.008075165394398131,
+     "Financeiro": 0.01820213134059355,
+     "Taxas e provisões (fora do Lote45)": -3.884861948319015e-05,
+     "Termo": 0.001113964648433407
+    },
+    "completa": true,
+    "meses": 6,
+    "meses_esperados": 6,
+    "benchmark": {
+     "nome": "CDI",
+     "retorno": 0.0742799619625345
     }
    },
    "12m": {
@@ -1929,6 +2292,36 @@
     "benchmark": {
      "nome": "CDI",
      "retorno": 0.14313275115510615
+    }
+   },
+   "6m": {
+    "retorno": 0.057979698725971085,
+    "categorias": {
+     "Alternativo": -0.0019574854523580145,
+     "Aluguel": -3.230834765428426e-06,
+     "Bolsa Brasil": 0.025758395346477576,
+     "Bolsa tático": 0.049630680835203854,
+     "Caixa": 0.0021632990336828625,
+     "Carry": -0.004625337263261012,
+     "Commodities": 0.008693332924818773,
+     "Corporativo": 0.0011788035304030942,
+     "Crédito": -1.5966317921009284e-05,
+     "Custos e Provisões Op.": 0.0004729638428661363,
+     "Despesas ADM.": -0.008443033450170612,
+     "Dir. NTNB": -0.003245231751516681,
+     "Dir. PRÉ": 0.0016233373798573017,
+     "Dólar": -0.000576269213698094,
+     "FIDC": 0.0010993002555684606,
+     "Multimercado": -0.004398211492211011,
+     "Taxas e provisões (fora do Lote45)": 4.931603530255909e-06,
+     "Índice": -0.00938058025053665
+    },
+    "completa": true,
+    "meses": 6,
+    "meses_esperados": 6,
+    "benchmark": {
+     "nome": "CDI",
+     "retorno": 0.0742799619625345
     }
    },
    "12m": {
