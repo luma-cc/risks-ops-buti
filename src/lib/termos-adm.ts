@@ -1,6 +1,8 @@
 // Pure helpers for Termos phase 3B: admin contract snapshots, events by contract number,
 // suspicious-date audit and the weekly Genial batch. No I/O here.
 import { proximoDiaUtil, somarDias, diasEntre, tickerBase } from "./genial";
+import { gerarEventosSnapshots, eventosVigentes } from "./termos-eventos";
+import type { OrigemContrato, AlteracaoLote } from "./termos-eventos";
 
 // ---------- dates ----------
 /** Strict "dd/mm/aaaa" → "AAAA-MM-DD"; null when the text is not exactly that format or the day does not exist. */
@@ -90,31 +92,14 @@ export type TipoEventoSnap = "Vencimento" | "Antecipação total" | "Antecipaç�
 export interface EventoSnap {
   data: string; data_anterior: string; tipo: TipoEventoSnap; contrato: string; conta: string; ativo: string; vencimento: string; corretora: string;
   qtd: number; qtd_anterior: number; qtd_atual: number; preco: number; valor: number; lacuna: boolean; inconsistente: boolean;
+  data_snapshot?: string; origens?: OrigemContrato[];
 }
-export interface TrocaTicker { data: string; contrato: string; de: string; para: string }
+export interface TrocaTicker { data: string; contrato: string; de: string; para: string; antigos?: LinhaSnapshot[]; novos?: LinhaSnapshot[]; vinculos?: { contrato: string; origens: OrigemContrato[] }[] }
 /** Event on maturity, or on the business day right after it, counts as maturity. */
 export const ehVencimento = (data: string, venc: string, feriados: Set<string>) => data === venc || (data > venc && data <= proximoDiaUtil(venc, feriados));
 
 export function derivarEventos(ss: Snapshot[], feriados: Set<string>): { eventos: EventoSnap[]; trocas: TrocaTicker[] } {
-  const v = vigentes(ss), eventos: EventoSnap[] = [], trocas: TrocaTicker[] = [];
-  for (let i = 1; i < v.length; i++) {
-    const ant = v[i - 1]!, cur = v[i]!;
-    const lacuna = diaUtilAnterior(cur.data, feriados) !== ant.data;
-    const agora = new Map<string, LinhaSnapshot>(); for (const l of cur.linhas) agora.set(l.contrato, l);
-    for (const p of ant.linhas) {
-      const c = agora.get(p.contrato);
-      if (c && tickerBase(c.ativo) !== tickerBase(p.ativo)) trocas.push({ data: cur.data, contrato: p.contrato, de: p.ativo, para: c.ativo });
-      const qa = c?.qtd ?? 0;
-      if (qa >= p.qtd) continue;
-      const qtd = p.qtd - qa, venc = (c ?? p).vencimento;
-      const tipo: TipoEventoSnap = ehVencimento(cur.data, venc, feriados) || cur.data > venc ? "Vencimento" : c ? "Antecipação parcial" : "Antecipação total";
-      eventos.push({ data: cur.data, data_anterior: ant.data, tipo, contrato: p.contrato, conta: p.conta, ativo: (c ?? p).ativo, vencimento: venc, corretora: p.corretora,
-        qtd, qtd_anterior: p.qtd, qtd_atual: qa, preco: p.preco, valor: Math.round(qtd * p.preco * 100) / 100, lacuna, inconsistente: false });
-    }
-  }
-  // A contract given as fully anticipated that shows up again later is inconsistent.
-  for (const e of eventos) if (e.tipo === "Antecipação total" && v.some((s) => s.data > e.data && s.linhas.some((l) => l.contrato === e.contrato))) e.inconsistente = true;
-  return { eventos, trocas };
+  return gerarEventosSnapshots(ss, feriados);
 }
 
 /** Termos event shape (eventos.json detalhe). */
@@ -173,11 +158,12 @@ export const rotuloEnvio = (tipo: string, data: string, venc: string, feriados: 
   tipo === "Vencimento" || ehVencimento(data, venc, feriados) ? "Vencimento" : /parcial/i.test(tipo) ? "Antecipação Parcial" : "Antecipação";
 
 /** Unifies Termos events with snapshot events not already in Termos (same contract, date and quantity). */
-export function unificarEventos(p: { termos: EventoTermos[]; snap: EventoSnap[]; correcoes: CorrecaoData[]; feriados: Set<string>; operacao: (contrato: string) => { data: string; preco: number | null } | null }): { eventos: EventoEnvio[]; inconsistentes: Set<string> } {
+export function unificarEventos(p: { termos: EventoTermos[]; snap: EventoSnap[]; correcoes: CorrecaoData[]; feriados: Set<string>; primeiraData?: string | null; trocas?: TrocaTicker[]; operacao: (contrato: string) => { data: string; preco: number | null } | null }): { eventos: EventoEnvio[]; inconsistentes: Set<string> } {
   const corr = ultimaCorrecao(p.correcoes), inconsistentes = new Set<string>();
   const vistos = new Set<string>(), out: EventoEnvio[] = [];
   const venc = (k: string, v: string) => corr.get(`evento|${k}|vencimento`)?.valor_corrigido ?? v;
-  for (const e of p.termos) {
+  const termos = p.primeiraData ? eventosVigentes(p.termos, p.snap, p.primeiraData, p.trocas) : p.termos;
+  for (const e of termos) {
     const k = chaveEvento(e); vistos.add(k);
     const op = e.contrato ? p.operacao(e.contrato) : null, vc = venc(k, e.vencimento);
     out.push({ chave: k, contrato: e.contrato, corretora_cod: String(e.corretora), corretora: e.corretora_nome && String(e.corretora_nome) !== String(e.corretora) ? String(e.corretora_nome) : String(e.corretora), ativo: e.ativo, vencimento: vc, qtd: e.qtd, valor: e.valor ?? null, evento: rotuloEnvio(e.tipo, e.data, vc, p.feriados), data: e.data, data_operacao: op?.data ?? null, preco: e.preco ?? op?.preco ?? null });
@@ -186,7 +172,7 @@ export function unificarEventos(p: { termos: EventoTermos[]; snap: EventoSnap[];
     const k = chaveEvento(e);
     if (e.inconsistente) inconsistentes.add(k);
     if (vistos.has(k)) continue;
-    const op = p.operacao(e.contrato), vc = venc(k, e.vencimento);
+    const op = p.operacao(e.contrato) ?? (e.origens ?? []).map((o) => p.operacao(o.contrato)).find((x) => x != null) ?? null, vc = venc(k, e.vencimento);
     out.push({ chave: k, contrato: e.contrato, corretora_cod: String(e.corretora), corretora: e.corretora, ativo: e.ativo, vencimento: vc, qtd: e.qtd, valor: e.valor, evento: rotuloEnvio(e.tipo, e.data, vc, p.feriados), data: e.data, data_operacao: op?.data ?? null, preco: e.preco || op?.preco || null });
   }
   return { eventos: out.sort((a, b) => a.data.localeCompare(b.data) || a.ativo.localeCompare(b.ativo)), inconsistentes };
@@ -207,7 +193,7 @@ export function montarEnvio(eventos: EventoEnvio[], p: { ini: string; fim: strin
   }
   return { linhas, bloqueados };
 }
-export interface Lote { id: string; tipo: "Normal" | "Correção"; corrige_lote_id?: string | null; inicio: string; fim: string; chaves: string[]; eventos: EventoEnvio[]; marcado_em: string; marcado_por: string }
+export interface Lote { id: string; tipo: "Normal" | "Correção"; corrige_lote_id?: string | null; inicio: string; fim: string; chaves: string[]; eventos: EventoEnvio[]; alteracoes?: AlteracaoLote[]; marcado_em: string; marcado_por: string }
 /** Default period: day after the end of the last batch (or the manually informed last send) until today. */
 export function periodoEnvio(lotes: Pick<Lote, "fim">[], hoje: string, ultimoFimManual: string | null): { ini: string; fim: string } | null {
   const ult = [...lotes.map((l) => l.fim), ultimoFimManual ?? ""].filter(Boolean).sort().at(-1);

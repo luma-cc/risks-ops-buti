@@ -9,6 +9,8 @@ import { CampoData } from "./CampoData";
 import { ROTA_TERMOS_ENTRADAS } from "@/config/rotas";
 import { fmtBRL, fmtData, termosQuery } from "@/lib/termos";
 import { OBSERVACOES, periodoPadrao, validar, type Divergencia, type EntradaApp, type EventoApp, type LinhaGenial, type Selic, type TipoDiv } from "@/lib/genial";
+import { eventosVigentes } from "@/lib/termos-eventos";
+import { useDadosAdm } from "./dadosAdm";
 
 interface Upload { id: string; arquivo: string; hash: string; data_devolucao: string; enviado_em: string; enviado_por: string; linhas: LinhaGenial[]; selic: Selic }
 
@@ -30,6 +32,7 @@ function Cartao({ rotulo, valor, alerta }: { rotulo: string; valor: string | num
 
 export function PaginaGenial() {
   const qc = useQueryClient();
+  const dadosAdm = useDadosAdm();
   const uploads = useQuery({
     queryKey: ["termos-genial", "uploads"],
     queryFn: async () => { const { data, error } = await supabase.from("termos_genial_uploads").select("id,arquivo,hash,data_devolucao,enviado_em,enviado_por,linhas,selic").order("data_devolucao", { ascending: false }).order("enviado_em", { ascending: false }); if (error) throw error; return data as unknown as Upload[]; },
@@ -49,12 +52,13 @@ export function PaginaGenial() {
   const fimEf = fim || atual?.data_devolucao || "";
 
   const v = useMemo(() => {
-    if (!atual || !feriados.data || !entradas?.data || !eventos?.data || !emAberto?.data) return null;
+    if (!atual || !feriados.data || !entradas?.data || !eventos?.data || !emAberto?.data || !dadosAdm.processamento) return null;
     const ent = (entradas.data as { entradas: EntradaApp[] }).entradas;
-    const ev = (eventos.data as { detalhe?: EventoApp[] }).detalhe ?? [];
+    const p = dadosAdm.processamento;
+    const ev: EventoApp[] = [...eventosVigentes(dadosAdm.eventos, p.eventos, p.primeiraData, p.trocas).map((e) => ({ ...e, qtd_anterior: null, qtd_atual: null })), ...p.eventos];
     const ab = new Set((emAberto.data as { contratos: { contrato: string }[] }).contratos.map((c) => c.contrato));
     return validar({ linhas: atual.linhas, selic: atual.selic, anterior: anterior?.linhas ?? null, entradas: ent, eventos: ev, contratosAbertos: ab, feriados: feriados.data, ini, fim: fimEf, dataDevolucao: atual.data_devolucao });
-  }, [atual, anterior, feriados.data, entradas?.data, eventos?.data, emAberto?.data, ini, fimEf]);
+  }, [atual, anterior, feriados.data, entradas?.data, eventos?.data, emAberto?.data, ini, fimEf, dadosAdm.processamento, dadosAdm.eventos]);
 
   const enviar = async (f: File) => {
     setEnviando(true); setMsg(null);

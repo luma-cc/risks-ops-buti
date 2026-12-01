@@ -26,7 +26,7 @@ export const importarExtratoCotas = createServerFn({ method: "POST" }).middlewar
     let novos = 0;
     for (const ls of grupos.values()) {
       const l = ls[0]; if (!l) continue;
-      const { error: e } = await context.supabase.from("cotas_extratos").insert({ cnpj: l.cnpj, data: l.data, arquivo: item.nome, pasta: caminhoPasta(data.data), referencia: referenciaArquivo(item.nome,item.modificado), hash, linhas: ls as unknown as Json });
+      const { error: e } = await context.supabase.from("cotas_extratos").insert({ cnpj: l.cnpj, data: l.data, arquivo: item.nome, pasta: caminhoPasta(data.data), referencia: referenciaArquivo(item.nome,item.modificado), hash, linhas: ls as unknown as Json[] });
       if (e && e.code !== "23505") throw new Error("Não foi possível guardar o extrato. Tente novamente; linhas já registradas serão preservadas.");
       if (!e) novos++;
     }
@@ -37,7 +37,7 @@ export const registrarSincronizacaoCotas = createServerFn({ method: "POST" }).mi
   .inputValidator((d) => z.object({ data: sData, estado: z.string().max(500), resultados: z.array(z.object({ arquivo: z.string(), resultado: z.string(), motivo: z.string().optional(), versao: z.number().optional() })) }).strict().parse(d))
   .handler(async ({ data, context }) => {
     await admin(context.supabase);
-    const { error } = await context.supabase.from("cotas_sincronizacoes").upsert({ data: data.data, estado: data.estado, resultados: data.resultados as Json, ultima_em: new Date().toISOString() });
+    const { error } = await context.supabase.from("cotas_sincronizacoes").upsert({ data: data.data, estado: data.estado, resultados: data.resultados as Json[], ultima_em: new Date().toISOString() });
     if (error) throw new Error("Não foi possível registrar a última sincronização.");
     return { ok: true };
   });

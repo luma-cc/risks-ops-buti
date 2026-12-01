@@ -1,12 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PaginaTermos, headTermos } from "@/components/termos/PaginaTermos";
-import { SecaoEventos } from "@/components/termos/SecaoEventos";
+import { EventosComSnapshots } from "@/components/termos/EventosComSnapshots";
 
 export const Route = createFileRoute("/ops/termos/eventos")({
   head: () => headTermos("Eventos", "Vencimentos e antecipações de contratos a termo dos fundos Butiá."),
   component: () => (
     <PaginaTermos titulo="Eventos" precisa={["eventos.json"]}>
-      {(d, x) => <SecaoEventos ev={x.eventos} dataRef={d.data_ref} fundos={d.fundos} />}
+      {(d, x) => <EventosComSnapshots ev={x.eventos} d={d} />}
     </PaginaTermos>
   ),
 });

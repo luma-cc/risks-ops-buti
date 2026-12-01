@@ -22,10 +22,11 @@ export type Database = {
           hash: string
           id: string
           importado_em: string
-          linhas: Json
+          linhas: NonNullable<Json>
           pasta: string
           referencia: string
         }
+        ComputedFields: never
         Insert: {
           arquivo: string
           cnpj: string
@@ -33,7 +34,7 @@ export type Database = {
           hash: string
           id?: string
           importado_em?: string
-          linhas: Json
+          linhas: NonNullable<Json>
           pasta: string
           referencia: string
         }
@@ -44,7 +45,7 @@ export type Database = {
           hash?: string
           id?: string
           importado_em?: string
-          linhas?: Json
+          linhas?: NonNullable<Json>
           pasta?: string
           referencia?: string
         }
@@ -62,6 +63,7 @@ export type Database = {
           resgate: number | null
           xml_versao: number | null
         }
+        ComputedFields: never
         Insert: {
           captacao?: number | null
           cod_carteira: string
@@ -96,6 +98,7 @@ export type Database = {
           divergente: boolean
           xml_versao: number
         }
+        ComputedFields: never
         Insert: {
           cod_carteira: string
           data: string
@@ -126,6 +129,7 @@ export type Database = {
           qtd_cotas: number | null
           resgate: number | null
         }
+        ComputedFields: never
         Insert: {
           captacao?: number | null
           cod_carteira: string
@@ -150,19 +154,20 @@ export type Database = {
         Row: {
           data: string
           estado: string
-          resultados: Json
+          resultados: NonNullable<Json>
           ultima_em: string
         }
+        ComputedFields: never
         Insert: {
           data: string
           estado: string
-          resultados?: Json
+          resultados?: NonNullable<Json>
           ultima_em?: string
         }
         Update: {
           data?: string
           estado?: string
-          resultados?: Json
+          resultados?: NonNullable<Json>
           ultima_em?: string
         }
         Relationships: []
@@ -177,6 +182,7 @@ export type Database = {
           papel: Database["public"]["Enums"]["cotas_papel"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           created_at?: string
@@ -199,7 +205,7 @@ export type Database = {
       }
       cotas_versoes: {
         Row: {
-          alertas: Json
+          alertas: NonNullable<Json>
           cnpj: string
           data: string
           data_pasta: string
@@ -222,8 +228,9 @@ export type Database = {
           vlcotasresgatar: number
           xml_path: string
         }
+        ComputedFields: never
         Insert: {
-          alertas?: Json
+          alertas?: NonNullable<Json>
           cnpj: string
           data: string
           data_pasta: string
@@ -247,7 +254,7 @@ export type Database = {
           xml_path: string
         }
         Update: {
-          alertas?: Json
+          alertas?: NonNullable<Json>
           cnpj?: string
           data?: string
           data_pasta?: string
@@ -285,6 +292,7 @@ export type Database = {
           data: string
           feriado: string
         }
+        ComputedFields: never
         Insert: {
           data: string
           feriado: string
@@ -306,6 +314,7 @@ export type Database = {
           id: string
           visao_butia: string
         }
+        ComputedFields: never
         Insert: {
           classificacao_cvm: string
           cnpj: string
@@ -338,6 +347,7 @@ export type Database = {
           ima_geral: number | null
           ipca: number | null
         }
+        ComputedFields: never
         Insert: {
           cdi?: number | null
           data: string
@@ -369,6 +379,7 @@ export type Database = {
           valor_corrigido: string
           valor_original: string
         }
+        ComputedFields: never
         Insert: {
           campo: string
           chave: string
@@ -391,6 +402,40 @@ export type Database = {
         }
         Relationships: []
       }
+      termos_corretagem_parametros: {
+        Row: {
+          atualizado_em: string
+          atualizado_por: string
+          corretora: string
+          percentual_divisao: number
+          rebate: number | null
+          rebate_unidade: string | null
+          vale_vencimento: boolean
+          vencimento_confirmado: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          atualizado_em?: string
+          atualizado_por?: string
+          corretora: string
+          percentual_divisao?: number
+          rebate?: number | null
+          rebate_unidade?: string | null
+          vale_vencimento?: boolean
+          vencimento_confirmado?: boolean
+        }
+        Update: {
+          atualizado_em?: string
+          atualizado_por?: string
+          corretora?: string
+          percentual_divisao?: number
+          rebate?: number | null
+          rebate_unidade?: string | null
+          vale_vencimento?: boolean
+          vencimento_confirmado?: boolean
+        }
+        Relationships: []
+      }
       termos_envio_config: {
         Row: {
           atualizado_em: string
@@ -399,6 +444,7 @@ export type Database = {
           id: boolean
           ultimo_fim_manual: string | null
         }
+        ComputedFields: never
         Insert: {
           atualizado_em?: string
           atualizado_por?: string
@@ -423,6 +469,7 @@ export type Database = {
           id: string
           motivo: string
         }
+        ComputedFields: never
         Insert: {
           chave: string
           excluido_em?: string
@@ -441,9 +488,10 @@ export type Database = {
       }
       termos_genial_lotes: {
         Row: {
+          alteracoes: NonNullable<Json>
           chaves: string[]
           corrige_lote_id: string | null
-          eventos: Json
+          eventos: NonNullable<Json>
           fim: string
           id: string
           inicio: string
@@ -451,10 +499,12 @@ export type Database = {
           marcado_por: string
           tipo: string
         }
+        ComputedFields: never
         Insert: {
+          alteracoes?: NonNullable<Json>
           chaves: string[]
           corrige_lote_id?: string | null
-          eventos: Json
+          eventos: NonNullable<Json>
           fim: string
           id?: string
           inicio: string
@@ -463,9 +513,10 @@ export type Database = {
           tipo?: string
         }
         Update: {
+          alteracoes?: NonNullable<Json>
           chaves?: string[]
           corrige_lote_id?: string | null
-          eventos?: Json
+          eventos?: NonNullable<Json>
           fim?: string
           id?: string
           inicio?: string
@@ -492,10 +543,11 @@ export type Database = {
           enviado_por: string
           hash: string
           id: string
-          linhas: Json
+          linhas: NonNullable<Json>
           salvo_em: string | null
-          selic: Json
+          selic: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           arquivo: string
           caminho: string
@@ -504,9 +556,9 @@ export type Database = {
           enviado_por?: string
           hash: string
           id?: string
-          linhas: Json
+          linhas: NonNullable<Json>
           salvo_em?: string | null
-          selic: Json
+          selic: NonNullable<Json>
         }
         Update: {
           arquivo?: string
@@ -516,9 +568,46 @@ export type Database = {
           enviado_por?: string
           hash?: string
           id?: string
-          linhas?: Json
+          linhas?: NonNullable<Json>
           salvo_em?: string | null
-          selic?: Json
+          selic?: NonNullable<Json>
+        }
+        Relationships: []
+      }
+      termos_processamentos: {
+        Row: {
+          conferencia: NonNullable<Json>
+          eventos: NonNullable<Json>
+          hash: string
+          id: string
+          primeira_data: string | null
+          processado_em: string
+          processado_por: string
+          snapshots: NonNullable<Json>
+          trocas: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          conferencia: NonNullable<Json>
+          eventos: NonNullable<Json>
+          hash: string
+          id?: string
+          primeira_data?: string | null
+          processado_em?: string
+          processado_por?: string
+          snapshots: NonNullable<Json>
+          trocas: NonNullable<Json>
+        }
+        Update: {
+          conferencia?: NonNullable<Json>
+          eventos?: NonNullable<Json>
+          hash?: string
+          id?: string
+          primeira_data?: string | null
+          processado_em?: string
+          processado_por?: string
+          snapshots?: NonNullable<Json>
+          trocas?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -530,8 +619,9 @@ export type Database = {
           enviado_por: string
           hash: string
           id: string
-          linhas: Json
+          linhas: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           arquivo: string
           data: string
@@ -539,7 +629,7 @@ export type Database = {
           enviado_por?: string
           hash: string
           id?: string
-          linhas: Json
+          linhas: NonNullable<Json>
         }
         Update: {
           arquivo?: string
@@ -548,7 +638,7 @@ export type Database = {
           enviado_por?: string
           hash?: string
           id?: string
-          linhas?: Json
+          linhas?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -575,6 +665,7 @@ export type Database = {
           visao_butia: string | null
           xml_versao: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       cotas_serie: {
@@ -602,6 +693,7 @@ export type Database = {
           vlcotasresgatar: number | null
           xml_path: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "cotas_versoes_fundo_id_fkey"
@@ -614,10 +706,10 @@ export type Database = {
       }
     }
     Functions: {
-      cotas_admin: { Args: never; Returns: boolean }
-      cotas_autorizado: { Args: never; Returns: boolean }
+      cotas_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      cotas_autorizado: { Args: Record<PropertyKey, never>; Returns: boolean }
       cotas_hist_fundos: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           ativo: boolean
           cnpj: string
@@ -626,7 +718,7 @@ export type Database = {
         }[]
       }
       cotas_meu_papel: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: Database["public"]["Enums"]["cotas_papel"]
       }
       cotas_registrar: {

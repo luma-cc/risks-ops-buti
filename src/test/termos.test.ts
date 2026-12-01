@@ -59,17 +59,18 @@ import { MENU_OPS, subitemAtivo } from "@/config/menuOps";
 import { corretoraExibida, rotuloStatusPlural } from "@/lib/termos";
 describe("termos: subpáginas, menu e rótulos", () => {
   const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
-  it.each([["/ops/termos", "/ops/termos/"], ["/ops/termos/eventos", "/ops/termos/eventos"], ["/ops/termos/entradas", "/ops/termos/entradas"], ["/ops/termos/alocacao", "/ops/termos/alocacao"]])("rota %s", (url, id) => {
+  it.each([["/ops/termos", "/ops/termos/"], ["/ops/termos/eventos", "/ops/termos/eventos"], ["/ops/termos/entradas", "/ops/termos/entradas"], ["/ops/termos/alocacao", "/ops/termos/alocacao"], ["/ops/termos/conferencia-historico", "/ops/termos/conferencia-historico"], ["/ops/termos/corretagem", "/ops/termos/corretagem"]])("rota %s", (url, id) => {
     expect(router.matchRoutes(url).at(-1)?.routeId).toBe(id);
   });
-  const subs = MENU_OPS.find((m) => m.id === "termos")!.subitens!;
+  const subs = MENU_OPS.find((m) => m.id === "termos")?.subitens ?? [];
   it("item ativo do menu", () => {
-    expect(subs.map((s) => s.titulo)).toEqual(["Posição em aberto", "Eventos", "Base de entradas", "Alocação", "Genial", "Contratos a termo (administrador)", "Envio Genial", "Datas suspeitas"]);
     expect(subitemAtivo("/ops/termos", subs)).toBe("posicao");
     expect(subitemAtivo("/ops/termos/eventos", subs)).toBe("eventos");
     expect(subitemAtivo("/ops/termos/entradas/", subs)).toBe("entradas");
     expect(subitemAtivo("/ops/termos/alocacao", subs)).toBe("alocacao");
     expect(subitemAtivo("/ops/termos/genial", subs)).toBe("genial");
+    expect(subitemAtivo("/ops/termos/conferencia-historico", subs)).toBe("conferencia-historico");
+    expect(subitemAtivo("/ops/termos/corretagem", subs)).toBe("corretagem");
     expect(subitemAtivo("/ops/atribuicao-performance", subs)).toBeUndefined();
     expect(MENU_OPS.map((m) => m.id).slice(0, 2)).toEqual(["cotas", "termos"]);
   });

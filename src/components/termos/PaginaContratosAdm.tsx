@@ -52,12 +52,12 @@ export function PaginaContratosAdm() {
   const vig = useMemo(() => vigentes(d.snapshots), [d.snapshots]);
   const versoes = (data: string) => d.snapshots.filter((s) => s.data === data).length;
   const faltam = useMemo(() => datasFaltantes(new Set(vig.map((s) => s.data)), hojeISO(), d.feriados), [vig, d.feriados]);
-  const der = useMemo(() => derivarEventos(d.snapshots, d.feriados), [d.snapshots, d.feriados]);
+  const der = useMemo(() => d.processamento ?? derivarEventos(d.snapshots, d.feriados), [d.processamento, d.snapshots, d.feriados]);
   const comp = useMemo(() => compararComTermos(der.eventos, d.eventos), [der.eventos, d.eventos]);
 
   return (
     <div className="space-y-6 px-4 py-6 sm:px-6">
-      <CabecalhoTermos titulo="Contratos a termo (administrador)" sub="Snapshot diário do administrador e eventos por número de contrato. Nada é corrigido ou apagado automaticamente." />
+      <CabecalhoTermos titulo="Contratos a termo (administrador)" sub="Snapshot diário, eventos e renumerações por número de contrato. Originais e versões substituídas preservados." />
       <section className="space-y-3 rounded-md border p-4">
         <Label htmlFor="snap-arquivos">Enviar snapshot(s) (.csv, Contratos_a_Termo_AAAA-MM-DD.csv)</Label>
         <Input id="snap-arquivos" type="file" accept=".csv" multiple onChange={(e) => { if (e.target.files?.length) void ler(e.target.files); e.target.value = ""; }} />
@@ -87,18 +87,19 @@ export function PaginaContratosAdm() {
             <p className="max-h-60 overflow-y-auto text-sm">{faltam.map(fmtData).join(", ") || "Nenhum."}</p></div>
         </section>
         <section className="space-y-2"><h2 className="font-semibold">Eventos por número de contrato ({der.eventos.length})</h2>
-          <div className="overflow-x-auto rounded-md border"><table className="w-full text-sm"><Th c={["Data", "Tipo", "Contrato", "Ativo", "Vencimento", "Qtd", "Antes → depois", "Valor", "Termos"]} />
+          <div className="overflow-x-auto rounded-md border"><table className="w-full text-sm"><Th c={["Data do evento", "Snapshot anterior", "Snapshot do evento", "Tipo", "Contrato", "Ativo", "Dt Vencimento", "Qtd antecipada / vencida", "Antes → depois", "Valor", "Termos"]} />
             <tbody>{comp.map((c) => (<tr key={`${c.novo.contrato}|${c.novo.data}`} className="border-t align-top">
               <td className="px-3 py-2">{fmtData(c.novo.data)}{c.novo.lacuna && <span title={`Comparado com ${fmtData(c.novo.data_anterior)} (faltam dias úteis no meio)`}> *</span>}</td>
+              <td className="px-3 py-2">{fmtData(c.novo.data_anterior)}</td><td className="px-3 py-2">{fmtData(c.novo.data_snapshot)}</td>
               <td className="px-3 py-2">{c.novo.tipo} {c.novo.inconsistente && <Selo alerta t="Evento inconsistente" />}</td>
-              <td className="px-3 py-2">{c.novo.contrato}</td><td className="px-3 py-2">{c.novo.ativo}</td><td className="px-3 py-2">{fmtData(c.novo.vencimento)}</td>
+              <td className="px-3 py-2" title={`Contrato original: ${c.novo.origens?.map((o) => o.contrato).join(", ") ?? c.novo.contrato}`}>{c.novo.contrato}</td><td className="px-3 py-2">{c.novo.ativo}</td><td className="px-3 py-2">{fmtData(c.novo.vencimento)}</td>
               <td className="px-3 py-2 tabular-nums">{fmtQtd(c.novo.qtd)}</td><td className="px-3 py-2 tabular-nums">{fmtQtd(c.novo.qtd_anterior)} → {fmtQtd(c.novo.qtd_atual)}</td><td className="px-3 py-2 tabular-nums">{fmtBRL(c.novo.valor)}</td>
               <td className="px-3 py-2"><Selo alerta={c.situacao === "Diferente do Termos"} t={c.situacao} />{c.detalhe && <span className="ml-1 text-xs text-muted-foreground">{c.detalhe}</span>}</td>
-            </tr>))}{!comp.length && <tr><td colSpan={9} className="px-3 py-6 text-center text-muted-foreground">São necessários ao menos dois snapshots.</td></tr>}</tbody></table></div>
+            </tr>))}{!comp.length && <tr><td colSpan={11} className="px-3 py-6 text-center text-muted-foreground">São necessários ao menos dois snapshots.</td></tr>}</tbody></table></div>
           <p className="text-xs text-muted-foreground">* comparado com o último snapshot carregado antes, porque falta o dia útil anterior.</p>
         </section>
         <section className="space-y-2"><h2 className="font-semibold">Trocas de ticker ({der.trocas.length})</h2>
-          <p className="text-sm">{der.trocas.map((t) => `${fmtData(t.data)} · contrato ${t.contrato}: ${t.de} → ${t.para}`).join("; ") || "Nenhuma."}</p></section>
+          <div className="overflow-x-auto rounded-md border"><table className="w-full text-sm"><Th c={["Data", "Contratos antigos", "Contratos novos", "Vencimento", "Tipo"]} /><tbody>{der.trocas.map((t, i) => <tr key={`${t.data}|${t.contrato}|${i}`} className="border-t align-top"><td className="px-3 py-2">{fmtData(t.data)}</td><td className="px-3 py-2">{t.antigos?.map((l) => `${l.contrato} · ${l.ativo} · ${fmtQtd(l.qtd)} · ${fmtBRL(l.valor)}`).join("; ") ?? `${t.contrato} · ${t.de}`}</td><td className="px-3 py-2">{t.novos?.map((l) => `${l.contrato} · ${l.ativo} · ${fmtQtd(l.qtd)} · ${fmtBRL(l.valor)}`).join("; ") ?? `${t.contrato} · ${t.para}`}</td><td className="px-3 py-2">{fmtData(t.antigos?.[0]?.vencimento)}</td><td className="px-3 py-2">Troca de ticker (renumeração)</td></tr>)}{!der.trocas.length && <tr><td colSpan={5} className="p-4 text-muted-foreground">Nenhuma.</td></tr>}</tbody></table></div></section>
       </>)}
     </div>
   );

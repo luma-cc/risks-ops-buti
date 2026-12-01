@@ -13,7 +13,8 @@ function Tabela({ linhas }: { linhas: Evento[] }) {
     <div className="max-w-full overflow-x-auto rounded-lg border">
       <table className="w-full text-sm">
         <thead className="bg-primary"><tr>{["Data", "Tipo", "Fundo", "Ativo", "Vencimento", "Corretora"].map((c) => <th key={c} className={th}>{c}</th>)}
-          {["Qtd", "Valor", "Nº de contratos"].map((c) => <th key={c} className={`${th} text-right`}>{c}</th>)}</tr></thead>
+          {["Qtd", "Valor", "Nº de contratos"].map((c) => <th key={c} className={`${th} text-right`}>{c}</th>)}
+          {linhas.some((e) => e.estado) && ["Contrato", "Snapshot anterior", "Snapshot do evento", "Estado"].map((c) => <th key={c} className={th}>{c}</th>)}</tr></thead>
         <tbody>{linhas.map((e, i) => (
           <tr key={i} className="border-t">
             <td className={td}><div className="flex items-center gap-1.5">{fmtData(e.data)}
@@ -23,6 +24,7 @@ function Tabela({ linhas }: { linhas: Evento[] }) {
             <td className={td}>{fmtData(e.vencimento)}</td><td className={td}><Corretora codigo={e.corretora} nome={e.corretora_nome} /></td>
             <td className={`${td} text-right tabular-nums`}>{fmtQtd(e.qtd)}</td><td className={`${td} text-right tabular-nums`}>{fmtBRL(e.valor)}</td>
             <td className={`${td} text-right tabular-nums`}>{fmtQtd(e.contratos)}</td>
+            {linhas.some((l) => l.estado) && <><td className={td} title={e.contrato_original ? `Contrato original: ${e.contrato_original}` : undefined}>{e.contrato || "—"}</td><td className={td}>{fmtData(e.data_anterior)}</td><td className={td}>{fmtData(e.data_snapshot)}</td><td className={td}><Selo>{e.estado}</Selo></td></>}
           </tr>
         ))}</tbody>
       </table>
@@ -36,10 +38,12 @@ export function SecaoEventos({ ev, dataRef, fundos }: { ev: Eventos; dataRef: st
   const [ate, setAte] = useState(dataRef);
   const [tipos, setTipos] = useState<string[]>([]);
   const [fs, setFs] = useState<string[]>([]);
+  const [estado, setEstado] = useState("Vigentes");
   const lista = ev.consolidado ?? [];
-  const ultimo = lista.reduce((m, e) => (e.data > m ? e.data : m), "") || ev.ultimo_evento || "";
-  const doUltimo = useMemo(() => filtrarEventos(lista, { de: ultimo, ate: ultimo, tipos: [], fundos: [] }), [lista, ultimo]);
-  const linhas = useMemo(() => filtrarEventos(lista, { de, ate, tipos, fundos: fs }), [lista, de, ate, tipos, fs]);
+  const visiveis = lista.filter((e) => estado === "Todos" || (estado === "Substituído" ? e.estado === "Substituído" : e.estado !== "Substituído"));
+  const ultimo = lista.filter((e) => e.estado !== "Substituído").reduce((m, e) => (e.data > m ? e.data : m), "") || ev.ultimo_evento || "";
+  const doUltimo = useMemo(() => filtrarEventos(lista.filter((e) => e.estado !== "Substituído"), { de: ultimo, ate: ultimo, tipos: [], fundos: [] }), [lista, ultimo]);
+  const linhas = filtrarEventos(visiveis, { de, ate, tipos, fundos: fs });
   const opFundos = [...new Set([...fundos, ...lista.map((e) => e.fundo)])];
   return (
     <section className="space-y-4" aria-label="Eventos">
@@ -55,7 +59,8 @@ export function SecaoEventos({ ev, dataRef, fundos }: { ev: Eventos; dataRef: st
       <div className="flex flex-wrap items-end gap-3 text-sm">
         <label className="flex flex-col gap-1"><span className="text-xs text-muted-foreground">Período de</span><CampoData className="h-9 w-40" valor={de} alterar={setDe} /></label>
         <label className="flex flex-col gap-1"><span className="text-xs text-muted-foreground">até</span><CampoData className="h-9 w-40" valor={ate} alterar={setAte} /></label>
-        <Chips legenda="Tipo" opcoes={[...TIPOS_EVENTO]} valor={tipos} onChange={setTipos} />
+        <Chips legenda="Tipo" opcoes={[...new Set([...TIPOS_EVENTO, ...lista.map((e) => e.tipo)])]} valor={tipos} onChange={setTipos} />
+        {lista.some((e) => e.estado) && <label className="flex flex-col gap-1"><span className="text-xs text-muted-foreground">Estado</span><select aria-label="Estado do evento" className="h-9 rounded-md border bg-background px-2" value={estado} onChange={(e) => setEstado(e.target.value)}><option>Vigentes</option><option>Substituído</option><option>Todos</option></select></label>}
         <Chips legenda="Fundo" opcoes={opFundos} valor={fs} onChange={setFs} />
         <span className="text-xs text-muted-foreground">{fmtQtd(linhas.length)} de {fmtQtd(lista.length)}</span>
       </div>

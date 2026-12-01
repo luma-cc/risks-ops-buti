@@ -5,15 +5,16 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { fmtBRL, fmtData, fmtQtd, type TabelaExcel, type TipoCol } from "@/lib/termos";
-import { auditarDatas, corretorasDisponiveis, derivarEventos, CORRETORA_GENIAL, enviadosDe, htmlEnvio, linkEmail, linhaEnvioTexto, montarEnvio, periodoEnvio, unificarEventos, COLUNAS_ENVIO, type EventoEnvio } from "@/lib/termos-adm";
+import { auditarDatas, derivarEventos, enviadosDe, htmlEnvio, linkEmail, linhaEnvioTexto, montarEnvio, periodoEnvio, unificarEventos, COLUNAS_ENVIO, type EventoEnvio } from "@/lib/termos-adm";
+import { alteracoesLotes, type AlteracaoLote } from "@/lib/termos-eventos";
 import { CHAVE_ADM, hojeISO, useDadosAdm } from "./dadosAdm";
 import { CabecalhoTermos, Selo, Th } from "./Cabecalho";
 import { CampoData } from "./CampoData";
 
-const tabela = (ls: EventoEnvio[]): TabelaExcel => ({
+const tabela = (ls: EventoEnvio[], cancelados: AlteracaoLote[] = []): TabelaExcel => ({
   nome: "Envio Genial",
   colunas: COLUNAS_ENVIO.map((titulo, i) => ({ titulo, tipo: (["texto", "texto", "data", "qtd", "brl", "texto", "data", "data", "preco"] as TipoCol[])[i]! })),
-  linhas: ls.map((e) => [e.corretora, e.ativo, e.vencimento, e.qtd, e.valor, e.evento, e.data, e.data_operacao, e.preco]),
+  linhas: [...ls.map((e) => [e.corretora, e.ativo, e.vencimento, e.qtd, e.valor, e.evento, e.data, e.data_operacao, e.preco]), ...cancelados.map(({ anterior: e }) => [e.corretora, e.ativo, e.vencimento, e.qtd, e.valor, "Cancelar (Substituído)", e.data, e.data_operacao, e.preco])],
 });
 
 export function PaginaEnvioGenial() {
@@ -21,7 +22,6 @@ export function PaginaEnvioGenial() {
   const d = useDadosAdm();
   const [ini, setIni] = useState(""); const [fim, setFim] = useState("");
   const [tipo, setTipo] = useState<"Normal" | "Correção">("Normal");
-  const [corretoras, setCorretoras] = useState<Set<string>>(() => new Set([CORRETORA_GENIAL]));
   const [corrige, setCorrige] = useState("");
   const [msg, setMsg] = useState<string | null>(null);
   const [destTxt, setDestTxt] = useState<string | null>(null);
@@ -38,24 +38,33 @@ export function PaginaEnvioGenial() {
   }, [d.emAberto, d.entradas]);
   const r = useMemo(() => {
     if (!d.pronto || !d.emAberto || !iniEf || !fimEf) return null;
-    const snap = derivarEventos(d.snapshots, d.feriados).eventos;
-    const u = unificarEventos({ termos: d.eventos, snap, correcoes: d.correcoes, feriados: d.feriados, operacao });
+    const der = d.processamento ?? { ...derivarEventos(d.snapshots, d.feriados), primeiraData: d.snapshots.map((s) => s.data).sort()[0] ?? null };
+    const snap = der.eventos;
+    const u = unificarEventos({ termos: d.eventos, snap, primeiraData: der.primeiraData, trocas: der.trocas, correcoes: d.correcoes, feriados: d.feriados, operacao });
     const susp = new Set(auditarDatas({ entradas: [], contratos: [], eventos: d.eventos, dataRef: d.emAberto.data_ref, feriados: d.feriados, correcoes: d.correcoes }).filter((s) => !s.corrigida).map((s) => s.chave));
-    return { ...montarEnvio(u.eventos, { corretoras, ini: iniEf, fim: fimEf, enviados: tipo === "Normal" ? enviadosDe(d.lotes.filter((l) => l.tipo === "Normal")) : new Set(), excluidos: new Set(d.exclusoes.map((x) => x.chave)), inconsistentes: u.inconsistentes, suspeitas: susp, feriados: d.feriados }), disponiveis: corretorasDisponiveis(u.eventos) };
-  }, [d, iniEf, fimEf, tipo, operacao, corretoras]);
+    const alteracoes = alteracoesLotes(d.lotes, u.eventos, der.trocas);
+    const escolhidas = tipo === "Correção" ? alteracoes.filter((a) => a.lote_id === corrige) : [];
+    const base = montarEnvio(u.eventos, { ini: iniEf, fim: fimEf, enviados: tipo === "Normal" ? enviadosDe(d.lotes.filter((l) => l.tipo === "Normal")) : new Set(), excluidos: new Set(d.exclusoes.map((x) => x.chave)), inconsistentes: u.inconsistentes, suspeitas: susp, feriados: d.feriados });
+    return { ...base, linhas: tipo === "Correção" && escolhidas.length ? [...new Map(escolhidas.flatMap((a) => a.atual ? [a.atual] : []).map((e) => [e.chave, e])).values()] : tipo === "Correção" ? [] : base.linhas, alteracoes, escolhidas };
+  }, [d, iniEf, fimEf, tipo, operacao, corrige]);
   const linhas = r?.linhas ?? [];
+  const cancelados = (r?.escolhidas ?? []).filter((a) => !a.atual);
+  const quantidadeEnvio = linhas.length + cancelados.length;
   const dest = d.config?.destinatarios ?? [];
 
   const copiar = async () => {
-    const html = htmlEnvio(linhas), txt = [COLUNAS_ENVIO, ...linhas.map(linhaEnvioTexto)].map((l) => l.join("\t")).join("\n");
+    const cancelTxt = cancelados.map(({ anterior: e }) => { const l = linhaEnvioTexto(e); l[5] = "Cancelar (Substituído)"; return l; });
+    const txt = [COLUNAS_ENVIO, ...linhas.map(linhaEnvioTexto), ...cancelTxt].map((l) => l.join("\t")).join("\n");
+    const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    const html = htmlEnvio(linhas).replace("</tbody>", cancelTxt.map((l) => `<tr>${l.map((x) => `<td>${esc(x)}</td>`).join("")}</tr>`).join("") + "</tbody>");
     try { await navigator.clipboard.write([new ClipboardItem({ "text/html": new Blob([html], { type: "text/html" }), "text/plain": new Blob([txt], { type: "text/plain" }) })]); setMsg("Tabela copiada. Cole no corpo do e-mail."); }
     catch { setMsg("O navegador bloqueou a cópia; use o .xlsx."); }
   };
-  const excel = async () => { const { baixarExcelTermos } = await import("@/lib/termos-excel-download"); await baixarExcelTermos(tabela(linhas), `Termos_Envio_Genial_${iniEf}_a_${fimEf}.xlsx`); };
+  const excel = async () => { const { baixarExcelTermos } = await import("@/lib/termos-excel-download"); await baixarExcelTermos(tabela(linhas, cancelados), `Termos_Envio_Genial_${iniEf}_a_${fimEf}.xlsx`); };
   const marcar = async () => {
     if (tipo === "Correção" && !corrige) { setMsg("Escolha qual lote anterior está sendo corrigido."); return; }
-    if (!linhas.length || !window.confirm(`Marcar ${linhas.length} evento(s) como enviados (${fmtData(iniEf)} a ${fmtData(fimEf)}, lote ${tipo})? O lote fica congelado.`)) return;
-    const { error } = await supabase.from("termos_genial_lotes").insert({ tipo, corrige_lote_id: tipo === "Correção" ? corrige : null, inicio: iniEf, fim: fimEf, chaves: linhas.map((l) => l.chave), eventos: linhas as never });
+    if (!quantidadeEnvio || !window.confirm(`Marcar ${quantidadeEnvio} evento(s)/cancelamento(s) como enviados (${fmtData(iniEf)} a ${fmtData(fimEf)}, lote ${tipo})? O lote fica congelado.`)) return;
+    const { error } = await supabase.from("termos_genial_lotes").insert({ tipo, corrige_lote_id: tipo === "Correção" ? corrige : null, inicio: iniEf, fim: fimEf, chaves: linhas.map((l) => l.chave), eventos: linhas as never, alteracoes: (r?.escolhidas ?? []) as never });
     setMsg(error ? (error.code === "23505" ? "Há eventos já enviados em outro lote; nada foi gravado." : "Não foi possível registrar o lote.") : "Lote registrado.");
     setIni(""); setFim(""); setCorrige(""); await inv("lotes");
   };
@@ -74,6 +83,7 @@ export function PaginaEnvioGenial() {
     <div className="space-y-6 px-4 py-6 sm:px-6">
       <CabecalhoTermos titulo="Envio Genial" sub="Relação semanal de termos vencidos e antecipados. O app não envia e-mail: copie, baixe ou abra o rascunho." />
       {msg && <p role="status" className="text-sm">{msg}</p>}
+      {!!r?.alteracoes.length && <p role="alert" className="rounded-md border border-destructive p-3 text-sm">{r.alteracoes.length} evento(s) já enviados foram substituídos. Selecione um lote de Correção para enviar as mudanças ou os cancelamentos.</p>}
       {!d.pronto ? <p className="text-sm text-muted-foreground">{d.erro ? "Não foi possível carregar os dados." : "Carregando…"}</p> : !padrao && !ini ? (
         <section className="max-w-md space-y-2 rounded-md border p-4">
           <Label htmlFor="envio-ultimo">Primeiro uso: qual foi a data final do último envio à Genial?</Label>
@@ -87,15 +97,13 @@ export function PaginaEnvioGenial() {
           <div><Label htmlFor="envio-tipo" className="text-xs text-muted-foreground">Tipo de lote</Label>
             <select id="envio-tipo" className="h-9 rounded-md border bg-background px-2 text-sm" value={tipo} onChange={(e) => setTipo(e.target.value as "Normal")}><option>Normal</option><option>Correção</option></select></div>
           {tipo === "Correção" && <div><Label htmlFor="envio-corrige" className="text-xs text-muted-foreground">Lote corrigido</Label>
-            <select id="envio-corrige" className="h-9 rounded-md border bg-background px-2 text-sm" value={corrige} onChange={(e) => setCorrige(e.target.value)}>
+            <select id="envio-corrige" className="h-9 rounded-md border bg-background px-2 text-sm" value={corrige} onChange={(e) => { setCorrige(e.target.value); const l = d.lotes.find((l) => l.id === e.target.value); if (l) { const ds = (r?.alteracoes ?? []).filter((a) => a.lote_id === l.id).flatMap((a) => [a.anterior.data, ...(a.atual ? [a.atual.data] : [])]); setIni([l.inicio, ...ds].sort()[0] ?? l.inicio); setFim([l.fim, ...ds].sort().at(-1) ?? l.fim); } }}>
               <option value="">Escolha o lote…</option>{d.lotes.map((l) => <option key={l.id} value={l.id}>{fmtData(l.inicio)} a {fmtData(l.fim)} · {l.tipo} · {l.chaves.length} eventos</option>)}</select></div>}
-          <fieldset className="flex flex-wrap items-center gap-2 text-sm"><legend className="text-xs text-muted-foreground">Corretora Executora</legend>
-            {(r?.disponiveis.length ? r.disponiveis : [[CORRETORA_GENIAL, "Genial"] as [string, string]]).map(([cod, nome]) => <label key={cod} className="flex items-center gap-1" title={`Código ${cod}`}>
-              <input type="checkbox" checked={corretoras.has(cod)} onChange={(e) => setCorretoras((s) => { const n = new Set(s); if (e.target.checked) n.add(cod); else n.delete(cod); return n; })} />{nome === cod ? cod : `${nome} (${cod})`}</label>)}</fieldset>
-          <Button variant="outline" disabled={!linhas.length} onClick={() => void copiar()}>Copiar tabela</Button>
-          <Button variant="outline" disabled={!linhas.length} onClick={() => void excel()}>Baixar .xlsx</Button>
+          <span className="text-sm text-muted-foreground">Corretora Executora: Genial (120)</span>
+          <Button variant="outline" disabled={!quantidadeEnvio} onClick={() => void copiar()}>Copiar tabela</Button>
+          <Button variant="outline" disabled={!quantidadeEnvio} onClick={() => void excel()}>Baixar .xlsx</Button>
           <Button variant="outline" asChild><a href={linkEmail(dest, iniEf, fimEf)}>Abrir rascunho de e-mail</a></Button>
-          <Button disabled={!linhas.length || (tipo === "Correção" && !corrige)} onClick={() => void marcar()}>Marcar como enviado</Button>
+          <Button disabled={!quantidadeEnvio || (tipo === "Correção" && !corrige)} onClick={() => void marcar()}>Marcar como enviado</Button>
         </div>
         <div className="overflow-x-auto rounded-md border"><table className="w-full text-sm"><Th c={[...COLUNAS_ENVIO, ""]} />
           <tbody>{linhas.map((e) => (<tr key={e.chave} className="border-t">
@@ -104,6 +112,7 @@ export function PaginaEnvioGenial() {
             <td className="px-3 py-2 tabular-nums">{e.preco == null ? "—" : e.preco.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}</td>
             <td className="px-3 py-2"><Button size="sm" variant="ghost" onClick={() => void excluir(e)}>Excluir</Button></td></tr>))}
             {!linhas.length && <tr><td colSpan={10} className="px-3 py-6 text-center text-muted-foreground">Nenhum evento a enviar no período.</td></tr>}</tbody></table></div>
+        {!!r?.escolhidas.length && <section className="space-y-2"><h2 className="font-semibold">Correções do lote ({r.escolhidas.length})</h2><div className="overflow-x-auto rounded-md border"><table className="w-full text-sm"><Th c={["Contrato", "Enviado anteriormente", "Substituto / cancelamento", "Motivo"]} /><tbody>{r.escolhidas.map((a) => <tr key={a.anterior.chave} className="border-t"><td className="px-3 py-2">{a.anterior.contrato}</td><td className="px-3 py-2">{a.anterior.evento} · {fmtData(a.anterior.data)} · {fmtQtd(a.anterior.qtd)}</td><td className="px-3 py-2">{a.atual ? `${a.atual.evento} · ${fmtData(a.atual.data)} · ${fmtQtd(a.atual.qtd)}` : "Cancelar (Substituído)"}</td><td className="px-3 py-2">{a.motivo}</td></tr>)}</tbody></table></div></section>}
         <section className="space-y-2"><h2 className="font-semibold">Fora do envio ({r?.bloqueados.length ?? 0})</h2>
           <ul className="space-y-1 text-sm">{(r?.bloqueados ?? []).map((b) => <li key={b.evento.chave} className="flex flex-wrap items-center gap-2"><Selo alerta t={b.motivo} />{fmtData(b.evento.data)} · {b.evento.ativo} · {fmtQtd(b.evento.qtd)} · venc. {fmtData(b.evento.vencimento)}<Button size="sm" variant="ghost" onClick={() => void excluir(b.evento)}>Excluir com motivo</Button></li>)}</ul></section>
         <section className="grid gap-4 md:grid-cols-2">

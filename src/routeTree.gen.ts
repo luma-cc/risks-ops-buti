@@ -26,7 +26,9 @@ import { Route as OpsCotasUsuariosRouteImport } from './routes/ops/cotas/usuario
 import { Route as OpsLaminasIndexRouteImport } from './routes/ops/laminas/index'
 import { Route as OpsTermosIndexRouteImport } from './routes/ops/termos/index'
 import { Route as OpsTermosAlocacaoRouteImport } from './routes/ops/termos/alocacao'
+import { Route as OpsTermosConferenciaHistoricoRouteImport } from './routes/ops/termos/conferencia-historico'
 import { Route as OpsTermosContratosAdmRouteImport } from './routes/ops/termos/contratos-adm'
+import { Route as OpsTermosCorretagemRouteImport } from './routes/ops/termos/corretagem'
 import { Route as OpsTermosDatasSuspeitasRouteImport } from './routes/ops/termos/datas-suspeitas'
 import { Route as OpsTermosEntradasRouteImport } from './routes/ops/termos/entradas'
 import { Route as OpsTermosEnvioGenialRouteImport } from './routes/ops/termos/envio-genial'
@@ -121,9 +123,20 @@ const OpsTermosAlocacaoRoute = OpsTermosAlocacaoRouteImport.update({
   path: '/ops/termos/alocacao',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OpsTermosConferenciaHistoricoRoute =
+  OpsTermosConferenciaHistoricoRouteImport.update({
+    id: '/ops/termos/conferencia-historico',
+    path: '/ops/termos/conferencia-historico',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const OpsTermosContratosAdmRoute = OpsTermosContratosAdmRouteImport.update({
   id: '/ops/termos/contratos-adm',
   path: '/ops/termos/contratos-adm',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OpsTermosCorretagemRoute = OpsTermosCorretagemRouteImport.update({
+  id: '/ops/termos/corretagem',
+  path: '/ops/termos/corretagem',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OpsTermosDatasSuspeitasRoute = OpsTermosDatasSuspeitasRouteImport.update({
@@ -176,7 +189,9 @@ export interface FileRoutesByFullPath {
   '/ops/cotas/redefinir-senha': typeof OpsCotasRedefinirSenhaRoute
   '/ops/cotas/usuarios': typeof OpsCotasUsuariosRoute
   '/ops/termos/alocacao': typeof OpsTermosAlocacaoRoute
+  '/ops/termos/conferencia-historico': typeof OpsTermosConferenciaHistoricoRoute
   '/ops/termos/contratos-adm': typeof OpsTermosContratosAdmRoute
+  '/ops/termos/corretagem': typeof OpsTermosCorretagemRoute
   '/ops/termos/datas-suspeitas': typeof OpsTermosDatasSuspeitasRoute
   '/ops/termos/entradas': typeof OpsTermosEntradasRoute
   '/ops/termos/envio-genial': typeof OpsTermosEnvioGenialRoute
@@ -202,7 +217,9 @@ export interface FileRoutesByTo {
   '/ops/cotas/redefinir-senha': typeof OpsCotasRedefinirSenhaRoute
   '/ops/cotas/usuarios': typeof OpsCotasUsuariosRoute
   '/ops/termos/alocacao': typeof OpsTermosAlocacaoRoute
+  '/ops/termos/conferencia-historico': typeof OpsTermosConferenciaHistoricoRoute
   '/ops/termos/contratos-adm': typeof OpsTermosContratosAdmRoute
+  '/ops/termos/corretagem': typeof OpsTermosCorretagemRoute
   '/ops/termos/datas-suspeitas': typeof OpsTermosDatasSuspeitasRoute
   '/ops/termos/entradas': typeof OpsTermosEntradasRoute
   '/ops/termos/envio-genial': typeof OpsTermosEnvioGenialRoute
@@ -230,7 +247,9 @@ export interface FileRoutesById {
   '/ops/cotas/redefinir-senha': typeof OpsCotasRedefinirSenhaRoute
   '/ops/cotas/usuarios': typeof OpsCotasUsuariosRoute
   '/ops/termos/alocacao': typeof OpsTermosAlocacaoRoute
+  '/ops/termos/conferencia-historico': typeof OpsTermosConferenciaHistoricoRoute
   '/ops/termos/contratos-adm': typeof OpsTermosContratosAdmRoute
+  '/ops/termos/corretagem': typeof OpsTermosCorretagemRoute
   '/ops/termos/datas-suspeitas': typeof OpsTermosDatasSuspeitasRoute
   '/ops/termos/entradas': typeof OpsTermosEntradasRoute
   '/ops/termos/envio-genial': typeof OpsTermosEnvioGenialRoute
@@ -259,7 +278,9 @@ export interface FileRouteTypes {
     | '/ops/cotas/redefinir-senha'
     | '/ops/cotas/usuarios'
     | '/ops/termos/alocacao'
+    | '/ops/termos/conferencia-historico'
     | '/ops/termos/contratos-adm'
+    | '/ops/termos/corretagem'
     | '/ops/termos/datas-suspeitas'
     | '/ops/termos/entradas'
     | '/ops/termos/envio-genial'
@@ -285,7 +306,9 @@ export interface FileRouteTypes {
     | '/ops/cotas/redefinir-senha'
     | '/ops/cotas/usuarios'
     | '/ops/termos/alocacao'
+    | '/ops/termos/conferencia-historico'
     | '/ops/termos/contratos-adm'
+    | '/ops/termos/corretagem'
     | '/ops/termos/datas-suspeitas'
     | '/ops/termos/entradas'
     | '/ops/termos/envio-genial'
@@ -312,7 +335,9 @@ export interface FileRouteTypes {
     | '/ops/cotas/redefinir-senha'
     | '/ops/cotas/usuarios'
     | '/ops/termos/alocacao'
+    | '/ops/termos/conferencia-historico'
     | '/ops/termos/contratos-adm'
+    | '/ops/termos/corretagem'
     | '/ops/termos/datas-suspeitas'
     | '/ops/termos/entradas'
     | '/ops/termos/envio-genial'
@@ -334,7 +359,9 @@ export interface RootRouteChildren {
   FundoSlugCompetenciaRoute: typeof FundoSlugCompetenciaRoute
   LaminasCompetenciaSlugRoute: typeof LaminasCompetenciaSlugRoute
   OpsTermosAlocacaoRoute: typeof OpsTermosAlocacaoRoute
+  OpsTermosConferenciaHistoricoRoute: typeof OpsTermosConferenciaHistoricoRoute
   OpsTermosContratosAdmRoute: typeof OpsTermosContratosAdmRoute
+  OpsTermosCorretagemRoute: typeof OpsTermosCorretagemRoute
   OpsTermosDatasSuspeitasRoute: typeof OpsTermosDatasSuspeitasRoute
   OpsTermosEntradasRoute: typeof OpsTermosEntradasRoute
   OpsTermosEnvioGenialRoute: typeof OpsTermosEnvioGenialRoute
@@ -468,11 +495,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OpsTermosAlocacaoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ops/termos/conferencia-historico': {
+      id: '/ops/termos/conferencia-historico'
+      path: '/ops/termos/conferencia-historico'
+      fullPath: '/ops/termos/conferencia-historico'
+      preLoaderRoute: typeof OpsTermosConferenciaHistoricoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ops/termos/contratos-adm': {
       id: '/ops/termos/contratos-adm'
       path: '/ops/termos/contratos-adm'
       fullPath: '/ops/termos/contratos-adm'
       preLoaderRoute: typeof OpsTermosContratosAdmRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ops/termos/corretagem': {
+      id: '/ops/termos/corretagem'
+      path: '/ops/termos/corretagem'
+      fullPath: '/ops/termos/corretagem'
+      preLoaderRoute: typeof OpsTermosCorretagemRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ops/termos/datas-suspeitas': {
@@ -559,7 +600,9 @@ const rootRouteChildren: RootRouteChildren = {
   FundoSlugCompetenciaRoute: FundoSlugCompetenciaRoute,
   LaminasCompetenciaSlugRoute: LaminasCompetenciaSlugRoute,
   OpsTermosAlocacaoRoute: OpsTermosAlocacaoRoute,
+  OpsTermosConferenciaHistoricoRoute: OpsTermosConferenciaHistoricoRoute,
   OpsTermosContratosAdmRoute: OpsTermosContratosAdmRoute,
+  OpsTermosCorretagemRoute: OpsTermosCorretagemRoute,
   OpsTermosDatasSuspeitasRoute: OpsTermosDatasSuspeitasRoute,
   OpsTermosEntradasRoute: OpsTermosEntradasRoute,
   OpsTermosEnvioGenialRoute: OpsTermosEnvioGenialRoute,

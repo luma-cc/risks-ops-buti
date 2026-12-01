@@ -5,3 +5,12 @@
 - [x] Agrupar arquivos administrativos na sincronização.
 - [x] Testar regras, arquivo XLSX e acesso negado; conferir créditos; sem publicar.
 - [ ] Conferir filtros, paginação e downloads pela tela administrativa — aguarda sessão corporativa na prévia.
+
+# Termos — eventos, histórico e corretagem
+- [x] Parear renumerações, preservar cadeia de contratos e reprocessar snapshots sem apagar originais.
+- [x] Corrigir datas/quantidades de eventos e conferir histórico com estados Substituído.
+- [x] Tela de conferência filtrável e CSV; ajustes de Eventos e lotes de Correção Genial.
+- [x] Parâmetros administrativos e controle de corretagem por corretora, contrato e mês; resultados ficam pendentes sem definições confirmadas.
+- [x] Testar regras e proteção das telas; informar contagens e créditos, sem publicar.
+- [ ] Validar telas e gravações com sessão administrativa — sem sessão autorizada disponível nesta prévia.
+- [ ] Confirmar significado financeiro de Valor/juros embutidos e unidade do rebate com a usuária.
