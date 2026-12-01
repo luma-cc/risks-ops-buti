@@ -113,6 +113,13 @@
       "when": 1796136082882,
       "tag": "0015_cotas_mrd_indices_selic",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1796137259227,
+      "tag": "0016_cotas_mrd_registrar_sem_sql_dinamico",
+      "breakpoints": true
     }
   ]
 }
