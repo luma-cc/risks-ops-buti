@@ -226,11 +226,6 @@
 .mkt-pont { background: none !important; border-top: 1.5px dashed var(--mkt-medio); height: 0; }
 .mkt-quad { display: inline-block; width: 7px; height: 7px; border-radius: 1px; }
 .mkt-nota-grafico { margin-top: 3px; font-style: italic; font-size: var(--lam-nota-tamanho); color: var(--mkt-cinza); }
-.mkt-morningstar { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
-.mkt-morningstar img { height: 13px; }
-.mkt-morningstar span { color: var(--mkt-principal); font-size: var(--lam-morningstar-tamanho); letter-spacing: 1px; }
-.mkt-morningstar em { color: var(--mkt-linha); font-style: normal; }
-.mkt-morningstar-nota { color: var(--mkt-principal); font-size: var(--lam-morningstar-nota-tamanho); align-self: flex-start; margin-top: 1px; }
 .mkt-perfil td:first-child { color: var(--mkt-escuro); }
 .mkt-perfil td:nth-child(2) { color: var(--mkt-texto); }
 .mkt-perfil td { padding-top: calc(7px * var(--mkt-densidade)); padding-bottom: calc(7px * var(--mkt-densidade)); }

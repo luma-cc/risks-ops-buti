@@ -24,7 +24,6 @@ export interface Lamina {
     benchmark: string;
     nome_oficial: string | null;
     nivel_risco_1_a_5: number | null;
-    morningstar_estrelas: number | null;
     premios: string[];
   };
   competencia: string;

@@ -26,7 +26,7 @@ export function valoresPerfil(linha: LinhaPerfil) {
 }
 export interface Secao { lado: string; titulo: string; texto: string; irAqui?: boolean }
 export interface LaminaMkt {
-  fundo: { slug: string; aba: string; cnpj?: string; benchmark?: string; nivel_risco_1_a_5?: number | null; morningstar_estrelas?: number | null; premios?: Premio[] | null };
+  fundo: { slug: string; aba: string; cnpj?: string; benchmark?: string; nivel_risco_1_a_5?: number | null; premios?: Premio[] | null };
   competencia_texto?: string;
   rentabilidade_anual?: { anos: (number | string)[]; linhas: { rotulo: string; valores?: Record<string, V> }[] } | null;
   rentabilidade_meta?: { anos_parciais?: Record<string, string> };
@@ -84,7 +84,6 @@ export function blocosMarketing(l: LaminaMkt) {
     concentracao: Boolean(l.concentracao_faixa_risco?.faixas?.length),
     composicao: Boolean(l.composicao?.itens?.length),
     risco: l.fundo.nivel_risco_1_a_5 != null,
-    morningstar: l.fundo.morningstar_estrelas != null,
     cascataMensal: cascataDisponivel(l.cascata?.mensal),
     cascata12m: cascataDisponivel(l.cascata?.["12m"]),
     indicadoresEstruturais: Boolean(l.indicadores_estruturais?.grupos?.some((g) => g.itens?.length)),

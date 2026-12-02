@@ -17,14 +17,14 @@ describe("lote marketing aprovado", () => {
     expect(dados("debentures-infra-rf").grafico_performance?.series.map((s) => s.nome)).toEqual(["Fundo", "CDI", "IPCA"]);
   });
   it("blocos ausentes não ficam habilitados", () => {
-    expect(blocosMarketing({ fundo: { slug: "top-prev-fife", aba: "TOP PREV FIFE" } })).toEqual({ rentabilidades: false, performance: false, perfil: false, concentracao: false, composicao: false, risco: false, morningstar: false, cascataMensal: false, cascata12m: false, indicadoresEstruturais: false });
+    expect(blocosMarketing({ fundo: { slug: "top-prev-fife", aba: "TOP PREV FIFE" } })).toEqual({ rentabilidades: false, performance: false, perfil: false, concentracao: false, composicao: false, risco: false, cascataMensal: false, cascata12m: false, indicadoresEstruturais: false });
   });
   it("arrays vazios não habilitam gráficos nem rentabilidades", () => {
     const l: LaminaMkt = { fundo: { slug: "plus-cp-rf", aba: "PLUS CP RF" }, rentabilidade_anual: { anos: [], linhas: [] }, grafico_performance: { tipo: "acumulado", datas: [], series: [] }, composicao: { itens: [] }, concentracao_faixa_risco: { faixas: [], participacao: [], participacao_acumulada: [] } };
     expect(blocosMarketing(l)).toMatchObject({ rentabilidades: false, performance: false, composicao: false, concentracao: false });
   });
-  it("FIFE sem nível e sem estrelas não recebe classificações", () => {
-    expect(blocosMarketing({ ...dados("top-prev-fife"), fundo: { ...dados("top-prev-fife").fundo, nivel_risco_1_a_5: null, morningstar_estrelas: null } })).toMatchObject({ risco: false, morningstar: false });
+  it("FIFE sem nível não recebe classificação de risco", () => {
+    expect(blocosMarketing({ ...dados("top-prev-fife"), fundo: { ...dados("top-prev-fife").fundo, nivel_risco_1_a_5: null } })).toMatchObject({ risco: false });
   });
   it("Plus preserva o I.R. na seção própria presente no JSON atual", () => {
     const l = dados("plus-cp-rf");
