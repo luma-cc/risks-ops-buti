@@ -47,6 +47,6 @@ describe("lote marketing aprovado", () => {
     expect(avisoLegal("plus-cp-rf")).toContain("A rentabilidade divulgada não é líquida de impostos.");
   });
   it("nome de PDF conserva nome_interno com espaços", () => {
-    expect(nomePdf({ slug: "top-prev-icatu", nome_interno: "TOP_PREV_ICATU", nome_oficial: null }, "2026-10")).toBe("Lamina_TOP PREV ICATU_2026-10.pdf");
+    expect(nomePdf({ slug: "top-prev-icatu", nome_interno: "TOP_PREV_ICATU", nome_oficial: null }, "2026-10")).toBe("Lâmina - Butiá TOP PREV ICATU_2026-10.pdf");
   });
 });

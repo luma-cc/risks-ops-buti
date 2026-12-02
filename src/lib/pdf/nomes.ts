@@ -1,8 +1,11 @@
 import type { ManifestFundo } from "@/lib/laminas";
 import { nomeCurto } from "@/lib/visoes";
 
-export const nomePdf = (fundo: Pick<ManifestFundo, "slug" | "nome_interno" | "nome_oficial">, comp: string) =>
-  `Lamina_${nomeCurto(fundo).replace(/[\\/:*?"<>|\u0000-\u001f]/g, "-")}_${comp}.pdf`;
+type FundoNome = Pick<ManifestFundo, "slug" | "nome_interno" | "nome_oficial"> & { mfo_exclusivo?: boolean };
+/** "Lâmina - [Butiá ]<nome exibido>_AAAA-MM": "Butiá" only for non-exclusive funds (support "excl." = Sim → mfo_exclusivo). */
+export const tituloPdf = (fundo: FundoNome, comp: string) =>
+  `Lâmina - ${fundo.mfo_exclusivo ? "" : "Butiá "}${nomeCurto(fundo)}_${comp}`.replace(/[\\/:*?"<>|\u0000-\u001f]/g, "");
+export const nomePdf = (fundo: FundoNome, comp: string) => `${tituloPdf(fundo, comp)}.pdf`;
 export const nomeZip = (visao: string, comp: string) => `Laminas_${visao}_${comp}.zip`;
 
 export interface ResultadoZip { ok: string[]; falhas: { nome: string; erro: string }[] }

@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { tituloPdf } from "@/lib/pdf/nomes";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { zodValidator, fallback } from "@tanstack/zod-adapter";
 import { z } from "zod";
@@ -28,6 +30,14 @@ function Pagina() {
   const { mes } = Route.useSearch();
   const navigate = useNavigate({ from: Route.fullPath });
   const { mq, cq, comps, comp, grupos } = useVisao(visao, mes);
+  const fundoAtual = grupos?.flatMap((g) => g.fundos).find((f) => f.slug === slug);
+  const titulo = fundoAtual && comp ? tituloPdf(fundoAtual, comp) : "";
+  useEffect(() => {
+    if (!titulo) return;
+    const anterior = document.title;
+    document.title = titulo; // "Salvar como PDF" suggests the same name as the export
+    return () => { document.title = anterior; };
+  }, [titulo]);
   if (mq.isPending || cq.isPending) return <p className="p-10 text-center text-sm text-muted-foreground">Carregando…</p>;
 
   const grupo = grupos?.find((g) => g.fundos.some((f) => f.slug === slug));
