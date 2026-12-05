@@ -17,12 +17,12 @@ from openpyxl.utils import column_index_from_string as C
 LAMBDA, Z95 = 0.97, 1.6448536269514722
 HIST_BENCH = {"CDI": 1, "Ibovespa": 2, "IDA-IPCA Infra": 3, "IMA Geral": 4, "IMA-B 5": 5, "IPCA": 6}  # colunas B..G
 CAD = {"tag": "P", "cnpj": "S", "inicio": "W", "bench": "AB", "classe": "AE", "fic": "AJ", "excl": "AK",
-       "fife": "AR", "nome": "BI", "anbima": "AF", "risco": "BN", "estrelas": "BO", "premios": "BP", "codanbima": "BC"}
+       "fife": "AR", "nome": "BI", "anbima": "AF", "risco": "BN", "estrelas": "BO", "premios": "BP", "codanbima": "BC", "encerr": "BT"}
 
 
 CAD_HEADER = {"tag": "codcarteira", "cnpj": "CNPJDACLASSE", "inicio": "INSEPCTION", "bench": "BENCHMARK",
               "classe": "CLASSIFICACAOCVM", "fic": "FEEDER", "excl": "EXCL", "fife": "RESEAPC",
-              "nome": "RAZAOSOCIALFUNDO", "anbima": "Classificação ANBIMA", "risco": "RISCO", "estrelas": "MORNINGSTAR", "premios": "AWARDS", "codanbima": "cod ANBIMA"}
+              "nome": "RAZAOSOCIALFUNDO", "anbima": "Classificação ANBIMA", "risco": "RISCO", "estrelas": "MORNINGSTAR", "premios": "AWARDS", "codanbima": "cod ANBIMA", "encerr": "encerramento"}
 
 
 def _norm(t):
@@ -77,7 +77,8 @@ def carregar(xlsx):
         if not c:
             continue
         fic, ex, fife = _sn(g(r, "fic")), _sn(g(r, "excl")), _sn(g(r, "fife"))
-        tem = (fic and ex is False) or bool(ex) or (fife and fic is False)
+        encerrado = bool(str(g(r, "encerr") or "").strip())
+        tem = ((fic and ex is False) or bool(ex) or (fife and fic is False)) and not encerrado
         benchs = [_ALIAS.get(_norm(b)) for b in str(g(r, "bench") or "").split(";") if _norm(b)]
         cad.append({"cnpj": c, "tag": g(r, "tag"), "inicio": g(r, "inicio"), "benchs": [b for b in benchs if b],
                     "benchs_invalidos": [b for b in str(g(r, "bench") or "").split(";") if _norm(b) and _ALIAS.get(_norm(b)) is None],
