@@ -81,6 +81,7 @@ class Base:
         for r in cad:
             tag = r[col("cod carteira")]
             if tag == "DESTINO": continue
+            if "encerramento" in hd and r[hd["encerramento"]]: continue
             if fundo_unico(r[col("single")]) or str(r[col("single")]).strip().casefold() != "não" or str(r[col("excl.")]).strip().casefold() != "não": continue
             grupos.setdefault(tag.rsplit("_", 1)[0], []).append((tag, str(r[col("feeder")]).strip().casefold() == "sim"))
         for pref, itens in grupos.items():
