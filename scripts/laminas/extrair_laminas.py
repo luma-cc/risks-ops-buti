@@ -652,6 +652,8 @@ def ler_cadastro(ws):
         cnpj = _cnpj_digitos(g(r, "cnpj"))
         if not cnpj:
             continue
+        if str(g(r, "encerramento") or "").strip():
+            continue
         x, y, af = _sn(g(r, "fic_ou_unico")), _sn(g(r, "exclusivo")), _sn(g(r, "fife_master"))
         todos.setdefault(cnpj, {"linha": r, "nome": txt(g(r, "nome")),
                                 "flags": {k: g(r, k) for k in ("fic_ou_unico", "exclusivo", "fife_master")}})
