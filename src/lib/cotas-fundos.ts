@@ -25,6 +25,14 @@ export function cnpjAdministrador(valor: unknown): string {
   }
   return texto(bruto);
 }
+/** "encerramento" only exists in newer supports: Date cell, ISO or dd/mm/aaaa; blank stays empty. */
+export function dataEncerramento(valor: unknown): string | null {
+  const bruto = valorCelula(valor);
+  if (bruto instanceof Date) return Number.isNaN(bruto.getTime()) ? null : bruto.toISOString().slice(0, 10);
+  const s = texto(bruto), br = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s);
+  if (br) return `${br[3]}-${br[2]}-${br[1]}`;
+  return /^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(0, 10) : null;
+}
 function taxa(valor: unknown, linha: number): number | null {
   if (valor === null || valor === undefined || texto(valor) === "") return null;
   const bruto = valorCelula(valor), s = texto(bruto);
@@ -41,6 +49,7 @@ export function lerCadastroSupport(linhas: readonly unknown[][]): { fundos: Fund
   const faltantes = obrigatorios.filter((nome) => coluna(nome) < 0);
   if (faltantes.length) throw new Error(`Support sem cabeçalhos na linha 2: ${faltantes.join(", ")}.`);
   const cAdm = coluna("administrador"), cCnpjAdm = coluna("cnpj administrador");
+  const cSingle = coluna("single"), cEncerramento = coluna("encerramento");
   const fundos: FundoSupport[] = [];
   let ignorados = 0;
   for (const [i, linha] of linhas.slice(2).entries()) {
@@ -68,6 +77,8 @@ export function lerCadastroSupport(linhas: readonly unknown[][]): { fundos: Fund
       taxa_adm: taxa(get("adm"), i + 3),
       benchmark: texto(get("benchmark")),
       feeder: texto(get("feeder")).toLowerCase() === "sim",
+      single: cSingle >= 0 && texto(linha[cSingle]).toLowerCase() === "sim",
+      encerramento: cEncerramento >= 0 ? dataEncerramento(linha[cEncerramento]) : null,
     });
   }
   return { fundos, ignorados };

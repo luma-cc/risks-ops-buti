@@ -200,6 +200,103 @@ export type Database = {
         }
         Relationships: []
       }
+      cotas_mov_cargas: {
+        Row: {
+          arquivo: string
+          concluido_em: string | null
+          estado: string
+          id: string
+          importado_por: string
+          iniciado_em: string
+          linhas_previstas: number
+          resumo: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          arquivo: string
+          concluido_em?: string | null
+          estado?: string
+          id?: string
+          importado_por: string
+          iniciado_em?: string
+          linhas_previstas: number
+          resumo?: NonNullable<Json>
+        }
+        Update: {
+          arquivo?: string
+          concluido_em?: string | null
+          estado?: string
+          id?: string
+          importado_por?: string
+          iniciado_em?: string
+          linhas_previstas?: number
+          resumo?: NonNullable<Json>
+        }
+        Relationships: []
+      }
+      cotas_movimentos: {
+        Row: {
+          base_data: string
+          carga_id: string
+          categoria: string
+          cotas: number | null
+          cotista_exclusivo: boolean
+          cotista_fundo: string
+          data: string
+          distribuidor: string
+          fluxo_interno: boolean
+          fundo: string
+          id: number
+          n: number
+          origem_dado: string
+          recursos_casa: boolean
+          valor: number
+        }
+        ComputedFields: never
+        Insert: {
+          base_data: string
+          carga_id: string
+          categoria: string
+          cotas?: number | null
+          cotista_exclusivo: boolean
+          cotista_fundo?: string
+          data: string
+          distribuidor?: string
+          fluxo_interno: boolean
+          fundo: string
+          id?: never
+          n?: number
+          origem_dado: string
+          recursos_casa: boolean
+          valor: number
+        }
+        Update: {
+          base_data?: string
+          carga_id?: string
+          categoria?: string
+          cotas?: number | null
+          cotista_exclusivo?: boolean
+          cotista_fundo?: string
+          data?: string
+          distribuidor?: string
+          fluxo_interno?: boolean
+          fundo?: string
+          id?: never
+          n?: number
+          origem_dado?: string
+          recursos_casa?: boolean
+          valor?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cotas_movimentos_carga_id_fkey"
+            columns: ["carga_id"]
+            isOneToOne: false
+            referencedRelation: "cotas_mov_cargas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       cotas_mrd_leituras: {
         Row: {
           arquivo: string
@@ -432,11 +529,13 @@ export type Database = {
           cod_arquivo: string
           cod_carteira: string
           cod_quantum: string | null
+          encerramento: string | null
           esperado_diario: boolean
           excl: boolean
           feeder: boolean
           id: string
           nome: string
+          single: boolean
           taxa_adm: number | null
           visao_butia: string
         }
@@ -452,11 +551,13 @@ export type Database = {
           cod_arquivo?: string
           cod_carteira: string
           cod_quantum?: string | null
+          encerramento?: string | null
           esperado_diario?: boolean
           excl?: boolean
           feeder?: boolean
           id?: string
           nome?: string
+          single?: boolean
           taxa_adm?: number | null
           visao_butia: string
         }
@@ -471,11 +572,13 @@ export type Database = {
           cod_arquivo?: string
           cod_carteira?: string
           cod_quantum?: string | null
+          encerramento?: string | null
           esperado_diario?: boolean
           excl?: boolean
           feeder?: boolean
           id?: string
           nome?: string
+          single?: boolean
           taxa_adm?: number | null
           visao_butia?: string
         }
@@ -998,6 +1101,33 @@ export type Database = {
       cotas_meu_papel: {
         Args: Record<PropertyKey, never>
         Returns: Database["public"]["Enums"]["cotas_papel"]
+      }
+      cotas_mov_aum: {
+        Args: { p_fim: string; p_gran: string; p_inicio: string }
+        Returns: Json
+      }
+      cotas_mov_concluir: { Args: { p_carga: string }; Returns: Json }
+      cotas_mov_iniciar: {
+        Args: { p_arquivo: string; p_linhas: number }
+        Returns: string
+      }
+      cotas_mov_lote: {
+        Args: { p_carga: string; p_linhas: Json }
+        Returns: number
+      }
+      cotas_mov_opcoes: { Args: Record<PropertyKey, never>; Returns: Json }
+      cotas_mov_painel: {
+        Args: {
+          p_base: string
+          p_derivados: boolean
+          p_distribuidores: string[]
+          p_excluir_casa: boolean
+          p_fim: string
+          p_fundos: string[]
+          p_gran: string
+          p_inicio: string
+        }
+        Returns: Json
       }
       cotas_mrd_registrar: {
         Args: {

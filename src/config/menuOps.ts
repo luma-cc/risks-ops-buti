@@ -1,6 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import { BarChart3, FileText, CalendarClock, Coins } from "lucide-react";
-import { ROTA_ATRIBUICAO, ROTA_TERMOS, ROTA_TERMOS_EVENTOS, ROTA_TERMOS_ENTRADAS, ROTA_TERMOS_ALOCACAO, ROTA_TERMOS_GENIAL, ROTA_TERMOS_CONTRATOS_ADM, ROTA_TERMOS_DATAS, ROTA_TERMOS_ENVIO, ROTA_TERMOS_CONFERENCIA, ROTA_TERMOS_CORRETAGEM, ROTA_TERMOS_ESTOQUE, ROTA_LAMINAS, ROTA_VISAO, ROTA_COTAS, ROTA_COTAS_DIAGNOSTICO, ROTA_COTAS_USUARIOS, ROTA_COTAS_FUNDOS, ROTA_COTAS_EXTRATO, ROTA_COTAS_HISTORICO } from "./rotas";
+import { ROTA_ATRIBUICAO, ROTA_TERMOS, ROTA_TERMOS_EVENTOS, ROTA_TERMOS_ENTRADAS, ROTA_TERMOS_ALOCACAO, ROTA_TERMOS_GENIAL, ROTA_TERMOS_CONTRATOS_ADM, ROTA_TERMOS_DATAS, ROTA_TERMOS_ENVIO, ROTA_TERMOS_CONFERENCIA, ROTA_TERMOS_CORRETAGEM, ROTA_TERMOS_ESTOQUE, ROTA_LAMINAS, ROTA_VISAO, ROTA_COTAS, ROTA_COTAS_DIAGNOSTICO, ROTA_COTAS_USUARIOS, ROTA_COTAS_FUNDOS, ROTA_COTAS_EXTRATO, ROTA_COTAS_HISTORICO, ROTA_COTAS_MOVIMENTACOES } from "./rotas";
 
 export interface SubitemMenu { id: string; titulo: string; to: string; params?: Record<string, string> }
 /** Concrete path of a subitem ($param segments replaced). */
@@ -37,6 +37,7 @@ export const MENU_OPS: ItemMenu[] = [
       { id: "inicio", titulo: "Início", to: ROTA_COTAS },
       { id: "extrato", titulo: "Extrato", to: ROTA_COTAS_EXTRATO },
       { id: "historico", titulo: "Histórico", to: ROTA_COTAS_HISTORICO },
+      { id: "movimentacoes", titulo: "Movimentações", to: ROTA_COTAS_MOVIMENTACOES },
       { id: "fundos", titulo: "Fundos", to: ROTA_COTAS_FUNDOS },
       { id: "diagnostico", titulo: "Diagnóstico", to: ROTA_COTAS_DIAGNOSTICO },
       { id: "usuarios", titulo: "Usuários", to: ROTA_COTAS_USUARIOS },

@@ -32,3 +32,10 @@
 - [x] Extrato: separar exportação de competência, guardar D0/D-1/D-2, seletor com D-1 e correção retroativa sem duplicar
 - [x] Testar regras, rodar segurança nas tabelas novas/alteradas e informar contagens; sem publicar
 - [ ] Conferir Fundos e Extrato com sessão administrativa — conta da usuária ainda sem usuário no app; teste temporário não passa no domínio corporativo
+
+## Cotas — Movimentações (24/12/2026)
+- [x] Tabelas, consultas agregadas, importação em lotes com substituição só após carga completa
+- [x] Tela: filtros, cards, gráficos (fluxo, AuM, por distribuidor/fundo), tabela, Programadas, Premissas
+- [x] Carga do movimentos_diario_final.csv (120.758 linhas) e conferência dos critérios de aceite no banco
+- [ ] Conferir a tela e o botão de importar com sessão de administrador — sem sessão corporativa na prévia
+- [ ] Recarregar o cadastro de fundos pela support nova (4 fundos encerrados a mais; Multicap_FIA agora "feeder = Sim") — aguarda resposta
