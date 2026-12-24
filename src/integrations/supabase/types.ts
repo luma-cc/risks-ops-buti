@@ -101,6 +101,19 @@ export type Database = {
         }
         Relationships: []
       }
+      cotas_fundos_recarga_stage: {
+        Row: {
+          dados: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          dados: NonNullable<Json>
+        }
+        Update: {
+          dados?: NonNullable<Json>
+        }
+        Relationships: []
+      }
       cotas_hist: {
         Row: {
           captacao: number | null

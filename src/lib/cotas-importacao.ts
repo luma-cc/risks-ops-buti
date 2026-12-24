@@ -73,7 +73,8 @@ export function ultimaVersao<T extends Pick<VersaoCotas, "data" | "fundo_id" | "
 export function alertasVersao(v?: Pick<VersaoCotas, "alertas">): AlertaCotas[] {
   return Array.isArray(v?.alertas) ? v.alertas.filter((a): a is { codigo: string; mensagem: string } => !!a && typeof a === "object" && !Array.isArray(a) && typeof a["codigo"] === "string" && typeof a["mensagem"] === "string") : [];
 }
-export function statusFundo(fundo: Pick<FundoCotas, "esperado_diario">, data: string, versao?: Pick<VersaoCotas, "alertas">, feriados: readonly string[] = []) {
+export function statusFundo(fundo: Pick<FundoCotas, "esperado_diario"> & Partial<Pick<FundoCotas, "encerramento">>, data: string, versao?: Pick<VersaoCotas, "alertas">, feriados: readonly string[] = []) {
+  if (fundo.encerramento && data > fundo.encerramento) return "Encerrado";
   if (!ehDiaUtil(data, feriados)) return "Sem expediente";
   if (versao) return alertasVersao(versao).length ? "Com alerta" : "Recebido";
   return fundo.esperado_diario && ehDiaUtil(data) ? "Pendente" : "—";

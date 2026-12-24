@@ -38,4 +38,4 @@
 - [x] Tela: filtros, cards, gráficos (fluxo, AuM, por distribuidor/fundo), tabela, Programadas, Premissas
 - [x] Carga do movimentos_diario_final.csv (120.758 linhas) e conferência dos critérios de aceite no banco
 - [ ] Conferir a tela e o botão de importar com sessão de administrador — sem sessão corporativa na prévia
-- [ ] Recarregar o cadastro de fundos pela support nova (4 fundos encerrados a mais; Multicap_FIA agora "feeder = Sim") — aguarda resposta
+- [x] Recarregar os 24 fundos pela support nova; Multicap FIA master fora do AuM, CIC feeder até 02/03/2026; 6 encerrados e 18 ativos; conferir cadastro e AuM com sessão autorizada

@@ -155,6 +155,27 @@
       "when": 1798113763474,
       "tag": "0021_cotas_mov_painel_derivados_por_linha",
       "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1798114666990,
+      "tag": "0022_cotas_fundos_recarga_support_stage",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1798114749621,
+      "tag": "0023_cotas_historico_fundos_encerrados",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1798114811051,
+      "tag": "0024_cotas_aum_limite_encerramento",
+      "breakpoints": true
     }
   ]
 }

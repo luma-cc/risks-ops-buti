@@ -1,7 +1,11 @@
 import { ehLongBiasedExMaster, type FundoCotas } from "./cotas-importacao";
 
 export type FundoSupport = Omit<FundoCotas, "id" | "atualizado_em">;
-export type FiltroStatusFundo = "ativos" | "inativos" | "todos";
+export type FiltroStatusFundo = "ativos" | "inativos" | "encerrados" | "todos";
+
+export function situacaoFundo(f: Pick<FundoCotas, "cod_arquivo" | "encerramento">) {
+  return f.encerramento ? "Encerrado" : f.cod_arquivo ? "Ativo" : "Inativo";
+}
 
 function valorCelula(valor: unknown): unknown {
   if (!valor || typeof valor !== "object") return valor;
@@ -61,6 +65,9 @@ export function lerCadastroSupport(linhas: readonly unknown[][]): { fundos: Fund
     const classificacao = texto(get("classificação cvm"));
     if (!classificacao) throw new Error(`Classificação CVM ausente na linha ${i + 3} da support.`);
     const exclusivo = texto(get("excl.")).toLowerCase() === "sim";
+    const encerramento = cEncerramento >= 0 ? dataEncerramento(linha[cEncerramento]) : null;
+    // Approved registry exception: the Multicap master never enters Asset AuM.
+    const multicapMaster = codCarteira === "Multicap_FIA";
     fundos.push({
       cod_carteira: codCarteira,
       cod_arquivo: codArquivo,
@@ -68,7 +75,7 @@ export function lerCadastroSupport(linhas: readonly unknown[][]): { fundos: Fund
       classificacao_cvm: classificacao,
       excl: exclusivo,
       visao_butia: exclusivo ? "MFO" : classificacao,
-      esperado_diario: codArquivo !== "",
+      esperado_diario: codArquivo !== "" && !encerramento,
       nome: texto(get("razão social | fundo")),
       apelido: texto(get("nome ext")),
       cod_quantum: texto(get("cod quantum")) || null,
@@ -76,9 +83,9 @@ export function lerCadastroSupport(linhas: readonly unknown[][]): { fundos: Fund
       cnpj_administrador: cCnpjAdm >= 0 ? cnpjAdministrador(linha[cCnpjAdm]) : "",
       taxa_adm: taxa(get("adm"), i + 3),
       benchmark: texto(get("benchmark")),
-      feeder: texto(get("feeder")).toLowerCase() === "sim",
-      single: cSingle >= 0 && texto(linha[cSingle]).toLowerCase() === "sim",
-      encerramento: cEncerramento >= 0 ? dataEncerramento(linha[cEncerramento]) : null,
+      feeder: !multicapMaster && (codCarteira === "Multicap_CIC" || texto(get("feeder")).toLowerCase() === "sim"),
+      single: !multicapMaster && cSingle >= 0 && texto(linha[cSingle]).toLowerCase() === "sim",
+      encerramento,
     });
   }
   return { fundos, ignorados };
@@ -89,8 +96,9 @@ export function filtrarFundosCotas(fundos: readonly FundoCotas[], filtros: { bus
   const busca = filtros.busca.trim().toLowerCase();
   return fundos.filter((f) => {
     if (ehLongBiasedExMaster(f.cod_carteira)) return false;
-    if (filtros.status === "ativos" && !f.cod_arquivo) return false;
-    if (filtros.status === "inativos" && f.cod_arquivo) return false;
+    if (filtros.status === "ativos" && situacaoFundo(f) !== "Ativo") return false;
+    if (filtros.status === "inativos" && situacaoFundo(f) !== "Inativo") return false;
+    if (filtros.status === "encerrados" && situacaoFundo(f) !== "Encerrado") return false;
     if (filtros.visao !== "Todas" && visaoDoFundo(f) !== filtros.visao) return false;
     if (filtros.administrador !== "Todos" && f.administrador !== filtros.administrador) return false;
     return !busca || `${f.nome} ${f.apelido} ${f.cod_carteira} ${f.cod_quantum ?? ""} ${f.cod_arquivo} ${f.cnpj}`.toLowerCase().includes(busca);
