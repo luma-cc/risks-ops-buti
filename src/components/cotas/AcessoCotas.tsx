@@ -87,12 +87,12 @@ export function SoAdmin({ children }: { children: ReactNode }) {
   return <>{children}</>;
 }
 
-export function CabecalhoCotas({ titulo, subtitulo }: { titulo: string; subtitulo?: string }) {
+export function CabecalhoCotas({ titulo, subtitulo, modulo = "Cotas" }: { titulo: string; subtitulo?: string; modulo?: string }) {
   const a = useAcessoCotas();
   return (
     <header className="mb-6 grid grid-cols-1 items-start gap-3 border-b pb-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-4">
       <div className="min-w-0">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">Cotas</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">{modulo}</p>
         <h1 className="font-display text-2xl font-bold text-primary">{titulo}</h1>
         {subtitulo && <p className="mt-1 text-sm text-muted-foreground">{subtitulo}</p>}
       </div>

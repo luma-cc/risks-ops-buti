@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { AlertTriangle, ChevronLeft, ChevronRight, Download } from "lucide-react";
+import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -26,6 +27,7 @@ const valoresDivergencia = (h: ConsultaHist) => [h.data, h.cod_carteira, h.excel
 export function HistoricoCotas() {
   const consultar = useServerFn(consultarHistoricoCotas), lote = useServerFn(exportarLoteHistorico);
   const [inicio, setInicio] = useState("2014-06-23"), [fim, setFim] = useState(hojeSaoPaulo);
+  const [incluirEncerrados, setIncluirEncerrados] = useState(false);
   const [fundo, setFundo] = useState("Todos"), [visao, setVisao] = useState("Todas");
   const [aba, setAba] = useState<AbaHist>("fundos"), [pagina, setPagina] = useState(0);
   const [ocupado, setOcupado] = useState(false), [mensagem, setMensagem] = useState(""), [progresso, setProgresso] = useState("");
@@ -64,7 +66,8 @@ export function HistoricoCotas() {
   return <div className="mx-auto max-w-screen-2xl p-4 sm:p-6">
     <CabecalhoCotas titulo="Histórico" />
     <div className="mb-5 flex flex-wrap items-end gap-3">
-      <div className="min-w-56 space-y-1"><Label className="text-xs text-muted-foreground">Fundo</Label><Select value={fundo} disabled={ocupado || aba === "indices"} onValueChange={(v) => { setFundo(v); setPagina(0); }}><SelectTrigger aria-label="Fundo"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="Todos">Todos</SelectItem>{fundos.map((f) => <SelectItem key={f.cod_carteira} value={f.cod_carteira}>{f.cod_carteira}{!f.ativo ? " · inativo" : ""}</SelectItem>)}</SelectContent></Select></div>
+      <div className="min-w-56 space-y-1"><Label className="text-xs text-muted-foreground">Fundo</Label><Select value={fundo} disabled={ocupado || aba === "indices"} onValueChange={(v) => { setFundo(v); setPagina(0); }}><SelectTrigger aria-label="Fundo"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="Todos">Todos</SelectItem>{fundos.filter(f => incluirEncerrados || f.ativo).map((f) => <SelectItem key={f.cod_carteira} value={f.cod_carteira}>{f.cod_carteira}{!f.ativo ? " · encerrado" : ""}</SelectItem>)}</SelectContent></Select></div>
+      <div className="flex items-center gap-2"><Switch id="hist-encerrados" checked={incluirEncerrados} onCheckedChange={v => { setIncluirEncerrados(v); if (!v && fundos.some(f => f.cod_carteira === fundo && !f.ativo)) { setFundo("Todos"); setPagina(0); } }} /><Label htmlFor="hist-encerrados">Incluir encerrados</Label></div>
       <SeletorVisao valor={visao} disabled={ocupado || aba === "indices"} alterar={(v) => { setVisao(v); setFundo("Todos"); setPagina(0); }} />
       <div className="space-y-1"><Label htmlFor="hist-inicio" className="text-xs text-muted-foreground">Data inicial</Label><Input id="hist-inicio" type="date" value={inicio} disabled={ocupado} onChange={(e) => { setInicio(e.target.value); setPagina(0); }} /></div>
       <div className="space-y-1"><Label htmlFor="hist-fim" className="text-xs text-muted-foreground">Data final</Label><Input id="hist-fim" type="date" value={fim} disabled={ocupado} onChange={(e) => { setFim(e.target.value); setPagina(0); }} /></div>

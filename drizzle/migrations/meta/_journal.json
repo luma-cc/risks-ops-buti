@@ -176,6 +176,13 @@
       "when": 1798114811051,
       "tag": "0024_cotas_aum_limite_encerramento",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1798364969138,
+      "tag": "0025_cadastro_recarga_confirmada",
+      "breakpoints": true
     }
   ]
 }

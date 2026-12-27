@@ -11,7 +11,10 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "predev": "bun scripts/gerar-cadastro-support.ts",
+    "prebuild": "bun scripts/gerar-cadastro-support.ts",
+    "prebuild:dev": "bun scripts/gerar-cadastro-support.ts"
   },
   "overrides": {
     "rolldown": "1.2.1"

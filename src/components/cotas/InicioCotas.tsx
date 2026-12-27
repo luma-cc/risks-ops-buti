@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { AlertTriangle, History } from "lucide-react";
+import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -17,6 +18,7 @@ import { dataValida, hojeSaoPaulo, isoParaBr, ultimoDiaUtil } from "@/lib/cotas"
 
 export function InicioCotas() {
   const a = useAcessoCotas(), consultar = useServerFn(consultarCotas);
+  const [incluirEncerrados, setIncluirEncerrados] = useState(false);
   const [escolhida, setData] = useState(""), [visao, setVisao] = useState("Todas");
   const [detalhe, setDetalhe] = useState<VersaoCotas | null>(null);
   const calendarioFn = useServerFn(consultarCalendarioCotas);
@@ -24,13 +26,13 @@ export function InicioCotas() {
   const data = escolhida || ultimoDiaUtil(hojeSaoPaulo(), calendario.data ?? []);
   const anterior = ultimoDiaUtil(dataValida(data) ? data : hojeSaoPaulo(), calendario.data ?? []);
   const serie = useQuery({ queryKey: ["cotas", "serie", data, anterior], enabled: dataValida(data) && !!calendario.data, queryFn: () => consultar({ data: { inicio: anterior, fim: data } }) });
-  const linhas = linhasDia(serie.data?.fundos ?? [], serie.data?.versoes ?? [], data, visao, serie.data?.feriados ?? []);
+  const linhas = linhasDia((serie.data?.fundos ?? []).filter(f => incluirEncerrados || !f.encerramento), serie.data?.versoes ?? [], data, visao, serie.data?.feriados ?? []);
   const ultimaSync = serie.data?.sincronizacoes.find((s) => s.data === data);
   const naoImportados = agruparNaoImportados(ultimaSync?.resultados);
   const headers = ["Fundo", "Visão Butiá", "Status", "Cota", "Δ cota (%)", "PL (R$)", "Δ PL (%)", "A emitir (XML)", "A resgatar (XML)", "Alertas"];
   return <div className="mx-auto max-w-screen-2xl p-4 sm:p-6">
     <CabecalhoCotas titulo="Início" subtitulo={dataValida(data) ? `Posição em ${isoParaBr(data)}` : "Selecione uma data válida"} />
-    <div className="mb-5 flex flex-wrap items-end gap-4"><div className="space-y-1"><Label htmlFor="cotas-data" className="text-xs text-muted-foreground">Data da posição</Label><Input id="cotas-data" type="date" value={data} onChange={(e) => setData(e.target.value)} /></div><SeletorVisao valor={visao} alterar={setVisao} /></div>
+    <div className="mb-5 flex flex-wrap items-end gap-4"><div className="space-y-1"><Label htmlFor="cotas-data" className="text-xs text-muted-foreground">Data da posição</Label><Input id="cotas-data" type="date" value={data} onChange={(e) => setData(e.target.value)} /></div><SeletorVisao valor={visao} alterar={setVisao} /><div className="flex items-center gap-2"><Switch id="cotas-encerrados" checked={incluirEncerrados} onCheckedChange={setIncluirEncerrados} /><Label htmlFor="cotas-encerrados">Incluir encerrados</Label></div></div>
     {a?.papel === "admin" && dataValida(data) && <AcoesCotas key={data} data={data} visao={visao} />}
     {ultimaSync && <div className="mb-4 text-xs text-muted-foreground"><p>Última sincronização: {instanteCotas(ultimaSync.ultima_em)}</p>{naoImportados.grupos.length + naoImportados.atencao.length > 0 && <details className="mt-2"><summary>Arquivos não importados</summary><ul className="mt-2 space-y-1">{naoImportados.grupos.map((g) => <li key={g.tipo}>{g.quantidade} arquivos {g.tipo} de carteira do administrador — formato não utilizado</li>)}{naoImportados.atencao.map((r, i) => <li key={`${r.arquivo}/${i}`}>{r.arquivo} — {r.motivo}</li>)}</ul></details>}</div>}
     {calendario.isError && <p role="alert" className="text-destructive">Não foi possível carregar o calendário. <Button variant="link" onClick={() => void calendario.refetch()}>Tentar novamente</Button></p>}

@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LaminasGrupoRouteImport } from './routes/laminas.$grupo'
 import { Route as OpsAtribuicaoPerformanceRouteImport } from './routes/ops/atribuicao-performance'
+import { Route as OpsCadastroRouteImport } from './routes/ops/cadastro'
 import { Route as OpsCotasRouteRouteImport } from './routes/ops/cotas/route'
 import { Route as FundoSlugIndexRouteImport } from './routes/fundo.$slug.index'
 import { Route as FundoSlugCompetenciaRouteImport } from './routes/fundo.$slug.$competencia'
@@ -55,6 +56,11 @@ const OpsAtribuicaoPerformanceRoute =
     path: '/ops/atribuicao-performance',
     getParentRoute: () => rootRouteImport,
   } as any)
+const OpsCadastroRoute = OpsCadastroRouteImport.update({
+  id: '/ops/cadastro',
+  path: '/ops/cadastro',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OpsCotasRouteRoute = OpsCotasRouteRouteImport.update({
   id: '/ops/cotas',
   path: '/ops/cotas',
@@ -193,6 +199,7 @@ export interface FileRoutesByFullPath {
   '/ops/cotas': typeof OpsCotasRouteRouteWithChildren
   '/laminas/$grupo': typeof LaminasGrupoRoute
   '/ops/atribuicao-performance': typeof OpsAtribuicaoPerformanceRoute
+  '/ops/cadastro': typeof OpsCadastroRoute
   '/fundo/$slug/$competencia': typeof FundoSlugCompetenciaRoute
   '/laminas/$competencia/$slug': typeof LaminasCompetenciaSlugRoute
   '/ops/cotas/diagnostico': typeof OpsCotasDiagnosticoRoute
@@ -223,6 +230,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/laminas/$grupo': typeof LaminasGrupoRoute
   '/ops/atribuicao-performance': typeof OpsAtribuicaoPerformanceRoute
+  '/ops/cadastro': typeof OpsCadastroRoute
   '/fundo/$slug/$competencia': typeof FundoSlugCompetenciaRoute
   '/laminas/$competencia/$slug': typeof LaminasCompetenciaSlugRoute
   '/ops/cotas/diagnostico': typeof OpsCotasDiagnosticoRoute
@@ -255,6 +263,7 @@ export interface FileRoutesById {
   '/ops/cotas': typeof OpsCotasRouteRouteWithChildren
   '/laminas/$grupo': typeof LaminasGrupoRoute
   '/ops/atribuicao-performance': typeof OpsAtribuicaoPerformanceRoute
+  '/ops/cadastro': typeof OpsCadastroRoute
   '/fundo/$slug/$competencia': typeof FundoSlugCompetenciaRoute
   '/laminas/$competencia/$slug': typeof LaminasCompetenciaSlugRoute
   '/ops/cotas/diagnostico': typeof OpsCotasDiagnosticoRoute
@@ -288,6 +297,7 @@ export interface FileRouteTypes {
     | '/ops/cotas'
     | '/laminas/$grupo'
     | '/ops/atribuicao-performance'
+    | '/ops/cadastro'
     | '/fundo/$slug/$competencia'
     | '/laminas/$competencia/$slug'
     | '/ops/cotas/diagnostico'
@@ -318,6 +328,7 @@ export interface FileRouteTypes {
     | '/'
     | '/laminas/$grupo'
     | '/ops/atribuicao-performance'
+    | '/ops/cadastro'
     | '/fundo/$slug/$competencia'
     | '/laminas/$competencia/$slug'
     | '/ops/cotas/diagnostico'
@@ -349,6 +360,7 @@ export interface FileRouteTypes {
     | '/ops/cotas'
     | '/laminas/$grupo'
     | '/ops/atribuicao-performance'
+    | '/ops/cadastro'
     | '/fundo/$slug/$competencia'
     | '/laminas/$competencia/$slug'
     | '/ops/cotas/diagnostico'
@@ -381,6 +393,7 @@ export interface RootRouteChildren {
   OpsCotasRouteRoute: typeof OpsCotasRouteRouteWithChildren
   LaminasGrupoRoute: typeof LaminasGrupoRoute
   OpsAtribuicaoPerformanceRoute: typeof OpsAtribuicaoPerformanceRoute
+  OpsCadastroRoute: typeof OpsCadastroRoute
   FundoSlugCompetenciaRoute: typeof FundoSlugCompetenciaRoute
   LaminasCompetenciaSlugRoute: typeof LaminasCompetenciaSlugRoute
   OpsTermosAlocacaoRoute: typeof OpsTermosAlocacaoRoute
@@ -421,6 +434,13 @@ declare module '@tanstack/react-router' {
       path: '/ops/atribuicao-performance'
       fullPath: '/ops/atribuicao-performance'
       preLoaderRoute: typeof OpsAtribuicaoPerformanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ops/cadastro': {
+      id: '/ops/cadastro'
+      path: '/ops/cadastro'
+      fullPath: '/ops/cadastro'
+      preLoaderRoute: typeof OpsCadastroRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ops/cotas': {
@@ -639,6 +659,7 @@ const rootRouteChildren: RootRouteChildren = {
   OpsCotasRouteRoute: OpsCotasRouteRouteWithChildren,
   LaminasGrupoRoute: LaminasGrupoRoute,
   OpsAtribuicaoPerformanceRoute: OpsAtribuicaoPerformanceRoute,
+  OpsCadastroRoute: OpsCadastroRoute,
   FundoSlugCompetenciaRoute: FundoSlugCompetenciaRoute,
   LaminasCompetenciaSlugRoute: LaminasCompetenciaSlugRoute,
   OpsTermosAlocacaoRoute: OpsTermosAlocacaoRoute,

@@ -1,4 +1,8 @@
 import { useMemo, useRef, useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { listarCadastro } from "@/lib/cadastro.functions";
+import { opcoesFundosCadastro } from "@/lib/cadastro";
+import { visaoDoFundo } from "@/lib/cotas-fundos";
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AlertTriangle, ArrowDown, ArrowUp, ChevronDown, Download, Upload } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -94,6 +98,9 @@ function Importar({ carga }: { carga: OpcoesMov["carga"] }) {
 
 type Coluna = "chave" | "captacao" | "resgate" | "liquida" | "comeCotas";
 export function MovimentacoesCotas() {
+  const lerCadastro = useServerFn(listarCadastro);
+  const registro = useQuery({ queryKey: ["cotas", "cadastro"], queryFn: () => lerCadastro({ data: {} }) });
+  const [incluirEncerrados, setIncluirEncerrados] = useState(false);
   const opcoes = useQuery({ queryKey: ["cotas", "mov", "opcoes"], queryFn: async () => { const { data, error } = await supabase.rpc("cotas_mov_opcoes"); if (error) throw error; return data as unknown as OpcoesMov; } });
   const hoje = opcoes.data?.hoje ?? hojeSaoPaulo();
   const [atalho, setAtalho] = useState<AtalhoPeriodo | "">("YTD");
@@ -104,7 +111,8 @@ export function MovimentacoesCotas() {
   const [porDistribuidor, setPorDistribuidor] = useState(false), [ordem, setOrdem] = useState<{ coluna: Coluna; desc: boolean }>({ coluna: "liquida", desc: false });
   const periodo = manual ?? periodoAtalho(atalho || "YTD", hoje, opcoes.data?.carga?.resumo.primeira ?? undefined);
   const valido = dataValida(periodo.inicio) && dataValida(periodo.fim) && periodo.inicio <= periodo.fim;
-  const cadastro = opcoes.data?.fundos ?? [];
+  const cadastro = (registro.data?.fundos ?? []).map(f => ({ ...f, fundo: f.cod_carteira, visao: visaoDoFundo(f) || "Sem classificação" }));
+  const opcoesFundo = opcoesFundosCadastro(cadastro, incluirEncerrados);
   const visoes = [...new Set(cadastro.map((f) => f.visao))].sort();
   // Fund and Visão Butiá filters combine into one fund list; null = no restriction.
   const fundosFiltro = fundosSel.length || visoesSel.length ? cadastro.filter((f) => (!fundosSel.length || fundosSel.includes(f.fundo)) && (!visoesSel.length || visoesSel.includes(f.visao))).map((f) => f.fundo) : null;
@@ -144,6 +152,7 @@ export function MovimentacoesCotas() {
 
   return <div className="mx-auto max-w-screen-2xl p-4 sm:p-6">
     <CabecalhoCotas titulo="Movimentações" subtitulo="Captação, resgates, come-cotas e AuM da Asset · valores em R$ mi" />
+    {registro.isError && <p role="alert" className="mb-4 text-sm text-destructive">Não foi possível carregar o Cadastro para os filtros. <Button variant="link" onClick={() => void registro.refetch()}>Tentar novamente</Button></p>}
     {opcoes.isPending && <p className="py-6 text-sm text-muted-foreground">Carregando...</p>}
     {opcoes.isError && <p role="alert" className="py-4 text-sm text-destructive">Não foi possível carregar as movimentações. <Button variant="link" onClick={() => void opcoes.refetch()}>Tentar novamente</Button></p>}
     {opcoes.data && <Importar carga={opcoes.data.carga} />}
@@ -157,10 +166,11 @@ export function MovimentacoesCotas() {
           <ToggleGroup type="single" variant="outline" value={gran} onValueChange={(v) => { if (v) mudarGran(v as Granularidade); }}><ToggleGroupItem value="day">Dia</ToggleGroupItem><ToggleGroupItem value="month">Mês</ToggleGroupItem><ToggleGroupItem value="year">Ano</ToggleGroupItem></ToggleGroup></div>
         <div className="space-y-1"><Label className="text-xs text-muted-foreground">Data-base</Label>
           <ToggleGroup type="single" variant="outline" value={base} onValueChange={(v) => { if (v) setBase(v as BaseMov); }}><ToggleGroupItem value="cotizacao">Cotização</ToggleGroupItem><ToggleGroupItem value="impacto">Impacto</ToggleGroupItem></ToggleGroup></div>
-        <MultiSelecao rotulo="Fundo" opcoes={cadastro.map((f) => f.fundo)} valor={fundosSel} alterar={setFundosSel} busca />
+        <MultiSelecao rotulo="Fundo" opcoes={opcoesFundo.map((f) => f.fundo)} valor={fundosSel} alterar={setFundosSel} busca />
         <MultiSelecao rotulo="Visão Butiá" opcoes={visoes} valor={visoesSel} alterar={setVisoesSel} />
         <MultiSelecao rotulo="Distribuidor" opcoes={opcoes.data?.distribuidores ?? []} valor={distSel} alterar={setDistSel} nome={nomeDistribuidor} busca />
       </div>
+      <div className="mb-3 flex items-center gap-2 text-sm"><Switch id="mov-encerrados" checked={incluirEncerrados} onCheckedChange={v => { setIncluirEncerrados(v); if (!v) setFundosSel(s => s.filter(c => cadastro.some(f => f.fundo === c && !f.encerramento))); }} /><Label htmlFor="mov-encerrados">Incluir encerrados</Label><span className="text-xs text-muted-foreground">Altera apenas as opções; totais históricos permanecem completos.</span></div>
       <div className="mb-5 flex flex-wrap gap-x-6 gap-y-3 border-b pb-4 text-sm">
         {([["mov-interno", "Mostrar fluxo interno", interno, setInterno], ["mov-casa", "Excluir recursos da casa", excluirCasa, setExcluirCasa], ["mov-derivados", "Incluir derivados", derivados, setDerivados], ["mov-apos", "Captação líquida após come-cotas", aposCc, setAposCc]] as const).map(([id, t, v, set]) =>
           <div key={id} className="flex items-center gap-2"><Switch id={id} checked={v} onCheckedChange={set} /><Label htmlFor={id} className="font-normal">{t}</Label></div>)}

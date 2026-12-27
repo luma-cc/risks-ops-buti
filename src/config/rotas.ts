@@ -28,3 +28,5 @@ export const ROTA_COTAS_HISTORICO = `${PREFIXO_OPS}/cotas/historico` as const;
 export const ROTA_COTAS_MOVIMENTACOES = `${PREFIXO_OPS}/cotas/movimentacoes` as const;
 export const ROTA_COTAS_DIAGNOSTICO = `${PREFIXO_OPS}/cotas/diagnostico` as const;
 export const ROTA_COTAS_SENHA = `${PREFIXO_OPS}/cotas/redefinir-senha` as const;
+
+export const ROTA_CADASTRO = `${PREFIXO_OPS}/cadastro` as const;

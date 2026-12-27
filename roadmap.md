@@ -39,3 +39,11 @@
 - [x] Carga do movimentos_diario_final.csv (120.758 linhas) e conferência dos critérios de aceite no banco
 - [ ] Conferir a tela e o botão de importar com sessão de administrador — sem sessão corporativa na prévia
 - [x] Recarregar os 24 fundos pela support nova; Multicap FIA master fora do AuM, CIC feeder até 02/03/2026; 6 encerrados e 18 ativos; conferir cadastro e AuM com sessão autorizada
+
+## Cadastro — primeiro item OPS
+- [ ] Mover a tela e preservar o acesso restrito; tabela, contadores, filtros e validação informativa.
+- [ ] Preparar leitura da support atual e diff sem apagar encerrados.
+- [ ] Ajustar apenas opções dos filtros de Cotas, Histórico e Movimentações; preservar totais históricos.
+- [ ] Conferir testes e telas; divergência 6 x 9 encerrados e gravação da recarga aguardam resposta.
+- [ ] Conferir arquivo/commit e linha excluída; corrigir leitor e recarregar as 25 linhas (7 encerrados), mantendo FIAx fora da atribuição e importações XML.
+- [ ] Habilitar confirmação da recarga no cadastro atual, com proteção contra comparação desatualizada e sem excluir fundos.

@@ -33,7 +33,7 @@ export const listarFundosCotas = createServerFn({ method: "POST" }).middleware([
   .inputValidator((d) => z.object({}).strict().parse(d ?? {}))
   .handler(async ({ context }) => {
     await autorizar(context.supabase);
-    const { data: fundos, error } = await context.supabase.from("fundos").select("*").neq("cod_carteira", "Long_Biased_FIAx").order("cod_carteira");
+    const { data: fundos, error } = await context.supabase.from("fundos").select("*").order("cod_carteira");
     if (error) throw new Error("Não foi possível carregar o cadastro de fundos.");
     const ultimaCarga = (fundos ?? []).reduce<string | null>((ultima, f) => !ultima || f.atualizado_em > ultima ? f.atualizado_em : ultima, null);
     return { fundos: fundos ?? [], ultimaCarga };

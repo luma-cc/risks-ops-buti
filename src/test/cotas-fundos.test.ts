@@ -20,10 +20,10 @@ describe("Cadastro único de fundos pela support", () => {
     const r = lerCadastroSupport([...grade(cab, linha), [], ["distribuidor", "code", "", "", "", "", "", "", "", "", "e-mail xml"]]);
     expect(r.fundos).toHaveLength(1);
   });
-  it("ignora o ex-master FIAx na carga", () => {
+  it("preserva o ex-master FIAx no cadastro", () => {
     const r = lerCadastroSupport([...grade(cab, linha), [...linha.slice(0, 1), "Long_Biased_FIAx", ...linha.slice(2)]]);
-    expect(r.fundos).toHaveLength(1);
-    expect(r.ignorados).toBe(1);
+    expect(r.fundos).toHaveLength(2);
+    expect(r.ignorados).toBe(0);
   });
   it("filtro padrão mostra ativos e visão MFO deriva de excl.; inativos ficam disponíveis", () => {
     const base = lerCadastroSupport(grade(cab, linha)).fundos[0]!;

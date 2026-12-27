@@ -10,7 +10,8 @@ export const consultarHistoricoCotas = createServerFn({ method: "POST" }).middle
     const sb = context.supabase;
     const { data: admin, error: eAdmin } = await sb.rpc("cotas_admin");
     if (eAdmin || !admin) throw new Error("Consulta restrita a administradores de Cotas.");
-    const { data: fundos, error: eFundos } = await sb.rpc("cotas_hist_fundos");
+    const { data: cadastro, error: eFundos } = await sb.from("fundos").select("*").order("cod_carteira");
+    const fundos = (cadastro ?? []).map(f => ({ cod_carteira: f.cod_carteira, cnpj: f.cnpj, visao_butia: f.excl ? "MFO" : f.classificacao_cvm, ativo: !f.encerramento, encerramento: f.encerramento }));
     if (eFundos) throw new Error("Não foi possível carregar o cadastro histórico.");
     const codigos = (fundos ?? []).filter((f) => (data.fundo === "Todos" || f.cod_carteira === data.fundo) && (data.visao === "Todas" || f.visao_butia === data.visao)).map((f) => f.cod_carteira);
     const faixa = faixaHist(data.pagina);

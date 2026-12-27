@@ -1,4 +1,4 @@
-import { ehLongBiasedExMaster, type FundoCotas } from "./cotas-importacao";
+import { type FundoCotas } from "./cotas-importacao";
 
 export type FundoSupport = Omit<FundoCotas, "id" | "atualizado_em">;
 export type FiltroStatusFundo = "ativos" | "inativos" | "encerrados" | "todos";
@@ -46,7 +46,7 @@ function taxa(valor: unknown, linha: number): number | null {
 }
 
 /** Lê o cadastro da support pelo cabeçalho da linha 2; administrador só usa os dois cabeçalhos exatos. */
-export function lerCadastroSupport(linhas: readonly unknown[][]): { fundos: FundoSupport[]; ignorados: number } {
+export function lerCadastroSupport(linhas: readonly unknown[][], opcoes: { validarClassificacao?: boolean } = {}): { fundos: FundoSupport[]; ignorados: number } {
   const cabecalhos = (linhas[1] ?? []).map(cabecalho);
   const coluna = (nome: string) => cabecalhos.indexOf(nome);
   const obrigatorios = ["cod arquivo", "cod carteira", "cnpj da classe", "razão social | fundo", "nome ext", "cod quantum", "classificação cvm", "excl.", "benchmark", "feeder", "adm"];
@@ -60,10 +60,9 @@ export function lerCadastroSupport(linhas: readonly unknown[][]): { fundos: Fund
     const get = (nome: string) => { const c = coluna(nome); return c >= 0 ? linha[c] : undefined; };
     const codCarteira = texto(get("cod carteira"));
     if (!codCarteira) { if (fundos.length) break; else continue; }
-    if (ehLongBiasedExMaster(codCarteira)) { ignorados++; continue; }
     const codArquivo = texto(get("cod arquivo"));
     const classificacao = texto(get("classificação cvm"));
-    if (!classificacao) throw new Error(`Classificação CVM ausente na linha ${i + 3} da support.`);
+    if (!classificacao && opcoes.validarClassificacao !== false) throw new Error(`Classificação CVM ausente na linha ${i + 3} da support.`);
     const exclusivo = texto(get("excl.")).toLowerCase() === "sim";
     const encerramento = cEncerramento >= 0 ? dataEncerramento(linha[cEncerramento]) : null;
     // Approved registry exception: the Multicap master never enters Asset AuM.
@@ -95,7 +94,6 @@ export const visaoDoFundo = (f: Pick<FundoCotas, "excl" | "classificacao_cvm">) 
 export function filtrarFundosCotas(fundos: readonly FundoCotas[], filtros: { busca: string; visao: string; administrador: string; status: FiltroStatusFundo }): FundoCotas[] {
   const busca = filtros.busca.trim().toLowerCase();
   return fundos.filter((f) => {
-    if (ehLongBiasedExMaster(f.cod_carteira)) return false;
     if (filtros.status === "ativos" && situacaoFundo(f) !== "Ativo") return false;
     if (filtros.status === "inativos" && situacaoFundo(f) !== "Inativo") return false;
     if (filtros.status === "encerrados" && situacaoFundo(f) !== "Encerrado") return false;

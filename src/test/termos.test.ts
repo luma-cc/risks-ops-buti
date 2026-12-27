@@ -73,7 +73,7 @@ describe("termos: subpáginas, menu e rótulos", () => {
     expect(subitemAtivo("/ops/termos/corretagem", subs)).toBe("corretagem");
     expect(subitemAtivo("/ops/termos/estoque-entradas", subs)).toBe("estoque-entradas");
     expect(subitemAtivo("/ops/atribuicao-performance", subs)).toBeUndefined();
-    expect(MENU_OPS.map((m) => m.id).slice(0, 2)).toEqual(["cotas", "termos"]);
+    expect(MENU_OPS.map((m) => m.id).slice(0, 3)).toEqual(["cadastro", "cotas", "termos"]);
   });
   it("rótulos no plural", () => {
     expect(["Novo", "Aberto", "Aberto (antecipação parcial)", "Antecipado", "Vencido"].map(rotuloStatusPlural))

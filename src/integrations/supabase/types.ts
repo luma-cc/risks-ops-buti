@@ -1100,6 +1100,10 @@ export type Database = {
       }
     }
     Functions: {
+      cadastro_recarregar: {
+        Args: { p_fundos: Json; p_ultima: string }
+        Returns: number
+      }
       cotas_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       cotas_autorizado: { Args: Record<PropertyKey, never>; Returns: boolean }
       cotas_hist_fundos: {

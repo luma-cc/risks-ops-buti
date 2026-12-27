@@ -1,0 +1,20 @@
+import ExcelJS from "exceljs";
+import { readdirSync, existsSync, writeFileSync } from "node:fs";
+import { lerCadastroSupport, dataEncerramento } from "../src/lib/cotas-fundos";
+import type { SupportCadastro } from "../src/lib/cadastro";
+const meses = readdirSync("entrada").filter((m) => /^\d{4}-\d{2}$/.test(m)).sort().reverse();
+const arquivo = meses.map((m) => `entrada/${m}/laminas/base_laminas_hist.xlsx`).find(existsSync);
+if (!arquivo) throw new Error("Support não encontrada no repositório.");
+const w = new ExcelJS.Workbook(); await w.xlsx.readFile(arquivo);
+const s = w.getWorksheet("support"); if (!s) throw new Error("Aba support ausente.");
+const linhas = s.getRows(1, s.rowCount).map((r) => Array.isArray(r.values) ? r.values.slice(1) : []);
+const cab = (linhas[1] ?? []).map((v) => String(v ?? "").trim().toLowerCase());
+const texto = (v: unknown): string => v && typeof v === "object" && "result" in v ? String(v.result ?? "") : String(v ?? "").trim();
+const fonte = new Map(linhas.slice(2).map((l) => [texto(l[cab.indexOf("cod carteira")]), l]));
+const { fundos } = lerCadastroSupport(linhas, { validarClassificacao: false });
+const dados: SupportCadastro = { arquivo, fundos: fundos.map((f) => {
+  const row = fonte.get(f.cod_carteira) ?? [];
+  return { ...f, estrutura: texto(row[cab.indexOf("estrutura")]), conta_btg: texto(row[cab.indexOf("conta btg")]), inception: dataEncerramento(row[cab.indexOf("inception")]), classificacao_anbima: texto(row[cab.indexOf("classificação anbima")]) };
+}) };
+writeFileSync("src/lib/cadastro-support.json", JSON.stringify(dados, null, 2) + "\n");
+console.log(`Support de ${arquivo}: ${fundos.length} fundos.`);
