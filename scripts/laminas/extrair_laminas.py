@@ -477,7 +477,7 @@ def extrair_aba(ws, graficos_aba):
         "versao_schema": SCHEMA,
         "fundo": {"slug": slug(ws.title), "aba": ws.title, "cnpj": cnpj,
                   "benchmark": bench,
-                  "nome_oficial": None, "nivel_risco_1_a_5": None, "morningstar_estrelas": None,
+                  "nome_oficial": None, "nivel_risco_1_a_5": None,
                   "premios": []},
         "competencia": comp, "competencia_texto": comp_txt,
         "rentabilidade_anual": anual, "rentabilidade_mensal": mensal,
@@ -573,7 +573,7 @@ def escrever(d, caminho):
 # a partir da linha CAD["linha_ini"]. Ajuste aqui se a planilha mudar de layout.
 CAD = {"linha_ini": 3, "cnpj": "S", "classe": "AE", "nome": "BI",
        "fic_ou_unico": "AJ", "exclusivo": "AK", "fife_master": "AR",
-       "risco": "BN", "morningstar": "BO", "premios": "BP"}
+       "risco": "BN", "premios": "BP"}
 
 
 def _sn(v):
@@ -670,14 +670,10 @@ def ler_cadastro(ws):
             continue
         vistos[cnpj] = r
         avs, erros = [], []
-        risco, estr = _inteiro(g(r, "risco")), _inteiro(g(r, "morningstar"))
+        risco = _inteiro(g(r, "risco"))
         if risco == "invalido" or (risco is not None and not 0 <= risco <= 5):
             erros.append(f"risco inválido no cadastro (linha {r}): {g(r, 'risco')!r} (esperado 0 a 5 ou vazio)")
             risco = None
-        if estr == "invalido" or (estr is not None and not 1 <= estr <= 5):
-            erros.append(f"estrelas Morningstar inválidas no cadastro (linha {r}): "
-                         f"{g(r, 'morningstar')!r} (esperado 1 a 5 ou vazio)")
-            estr = None
         premios, av_p = _premios(g(r, "premios"))
         avs += [f"{a} (linha {r})" for a in av_p]
         nome, classe = txt(g(r, "nome")), txt(g(r, "classe"))
@@ -687,7 +683,7 @@ def ler_cadastro(ws):
                 avs.append(f"{rot} vazio no cadastro (linha {r})")
         regs[cnpj] = {"linha": r, "ordem": len(regs) + 1, "estrutura": estrutura,
                       "nome_oficial": nome, "classe": classe, "mfo_exclusivo": bool(y),
-                      "nivel_risco_1_a_5": risco, "morningstar_estrelas": estr, "premios": premios,
+                      "nivel_risco_1_a_5": risco, "premios": premios,
                       "_erros": erros, "_avisos": avs}
     regs["__todos__"] = todos
     return regs, problemas
@@ -769,7 +765,7 @@ def main():
         if reg:
             usados.add(cnpj_d)
             for k in ("nome_oficial", "classe", "mfo_exclusivo", "nivel_risco_1_a_5",
-                      "morningstar_estrelas", "premios", "ordem"):
+                      "premios", "ordem"):
                 f[k] = reg[k]
             f["estrutura"] = reg["estrutura"]
             extra_erros += reg["_erros"]

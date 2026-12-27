@@ -7,7 +7,7 @@ O Excel mensal só fornecia a "casca" de cada lâmina (identificação do fundo,
 rodapé, aviso legal). Tudo o que muda mês a mês já vem da base_laminas_hist.xlsx (cotas, PL, benchmarks,
 support, aux, cockpit). Este script copia a casca do mês anterior e atualiza, a partir da hist:
   - competência (último dia útil do mês com dados na hist);
-  - cadastro de cada fundo (support): nome oficial, classe, risco, Morningstar, prêmios, estrutura, benchmark, ordem.
+  - cadastro de cada fundo (support): nome oficial, classe, risco, prêmios, estrutura, benchmark, ordem.
 Depois o aplicar_motor.py calcula tudo o mais (tabelas, perfil, gráficos, cascata, composição, patrimônio).
 
 Uso:
@@ -90,7 +90,6 @@ def main():
         f["mfo_exclusivo"] = bool(c.get("excl"))
         f["estrutura"] = "fic_ou_unico" if (c.get("fic") and c.get("excl") is False) else "exclusivo" if c.get("excl") else "fife_master"
         r = _inteiro(c.get("risco")); f["nivel_risco_1_a_5"] = r if isinstance(r, int) and 0 <= r <= 5 else None
-        e = _inteiro(c.get("estrelas")); f["morningstar_estrelas"] = e if isinstance(e, int) and 1 <= e <= 5 else None
         f["premios"], av_p = _premios(c.get("premios"))
         norm = lambda t: "".join(ch for ch in str(t or "").upper() if ch.isalnum())
         if c.get("benchs") and norm(c["benchs"][0]) != norm(f.get("benchmark")):   # só troca se o benchmark mudou de fato (mantém o rótulo, ex.: 'IMA-B 5')
