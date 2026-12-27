@@ -4,7 +4,7 @@ import { nomeCurto } from "@/lib/visoes";
 type FundoNome = Pick<ManifestFundo, "slug" | "nome_interno" | "nome_oficial"> & { mfo_exclusivo?: boolean };
 /** "Lâmina - [Butiá ]<nome exibido>_AAAA-MM": "Butiá" only for non-exclusive funds (support "excl." = Sim → mfo_exclusivo). */
 export const tituloPdf = (fundo: FundoNome, comp: string) =>
-  `Lâmina - ${fundo.mfo_exclusivo ? "" : "Butiá "}${nomeCurto(fundo)}_${comp}`.replace(/[\\/:*?"<>|\u0000-\u001f]/g, "");
+  `Lâmina - ${fundo.mfo_exclusivo ? "" : "Butiá "}${nomeCurto(fundo)}_${comp}`.replace(/[\\/:*?"<>|]/g, " ");
 export const nomePdf = (fundo: FundoNome, comp: string) => `${tituloPdf(fundo, comp)}.pdf`;
 export const nomeZip = (visao: string, comp: string) => `Laminas_${visao}_${comp}.zip`;
 

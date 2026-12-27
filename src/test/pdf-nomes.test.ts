@@ -19,5 +19,6 @@ describe("exportação PDF", () => {
 describe("nome do PDF por exclusividade", () => {
   it("não exclusivo leva Butiá", () => expect(nomePdf({ slug: "e", nome_interno: "Excellence_CIC", nome_oficial: null, mfo_exclusivo: false }, "2026-11")).toBe("Lâmina - Butiá Excellence CIC_2026-11.pdf"));
   it("exclusivo sem Butiá", () => expect(nomePdf({ slug: "c", nome_interno: "Campeche_FIA", nome_oficial: null, mfo_exclusivo: true }, "2026-11")).toBe("Lâmina - Campeche FIA_2026-11.pdf"));
-  it("remove caracteres proibidos", () => expect(nomePdf({ slug: "x", nome_interno: "A/B:C?", nome_oficial: null, mfo_exclusivo: true }, "2026-11")).toBe("Lâmina - ABC_2026-11.pdf"));
+  it.each(["/", "\\", ":", "*", "?", '"', "<", ">", "|"])("troca o caractere inválido %s por espaço", (caractere) => expect(nomePdf({ slug: "x", nome_interno: `A${caractere}B`, nome_oficial: null, mfo_exclusivo: true }, "2026-11")).toBe("Lâmina - A B_2026-11.pdf"));
+  it("preserva acentos, espaços e o mês de referência", () => expect(nomePdf({ slug: "x", nome_interno: "Ações_Á  B", nome_oficial: null, mfo_exclusivo: false }, "2026-11")).toBe("Lâmina - Butiá Ações Á  B_2026-11.pdf"));
 });
