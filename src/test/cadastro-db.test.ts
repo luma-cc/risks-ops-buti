@@ -11,7 +11,7 @@ async function transacao(run: (tx: postgres.TransactionSql) => Promise<void>) {
   catch (e) { if (e !== rollback) throw e; }
 }
 describe.skipIf(!url)("Cadastro — recarga confirmada com rollback", () => {
-  it("recusa visitante sem administrador e não concede execução anônima", async () => {
+  it("recusa execução do agente de importação e não concede execução anônima", async () => {
     await transacao(async tx => {
       await tx`select set_config('request.jwt.claims','{}',true)`;
       await expect(tx.savepoint(async t => { await t`select public.cadastro_recarregar('[]'::jsonb,null)`; })).rejects.toThrow("permission denied");

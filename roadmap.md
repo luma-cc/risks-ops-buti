@@ -41,9 +41,9 @@
 - [x] Recarregar os 24 fundos pela support nova; Multicap FIA master fora do AuM, CIC feeder até 02/03/2026; 6 encerrados e 18 ativos; conferir cadastro e AuM com sessão autorizada
 
 ## Cadastro — primeiro item OPS
-- [ ] Mover a tela e preservar o acesso restrito; tabela, contadores, filtros e validação informativa.
-- [ ] Preparar leitura da support atual e diff sem apagar encerrados.
-- [ ] Ajustar apenas opções dos filtros de Cotas, Histórico e Movimentações; preservar totais históricos.
-- [ ] Conferir testes e telas; divergência 6 x 9 encerrados e gravação da recarga aguardam resposta.
-- [ ] Conferir arquivo/commit e linha excluída; corrigir leitor e recarregar as 25 linhas (7 encerrados), mantendo FIAx fora da atribuição e importações XML.
-- [ ] Habilitar confirmação da recarga no cadastro atual, com proteção contra comparação desatualizada e sem excluir fundos.
+- [x] Mover a tela e preservar o acesso restrito; tabela, contadores, busca, ordenação e validação informativa.
+- [x] Preparar leitura da support atual e diff antes de gravar, preservando todos os ausentes e encerrados.
+- [x] Ajustar apenas opções dos filtros de Cotas, Histórico e Movimentações; preservar totais históricos.
+- [x] Identificar a exclusão da linha 15 (Long_Biased_FIAx), corrigir o leitor e recarregar as 25 linhas (18 ativos, 7 encerrados); FIAx continua fora da atribuição e importações XML.
+- [x] Habilitar recarga confirmada no cadastro atual, com proteção contra comparação desatualizada e sem exclusões; testar com linhas temporárias e removê-las.
+- [x] Conferir testes e telas autenticadas de Cadastro, Cotas, Histórico e Movimentações; sem publicar.
