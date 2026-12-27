@@ -9,7 +9,7 @@ import { Progress } from "@/components/ui/progress";
 import { consultarCotas, importarManualCotas, importarSharePointCotas, prepararSincronizacao } from "@/lib/cotas-serie.functions";
 import { csvSerie, diasPeriodo, processarArquivosIsolados, type ResultadoArquivo } from "@/lib/cotas-importacao";
 import { downloadBlob } from "@/lib/download";
-import { isoParaBr } from "@/lib/cotas";
+import { isoParaBr, TAMANHO_MAX_XML } from "@/lib/cotas";
 import { SeloCotas } from "./ControlesCotas";
 import { importarExtratoCotas, registrarSincronizacaoCotas } from "@/lib/cotas-extrato.functions";
 import { arquivoExtrato } from "@/lib/cotas-extrato";
@@ -88,9 +88,10 @@ export function AcoesCotas({ data, visao }: { data: string; visao: string }) {
         setEtapa(`Enviando ${file.name} (${i + 1}/${arquivos.length})`);
         let r: ResultadoArquivo;
         try {
+          if (file.size > TAMANHO_MAX_XML) throw new Error("grande");
           const base64 = await new Promise<string>((resolve, reject) => { const reader = new FileReader(); reader.onload = () => { const s = reader.result; if (typeof s !== "string") reject(new Error("Arquivo inválido.")); else resolve(s.slice(s.indexOf(",") + 1)); }; reader.onerror = () => reject(new Error("Falha ao ler o arquivo.")); reader.readAsDataURL(file); });
           r = await importarManual({ data: { data, arquivo: file.name, base64 } });
-        } catch { r = { arquivo: file.name, resultado: "Rejeitado", motivo: "Falha ao enviar o arquivo. Tente novamente." }; }
+        } catch (e) { r = { arquivo: file.name, resultado: "Rejeitado", motivo: e instanceof Error && e.message === "grande" ? "Arquivo acima do tamanho máximo de 5 MB." : "Falha ao enviar o arquivo. Tente novamente." }; }
         setResultados((v) => [...v, { ...r, dia: data }]); setProgresso(((i + 1) / arquivos.length) * 100);
       }
       setEtapa("Envio concluído.");

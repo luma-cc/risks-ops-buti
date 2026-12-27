@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { dataValida, codigoValido } from "./cotas";
+import { dataValida, codigoValido, BASE64_MAX_XML } from "./cotas";
 import { diasPeriodo, semPasta, ehDiaUtil, ignorarLongBiasedExMaster, type ResultadoArquivo, type VersaoCotas } from "./cotas-importacao";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
@@ -70,7 +70,7 @@ export const importarSharePointCotas = createServerFn({ method: "POST" }).middle
     catch (e) { return { arquivo, resultado: "Rejeitado", motivo: e instanceof Error ? e.message : "Falha de rede ao baixar o arquivo. Tente novamente." }; }
   });
 export const importarManualCotas = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
-  .inputValidator((d) => z.object({ data: sData, arquivo: z.string().max(110), base64: z.string().regex(/^[A-Za-z0-9+/]*={0,2}$/) }).strict().parse(d))
+  .inputValidator((d) => z.object({ data: sData, arquivo: z.string().max(110), base64: z.string().max(BASE64_MAX_XML, "Arquivo acima do tamanho máximo de 5 MB.").regex(/^[A-Za-z0-9+/]*={0,2}$/) }).strict().parse(d))
   .handler(async ({ data, context }) => {
     await autorizar(context.supabase, true);
     const { importarXml } = await import("./cotas-importacao.server");

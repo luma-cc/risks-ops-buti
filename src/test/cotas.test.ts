@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { codigoValido, dataValida, caminhoPasta, lerCabecalhoXml, ultimoDiaUtil, brParaIso, emailCotasValido } from "@/lib/cotas";
+import { codigoValido, dataValida, caminhoPasta, lerCabecalhoXml, ultimoDiaUtil, brParaIso, emailCotasValido, origemConvite, ORIGENS_CONVITE, TAMANHO_MAX_XML, BASE64_MAX_XML } from "@/lib/cotas";
 
 describe("validação da data", () => {
   it("aceita AAAA-MM-DD real", () => expect(dataValida("2026-11-27")).toBe(true));
@@ -46,4 +46,12 @@ describe("leitura do cabeçalho", () => {
     expect(Object.keys(c)).toHaveLength(11);
     expect(JSON.stringify(c)).not.toContain("NAO_DEVE_APARECER");
   });
+});
+
+describe("segurança do convite e do XML manual", () => {
+  it("convite só aponta para o próprio app", () => {
+    expect(origemConvite(ORIGENS_CONVITE[1])).toBe(ORIGENS_CONVITE[1]);
+    for (const o of ["https://evil.example", "https://ops-and-risks.lovable.app.evil.example", "", null, undefined]) expect(origemConvite(o)).toBe("https://ops-and-risks.lovable.app");
+  });
+  it("XML manual limitado a 5 MB", () => { expect(TAMANHO_MAX_XML).toBe(5242880); expect(BASE64_MAX_XML).toBe(6990508); });
 });

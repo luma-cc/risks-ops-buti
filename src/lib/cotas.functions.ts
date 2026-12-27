@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { getRequestHeader } from "@tanstack/react-start/server";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { codigoValido, dataValida, emailCotasValido, PAPEIS_COTAS, ROTA_SENHA_COTAS } from "./cotas-config";
+import { codigoValido, dataValida, emailCotasValido, origemConvite, PAPEIS_COTAS, ROTA_SENHA_COTAS } from "./cotas-config";
 
 type Ctx = { supabase: { rpc: (f: "cotas_admin") => PromiseLike<{ data: boolean | null; error: unknown }> } };
 async function exigirAdmin(context: unknown) {
@@ -55,7 +55,7 @@ export const incluirUsuarioCotas = createServerFn({ method: "POST" })
     const { error } = await sb.from("cotas_usuarios").insert(data);
     if (error) return { ok: false as const, erro: error.code === "23505" ? "Este e-mail já está cadastrado." : "Não foi possível incluir o usuário." };
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const origem = getRequestHeader("origin") ?? "";
+    const origem = origemConvite(getRequestHeader("origin"));
     const { error: eConv } = await supabaseAdmin.auth.admin.inviteUserByEmail(data.email, { redirectTo: `${origem}${ROTA_SENHA_COTAS}` });
     const jaTemConta = !!eConv && /already|registered|exists/i.test(eConv.message);
     return { ok: true as const, convite: !eConv ? "enviado" : jaTemConta ? "ja-tem-conta" : "falhou" };

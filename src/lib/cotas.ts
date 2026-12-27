@@ -71,3 +71,11 @@ export function lerCabecalhoXml(bytes: Uint8Array): CabecalhoCotas {
   }
   return out;
 }
+
+/** Only the app's own addresses may receive invitation links; anything else falls back to the published one. */
+export const ORIGENS_CONVITE = ["https://ops-and-risks.lovable.app", "https://id-preview--99c0cfa7-b266-44ee-970a-1317b28e33e3.lovable.app"] as const;
+export const origemConvite = (origem: string | null | undefined): string => ORIGENS_CONVITE.find((o) => o === origem) ?? ORIGENS_CONVITE[0];
+
+/** Manual XML upload limit (real files are under 300 KB). */
+export const TAMANHO_MAX_XML = 5 * 1024 * 1024;
+export const BASE64_MAX_XML = Math.ceil(TAMANHO_MAX_XML / 3) * 4;
