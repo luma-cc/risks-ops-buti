@@ -2,45 +2,13 @@ import { createServerFn } from "@tanstack/react-start";
 import { getRequestHeader } from "@tanstack/react-start/server";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { codigoValido, dataValida, emailCotasValido, origemConvite, PAPEIS_COTAS, ROTA_SENHA_COTAS } from "./cotas-config";
+import { emailCotasValido, origemConvite, PAPEIS_COTAS, ROTA_SENHA_COTAS } from "./cotas-config";
 
 type Ctx = { supabase: { rpc: (f: "cotas_admin") => PromiseLike<{ data: boolean | null; error: unknown }> } };
 async function exigirAdmin(context: unknown) {
   const { data, error } = await (context as Ctx).supabase.rpc("cotas_admin");
   if (error || !data) throw new Error("Sem permissão: esta ação é só para administradores do módulo Cotas.");
 }
-const mensagem = async (e: unknown) => {
-  const { ErroCotas } = await import("./cotas-sharepoint.server");
-  if (e instanceof ErroCotas) return e.message;
-  console.error("Cotas: erro inesperado", e instanceof Error ? e.message : "");
-  return "Não foi possível falar com o SharePoint agora. Tente de novo em instantes.";
-};
-
-const sData = z.string().refine(dataValida, "Data inválida (use AAAA-MM-DD).");
-const sCodigo = z.string().refine(codigoValido, "Código de carteira inválido.");
-
-export const listarCarteiras = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .inputValidator((d) => z.object({ data: sData }).strict().parse(d))
-  .handler(async ({ data, context }) => {
-    await exigirAdmin(context);
-    const { listarCarteirasDia } = await import("./cotas-sharepoint.server");
-    try { return await listarCarteirasDia(data.data); }
-    catch (e) {
-      return { site: { ok: false as const, erro: null, mensagem: await mensagem(e) }, biblioteca: null, pasta: null, bibliotecasVisiveis: [] as string[], arquivos: [] as { codigo: string; tamanho: number; modificado: string }[], itens: [] };
-    }
-  });
-
-export const lerCabecalho = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .inputValidator((d) => z.object({ data: sData, codigo: sCodigo }).strict().parse(d))
-  .handler(async ({ data, context }) => {
-    await exigirAdmin(context);
-    const { lerCabecalhoCarteira } = await import("./cotas-sharepoint.server");
-    try { return { ok: true as const, cabecalho: await lerCabecalhoCarteira(data.data, data.codigo) }; }
-    catch (e) { return { ok: false as const, erro: await mensagem(e) }; }
-  });
-
 /** Admin adds a user: row in the allow-list + invitation e-mail to set a password. */
 export const incluirUsuarioCotas = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])

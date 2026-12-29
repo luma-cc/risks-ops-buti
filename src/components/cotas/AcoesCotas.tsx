@@ -69,7 +69,7 @@ export function AcoesCotas({ data, visao }: { data: string; visao: string }) {
           }
           await registrar({ data: { data: dia, estado: r.estado, resultados: feitos } });
         } catch (e) {
-          const estado = e instanceof Error ? e.message : "Falha ao consultar o SharePoint. Confira o Diagnóstico e tente novamente.";
+          const estado = e instanceof Error ? e.message : "Falha ao consultar o SharePoint. Tente novamente.";
           setDias((v) => [...v, { data: dia, estado }]);
           try { await registrar({ data: { data: dia, estado, resultados: feitos } }); } catch { setMsg("Não foi possível guardar o horário desta sincronização. Tente novamente."); }
         }

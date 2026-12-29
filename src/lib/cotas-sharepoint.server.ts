@@ -1,6 +1,6 @@
 // Server-only, read-only SharePoint access through the Lovable connector gateway. Never logs file content.
 // Path: tenant root site → document library BIBLIOTECA_COTAS → Reportes/Cotas/AAAA/MM/DD.
-import { BIBLIOTECA_COTAS, CAMPOS_CABECALHO, lerCabecalhoXml, normalizarNome, segmentosPasta, type CabecalhoCotas } from "./cotas";
+import { BIBLIOTECA_COTAS, normalizarNome, segmentosPasta } from "./cotas";
 
 const GATEWAY = "https://connector-gateway.lovable.dev/microsoft_sharepoint";
 const GRAPH = "https://graph.microsoft.com/v1.0";
@@ -97,11 +97,6 @@ export async function listarCarteirasDia(data: string): Promise<ResultadoListage
     .sort((a, b) => a.codigo.localeCompare(b.codigo));
   r.pasta = { ok: true, detalhe: `${BIBLIOTECA_COTAS}/${caminho} · ${filhos.dados.length} item(ns), ${r.arquivos.length} .xml` };
   return r;
-}
-
-export async function lerCabecalhoCarteira(data: string, codigo: string): Promise<CabecalhoCotas> {
-  const cab = lerCabecalhoXml(await baixarXmlCarteira(data, codigo));
-  return Object.fromEntries(CAMPOS_CABECALHO.map((c) => [c, cab[c]])) as CabecalhoCotas;
 }
 
 /** Original bytes stay server-side and are persisted privately by the import service. */

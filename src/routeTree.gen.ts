@@ -18,10 +18,10 @@ import { Route as FundoSlugIndexRouteImport } from './routes/fundo.$slug.index'
 import { Route as FundoSlugCompetenciaRouteImport } from './routes/fundo.$slug.$competencia'
 import { Route as LaminasCompetenciaSlugRouteImport } from './routes/laminas.$competencia.$slug'
 import { Route as OpsCotasIndexRouteImport } from './routes/ops/cotas/index'
-import { Route as OpsCotasDiagnosticoRouteImport } from './routes/ops/cotas/diagnostico'
 import { Route as OpsCotasExtratoRouteImport } from './routes/ops/cotas/extrato'
 import { Route as OpsCotasFundosRouteImport } from './routes/ops/cotas/fundos'
 import { Route as OpsCotasHistoricoRouteImport } from './routes/ops/cotas/historico'
+import { Route as OpsCotasInicioRouteImport } from './routes/ops/cotas/inicio'
 import { Route as OpsCotasMovimentacoesRouteImport } from './routes/ops/cotas/movimentacoes'
 import { Route as OpsCotasRedefinirSenhaRouteImport } from './routes/ops/cotas/redefinir-senha'
 import { Route as OpsCotasUsuariosRouteImport } from './routes/ops/cotas/usuarios'
@@ -86,11 +86,6 @@ const OpsCotasIndexRoute = OpsCotasIndexRouteImport.update({
   path: '/',
   getParentRoute: () => OpsCotasRouteRoute,
 } as any)
-const OpsCotasDiagnosticoRoute = OpsCotasDiagnosticoRouteImport.update({
-  id: '/diagnostico',
-  path: '/diagnostico',
-  getParentRoute: () => OpsCotasRouteRoute,
-} as any)
 const OpsCotasExtratoRoute = OpsCotasExtratoRouteImport.update({
   id: '/extrato',
   path: '/extrato',
@@ -104,6 +99,11 @@ const OpsCotasFundosRoute = OpsCotasFundosRouteImport.update({
 const OpsCotasHistoricoRoute = OpsCotasHistoricoRouteImport.update({
   id: '/historico',
   path: '/historico',
+  getParentRoute: () => OpsCotasRouteRoute,
+} as any)
+const OpsCotasInicioRoute = OpsCotasInicioRouteImport.update({
+  id: '/inicio',
+  path: '/inicio',
   getParentRoute: () => OpsCotasRouteRoute,
 } as any)
 const OpsCotasMovimentacoesRoute = OpsCotasMovimentacoesRouteImport.update({
@@ -202,10 +202,10 @@ export interface FileRoutesByFullPath {
   '/ops/cadastro': typeof OpsCadastroRoute
   '/fundo/$slug/$competencia': typeof FundoSlugCompetenciaRoute
   '/laminas/$competencia/$slug': typeof LaminasCompetenciaSlugRoute
-  '/ops/cotas/diagnostico': typeof OpsCotasDiagnosticoRoute
   '/ops/cotas/extrato': typeof OpsCotasExtratoRoute
   '/ops/cotas/fundos': typeof OpsCotasFundosRoute
   '/ops/cotas/historico': typeof OpsCotasHistoricoRoute
+  '/ops/cotas/inicio': typeof OpsCotasInicioRoute
   '/ops/cotas/movimentacoes': typeof OpsCotasMovimentacoesRoute
   '/ops/cotas/redefinir-senha': typeof OpsCotasRedefinirSenhaRoute
   '/ops/cotas/usuarios': typeof OpsCotasUsuariosRoute
@@ -233,10 +233,10 @@ export interface FileRoutesByTo {
   '/ops/cadastro': typeof OpsCadastroRoute
   '/fundo/$slug/$competencia': typeof FundoSlugCompetenciaRoute
   '/laminas/$competencia/$slug': typeof LaminasCompetenciaSlugRoute
-  '/ops/cotas/diagnostico': typeof OpsCotasDiagnosticoRoute
   '/ops/cotas/extrato': typeof OpsCotasExtratoRoute
   '/ops/cotas/fundos': typeof OpsCotasFundosRoute
   '/ops/cotas/historico': typeof OpsCotasHistoricoRoute
+  '/ops/cotas/inicio': typeof OpsCotasInicioRoute
   '/ops/cotas/movimentacoes': typeof OpsCotasMovimentacoesRoute
   '/ops/cotas/redefinir-senha': typeof OpsCotasRedefinirSenhaRoute
   '/ops/cotas/usuarios': typeof OpsCotasUsuariosRoute
@@ -266,10 +266,10 @@ export interface FileRoutesById {
   '/ops/cadastro': typeof OpsCadastroRoute
   '/fundo/$slug/$competencia': typeof FundoSlugCompetenciaRoute
   '/laminas/$competencia/$slug': typeof LaminasCompetenciaSlugRoute
-  '/ops/cotas/diagnostico': typeof OpsCotasDiagnosticoRoute
   '/ops/cotas/extrato': typeof OpsCotasExtratoRoute
   '/ops/cotas/fundos': typeof OpsCotasFundosRoute
   '/ops/cotas/historico': typeof OpsCotasHistoricoRoute
+  '/ops/cotas/inicio': typeof OpsCotasInicioRoute
   '/ops/cotas/movimentacoes': typeof OpsCotasMovimentacoesRoute
   '/ops/cotas/redefinir-senha': typeof OpsCotasRedefinirSenhaRoute
   '/ops/cotas/usuarios': typeof OpsCotasUsuariosRoute
@@ -300,10 +300,10 @@ export interface FileRouteTypes {
     | '/ops/cadastro'
     | '/fundo/$slug/$competencia'
     | '/laminas/$competencia/$slug'
-    | '/ops/cotas/diagnostico'
     | '/ops/cotas/extrato'
     | '/ops/cotas/fundos'
     | '/ops/cotas/historico'
+    | '/ops/cotas/inicio'
     | '/ops/cotas/movimentacoes'
     | '/ops/cotas/redefinir-senha'
     | '/ops/cotas/usuarios'
@@ -331,10 +331,10 @@ export interface FileRouteTypes {
     | '/ops/cadastro'
     | '/fundo/$slug/$competencia'
     | '/laminas/$competencia/$slug'
-    | '/ops/cotas/diagnostico'
     | '/ops/cotas/extrato'
     | '/ops/cotas/fundos'
     | '/ops/cotas/historico'
+    | '/ops/cotas/inicio'
     | '/ops/cotas/movimentacoes'
     | '/ops/cotas/redefinir-senha'
     | '/ops/cotas/usuarios'
@@ -363,10 +363,10 @@ export interface FileRouteTypes {
     | '/ops/cadastro'
     | '/fundo/$slug/$competencia'
     | '/laminas/$competencia/$slug'
-    | '/ops/cotas/diagnostico'
     | '/ops/cotas/extrato'
     | '/ops/cotas/fundos'
     | '/ops/cotas/historico'
+    | '/ops/cotas/inicio'
     | '/ops/cotas/movimentacoes'
     | '/ops/cotas/redefinir-senha'
     | '/ops/cotas/usuarios'
@@ -478,13 +478,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OpsCotasIndexRouteImport
       parentRoute: typeof OpsCotasRouteRoute
     }
-    '/ops/cotas/diagnostico': {
-      id: '/ops/cotas/diagnostico'
-      path: '/diagnostico'
-      fullPath: '/ops/cotas/diagnostico'
-      preLoaderRoute: typeof OpsCotasDiagnosticoRouteImport
-      parentRoute: typeof OpsCotasRouteRoute
-    }
     '/ops/cotas/extrato': {
       id: '/ops/cotas/extrato'
       path: '/extrato'
@@ -504,6 +497,13 @@ declare module '@tanstack/react-router' {
       path: '/historico'
       fullPath: '/ops/cotas/historico'
       preLoaderRoute: typeof OpsCotasHistoricoRouteImport
+      parentRoute: typeof OpsCotasRouteRoute
+    }
+    '/ops/cotas/inicio': {
+      id: '/ops/cotas/inicio'
+      path: '/inicio'
+      fullPath: '/ops/cotas/inicio'
+      preLoaderRoute: typeof OpsCotasInicioRouteImport
       parentRoute: typeof OpsCotasRouteRoute
     }
     '/ops/cotas/movimentacoes': {
@@ -629,10 +629,10 @@ declare module '@tanstack/react-router' {
 }
 
 interface OpsCotasRouteRouteChildren {
-  OpsCotasDiagnosticoRoute: typeof OpsCotasDiagnosticoRoute
   OpsCotasExtratoRoute: typeof OpsCotasExtratoRoute
   OpsCotasFundosRoute: typeof OpsCotasFundosRoute
   OpsCotasHistoricoRoute: typeof OpsCotasHistoricoRoute
+  OpsCotasInicioRoute: typeof OpsCotasInicioRoute
   OpsCotasMovimentacoesRoute: typeof OpsCotasMovimentacoesRoute
   OpsCotasRedefinirSenhaRoute: typeof OpsCotasRedefinirSenhaRoute
   OpsCotasUsuariosRoute: typeof OpsCotasUsuariosRoute
@@ -640,10 +640,10 @@ interface OpsCotasRouteRouteChildren {
 }
 
 const OpsCotasRouteRouteChildren: OpsCotasRouteRouteChildren = {
-  OpsCotasDiagnosticoRoute: OpsCotasDiagnosticoRoute,
   OpsCotasExtratoRoute: OpsCotasExtratoRoute,
   OpsCotasFundosRoute: OpsCotasFundosRoute,
   OpsCotasHistoricoRoute: OpsCotasHistoricoRoute,
+  OpsCotasInicioRoute: OpsCotasInicioRoute,
   OpsCotasMovimentacoesRoute: OpsCotasMovimentacoesRoute,
   OpsCotasRedefinirSenhaRoute: OpsCotasRedefinirSenhaRoute,
   OpsCotasUsuariosRoute: OpsCotasUsuariosRoute,

@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { alertasVersao, conferirCabecalho, csvSerie, decidirVersao, diasPeriodo, hashConteudo, identificarFundo, linhasDia, prepararCabecalho, processarArquivosIsolados, semPasta, statusFundo, ultimaVersao, variacao, type FundoCotas, type VersaoCotas } from "@/lib/cotas-importacao";
 import { MENU_OPS, subitemAtivo } from "@/config/menuOps";
-import { ROTA_CADASTRO } from "@/config/rotas";
+import { ROTA_CADASTRO, ROTA_COTAS } from "@/config/rotas";
 const fundo: FundoCotas = { id: "11111111-1111-4111-8111-111111111111", cod_carteira: "TOP_CP_RF", cod_arquivo: "BUTIA_TOP_CP_FIRF_M", cnpj: "23225888000166", classificacao_cvm: "Renda fixa", excl: false, visao_butia: "Renda fixa", esperado_diario: true, nome: "Fundo Top", apelido: "Top CP", cod_quantum: "TOP QUANTUM", administrador: "", cnpj_administrador: "", taxa_adm: 0, benchmark: "CDI", feeder: false, single: false, encerramento: null, atualizado_em: "2026-12-01T00:00:00Z" };
 const header = { dtposicao: "20261126", cnpj: fundo.cnpj, nome: "BUTIÁ CRÉDITO", valorcota: "10", quantidade: "100", patliq: "1000", valorativos: "1100", valorreceber: "50", valorpagar: "150", vlcotasemitir: "0", vlcotasresgatar: "0" };
 function bytes(h = header) { return Uint8Array.from([...`<?xml version="1.0" encoding="ISO-8859-1"?><arquivo><fundo><header>${Object.entries(h).map(([k, v]) => `<${k}>${v}</${k}>`).join("")}</header></fundo></arquivo>`].map((c) => c.charCodeAt(0))); }
@@ -38,4 +38,12 @@ describe("Cotas: importação única e conferências", () => {
   it("CSV mantém CNPJ com zero inicial do cadastro", () => { const sql = readFileSync("drizzle/migrations/0001_cotas_fase1_fundos_historico.sql", "utf8"); expect(sql).toContain("'07865739000105'"); });
   it("consolidação elimina qualquer FIAx remanescente sem redirecionar para FIA", () => { const sql = readFileSync("drizzle/migrations/0019_cotas_registrar_consolidacao_long_biased.sql", "utf8"); for (const tabela of ["cotas_hist", "cotas_hist_excel", "cotas_referencia", "fundos"]) expect(sql).toContain(`DELETE FROM public.${tabela}`); expect(sql).toContain("WHERE cod_carteira='Long_Biased_FIAx'"); });
   it("Cadastro é o primeiro item OPS e Fundos deixa o menu", () => { const sub = MENU_OPS.find((m) => m.id === "cotas")?.subitens ?? []; expect(MENU_OPS[0]?.to).toBe(ROTA_CADASTRO); expect(sub.find((s) => s.id === "fundos")).toBeUndefined(); });
+  it("Cotas abre a página principal sem os submenus Início e Diagnóstico", () => {
+    const cotas = MENU_OPS.find((m) => m.id === "cotas");
+    const sub = cotas?.subitens ?? [];
+    expect(cotas?.to).toBe(ROTA_COTAS);
+    expect(sub.map((s) => s.id)).toEqual(["extrato", "historico", "movimentacoes", "usuarios"]);
+    expect(subitemAtivo(ROTA_COTAS, sub)).toBeUndefined();
+    expect(subitemAtivo(`${ROTA_COTAS}/extrato`, sub)).toBe("extrato");
+  });
 });

@@ -47,3 +47,9 @@
 - [x] Identificar a exclusão da linha 15 (Long_Biased_FIAx), corrigir o leitor e recarregar as 25 linhas (18 ativos, 7 encerrados); FIAx continua fora da atribuição e importações XML.
 - [x] Habilitar recarga confirmada no cadastro atual, com proteção contra comparação desatualizada e sem exclusões; testar com linhas temporárias e removê-las.
 - [x] Conferir testes e telas autenticadas de Cadastro, Cotas, Histórico e Movimentações; sem publicar.
+
+## Cotas — página inicial e Diagnóstico
+- [x] Remover Início do submenu, abrir Cotas diretamente em /ops/cotas e manter redirecionamento de /ops/cotas/inicio.
+- [x] Separar navegação e expansão no item Cotas, inclusive no menu móvel/recolhido.
+- [x] Investigar e remover Diagnóstico e código exclusivo, preservando SharePoint, tabelas, cargas e demais telas.
+- [x] Conferir navegação e abertura das demais telas no navegador.

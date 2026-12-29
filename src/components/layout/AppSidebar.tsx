@@ -3,13 +3,13 @@ import { ChevronDown } from "lucide-react";
 import { useEffect, useState } from "react";
 import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarMenu,
-  SidebarMenuButton, SidebarMenuItem, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem, SidebarSeparator, useSidebar,
+  SidebarMenuAction, SidebarMenuButton, SidebarMenuItem, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem, SidebarSeparator, useSidebar,
 } from "@/components/ui/sidebar";
 import { MENU_OPS, subitemAtivo, type ItemMenu } from "@/config/menuOps";
 import { MENU_RISK } from "@/config/menuRisk";
 
 function Item({ m }: { m: ItemMenu }) {
-  const { state, isMobile, setOpenMobile } = useSidebar();
+  const { state, isMobile, setOpenMobile, setOpen } = useSidebar();
   const loc = useRouterState({ select: (r) => r.location });
   const ativo = loc.pathname.startsWith(m.prefixo);
   const [aberto, setAberto] = useState(ativo);
@@ -17,25 +17,42 @@ function Item({ m }: { m: ItemMenu }) {
   const subs = m.subitens ?? [];
   const mes = (loc.search as { mes?: string }).mes;
   const fechar = () => isMobile && setOpenMobile(false);
+  const abrirCotas = () => {
+    setAberto(true);
+    if (!isMobile && state === "collapsed") setOpen(true);
+  };
   const Icone = m.icone;
   const subAtivo = subitemAtivo(loc.pathname, subs);
+  const conteudo = <><Icone className="h-4 w-4" /><span>{m.titulo}</span></>;
 
   return (
     <SidebarMenuItem>
-      <SidebarMenuButton asChild={!subs.length} isActive={ativo} tooltip={m.titulo} onClick={() => subs.length && setAberto((v) => !v)}>
-        {subs.length ? (
-          <>
-            <Icone className="h-4 w-4" />
-            <span>{m.titulo}</span>
-            <ChevronDown className={`ml-auto h-4 w-4 transition-transform ${aberto ? "" : "-rotate-90"}`} />
-          </>
-        ) : (
-          <Link to={m.to as never} params={m.params as never} onClick={fechar}>
-            <Icone className="h-4 w-4" />
-            <span>{m.titulo}</span>
-          </Link>
-        )}
-      </SidebarMenuButton>
+      {m.id === "cotas" ? (
+        <>
+          <SidebarMenuButton asChild isActive={ativo} tooltip={m.titulo}>
+            <Link to={m.to as never} params={m.params as never} onClick={abrirCotas}>{conteudo}</Link>
+          </SidebarMenuButton>
+          <SidebarMenuAction
+            type="button"
+            aria-label={`${aberto ? "Recolher" : "Expandir"} ${m.titulo}`}
+            aria-expanded={aberto}
+            onClick={() => setAberto((v) => !v)}
+          >
+            <ChevronDown className={`transition-transform ${aberto ? "" : "-rotate-90"}`} />
+          </SidebarMenuAction>
+        </>
+      ) : (
+        <SidebarMenuButton asChild={!subs.length} isActive={ativo} tooltip={m.titulo} onClick={() => subs.length && setAberto((v) => !v)}>
+          {subs.length ? (
+            <>
+              {conteudo}
+              <ChevronDown className={`ml-auto h-4 w-4 transition-transform ${aberto ? "" : "-rotate-90"}`} />
+            </>
+          ) : (
+            <Link to={m.to as never} params={m.params as never} onClick={fechar}>{conteudo}</Link>
+          )}
+        </SidebarMenuButton>
+      )}
       {subs.length > 0 && aberto && state !== "collapsed" && (
         <SidebarMenuSub>
           {subs.map((s) => {
